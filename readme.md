@@ -1,173 +1,81 @@
-# Touhou_RL
+<div align="center">
 
-在《东方永夜抄》（TH08）的真实关卡逻辑中训练策略，当前第一期目标是**稳定完成整个 Normal 主线**。
+<p><strong>English</strong> · <a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>
 
-**最新存档为 2026 年 12 月 4 日，已审计的正式开发最高为 26/32。** 本机 R28 采集并独立重放 181 条完整后缀，路线模型执行 5,850 次更新，整颗种子留出 5/10，与原 Phi 持平。下一轮继续补阶段 61、67 的整局胜负对照，独立验证前段保资源与 6B 走位，推进 30/32 开发门。最终验收尚未分配新种子。旧 WP05 独立暂停。
+<sub>東方永夜抄　～　Imperishable Night.</sub>
 
-[2026-12-04 进度存档](Document/Update/Alpha/v9.0.0/PROJECT_ARCHIVE_2026_12_04.md) · [R28 本机执行](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/WORK_ORDER_NORM_R28.md#本机执行结果) · [此前正式开发](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_25.md) · [终局回报训练](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_06.md) · [2026-12-01 进度存档](Document/Update/Alpha/v9.0.0/PROJECT_ARCHIVE_2026_12_01.md) · [当前进度](#当前进度) · [下一步目标](#下一步目标) · [模拟器说明](tools/simulator/README.md) · [完整训练记录](Document/Update/Alpha/v9.0.0/NORMAL_STABILITY_2026_11_30.md) · [资产与证据索引](ASSET_SYNC.md) · [English](#english)
+<h1>☾　Touhou_RL</h1>
 
-## 当前目标与验收
+<p><strong>Training a neural network to guide Reimu and Yukari through all six stages of Imperishable Night.</strong></p>
 
-第一期采用**无渲染真实逻辑模拟器和状态策略**，先解决网络学习、策略决策和跨种子泛化。视觉部署与跨作品迁移保留为后续目标。
+<p>
+  <a href="#campaign-results">Campaign results</a> · <a href="#how-the-policy-plays">How the policy plays</a> · <a href="#getting-started">Getting started</a> · <a href="#research-notes">Research notes</a>
+</p>
 
-完整 Normal 指从第一关自然开局，按当前 `team 0` 路线完成 **1 → 2 → 3 → 4B → 5 → 6B**，以原生最终通关标志和 Ending 状态确认成功。只通过第一关、进入下一关或进程结束，均不能算完整通关。
+</div>
 
-验收口径已经固定：
+[![Six frames from a single Normal clear, showing stages 1, 2, 3, 4B, 5 and 6B in chronological order](Document/Research/figures/normal-six-stages.jpg)](Document/Research/从第一帧到完整通关.md)
 
-- 同一个冻结 checkpoint，从自然初始资源开始，关卡间正常继承资源，不续关、不使用练习模式、不修改生命或 Bomb。
-- 开发资格门：完整自然冷启动的 32 个开发种子至少 **30/32**，并独立重算实际网络动作及原生状态。
-- 最终验收：两批各 32 个全新种子，总计至少 **61/64**，且每批至少 **30/32**。最终种子不参与训练或开发。
-- 最终网络动作需要独立审计，另取两条完整实际输入与绘制参考做逐帧逻辑核验。
+<p align="center"><sub>One recorded run on training seed 40226. At 02:00, the fireflies of Stage 1. At 30:40, Kaguya’s spell patterns. Lives, bombs and shot power carry across all five transitions.</sub></p>
 
-**目前没有通过这一验收。** 已经出现完整 Normal 通关，但尚未做到要求的稳定性。
+Touhou_RL learns to play *Touhou 8: Imperishable Night* using the game's stage logic. A headless engine advances enemies, projectiles and collisions. A neural policy reads the current state and chooses when to move, focus, shoot or drop a bomb. It can already clear Normal from a fresh start. **How often can the same frozen policy do it again on new seeds?**
 
-## 当前进度
+## Campaign results
 
-下表来自本机Codex/WSL历史运行及实际实验。12月2日用户已明确恢复复盘路线，最新进展见执行记录；旧暂停档案保持历史时点不变。训练集用于学习与方案选择；32 个开发种子已经曝光，不能当作全新最终验收。
+As of **December 6, 2026**, the best audited result is **26 clears on 32 fixed development seeds**. Each clear covers the full team 0 route, **1 → 2 → 3 → 4B → 5 → 6B**, without a continue.
 
-| 策略或实验 | 训练侧完整 Normal | 自然冷启动开发 | 当前结论 |
-| --- | --- | --- | --- |
-| 保留状态策略 `e11c5a46…` | 原参考 86/128 | **26/32** | 仍保留为比较基准，未达稳定通关目标 |
-| 加宽介入判定 `74e3f192…` | 91/128 | 26/32 | 与保留策略持平，未替换 |
-| 保留已知胜局的终关策略 `83dbc10d…` | **100/128** | 25/32 | 原有 86 个胜局全部保住，新增 14 个胜局；泛化仍未改善 |
-| 统一 4B / 5 / 6B 策略 | **102/128**；恢复后补完全部128局 | **25/32，已独立审计** | 训练收益未迁移为稳定开发通关，未替换保留模型 |
-| 新增16根数据后的动作体及门控 `daf9aaab…` | **96/128** | **25/32，已独立审计** | 全部2,052,221次开发动作复核通过，未超过保留策略 |
-| 保留胜局的17,000步门控 `633a4641…` | **123/128** | **23/32，已独立审计** | 高训练成绩未迁移到开发；未采用 |
-| 新增32根数据后的门控 `0b61e7b5…` | **114/128** | **22/32，已独立审计** | 未采用 |
-| 整局通关奖励 PPO `4c1f90b1…` | 真实完成 **6,108次更新**；更新后首16训练局 **10/16**，更新前同组13/16 | 未进入开发 | 筛选失败，全部1,022,680次实际动作已独立复核，未采用 |
-| 固定48根增量数据的新动作体 `6e822eac…` | 动作体 **42,000步**、门控20,000步均已审计；所选阈值首16训练根 **16/16** | **20/32，已独立审计** | 未采用；开发已无达标可能后结束重复128训练对照，完成的产物保留 |
-| 带胜局约束的整局奖励 PPO `4aaa4273…` | **6,000次真实更新**、193,304个保留输入动作回归0；首16训练15/16 | **22/32，已独立审计** | 保留了已覆盖动作，但未改善泛化，未采用 |
-| 37动作选项与8帧持续控制 `53a766ad…` | **6,000次监督更新**，按预留训练根误差选中5,750步；内部验证 **12/16** | 尚未进入开发 | 1,031,546次实际控制、计划记忆与原生奖励审计通过 |
-| 37选项整局奖励PPO `04bf0217…` | **224次策略更新＋500次价值头更新**；同组内部验证 **12/16**，原Phi10/16 | 尚未进入开发 | 救回4个原Phi失败，丢掉2个原胜局；总2,039,182次对照控制全部审计通过，PPO未超过监督模型12/16 |
-| 选项置信度校准 `eaad022e…` | 只用8个预留训练根选0.3阈值，无SGD；内部验证 **10/16** | 未进入开发 | 保守限制未改善整局表现，未采用 |
-| 连续训练首轮候选 `e128b355…` | 360次策略更新，完整内部验证 **14/16** | **20/32，已独立审计** | 2,039,687次实际控制和74,179个选项边界核验通过；未超过旧模型，不具备最终资格 |
-| 对齐8帧执行的新数据训练 | 几何/时序两个分支各实际6,000次新更新，内部 **7/16、6/16** | 未进入开发 | 时序分支虽降低短期预测误差，未改善完整通关，两个分支均未采用 |
-| 完整结局价值头 `7495aa68…` | **4,000次真实更新**；内部初值9/16、训练后 **7/16** | 未进入开发 | 2,022,527次对照控制及原生重放通过；未采用 |
-| 对齐原策略后续的价值头 `8d86836b…` | **4,000次真实更新**，选2,400步；内部初值10/16、训练后 **9/16** | 未进入开发 | 2,023,273次对照控制及原生重放通过；未采用 |
-| 最后一命、32帧计划 `7f6193a6…` | 复用已训练风险头，**本次0次梯度更新**；完整内部 **10/16，全部实际控制审计通过** | 未进入开发 | 关闭介入的64,128次完整基准动作、原522观测/终局及另一次576原生重放完全一致 |
-| 最后一命风险校准 `cfc9f69b…` | **6,000次真实更新，选250步**；同组初值9/16、训练后 **10/16** | 未进入开发 | 与原Phi10/16持平，未采用；2,026,195次对照控制、分支标签和原生重放审计通过 |
-| 十轮整局回报训练所选候选 `5bb6e44a…` | 十轮已完成；所选候选内部11/16 | **23/32，已独立审计** | 未超过原策略，未采用 |
-| 配对回报训练候选 `36ff7001…` | 32条真实配对轨迹、3,104次策略更新；内部11/16 | **24/32，已独立审计** | 未超过原策略，未采用 |
-| 原始576状态残差 `3d10ffc5…` | 3,104次真实更新；完整内部 **9/16，已独立审计** | 未进入开发 | 未改善，未采用 |
-| 独立介入门与36动作 `15780fcb…` | 3,208次历史策略更新；完整内部 **11/16**，原Phi10/16，救回1、回退0；全动作/重放审计通过 | 未进入开发 | 保留为候选，正式泛化尚未证明 |
-| 单次4B向左8帧门控 `db2d9f44…` | 2,000次监督更新；保留集10/16、Phi9/16；审计通过 | 未进入开发 | 比较记录见复盘执行文档 |
-| 4B单次门控所选 `30a5b517…` | 保留11/16对Phi9/16，0回退 | **26/32，已全动作审计** | 救回4、回退4，未采用 |
-| 实际介入补数据 `10474b32…` | 2,000次新监督，保留13/16对9/16 | **23/32，已全动作审计** | 救回3、回退6，未采用 |
-| 扩样与胜局上界约束 | 梯度39状态/21独立种子；两臂各2,000、约束另500步；自然选择均3/6对Phi3/6 | 未进入新开发 | 未获净增，新验证组未运行 |
-| 显式比较两个动作风险的新判定器 | 已完成 20,000 步门控优化；首阈值训练示范 15/15 | 尚未进行 | 示范复现通过；该旧实验的整组评测尚未恢复 |
-| 第 5 关接力监督版 `9f29e3e6…` | 新筛选 4/8、Phi 3/8 | **24/32，已独立重放全部 32 局** | 救回两局、回退四局，未进入最终验收 |
-| 第 5 关匹配终局两版 | 共 8,000 步，新筛选 4/12、6/12，Phi 7/12 | 未进入 | 终局排序版回退三局，胜局保留版回退一局，两版均无救回 |
-| 第 5 关状态 3 在线时钟 | 共 14,000 步，新筛选三版均 9/12 | 未进入 | 两个候选在 24 局均选择沿用 Phi，校验了 72 次实时计时查询 |
-| 第 5 关进度与相对资源 | 共 22,400 次实际更新，实时进度已通过原生重放 | 未进入 | 最新两版均救回两局、丢掉三局，新的筛选面板保留 |
-| 第 5 关全动作覆盖与回退权重 | 共 10,800 次实际更新，41 颗训练种子、558 条终局和资源标签 | 未进入 | 171 条原生后缀审计通过，四版首次动作均实测，均救回一局、丢掉三到四局 |
-| 第 5 关学习二次纠错 | 13 条实际变化路径及 142 条终局标签，已完成 21,450 次实际更新 | 未进入 | 16 局训练种子自然开局对照中，Phi 和一次介入均为 11/16，最好的二次介入为 14/16 |
-| 第 5 关二次介入 | 首批训练对照 14/16，另一批为 8/16；预留筛选 9/12 对 Phi 8/12 | 26/32 对 Phi 26/32 | 正式 32 局独立重放均通过，救回两局、回退两局 |
-| 第 5 关共享移动评分 | 早期预留 10/12 对 Phi 7/12，扩充版新预留 12/16 对 Phi 12/16 | 早期版 20/32 | 早期版正式回退八局，扩充版新筛选回退一局。两批完整重放均通过 |
+| Evaluation | Full clears | What counts |
+| :-- | :-- | :-- |
+| **Retained baseline (Phi)** | **26 / 32** | Each run starts from the beginning. Recorded controls and the engine's ending flags are audited. These seeds have already been used to compare candidates. |
+| **Qualification for a final run** | **At least 30 / 32** | A frozen candidate must clear the development threshold and pass the control and replay audits before it receives fresh final seeds. |
+| **Final acceptance** | **At least 61 / 64** | The same policy plays two fresh batches of 32, with at least 30 clears in each. Two full input traces also undergo frame-by-frame checks against a reference build with rendering enabled. |
 
-此前保留胜局的候选在开发集上救回了原策略的一局失败，同时丢掉两局原有胜局；统一策略及新增数据后的完整候选也都只有25/32。提高训练成功率、拟合纠错动作，目前尚未改善最好开发成绩。另一个调高介入阈值的历史诊断在暂停时为27局21胜，已经不可能达到30/32，没有获得最终验收资格。
+The engine must record the full route, `gameCleared=1`, Supervisor Ending state `9`, practice flag `0` and `numRetries=0`. An earlier final evaluation stopped at 19 clears in 25 runs, when the target was already out of reach. All 64 seeds allocated to that attempt were retired. The stable-clear milestone remains open. [Development report](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_25.md) · [Development seed split](configs/normal/stability_expanded_protocol.json) · [Final evaluation protocol](configs/normal/stability_protocol.json)
 
-目前的主要缺口是：**训练收益尚未稳定迁移到未用于梯度训练的种子上。** 局部动作拟合、短期安全、训练示范通关，都不能代替完整 Normal 的跨种子表现。
+### What does one move in Stage 5 leave for Stage 6?
 
-### 模拟器与训练接口
+On training seed `32102`, Phi lost. In a December 6 comparison, the researchers changed its directional input at frame **98,451** in Stage 5, then handed control back to Phi. Both runs entered 6B with **three lives in reserve**. The altered run arrived with **two extra bombs** and **122 shot power**, down from 128. It went on to clear the game.
 
-- 使用独立 `th08-sim` 进程直接运行实际游戏脚本、敌机、弹体、激光、碰撞、射击、Bomb、掉落、资源和跨关逻辑，环境推进不依赖画面渲染。
-- 基础接口是 `LogicEnv` / `LogicVector`；当前 Normal 数值观测训练使用 `PhaseLogicEnv` / `CampaignLogicEnv` 等派生接口，多实例可通过共享内存并行推进。
-- 当前训练使用 522 / 576 维状态与危险物编码。辅助 H16 / H32 几何风险来自当前状态的计算；**学生推理不查询原生未来分支**。
-- 教师采集可以使用原生未来分支做动作比较，再将实际成功轨迹用于监督学习。教师结果与冻结学生结果分别记账。
-- 固定构建及多条真实输入已经完成逐帧状态、观测、动作和绘制参考核验；这些证据有明确覆盖范围，尚不构成所有种子、所有操作与零售版的全面等价证明。
+Across four held-out training seeds, Phi cleared **2/4** and the fixed intervention cleared **3/4**. The learned policy kept Phi's original move on all four and finished at **2/4**. The remaining challenge is to recognize when that change will rescue a run while preserving the baseline's wins. Each of the 12 full runs was independently replayed. [Stage 5 experiment, §203](ASSET_SYNC.md#203-norm-l01-a-第-5-关首动作配对2026-12-06)
 
-基础发布、构建及接口用法见 [模拟器说明](tools/simulator/README.md)，最初验证范围见 [逻辑模拟器报告](Document/Update/Alpha/v9.0.0/LOGIC_SIMULATOR_2026_11_29.md)。当前原生观测构建、教师分支构建和 checkpoint 的具体路径、SHA 见 [ASSET_SYNC.md](ASSET_SYNC.md)。
+A second comparison shows why the researchers play each branch to its ending. On seed `36440`, moving right at focused speed for eight frames in phase 67 of Stage 6B delayed the first death by **140 frames**. Once Phi resumed control, the run still ended in defeat. [Paired Stage 6B replays, §206](ASSET_SYNC.md#206-norm-l02-阶段-67-接力原胜保护对照2026-12-06)
 
-### 数据与最新训练位置
+## How the policy plays
 
-- **2026-12-02复盘执行已完成本轮验证。** 新产物为`.tmp_v1506`—`.tmp_v1538`对应目录，当前结论见[执行记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_01.md)。`.tmp_v1530_diverse_refinement_protocol_20261202/round_summary.json`记录实际更新、审计、资格拒绝、未消耗验证组及无存活作业。以下各项保留对应历史阶段口径。
-- 最新风险校准位于`.tmp_v1416_lastlife_risk_training_20261201/`，6,000次新更新选250步，`cfc9f69b…`；完整内部初值9/16、训练后10/16，与原Phi10/16持平，未采用。已补72状态全部37真实方案，并核验113,958分支控制及实际未来标签。
-- 更广的128局自然参考已完成77/128，并核验全部8,175,269次实际控制；采前固定112个梯度根和16个留出根。扩展采集最终为568状态、21,016种真实原生结果，另有112,050个实际Phi未来风险状态。新模型实际6,000次更新、选900步，内部仍10/16；全部优化器、冻结基底、导出及实际标签已核验，未采用。数据与证明分别位于`.tmp_v1423_expanded_lastlife_cohort_20261201/`、`.tmp_v1425_expanded_lastlife_training_20261201/`和`.tmp_v1426_expanded_risk_audit_20261201/`。
-- 十轮整局回报路线`.tmp_v1464_soft_actor_longrun_20261201/`已经结束，不能继续记作运行中。累计11,680次策略更新包含首批同经验续训3,328次；80条真实训练采样不等于80个独立冻结评测。所选`5bb6e44a…`完整32开发23/32；另一组32条配对轨迹、3,104次更新后的`36ff7001…`完整开发24/32，均完成全动作与原生重放审计，未采用。
-- 原始状态共享评分网络`3d10ffc5…`实际3,104次更新后完整内部9/16，全部1,013,238次实际控制和一条完整576原生重放核验通过，未采用。新结构改为直接训练状态介入门与36种动作，位于`.tmp_v1498_factorized_state_actor_initial_20261201/`和`.tmp_v1500_factorized_group_training_20261201/`。首批8个训练种子、每种4个独立动作随机流，共32条实际自然整局，采样17/32；这是随机训练数据，不能作为训练后冻结策略成绩。实际3,208次策略更新、500次价值头预热，导出`15780fcb…`。新审计重建全部2,019,950次实际源控制、208,557次随机抽样及真实Phi回报基准，冻结基底/优化器/导出/原1e-4概率门均通过。
-- 新结构在12月1日暂停前仅完成前8局5胜；12月2日已补齐完整16局11胜（Phi10胜），全动作与原生重放审计通过。首轮旧审计误把禁用包装器文件SHA当成原Phi文件SHA而退出；失败现场保留，经独立核验包装器禁用、全部reference张量及500,814次源动作等价后，用新目录完成加强后的训练审计，没有改标签、权重或补造训练。控制器与修正审计位于`.tmp_v1504_factorized_state_resume_20261201/`，原32条采样和更新不重做、不覆盖。四批共128条轨迹只是预定计划，目前仅首批32条完成。
-- 两轮完整结局价值训练已经完成并得到负结果。第一轮使用32,110个实际选中动作终局标签和两个状态的74种真实后续结果，4,000次更新后内部7/16，低于同初值9/16。第二轮改为原Phi后续，数据包含58,091个已观测动作标签（其中25,048个真实Phi胜局锚点）和7个状态的259种完整后续；7个状态只有1个存在成功替代，其余全失败也保留。第二轮实际4,000次更新、选中2,400步，内部9/16，低于同初值10/16。全部优化器、冻结基底、导出、实际对照动作和原生重放已独立核验；拟合教师标签未转化为完整闭环改善。
-- 历史32帧控制实验位于`.tmp_v1405_lastlife_plan_policy_20261201/`和`.tmp_v1408_lastlife_plan_validation_20261201/`，复用`53a766ad…`的32帧固定输入／后续Phi至96帧风险预测。常态每2帧重算原Phi；仅6B最后一命、零Bomb且预测Phi危险、存在明显更好方案时选择固定输入32帧，离开既有作用范围取消。该实验没有新SGD，也不是已确认的改进。关闭介入后的完整基准等价证明在`.tmp_v1407_lastlife_disabled_audit_20261201/verification.json`，16个内部验证根不进入梯度，候选实际动作与计划记忆仍须全部独立核验。
-- 最新选项策略位于`.tmp_v1347_temporal_option_training_20261201/policy.ts`，SHA为`53a766ad…`。用40个训练根拟合全部37种真实分支结果，另8个训练根只做本轮预测验证；原16个内部验证根及开发/最终标签不入梯度。模型共享几何评分，预测首8帧风险及32/96帧辅助风险；安全锚点只监督已实际观测的动态基准选项，不伪造其余动作答案。独立审计重开选中与最终Adam状态、冻结基底、全部导出张量，4,265个真实输入Python/JIT差异0；预留8根的首8帧安全选项由基准589/678变为628/678，这是短期分支选择结果。
-- 新控制器将37种选项独立解码为原72种输入，每个实例保存自己的8帧计划，始终以原生2帧步骤执行；离开原零Bomb作用范围即回到原策略。基准选项在种子36402的完整64,128次动作、原522观测及最终状态与原Phi逐位一致，另一次完整原生576观测重放也一致。初版结束检测比原每32步轮询早36帧结束，动作/观测公共前缀完全相等；已保留该现场，并用原轮询节奏的新版本完成全轨迹证明。监督模型完整16根内部验证12/16，全部1,031,546次动作及38,716个选项边界独立核对，另一次完整576原生重放通过。
-- 新PPO使用36732—36739八局真实采样、终局通关1/其他0，gamma/lambda均1；479,723次实际控制与7,161次RNG抽样独立重现，logp差0。CUDA更新前全部概率先通过原1e-4门，最大7.867813e-6。实际224次策略更新、500次仅价值头预热后，独立重开所有Adam计数、冻结基底、导出张量及7,161个真实输入全部通过。新checkpoint为`04bf0217…`，位于`.tmp_v1356_temporal_option_terminal_ppo_20261201/`；同组16根Phi10/16、新PPO12/16，两者共2,039,182次动作全部核验。PPO救回4个原失败、丢掉2个原胜局，没有超过监督模型同组12/16。置信度校准版本仅10/16，未采用，没有新开发或最终面板。
-- 连续8轮工作包位于`.tmp_v1365_temporal_option_longrun_20261201/`，已实际结束。64个新训练根36740—36803均完成真实采样与行为审计；5批有胜负差异，共实际1,400次策略更新，3批回报全失败，明确0更新。内部最好仍首轮`e128b355…`的14/16，其他完成更新的候选分别13/16、11/16、11/16、13/16；退步权重均未用于下一轮。该首轮候选的完整正式32开发只有20/32，全部2,039,687次控制独立审计通过，未采用。工作包完成不等于总目标完成。
-- 新增32个真实学生决策状态，每个实际运行37种8帧方案后跟随冻结学生至96帧，共1,184条原生结果；每个状态都核验原观测、计划前缀、父实例不变及两次独立普通逻辑重放。几何与加入当前128维脚本/激光时序状态的模型各实际训练6,000步，按原8个预留训练根误差选择500/4,250步，独立优化器/导出审计通过。但完整内部16只有7/16、6/16，均未采用；短期loss改善不代表通关能力。旧审计器重建随机初始分支时遗漏固定种子，保留失败现场，新版本恢复原种子后完整重做审计，没有改动训练权重或结果。
-- 完整结局教师现在使用独立普通`th08-sim`实例重放实际输入前缀，对初始8帧方案进行干预，再由同一冻结学生一直运行到原生Ending或失败，不用96帧安全代替成功。一个随机行为前缀的37个方案中有5个通关；另一个**学生确定性执行也失败**的真实训练状态，全部37个方案中有6个通关，原学生所选方案及整个失败后缀逐位重现，所有方案实际动作/记忆/终局和两条完整576重放核验通过。这是完整结局价值训练数据，不能当作37个独立种子的通关率。
-- 原有训练数据已覆盖原参考的 42 个失败训练根，包含多种成功教师路径；这不代表同一个冻结学生已经 42/42 通关。
-- 固定64个训练侧种子的教师采集已 **64/64** 自然开局完成Normal，并通过三构建完整实际输入核验，其中16条为暂停前已完成、48条为恢复后新增。这是特权教师采集成绩，不能记作同一冻结学生64/64。
-- 固定48个梯度训练根已全部完成当前特征重放并合并：**682,611行576维数据、12,725个实际纠错标签**，其中保留254,288个原安全锚点，48条新教师路径全部成功并通过证明。首16根、首32根的历史数据保持不变。
-- 新增种子划分为 48 个梯度训练根和 16 个训练侧验证根，后 16 个标签不进入梯度。准确划分时序和修正说明保留在完整训练记录中。
-- 恢复后的动作体已依次续训至26,000、34,000，再从实际Adam继续8,000步到 **42,000步**，CPU拟合 **12,725/12,725** 个纠错动作，最小分差2.3811；16,682个实际输入、优化器计数、冻结基底及导出张量的独立审计退出0。新checkpoint为`6e822eac…`，位于`.tmp_v1319_incremental48_body_training_20261201/`。完整胜局缓存覆盖123条轨迹的1,239,394个作用状态；新动作体筛出72,274个潜在改动点，合并为754,885行门控数据，已完成20,000步及16,753输入独立审计。该门控末点仍漏掉40个0.95正例，原候选正在实际关卡验证；另从保存的18,000步继续4,000次决策间隔更新后仍有1个误介入，未通过保留检查，因此该续训分支未进入整局评测。不能称全部判定标签已拟合。原暂停现场、各步checkpoint与数据全部保留。
-- 以完整Normal成功1/其他0为目标的概率门PPO已实际更新 **6,108次**，使用1,042,060次真实决策、其中552,428次随机采样，权重及导出独立审计通过。但更新后首16个固定训练根只有 **10/16**，低于更新前同组13/16；全部1,022,680次实际动作、原生标志和奖励已按原CPU1口径独立复核，未采用，也未进入开发或最终验收。三条退步胜局在首个动作分歧前输入完全一致，更新后门控选择改变；记录中的绝对帧数修正另保留在原审计旁的erratum中。
-- 新PPO从`633a4641…`起步，16个额外训练根采样11/16成功；1,023,714次实际决策、539,109个RNG抽样按原CPU2批次全部重现。该学生完整128训练局中的123条胜局，另有1,346,178个作用状态动作核对通过，与原纠错/胜局数据构成 **193,304个保留约束输入、7,579个正例**。失败结局保留，验证及开发标签不进入梯度。
-- 新一轮PPO已经实际完成 **6,000次更新**，checkpoint为`4aaa4273…`，位于`.tmp_v1336_cpu_canonical_retained_ppo_20261201/`。全部18个Adam计数、冻结专家与导出张量独立复核通过；11,528个实际输入Python/导出差异0，全部193,304个保留动作按CPU1口径回归0。使用同一实际整局成功1/其他0奖励，原1e-4行为概率门不变。更新前修正了一处GPU冻结专家近并列支持差异，并重算全部539,109个概率后才允许更新。最终完整冷开发仅22/32，2,044,710次实际动作审计通过，未采用；42k监督候选也仅20/32，2,026,123次动作审计通过。没有新最终面板。
-- 新增多动作数据已完成：固定48梯度根共有4,288个实际查询状态、154,368条替代动作结果；其中符合当前零Bomb作用范围的4,265个状态，已重新加载原输入验证原522维完全一致，并只读附加当前H32，得到 **153,540条替代动作结果及4,265条动态Phi基准结果**。每个状态保留全部37个原生结果，未按成败筛选。2,285个状态有多种安全移动选择，1,602个状态没有96帧安全替代，仍全部保留。
-- 实际数据中有2,507个状态的首个输入相同、后续持续控制不同，物理结果不同；90个状态的首8帧、1,536个状态的首32帧结果可因此改善。4,265个初始基准动作已按原CPU1单查询布局另行核对，差异0。这支持下一轮检验动作选项与持续控制；**分支测试为32帧固定输入后跟随Phi、总计96帧，教师实际只承诺8帧后重新规划，不能把这些分支结果当成新的完整Normal能力。**
-- 稀疏边界实现已在22,618个真实输入及65行反向中核验，CUDA512批次前向实测约2.94倍加速；这不是通关成绩或完整训练吞吐率。
-- 旧20,000步保留门控的评测进程被系统OOM终止，退出信号9；已保存模型、已完成episode及失败现场保留，不将不完整面板计作完整成绩。当前主要候选按每批8局推进。
-
-第一轮历史最终面板在已观测 25 局中为 19 次通关，因失败数已超过验收允许值而退役；该面板分配的全部 64 个种子均不再用于新的最终验收。本轮候选未达到开发资格门，**没有新分配最终面板**。
-
-## 下一步目标
-
-原策略 `e11c5a46…` 提供 26/32 的正式开发基准。两条完全相同前五关的原败局已验证 6B 独立纠错能够恢复完整通关。
-
-1. **减少两次介入的回退。** 对真实第一次介入轨迹采集第二动作的配对终局，分别核对首次和二次介入造成的失分。
-2. **验证下一版的完整通关与回退。** 固定新权重后使用新的锁定自然开局筛选。胜负变化逐局重放，进入 6B 后对照原 Phi 的实际控制。
-3. **保护独立验证。** 各轮锁定的训练侧选择种子、37112–37127、37900–37907、38200–38207、38300–38307、38400–38407、38500–38507、38700–38707、38800–38807、39000–39007、39100–39107、39200–39207、39300–39311、39400–39411 和 39500–39511 不入梯度。37200–37231、37500–37531、37600–37631、37800–37807 永久排除于梯度和候选选择。
-4. **按原标准验收。** 完整自然冷启动 32 局开发至少通关 30 局且通过控制和重放审计，才能分配全新最终种子。最终要求 61/64 且每批至少 30/32，并完成两条绘制参考。
-5. **状态策略达标后再推进视觉迁移。** 当前仍围绕真实无渲染逻辑中的学习与策略决策。
-
-## 文档与证据入口
-
-| 需要了解的内容 | 入口 |
-| --- | --- |
-| 最新 Normal 训练、负结果和审计边界 | [完整训练记录](Document/Update/Alpha/v9.0.0/NORMAL_STABILITY_2026_11_30.md) |
-| 无渲染模拟器、并行接口与构建 | [tools/simulator/README.md](tools/simulator/README.md) |
-| 资产位置、构建与 checkpoint 身份 | [ASSET_SYNC.md](ASSET_SYNC.md)、[SHA 清单](ASSET_SYNC.sha256) |
-| 代码协作、静音和资产保护规则 | [AGENTS.md](AGENTS.md) |
-| 早期完整 Normal 训练过程 | [Normal 主线报告](Document/Update/Alpha/v9.0.0/NORMAL_CAMPAIGN_2026_11_30.md) |
-| 当前开发与最终种子协议 | [开发协议](configs/normal/stability_expanded_protocol.json)、[最终验收程序](tools/rl/v1010_native_acceptance.py) |
-| 早期视觉、真机采集与历史路线 | [原 README 完整存档](Document/Update/Alpha/v9.0.0/README_LEGACY_V3_7.md)、[数据采集说明](DATA-ACQUISITION.md)、[环境说明](ENVIRONMENT.md) |
-
-本次暂停现场保留在`.tmp_v1505_user_pause_20261201_200340/`：`pause_report.json`记录已停止10个经身份核对的任务链进程，核验剩余自有任务进程为0；`progress_snapshot.json`记录实际训练证明、checkpoint及已完成8局的SHA。旧暂停快照`.tmp_v1288_user_pause_20261201/`保持不变。这些是本机证据，不随Git同步。
-
-## 仓库与本机资产
-
-```text
-touhou_rl/training_arena/   逻辑环境、数值观测与验收支持
-tools/simulator/            无渲染模拟器构建、验证和接口说明
-tools/rl/                   采集、学习、评测与独立审计脚本
-configs/normal/             Normal 训练和验收协议
-tests/                     工程测试
-Document/Update/Alpha/      阶段报告、历史与证据说明
-ASSET_SYNC.md / .sha256     本机资产位置和身份索引
+```mermaid
+flowchart LR
+    A["Observe the player, resources and incoming bullets"] --> B["Choose inputs, e.g. hold focus and move left"]
+    B --> C["The engine advances the game"]
+    C --> A
 ```
 
-引擎、游戏数据、训练数据、checkpoint 和 `.tmp_*` 运行目录保存在本机，不上传 Git。仅有仓库代码并不等于具备运行所需资产；路径和身份应按资产索引核对。旧 WP05 仍保持暂停，现有数据与失败现场不删除、不覆盖。
+- **Observations and actions.** Current Normal experiments use numerical game state. During training, a teacher can try several routes from the same position. During formal evaluation, the student chooses each input online using only the information available at that decision.
+- **One process per game.** Each `th08-sim` process runs an independent instance of the stage logic. `LogicEnv.step` submits input and returns the next state. `LogicVector` advances several instances in parallel through shared memory. Full-campaign experiments use `CampaignLogicEnv` and carry resources naturally across stages.
+- **Replay and verification.** With the actual inputs recorded, `sequence` and `sequences` can replay trajectories to locate the first frame where two runs diverge. Complete traces can also be checked against a rendering build that uses the same scheduling. The six screenshots above come from one such recorded clear. [Simulator interfaces](tools/simulator/README.md) · [Campaign verification](Document/Update/Alpha/v9.0.0/NORMAL_CAMPAIGN_2026_11_30.md) · [Demo run, §200](ASSET_SYNC.md#200-静音-normal-通关演示与本地回放)
 
-所有游戏进程始终静音：每实例使用合法的 60 字节私有 `th08.cfg`，四个音频字段置零，显式设置 `SDL_AUDIODRIVER=dummy` 并核验。详见 [AGENTS.md §9](AGENTS.md#9-游戏进程与声音默认且始终静音全局硬约束)。
+## Getting started
 
-## 离线检查
+**Read the illustrated walkthrough.** It starts with a single left-or-right decision and shows how a policy that clears Stage 1 can still run out of resources over six stages. The walkthrough and detailed research reports are in Chinese. [From the First Frame to a Full Clear](Document/Research/从第一帧到完整通关.md)
 
-下面的专项测试不启动游戏，也不启动采集或训练。在 Windows 项目根执行：
+**Run an offline check.** From the repository root in Windows PowerShell, with Python, NumPy and pytest installed, run the following test. It simulates concurrent requests for final evaluation seeds and verifies that each candidate gets a disjoint set while earlier allocations stay intact. The test creates its own temporary registry.
 
 ```powershell
-$env:PYTHONPATH='D:\WorkShop\Touhou_RL'
-python -m pytest -p no:cacheprovider --basetemp .tmp_readme_pytest_run -q tests/test_stability_panels.py
+$env:PYTHONPATH = (Get-Location).Path
+$testDir = Join-Path ([System.IO.Path]::GetTempPath()) ('touhou-readme-' + [guid]::NewGuid())
+python -m pytest -p no:cacheprovider --basetemp $testDir -q tests/test_stability_panels.py
 ```
 
-它检查最终面板并发分配时种子不重叠、历史分配不被覆盖。历史运行记录为 1 passed、退出码 0；本文更新没有重新运行全量测试，旧 README 的全量测试数字仅属于对应历史版本。模型是否会通关仍以真实完整关卡评测为准。
+**Run real stages on the training host.** Use x86-64 Linux or WSL with the matching `th08-sim` build and local `th08.dat` and `thbgm.dat` game archives. Reproducing a policy run also requires its encoder and checkpoint. The engine, game data, weights and run directories stay on the training host. Before launching each instance, create and inspect its private 60-byte `th08.cfg`, verify that all four audio fields are zero and set `SDL_AUDIODRIVER=dummy`. Audit the configuration again after launch. [Build and run guide](tools/simulator/README.md) · [Asset and hash index](ASSET_SYNC.md) · [Audio and collaboration rules](AGENTS.md)
 
-## English
+### Research notes
 
-The milestone remains a frozen state policy completing the full natural Normal route 1 → 2 → 3 → 4B → 5 → 6B without continues. The best formal development result is 26/32.
+| Question | Where to look |
+| :-- | :-- |
+| How does a key press reach the engine and return a state? | [Base environment](touhou_rl/training_arena/logic.py) · [Campaign environment](touhou_rl/training_arena/campaign_logic.py) |
+| How did the project move from pixel observations and teacher demonstrations to state-based policies? | [Illustrated walkthrough](Document/Research/从第一帧到完整通关.md) · [Early research retrospective](Document/ResearchRoute/README.md) |
+| Which interventions rescued a loss, and which cost an existing win? | [Normal stability log](Document/Update/Alpha/v9.0.0/NORMAL_STABILITY_2026_11_30.md) · [December 4 archive](Document/Update/Alpha/v9.0.0/PROJECT_ARCHIVE_2026_12_04.md) · [Stable-clear development guide](Document/ResearchRoute/NORMAL_STABILITY_DEVELOPMENT_GUIDE_2026_12_05.md) |
+| How is a frozen policy's campaign score verified? | [Native acceptance runner](tools/rl/v1010_native_acceptance.py) · [Final seed protocol](configs/normal/stability_protocol.json) |
 
-The baseline cleared 23/32 on a newly audited training cohort. All nine losses reached 6B. Short stage-five interventions rescued four of those losses in measured branches. The terminal-return policy scored 11/14 in selection and 21/32 in formal development, compared with 26/32 for the baseline. The baseline remains the best audited policy.
+---
 
-The original follow-up policy completed formal development at 26/32. The first shared movement scorer cleared 10/12 in screening and 20/32 in formal development. The expanded scorer tied Phi at 12/16 in a separate screen, with one rescue and one regression. Final acceptance requires audited development at 30/32 or better, then 61/64 fresh final seeds with at least 30/32 in each batch and two complete draw-reference traces. WP05 remains paused. [Latest execution record](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_25.md)
-
-## 致谢与声明
-
-东方 Project 及相关角色、游戏资产归 ZUN / 上海爱丽丝幻乐团所有。游戏文件由使用者在本机提供，不随本仓库分发；重建引擎及依赖的许可见对应源码与发布包。实测结论以固定构建、协议及原始证据的覆盖范围为准。
+Touhou Project, *Imperishable Night*, and the associated characters and game assets belong to ZUN / Team Shanghai Alice. Users supply their own local game data. License information for the engine and third-party dependencies is available in their source trees and release packages.
