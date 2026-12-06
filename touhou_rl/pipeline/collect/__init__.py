@@ -15,6 +15,11 @@ source               modality           implementation
 The stage writes ``collect-report.json`` next to the shards.  It deliberately does
 **not** compute teacher values or splits - that is the process stage's job, so a
 capture can be re-processed with a different teacher without re-running the game.
+
+v3.7.5 WP1 adds the ``frame_proof`` switch.  ``exact`` is only supported for
+``replay`` + ``privileged``: every other combination is refused *before* the game
+starts instead of silently falling back to the legacy capture path (which can
+only ever be ``alignment_unknown``).
 """
 
 from __future__ import annotations
@@ -24,10 +29,15 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ... import frame_proof
+
 ROOT = Path(__file__).resolve().parents[3]
 
 MODALITIES = ("privileged", "vision")
 SOURCES = ("replay", "teacher")
+FRAME_PROOF_CHOICES = frame_proof.PROOF_LEVELS
+# source x modality combinations that the exact path actually implements
+EXACT_SUPPORTED = {("replay", "privileged")}
 
 
 @dataclass
@@ -49,6 +59,11 @@ class CollectSpec:
     overwrite: bool = False
     verbose: bool = True
     extra: dict = field(default_factory=dict)
+    # v3.7.5 WP1
+    frame_proof: str = frame_proof.PROOF_UNKNOWN
+    exact_config: Path | None = None
+    # None = "whatever the exact config says"; --trial/--no-trial override it
+    trial: bool | None = None
 
     def validate(self) -> None:
         if self.modality not in MODALITIES:
@@ -63,6 +78,30 @@ class CollectSpec:
                 raise ValueError("source=teacher modality=vision requires extra.checkpoint")
         if self.every < 1:
             raise ValueError("every must be >= 1")
+        if self.frame_proof not in FRAME_PROOF_CHOICES:
+            raise ValueError(f"frame_proof must be one of {FRAME_PROOF_CHOICES}")
+        if self.frame_proof == frame_proof.PROOF_EXACT:
+            if (self.source, self.modality) not in EXACT_SUPPORTED:
+                raise ValueError(
+                    f"frame_proof=exact is not supported for source={self.source} "
+                    f"modality={self.modality}; refusing instead of falling back to a capture "
+                    "path that cannot prove same-frame alignment"
+                )
+            if self.exact_config is None:
+                raise ValueError("frame_proof=exact requires exact_config (a v375-exact-capture/1 file)")
+            if self.extra:
+                raise ValueError(
+                    f"frame_proof=exact does not accept extra options: {sorted(self.extra)}"
+                )
+            if self.overwrite:
+                raise ValueError(
+                    "frame_proof=exact always writes a new directory; --overwrite is refused"
+                )
+        elif self.exact_config is not None:
+            raise ValueError(
+                "exact_config only applies to frame_proof=exact; refusing an option that would be "
+                "ignored"
+            )
 
 
 def _difficulty_code(name: str) -> int:
@@ -84,6 +123,10 @@ def run_collect(spec: CollectSpec) -> dict:
     report: dict
 
     if spec.modality == "privileged" and spec.source == "replay":
+        if spec.frame_proof == frame_proof.PROOF_EXACT:
+            report = _run_exact_replay(spec, out_dir)
+            return _write_report(spec, out_dir, report, started)
+
         from ...capture_dataset import capture_replay
 
         report = capture_replay(
@@ -155,20 +198,96 @@ def run_collect(spec: CollectSpec) -> dict:
     else:  # pragma: no cover - guarded by validate()
         raise NotImplementedError(spec.modality)
 
+    return _write_report(spec, out_dir, report, started)
+
+
+def _write_report(spec: CollectSpec, out_dir: Path, report: dict, started: float) -> dict:
+    trial = spec.trial
+    if trial is None:
+        # An exact run reports the mode it actually ran in; a legacy capture is
+        # never a trial capture of the frame fence.
+        exact = report.get("exact_manifest") if isinstance(report, dict) else None
+        trial = bool(exact.get("trialMode")) if isinstance(exact, dict) else False
     payload = {
         "stage": "collect",
         "modality": spec.modality,
         "source": spec.source,
+        "frame_proof": spec.frame_proof,
         "out_dir": str(out_dir),
         "difficulty": spec.difficulty,
         "team": spec.team,
+        "trial": bool(trial),
         "extra": spec.extra,
         "elapsed_seconds": round(time.time() - started, 1),
         "finished": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "report": report,
     }
+    if spec.frame_proof == frame_proof.PROOF_EXACT:
+        import hashlib
+        from ...f2_labels import evidence_sha
+
+        def digest(path):
+            return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+        config_path = Path(spec.exact_config)
+        collection_config = json.loads(config_path.read_text(encoding="utf-8"))
+        payload["capture_identity"] = {
+            "schema": "v376-replay-capture-identity/1",
+            "source": "replay",
+            "frame_proof": "exact",
+            "replay": str(Path(spec.replay).resolve()),
+            "replay_sha256": digest(spec.replay),
+            "collection_config": collection_config,
+            "config_sha256": evidence_sha(collection_config),
+            "collection_config_file_sha256": digest(config_path),
+            "exact_manifest_sha256": digest(out_dir / frame_proof.PROOF_MANIFEST_NAME),
+            "requested_stage": spec.stage,
+            "note": "Content identity of the supplied replay/config; exact proof certifies frames, not independent visual F2 review.",
+        }
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "collect-report.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     return payload
+
+
+def _run_exact_replay(spec: CollectSpec, out_dir: Path) -> dict:
+    """Exact replay capture: activate the address table, then capture.
+
+    The address table must be configured before ``touhou_rl.spec`` is imported
+    anywhere (``capture_dataset`` imports it at module import), which is why this
+    function runs the deferred-import activation *first* and only then imports
+    the capture module.
+    """
+    from ... import exact_capture
+
+    if spec.overwrite:
+        raise ValueError(
+            "frame_proof=exact always writes a new directory; --overwrite would mix a failed run "
+            "with a successful one"
+        )
+    config = exact_capture.load_exact_config(
+        Path(spec.exact_config),
+        out_dir=out_dir,
+        replay=Path(spec.replay),
+        stage=None if spec.stage < 0 else spec.stage,
+        verbose=spec.verbose,
+    )
+    config.trial = bool(spec.trial) if spec.trial is not None else bool(config.trial)
+    identity = exact_capture.inspect_build(
+        config.build_exe, config.build_map, config.address_table
+    )
+    exact_capture.activate_address_table(config.address_table, identity=identity)
+    from ...capture_dataset import capture_replay
+
+    return capture_replay(
+        Path(spec.replay),
+        out_dir,
+        tag=spec.tag,
+        stage=None if spec.stage < 0 else spec.stage,
+        max_seconds=spec.max_seconds,
+        overwrite=False,
+        verbose=spec.verbose,
+        frame_proof=frame_proof.PROOF_EXACT,
+        exact=config,
+    ).as_dict()

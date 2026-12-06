@@ -1,0 +1,438 @@
+{
+ "schema": "v550-thresh-ab/1",
+ "requirement": "adding --learner thresh must not move the frozen, repair or terminal path: the pre-change file and the post-change file, on the same 60-episode / 600-decision command, must produce identical episode records (timing fields excepted, engine pid normalised) and identical weights",
+ "runner_before": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/before_run/v432_fork_arm.py",
+ "runner_before_sha256": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+ "runner_before_sha256_expected": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+ "runner_before_sha256_matches_expected": true,
+ "runner_before_source": "copied byte for byte from .tmp_v520_x/tools_before/v432_fork_arm.py (a prior round's untouched snapshot), which is itself byte-identical to what tools/rl/v432_fork_arm.py hashed to before this round's edit",
+ "runner_after": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+ "runner_after_sha256": "cf8d38a42ecff34b9c734dc7d3ef359b57e6998a876fde299e8c164c212342fa",
+ "episodes_per_command": 60,
+ "decisions": 600,
+ "runs": [
+  {
+   "label": "ab-before-frozen",
+   "rc": 0,
+   "wall_s": 25.417,
+   "started": "2026-11-21T22:14:26+08:00",
+   "finished": "2026-11-21T22:14:52+08:00",
+   "args": "/root/v400-venv/bin/python /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/before_run/v432_fork_arm.py --learner frozen --mode train --seeds 13,14,15,16 --policy-seed 0 --episodes 60 --decisions 600 --work-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/work --out /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_before_frozen.jsonl --ckpt /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_before_frozen.pt --tag v550-ab-before-frozen"
+  },
+  {
+   "label": "ab-after-frozen",
+   "rc": 0,
+   "wall_s": 25.35,
+   "started": "2026-11-21T22:14:52+08:00",
+   "finished": "2026-11-21T22:15:17+08:00",
+   "args": "/root/v400-venv/bin/python /mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py --learner frozen --mode train --seeds 13,14,15,16 --policy-seed 0 --episodes 60 --decisions 600 --work-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/work --out /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_after_frozen.jsonl --ckpt /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_after_frozen.pt --tag v550-ab-after-frozen"
+  },
+  {
+   "label": "ab-before-repair",
+   "rc": 0,
+   "wall_s": 27.048,
+   "started": "2026-11-21T22:15:17+08:00",
+   "finished": "2026-11-21T22:15:44+08:00",
+   "args": "/root/v400-venv/bin/python /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/before_run/v432_fork_arm.py --learner repair --mode train --seeds 13,14,15,16 --policy-seed 0 --episodes 60 --decisions 600 --work-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/work --out /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_before_repair.jsonl --ckpt /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_before_repair.pt --tag v550-ab-before-repair"
+  },
+  {
+   "label": "ab-after-repair",
+   "rc": 0,
+   "wall_s": 26.696,
+   "started": "2026-11-21T22:15:44+08:00",
+   "finished": "2026-11-21T22:16:11+08:00",
+   "args": "/root/v400-venv/bin/python /mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py --learner repair --mode train --seeds 13,14,15,16 --policy-seed 0 --episodes 60 --decisions 600 --work-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/work --out /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_after_repair.jsonl --ckpt /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_after_repair.pt --tag v550-ab-after-repair"
+  },
+  {
+   "label": "ab-before-terminal",
+   "rc": 0,
+   "wall_s": 29.799,
+   "started": "2026-11-21T22:16:11+08:00",
+   "finished": "2026-11-21T22:16:41+08:00",
+   "args": "/root/v400-venv/bin/python /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/before_run/v432_fork_arm.py --learner terminal --mode train --seeds 13,14,15,16 --policy-seed 0 --episodes 60 --decisions 600 --work-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/work --out /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_before_terminal.jsonl --ckpt /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_before_terminal.pt --tag v550-ab-before-terminal"
+  },
+  {
+   "label": "ab-after-terminal",
+   "rc": 0,
+   "wall_s": 29.499,
+   "started": "2026-11-21T22:16:41+08:00",
+   "finished": "2026-11-21T22:17:10+08:00",
+   "args": "/root/v400-venv/bin/python /mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py --learner terminal --mode train --seeds 13,14,15,16 --policy-seed 0 --episodes 60 --decisions 600 --work-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/work --out /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_after_terminal.jsonl --ckpt /mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_after_terminal.pt --tag v550-ab-after-terminal"
+  }
+ ],
+ "pairs": {
+  "frozen": {
+   "learner": "frozen",
+   "command": "--learner {learner} --mode train --seeds 13,14,15,16 --policy-seed 0 --episodes 60 --decisions 600 --ckpt <side>.pt --tag v550-ab-<side>-{learner}",
+   "records": {
+    "records_before": 60,
+    "records_after": 60,
+    "records_compared": 60,
+    "identical_after_normalising_timing_and_pid": 60,
+    "all_identical": true,
+    "identical_count_string": "60/60",
+    "identical_ignoring_timing_only": 0,
+    "differing": [],
+    "differing_count": 0,
+    "field_diffs": {},
+    "raw_field_diffs": {
+     "spawn_reply": 60
+    },
+    "raw_field_diffs_note": "fields that differ when the engine pid is NOT normalised (i.e. the honest list of what two separate process launches cannot share)",
+    "triple_identical": 60,
+    "ignored_fields": [
+     "wall_s",
+     "spawn_ms"
+    ],
+    "normalised_fields": [
+     "spawn_reply"
+    ],
+    "normalisation": "pid=<engine pid> (the OS process id of the parked parent, different on every launch by construction)"
+   },
+   "checkpoint": {
+    "before": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_before_frozen.pt",
+    "after": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_after_frozen.pt",
+    "sha256_before": "a389a6c9cda9d4834aa6e349d75388d5fd62bf4799bd9fd10c14617bba0b3331",
+    "sha256_after": "6426f826f656405041931d8f0abe44f783e196c2e5587526dd1825d4b897de29",
+    "bytes_identical": false,
+    "container_note": "the zip entry names embed the output file name, so container bytes differ iff the two files were written under different names; the payload comparison below is the content check",
+    "payload_entries": {
+     ".data/serialization_id": {
+      "before_bytes": 40,
+      "after_bytes": 40,
+      "identical": true
+     },
+     ".format_version": {
+      "before_bytes": 1,
+      "after_bytes": 1,
+      "identical": true
+     },
+     ".storage_alignment": {
+      "before_bytes": 2,
+      "after_bytes": 2,
+      "identical": true
+     },
+     "byteorder": {
+      "before_bytes": 6,
+      "after_bytes": 6,
+      "identical": true
+     },
+     "data.pkl": {
+      "before_bytes": 521,
+      "after_bytes": 521,
+      "identical": true
+     },
+     "data/0": {
+      "before_bytes": 27136,
+      "after_bytes": 27136,
+      "identical": true
+     },
+     "data/1": {
+      "before_bytes": 256,
+      "after_bytes": 256,
+      "identical": true
+     },
+     "data/2": {
+      "before_bytes": 4608,
+      "after_bytes": 4608,
+      "identical": true
+     },
+     "data/3": {
+      "before_bytes": 72,
+      "after_bytes": 72,
+      "identical": true
+     },
+     "version": {
+      "before_bytes": 2,
+      "after_bytes": 2,
+      "identical": true
+     }
+    },
+    "payloads_identical": true,
+    "tensors": 4,
+    "tensors_equal": 4,
+    "all_equal": true,
+    "max_abs_diff": 0.0,
+    "per_tensor_equal": {
+     "net.0.bias": true,
+     "net.0.weight": true,
+     "net.2.bias": true,
+     "net.2.weight": true
+    }
+   },
+   "done_before": {
+    "mode": "train",
+    "requested": "60",
+    "valid": "60",
+    "invalid": "0",
+    "survived": "0",
+    "mean_return": "89.75",
+    "median": "75.0",
+    "q1": "49.5",
+    "q3": "103.0"
+   },
+   "done_after": {
+    "mode": "train",
+    "requested": "60",
+    "valid": "60",
+    "invalid": "0",
+    "survived": "0",
+    "mean_return": "89.75",
+    "median": "75.0",
+    "q1": "49.5",
+    "q3": "103.0"
+   },
+   "done_equal": true,
+   "verdict": "PASS"
+  },
+  "repair": {
+   "learner": "repair",
+   "command": "--learner {learner} --mode train --seeds 13,14,15,16 --policy-seed 0 --episodes 60 --decisions 600 --ckpt <side>.pt --tag v550-ab-<side>-{learner}",
+   "records": {
+    "records_before": 60,
+    "records_after": 60,
+    "records_compared": 60,
+    "identical_after_normalising_timing_and_pid": 60,
+    "all_identical": true,
+    "identical_count_string": "60/60",
+    "identical_ignoring_timing_only": 0,
+    "differing": [],
+    "differing_count": 0,
+    "field_diffs": {},
+    "raw_field_diffs": {
+     "spawn_reply": 60
+    },
+    "raw_field_diffs_note": "fields that differ when the engine pid is NOT normalised (i.e. the honest list of what two separate process launches cannot share)",
+    "triple_identical": 60,
+    "ignored_fields": [
+     "wall_s",
+     "spawn_ms"
+    ],
+    "normalised_fields": [
+     "spawn_reply"
+    ],
+    "normalisation": "pid=<engine pid> (the OS process id of the parked parent, different on every launch by construction)"
+   },
+   "checkpoint": {
+    "before": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_before_repair.pt",
+    "after": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_after_repair.pt",
+    "sha256_before": "98eb1735d51cad215bc3dbcc3e17fcfa92794c3bad037456e367bcd94a74a50a",
+    "sha256_after": "e047fa11018ff58839324d52708c3b1c391da78f2a53420ed11e9bb075745a27",
+    "bytes_identical": false,
+    "container_note": "the zip entry names embed the output file name, so container bytes differ iff the two files were written under different names; the payload comparison below is the content check",
+    "payload_entries": {
+     ".data/serialization_id": {
+      "before_bytes": 40,
+      "after_bytes": 40,
+      "identical": true
+     },
+     ".format_version": {
+      "before_bytes": 1,
+      "after_bytes": 1,
+      "identical": true
+     },
+     ".storage_alignment": {
+      "before_bytes": 2,
+      "after_bytes": 2,
+      "identical": true
+     },
+     "byteorder": {
+      "before_bytes": 6,
+      "after_bytes": 6,
+      "identical": true
+     },
+     "data.pkl": {
+      "before_bytes": 521,
+      "after_bytes": 521,
+      "identical": true
+     },
+     "data/0": {
+      "before_bytes": 27136,
+      "after_bytes": 27136,
+      "identical": true
+     },
+     "data/1": {
+      "before_bytes": 256,
+      "after_bytes": 256,
+      "identical": true
+     },
+     "data/2": {
+      "before_bytes": 4608,
+      "after_bytes": 4608,
+      "identical": true
+     },
+     "data/3": {
+      "before_bytes": 72,
+      "after_bytes": 72,
+      "identical": true
+     },
+     "version": {
+      "before_bytes": 2,
+      "after_bytes": 2,
+      "identical": true
+     }
+    },
+    "payloads_identical": true,
+    "tensors": 4,
+    "tensors_equal": 4,
+    "all_equal": true,
+    "max_abs_diff": 0.0,
+    "per_tensor_equal": {
+     "net.0.bias": true,
+     "net.0.weight": true,
+     "net.2.bias": true,
+     "net.2.weight": true
+    }
+   },
+   "done_before": {
+    "mode": "train",
+    "requested": "60",
+    "valid": "60",
+    "invalid": "0",
+    "survived": "0",
+    "mean_return": "101.2833",
+    "median": "58.0",
+    "q1": "39.75",
+    "q3": "108.5"
+   },
+   "done_after": {
+    "mode": "train",
+    "requested": "60",
+    "valid": "60",
+    "invalid": "0",
+    "survived": "0",
+    "mean_return": "101.2833",
+    "median": "58.0",
+    "q1": "39.75",
+    "q3": "108.5"
+   },
+   "done_equal": true,
+   "verdict": "PASS"
+  },
+  "terminal": {
+   "learner": "terminal",
+   "command": "--learner {learner} --mode train --seeds 13,14,15,16 --policy-seed 0 --episodes 60 --decisions 600 --ckpt <side>.pt --tag v550-ab-<side>-{learner}",
+   "records": {
+    "records_before": 60,
+    "records_after": 60,
+    "records_compared": 60,
+    "identical_after_normalising_timing_and_pid": 60,
+    "all_identical": true,
+    "identical_count_string": "60/60",
+    "identical_ignoring_timing_only": 0,
+    "differing": [],
+    "differing_count": 0,
+    "field_diffs": {},
+    "raw_field_diffs": {
+     "spawn_reply": 60
+    },
+    "raw_field_diffs_note": "fields that differ when the engine pid is NOT normalised (i.e. the honest list of what two separate process launches cannot share)",
+    "triple_identical": 60,
+    "ignored_fields": [
+     "wall_s",
+     "spawn_ms"
+    ],
+    "normalised_fields": [
+     "spawn_reply"
+    ],
+    "normalisation": "pid=<engine pid> (the OS process id of the parked parent, different on every launch by construction)"
+   },
+   "checkpoint": {
+    "before": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_before_terminal.pt",
+    "after": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/ab/ab_after_terminal.pt",
+    "sha256_before": "e862e2ce879313f3af97aa2b49d543d854d35e9a870ffe26bfed18cb1f3413f8",
+    "sha256_after": "12c3bfa53a4e22190731c86a6c8f61c006e2ba2570b889418ffffd5aa35dbf00",
+    "bytes_identical": false,
+    "container_note": "the zip entry names embed the output file name, so container bytes differ iff the two files were written under different names; the payload comparison below is the content check",
+    "payload_entries": {
+     ".data/serialization_id": {
+      "before_bytes": 40,
+      "after_bytes": 40,
+      "identical": true
+     },
+     ".format_version": {
+      "before_bytes": 1,
+      "after_bytes": 1,
+      "identical": true
+     },
+     ".storage_alignment": {
+      "before_bytes": 2,
+      "after_bytes": 2,
+      "identical": true
+     },
+     "byteorder": {
+      "before_bytes": 6,
+      "after_bytes": 6,
+      "identical": true
+     },
+     "data.pkl": {
+      "before_bytes": 521,
+      "after_bytes": 521,
+      "identical": true
+     },
+     "data/0": {
+      "before_bytes": 27136,
+      "after_bytes": 27136,
+      "identical": true
+     },
+     "data/1": {
+      "before_bytes": 256,
+      "after_bytes": 256,
+      "identical": true
+     },
+     "data/2": {
+      "before_bytes": 4608,
+      "after_bytes": 4608,
+      "identical": true
+     },
+     "data/3": {
+      "before_bytes": 72,
+      "after_bytes": 72,
+      "identical": true
+     },
+     "version": {
+      "before_bytes": 2,
+      "after_bytes": 2,
+      "identical": true
+     }
+    },
+    "payloads_identical": true,
+    "tensors": 4,
+    "tensors_equal": 4,
+    "all_equal": true,
+    "max_abs_diff": 0.0,
+    "per_tensor_equal": {
+     "net.0.bias": true,
+     "net.0.weight": true,
+     "net.2.bias": true,
+     "net.2.weight": true
+    }
+   },
+   "done_before": {
+    "mode": "train",
+    "requested": "60",
+    "valid": "60",
+    "invalid": "0",
+    "survived": "0",
+    "mean_return": "127.3833",
+    "median": "110.5",
+    "q1": "56.0",
+    "q3": "174.25"
+   },
+   "done_after": {
+    "mode": "train",
+    "requested": "60",
+    "valid": "60",
+    "invalid": "0",
+    "survived": "0",
+    "mean_return": "127.3833",
+    "median": "110.5",
+    "q1": "56.0",
+    "q3": "174.25"
+   },
+   "done_equal": true,
+   "verdict": "PASS"
+  }
+ },
+ "verdict": "PASS"
+}

@@ -1,0 +1,163 @@
+{
+ "schema": "v490-ens-weights/1",
+ "producer": "tools/rl/v490_ens_eval.py (live engine, HarnessClient role=shadow)",
+ "script_sha256": "3588de46dd48111fc33483fc32f6b3f28019809bbdd2bdbb3fee0a93bd18c8b2",
+ "created_at": "2026-11-21T20:30:20+0800",
+ "prereg": "Document/Update/Alpha/v4.9.0/PREREGISTRATION_ENS_001.md §1",
+ "role": "evaluation-side execution rule; no parameter was trained or changed",
+ "combination": "z_ens(c) = (z_0(c) + z_1(c) + z_2(c)) / 3 — the arithmetic mean, in seed order 0,1,2, of the three 18-d logit vectors computed on the same 106-d feature vector from the same observation",
+ "feature_source": "tools/rl/v431_arm_a.py::build_features (106 dims, frozen)",
+ "members": [
+  {
+   "seed": 0,
+   "round": 2,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+   "bytes": 34387,
+   "sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+   "registered_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+   "registered_key": "runs.seed0_round2.ckpt.sha256",
+   "match": true
+  },
+  {
+   "seed": 1,
+   "round": 2,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed1/round2.pt",
+   "bytes": 34387,
+   "sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+   "registered_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+   "registered_key": "runs.seed1_round2.ckpt.sha256",
+   "match": true
+  },
+  {
+   "seed": 2,
+   "round": 2,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+   "bytes": 34387,
+   "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "registered_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "registered_key": "runs.seed2_round2.ckpt.sha256",
+   "match": true
+  }
+ ],
+ "ckpt_assertion": {
+  "requirement": "the three round-2 checkpoints must hash to the values v4.5.0/evidence/CF/train_index.json registered",
+  "registered_in": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.5.0/evidence/CF/train_index.json",
+  "registered_in_sha256": "ce6f0aa0ba70b7552468066696015a70f28ec800f15fe9eef21e34ecf3807fd6",
+  "members": [
+   {
+    "seed": 0,
+    "round": 2,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+    "bytes": 34387,
+    "sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "registered_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "registered_key": "runs.seed0_round2.ckpt.sha256",
+    "match": true
+   },
+   {
+    "seed": 1,
+    "round": 2,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed1/round2.pt",
+    "bytes": 34387,
+    "sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "registered_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "registered_key": "runs.seed1_round2.ckpt.sha256",
+    "match": true
+   },
+   {
+    "seed": 2,
+    "round": 2,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+    "bytes": 34387,
+    "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "registered_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "registered_key": "runs.seed2_round2.ckpt.sha256",
+    "match": true
+   }
+  ],
+  "checked": 3,
+  "all_match": true
+ },
+ "greedy": {
+  "rule": "argmax_c z_ens(c)",
+  "ties": "smallest candidate index (exact float equality, implemented explicitly; torch.argmax makes no such promise)"
+ },
+ "stochastic": {
+  "distribution": "softmax(z_ens / 1.0)",
+  "sampler": "torch.multinomial(probs, 1, generator=torch.Generator)",
+  "generator_seed": -993,
+  "generator_seed_rule": "v4.5.0's `seed * 1000 + 7`, with the ensemble sentinel seed -1",
+  "scope": "one generator per run, sequential over windows and episodes"
+ },
+ "policy_seed_sentinel": -1,
+ "policy_seed_note": "eval rows keep v4.5.0's field names; `policy_seed = -1` and `seed = -1` mark the ensemble and `ckpt_sha256 = null` because no single checkpoint produced the row — the three hashes are here and in the per-run summaries",
+ "evaluations": {
+  "greedy": {
+   "out": "/mnt/d/WorkShop/Touhou_RL/.tmp_v490_ens/eval/ens/eval_greedy_dev.jsonl",
+   "out_sha256": "7c82e743ba6826f8d6ee1867fb0f076eb67eabae6eec44413a2e5e89190db0f3",
+   "episodes_total": 1200,
+   "survived_total": 0,
+   "pooled_success_rate": 0.0
+  },
+  "stochastic": {
+   "out": "/mnt/d/WorkShop/Touhou_RL/.tmp_v490_ens/eval/ens/eval_stochastic_dev.jsonl",
+   "out_sha256": "616e29567c9ad99c366db8105b1633d3d251a238f6fbfb7154ec4eca91b55f63",
+   "episodes_total": 1200,
+   "survived_total": 141,
+   "pooled_success_rate": 0.1175
+  }
+ },
+ "counts_verification": {
+  "greedy": {
+   "out": "/mnt/d/WorkShop/Touhou_RL/.tmp_v490_ens/eval/ens/eval_greedy_dev.jsonl",
+   "out_sha256": "7c82e743ba6826f8d6ee1867fb0f076eb67eabae6eec44413a2e5e89190db0f3",
+   "rows": 1200,
+   "invalid": 0,
+   "recount_matches_summary": true,
+   "windows": {
+    "11": {
+     "episodes": 300,
+     "survived": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survived": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survived": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survived": 0
+    }
+   }
+  },
+  "stochastic": {
+   "out": "/mnt/d/WorkShop/Touhou_RL/.tmp_v490_ens/eval/ens/eval_stochastic_dev.jsonl",
+   "out_sha256": "616e29567c9ad99c366db8105b1633d3d251a238f6fbfb7154ec4eca91b55f63",
+   "rows": 1200,
+   "invalid": 0,
+   "recount_matches_summary": true,
+   "windows": {
+    "11": {
+     "episodes": 300,
+     "survived": 6
+    },
+    "12": {
+     "episodes": 300,
+     "survived": 54
+    },
+    "17": {
+     "episodes": 300,
+     "survived": 75
+    },
+    "18": {
+     "episodes": 300,
+     "survived": 6
+    }
+   }
+  }
+ },
+ "wall_s": 0.135
+}

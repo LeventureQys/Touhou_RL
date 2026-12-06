@@ -162,7 +162,7 @@ def test_aim_frame_after_emission_rejected():
     a["emissions"][0]["aim_image_sha256"] = o["images"][1]["sha256"]
     a["emissions"][0]["player_pixel_annotation"] = {"frame": 1, "image_sha256": o["images"][1]["sha256"], "xy": [10, 100]}
     errors = validate_event_annotation(a, o)
-    assert any("causal track sample" in e or "lookback" in e for e in errors), errors
+    assert any("teacher track at its emission frame" in e or "lookback" in e for e in errors), errors
 
 
 def test_independent_teacher_check_and_image_binding():

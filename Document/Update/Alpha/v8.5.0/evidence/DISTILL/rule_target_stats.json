@@ -1,0 +1,101 @@
+{
+ "schema": "v850-distill-rule-target-stats/1",
+ "producer": "tools/rl/v850_distill.py (live engine for eval; HarnessClient role=shadow)",
+ "created_at": "2026-11-22T10:51:07+0800",
+ "prereg": "Document/Update/Alpha/v8.5.0/PREREGISTRATION_DISTILL_001.md",
+ "rule": {
+  "name": "R5 (staged, v8.4.0)",
+  "source": "Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md §1 (R5)",
+  "thresholds_px": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "zero_bombs": "never",
+  "distance_test": "nearest_all_px < threshold (strict)",
+  "nearest_definition": "min over the bullets of the stored observation, 2-D pixel distance to player_x/player_y"
+ },
+ "source": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v830_bombpol/labels_bomb36.jsonl",
+  "sha256": "aea2c7abee220997caee5c58fe7b4bbad6b4cbeb5d8549d2fc5efad046deed6e",
+  "expected": "aea2c7abee220997caee5c58fe7b4bbad6b4cbeb5d8549d2fc5efad046deed6e",
+  "bytes": 49602266,
+  "states": 5166,
+  "read_only": true
+ },
+ "feature_reproduction": {
+  "rows": 5166,
+  "feature_dim": 106,
+  "actions": 36,
+  "feature_sha256_reproduced": 5166,
+  "label_vectors_valid": 5166,
+  "positive_rate": 0.77203,
+  "positive_rate_bomb0": 0.545802,
+  "positive_rate_bomb1": 0.998258
+ },
+ "states": 5166,
+ "status": "complete",
+ "error": null,
+ "all_pass": true,
+ "wall_s": 1.681,
+ "targets_path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v850_distill/rule_targets.jsonl",
+ "targets_sha256": "a7b788e18687ce7fdab1c99d2b645b44d2499dc35427597285982b825c9fdc83",
+ "targets_bytes": 1794237,
+ "rule_bomb_1": 3972,
+ "rule_bomb_1_fraction": 0.768873,
+ "rule_bomb_0_fraction": 0.231127,
+ "by_bombs_remaining": {
+  "3": {
+   "bombs_remaining": 3,
+   "states": 5166,
+   "rule_bomb_1": 3972,
+   "nearest_px": {
+    "n": 5166,
+    "mean": 56.8396,
+    "median": 36.3091,
+    "q1": 22.9089,
+    "q3": 74.5013,
+    "min": 3.6045,
+    "max": 194.7099,
+    "stdev": 49.141
+   },
+   "rule_bomb_1_fraction": 0.768873
+  }
+ },
+ "by_threshold": {
+  "80px": {
+   "threshold_px": 80.0,
+   "states": 5166,
+   "rule_bomb_1": 3972
+  }
+ },
+ "nearest_px": {
+  "n": 5166,
+  "mean": 56.8396,
+  "median": 36.3091,
+  "q1": 22.9089,
+  "q3": 74.5013,
+  "min": 3.6045,
+  "max": 194.7099,
+  "stdev": 49.141
+ },
+ "nearest_px_histogram": {
+  "<1": 0,
+  "<5": 23,
+  "<10": 236,
+  "<20": 1000,
+  "<40": 2847,
+  "<60": 3543,
+  "<80": 3972,
+  "<120": 4386,
+  "<200": 5166,
+  ">=200": 0
+ },
+ "provenance": {
+  "nearest_is_first": 5166,
+  "sorted_by_distance": 5166,
+  "sorted_by_distance_fraction": 1.0,
+  "unsorted_rows_by_bombs_remaining": {},
+  "why_this_is_the_live_minimum": "the frozen 106-dim features are built from the 12 nearest of exactly this stored list, and all 5,166 rows reproduce their recorded features_sha256_k12 (above), so the nearest stored bullet is the nearest live bullet"
+ }
+}

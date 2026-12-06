@@ -1,0 +1,2456 @@
+{
+ "schema": "v8k0-rulesweep30-summary/1",
+ "producer": "tools/rl/v8k0_rulesweep30.py (live engine, HarnessClient role=shadow, episode loop = tools/rl/v830_bombpol.py::run_episode36)",
+ "created_at": "2026-11-22T15:22:39+0800",
+ "prereg": {
+  "path": "Document/Update/Alpha/v8.19.0/PREREGISTRATION_RULESWEEP30_001.md",
+  "sha256": "39566638ad19ef5c363a0a4ec823b88e905f01be46c9f71d57c8d038fb64e5ff"
+ },
+ "question": "does moving the R5 bomb-rule threshold triple raise the pure-rule 30 s rate above 634/3,600 = 17.6111 %?",
+ "protocol": {
+  "candidate_head": "v8.6.0 bombdag.pt Policy(106,64,36), frozen; score[c] = max(logit[2c], logit[2c+1]); cand ~ softmax(score / 1.0), one draw per decision from torch.Generator(seed*1000+7)",
+  "bomb": "nearest_all_px < THRESHOLDS[bombs_remaining] and bombs_remaining > 0",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "windows": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "episodes_per_window": 20,
+  "budget_decisions": 900,
+  "decision_frames": 2,
+  "prefix_frame": 8663,
+  "frames_per_episode": 1800,
+  "loop": "for seed in (0,1,2): for window in (11,12,17,18): for episode in range(20): run_one_episode(budget_decisions=900)",
+  "episode_loop": "tools/rl/v830_bombpol.py::run_episode36 (imported)",
+  "arms": {
+   "S1": {
+    "thresholds": {
+     "3": 60.0,
+     "2": 40.0,
+     "1": 20.0
+    },
+    "label": "60/40/20"
+   },
+   "S2": {
+    "thresholds": {
+     "3": 100.0,
+     "2": 80.0,
+     "1": 60.0
+    },
+    "label": "100/80/60"
+   },
+   "S3": {
+    "thresholds": {
+     "3": 40.0,
+     "2": 30.0,
+     "1": 20.0
+    },
+    "label": "40/30/20"
+   },
+   "S4": {
+    "thresholds": {
+     "3": 120.0,
+     "2": 90.0,
+     "1": 60.0
+    },
+    "label": "120/90/60"
+   }
+  }
+ },
+ "control": {
+  "arm": "R0",
+  "thresholds": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "rerun": false,
+  "source": "Document/Update/Alpha/v8.4.0/evidence/BOMBRULE2/eval_R5_d900_seed{0,1,2}.jsonl (3 x 1,200 rows, re-derived here; pooled 634/3,600 = 17.6111 %)",
+  "pooled": {
+   "full": 634,
+   "n": 3600,
+   "rate": 0.176111
+  },
+  "per_window": {
+   "11": {
+    "full": 198,
+    "n": 900,
+    "rate": 0.22
+   },
+   "12": {
+    "full": 143,
+    "n": 900,
+    "rate": 0.158889
+   },
+   "17": {
+    "full": 107,
+    "n": 900,
+    "rate": 0.118889
+   },
+   "18": {
+    "full": 186,
+    "n": 900,
+    "rate": 0.206667
+   }
+  },
+  "per_seed": {
+   "0": {
+    "full": 225,
+    "n": 1200,
+    "rate": 0.1875
+   },
+   "1": {
+    "full": 409,
+    "n": 1200,
+    "rate": 0.340833
+   },
+   "2": {
+    "full": 0,
+    "n": 1200,
+    "rate": 0.0
+   }
+  }
+ },
+ "arms": {
+  "S1": {
+   "arm": "S1",
+   "thresholds": {
+    "3": 60.0,
+    "2": 40.0,
+    "1": 20.0
+   },
+   "thresholds_label": "60/40/20",
+   "files": {
+    "w11_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w11_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 6,
+     "sha256": "74ae2d77c9edcde39610fba74c81c00b0458b5a55136efd6a7026c130b11340f",
+     "bytes": 109517
+    },
+    "w12_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w12_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 4,
+     "sha256": "45c5a7961a6c07e22308a351ea1547bb0b70e8e6e3e3ad9ca034405b95255992",
+     "bytes": 106043
+    },
+    "w17_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w17_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 5,
+     "sha256": "4b3919e0a1598324a0ed848170a856c97f96d63a89852d738f753e0e21e556fc",
+     "bytes": 105629
+    },
+    "w18_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w18_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 5,
+     "sha256": "2b6b0886c8250d2fdd8b5133cf5394a524cf1dbad631636622ca43a00e42cfda",
+     "bytes": 110001
+    },
+    "w11_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w11_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 7,
+     "sha256": "07b10ab032e6a4eed1d5db0bf17ee7377cbca177372bfa7182aee35073dba678",
+     "bytes": 109407
+    },
+    "w12_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w12_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "5db93f097e772d62f498ef6b8154a60841e23815a03b8ce0e558229edec4b4f3",
+     "bytes": 107072
+    },
+    "w17_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w17_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "e9b48c781b32e497a1b6a0e922201b4447ce7d6a91de88572d88fcb3083bf3c4",
+     "bytes": 104457
+    },
+    "w18_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w18_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 8,
+     "sha256": "437221becec1131bfdd7a80076db14b1e362325581dd640510c647c3b1777578",
+     "bytes": 110493
+    },
+    "w11_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w11_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "da022ca8f663cd2f87c6430c70af44d4a8d7f8d472906937f6455621de1d6fda",
+     "bytes": 107547
+    },
+    "w12_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w12_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 4,
+     "sha256": "8b352478d7aa16a1586209913b59d8c42bfc51988385a17b6b6cf9e9df8c5394",
+     "bytes": 106415
+    },
+    "w17_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w17_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "91a665c7a7f98320d29455f7be8c4047604656ffed23c1a54db77a6e03bfadc5",
+     "bytes": 103120
+    },
+    "w18_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S1_d900_w18_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 7,
+     "sha256": "85f3bd6a293c40f4e2ac792556b69185d1ade5cb1b56808ef03b62bf1c757fd4",
+     "bytes": 108836
+    }
+   },
+   "rows": 240,
+   "expected_rows": 240,
+   "complete": true,
+   "per_window_table": [
+    {
+     "window": 11,
+     "n": 60,
+     "full": 16,
+     "rate": 0.266667,
+     "cp95": {
+      "n": 60,
+      "k": 16,
+      "point": 0.266667,
+      "low": 0.160746,
+      "high": 0.39661,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 6
+      },
+      "1": {
+       "n": 20,
+       "full": 7
+      },
+      "2": {
+       "n": 20,
+       "full": 3
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 198,
+      "n": 900,
+      "rate": 0.22
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        16,
+        44
+       ],
+       [
+        198,
+        702
+       ]
+      ],
+      "arm": {
+       "full": 16,
+       "n": 60,
+       "rate": 0.266667
+      },
+      "ref": {
+       "full": 198,
+       "n": 900,
+       "rate": 0.22
+      },
+      "difference_pp": 4.6667,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.2437005275036499,
+      "odds_ratio": 1.2892561983471074,
+      "odds_ratio_haldane": 1.3122293606543458
+     },
+     "arm_minus_r5_pp": 4.6667
+    },
+    {
+     "window": 12,
+     "n": 60,
+     "full": 11,
+     "rate": 0.183333,
+     "cp95": {
+      "n": 60,
+      "k": 11,
+      "point": 0.183333,
+      "low": 0.095236,
+      "high": 0.304396,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 4
+      },
+      "1": {
+       "n": 20,
+       "full": 3
+      },
+      "2": {
+       "n": 20,
+       "full": 4
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 143,
+      "n": 900,
+      "rate": 0.158889
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        11,
+        49
+       ],
+       [
+        143,
+        757
+       ]
+      ],
+      "arm": {
+       "full": 11,
+       "n": 60,
+       "rate": 0.183333
+      },
+      "ref": {
+       "full": 143,
+       "n": 900,
+       "rate": 0.158889
+      },
+      "difference_pp": 2.4444,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.3631720725293439,
+      "odds_ratio": 1.1883830455259026,
+      "odds_ratio_haldane": 1.2263752507654946
+     },
+     "arm_minus_r5_pp": 2.4444
+    },
+    {
+     "window": 17,
+     "n": 60,
+     "full": 11,
+     "rate": 0.183333,
+     "cp95": {
+      "n": 60,
+      "k": 11,
+      "point": 0.183333,
+      "low": 0.095236,
+      "high": 0.304396,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 5
+      },
+      "1": {
+       "n": 20,
+       "full": 3
+      },
+      "2": {
+       "n": 20,
+       "full": 3
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 107,
+      "n": 900,
+      "rate": 0.118889
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        11,
+        49
+       ],
+       [
+        107,
+        793
+       ]
+      ],
+      "arm": {
+       "full": 11,
+       "n": 60,
+       "rate": 0.183333
+      },
+      "ref": {
+       "full": 107,
+       "n": 900,
+       "rate": 0.118889
+      },
+      "difference_pp": 6.4444,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.10577423424094715,
+      "odds_ratio": 1.6637421323669654,
+      "odds_ratio_haldane": 1.7148696264975334
+     },
+     "arm_minus_r5_pp": 6.4444
+    },
+    {
+     "window": 18,
+     "n": 60,
+     "full": 20,
+     "rate": 0.333333,
+     "cp95": {
+      "n": 60,
+      "k": 20,
+      "point": 0.333333,
+      "low": 0.216869,
+      "high": 0.466873,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 5
+      },
+      "1": {
+       "n": 20,
+       "full": 8
+      },
+      "2": {
+       "n": 20,
+       "full": 7
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 186,
+      "n": 900,
+      "rate": 0.206667
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        20,
+        40
+       ],
+       [
+        186,
+        714
+       ]
+      ],
+      "arm": {
+       "full": 20,
+       "n": 60,
+       "rate": 0.333333
+      },
+      "ref": {
+       "full": 186,
+       "n": 900,
+       "rate": 0.206667
+      },
+      "difference_pp": 12.6667,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.018986094401906906,
+      "odds_ratio": 1.9193548387096775,
+      "odds_ratio_haldane": 1.9391983583225765
+     },
+     "arm_minus_r5_pp": 12.6667
+    }
+   ],
+   "per_seed": {
+    "0": {
+     "n": 80,
+     "full": 20,
+     "rate": 0.25,
+     "cp95": {
+      "n": 80,
+      "k": 20,
+      "point": 0.25,
+      "low": 0.15988,
+      "high": 0.359363,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 225,
+      "n": 1200,
+      "rate": 0.1875
+     }
+    },
+    "1": {
+     "n": 80,
+     "full": 21,
+     "rate": 0.2625,
+     "cp95": {
+      "n": 80,
+      "k": 21,
+      "point": 0.2625,
+      "low": 0.170409,
+      "high": 0.372851,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 409,
+      "n": 1200,
+      "rate": 0.340833
+     }
+    },
+    "2": {
+     "n": 80,
+     "full": 17,
+     "rate": 0.2125,
+     "cp95": {
+      "n": 80,
+      "k": 17,
+      "point": 0.2125,
+      "low": 0.128936,
+      "high": 0.318286,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 0,
+      "n": 1200,
+      "rate": 0.0
+     }
+    }
+   },
+   "pooled": {
+    "n": 240,
+    "full": 58,
+    "rate": 0.241667,
+    "cp95": {
+     "n": 240,
+     "k": 58,
+     "point": 0.241667,
+     "low": 0.188918,
+     "high": 0.300917,
+     "confidence": 0.95
+    },
+    "r5_reference": {
+     "full": 634,
+     "n": 3600,
+     "rate": 0.176111
+    },
+    "fisher_vs_r5": {
+     "table": [
+      [
+       58,
+       182
+      ],
+      [
+       634,
+       2966
+      ]
+     ],
+     "arm": {
+      "full": 58,
+      "n": 240,
+      "rate": 0.241667
+     },
+     "ref": {
+      "full": 634,
+      "n": 3600,
+      "rate": 0.176111
+     },
+     "difference_pp": 6.5556,
+     "alternative": "arm > ref (one-sided)",
+     "p_value": 0.008181052687909158,
+     "odds_ratio": 1.490865601275696,
+     "odds_ratio_haldane": 1.498668998348392
+    },
+    "arm_minus_r5_pp": 6.5556
+   },
+   "bomb_usage": {
+    "episodes": 240,
+    "counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 240
+    },
+    "mean": 3.0,
+    "median": 3.0,
+    "stdev": 0.0,
+    "bombs_used_total": 720,
+    "episodes_exhausted": 240,
+    "bomb_emits_total": 2378,
+    "first_bomb_decision": {
+     "n": 240,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "last_bomb_decision": {
+     "n": 240,
+     "mean": 515.3917,
+     "median": 515.5,
+     "q1": 466.75,
+     "q3": 563.25,
+     "min": 315.0,
+     "max": 714.0,
+     "stdev": 68.093
+    },
+    "alive_frames": {
+     "n": 240,
+     "mean": 1592.3792,
+     "median": 1592.0,
+     "q1": 1462.75,
+     "q3": 1794.5,
+     "min": 1045.0,
+     "max": 1800.0,
+     "stdev": 179.7683
+    },
+    "min_nearest_px": {
+     "n": 240,
+     "mean": 3.3646,
+     "median": 2.6843,
+     "q1": 1.9027,
+     "q3": 4.0181,
+     "min": 0.1884,
+     "max": 18.349,
+     "stdev": 2.6419
+    }
+   },
+   "invalid_rows": 0,
+   "wall_s_total": 1141.768
+  },
+  "S2": {
+   "arm": "S2",
+   "thresholds": {
+    "3": 100.0,
+    "2": 80.0,
+    "1": 60.0
+   },
+   "thresholds_label": "100/80/60",
+   "files": {
+    "w11_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w11_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 4,
+     "sha256": "9d9f1a6c87503710c5ea56f84f70fc7628b4c0c9a10cdc4cc30a97ff956b107d",
+     "bytes": 107935
+    },
+    "w12_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w12_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 6,
+     "sha256": "a08b3a5a9a3850d9320deb860615d047e7a24115ccdc9dea293c043475fea1cf",
+     "bytes": 106747
+    },
+    "w17_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w17_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 2,
+     "sha256": "a9b304c0df41500ab04767f6286e17d75056247e690b750e7918df5fb870c200",
+     "bytes": 99736
+    },
+    "w18_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w18_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 6,
+     "sha256": "c7f7b76b25f408095ae699d8325ef029691f1937a551ee6214467bdde397d8e9",
+     "bytes": 109477
+    },
+    "w11_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w11_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 5,
+     "sha256": "05fdc58955454aeb0c678eb18afd17d7dc57bb6ed1efbee4221108af8949883e",
+     "bytes": 106694
+    },
+    "w12_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w12_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "71f141248d6b130a638738583ff01c82d2ee6679a6e23afd6e3f09ddff3a36ea",
+     "bytes": 105393
+    },
+    "w17_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w17_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 2,
+     "sha256": "69bcaaa2585beef56c890c24a8e9154f4fcaf4f27a2cc2159a93499179a9d054",
+     "bytes": 102946
+    },
+    "w18_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w18_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 5,
+     "sha256": "fdd067e437c7f393b580aa135cd15d56aca89e25ab87f2119c01a845d2313ff0",
+     "bytes": 108655
+    },
+    "w11_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w11_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 5,
+     "sha256": "1f8081aa588d4a35bd71ba699afba7cadba9ccf605c8e5892c4adbd9fec92b0a",
+     "bytes": 106112
+    },
+    "w12_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w12_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 2,
+     "sha256": "e3197032a33290ac6fa818ef976534674faa3324b8fc4e94a15d8b5081f73132",
+     "bytes": 103881
+    },
+    "w17_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w17_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 1,
+     "sha256": "f934ebbe28893abfe45530d8bdd2e07e590e9ee3d5b01f5058b1e652e0c1acf1",
+     "bytes": 100108
+    },
+    "w18_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S2_d900_w18_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "0b3c1178ef352231e3f976df71475b872f183cb3ed77004711de19f476b81a96",
+     "bytes": 108523
+    }
+   },
+   "rows": 240,
+   "expected_rows": 240,
+   "complete": true,
+   "per_window_table": [
+    {
+     "window": 11,
+     "n": 60,
+     "full": 14,
+     "rate": 0.233333,
+     "cp95": {
+      "n": 60,
+      "k": 14,
+      "point": 0.233333,
+      "low": 0.133837,
+      "high": 0.360383,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 4
+      },
+      "1": {
+       "n": 20,
+       "full": 5
+      },
+      "2": {
+       "n": 20,
+       "full": 5
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 198,
+      "n": 900,
+      "rate": 0.22
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        14,
+        46
+       ],
+       [
+        198,
+        702
+       ]
+      ],
+      "arm": {
+       "full": 14,
+       "n": 60,
+       "rate": 0.233333
+      },
+      "ref": {
+       "full": 198,
+       "n": 900,
+       "rate": 0.22
+      },
+      "difference_pp": 1.3333,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.4575973775223166,
+      "odds_ratio": 1.0790513833992095,
+      "odds_ratio_haldane": 1.1035724926193764
+     },
+     "arm_minus_r5_pp": 1.3333
+    },
+    {
+     "window": 12,
+     "n": 60,
+     "full": 11,
+     "rate": 0.183333,
+     "cp95": {
+      "n": 60,
+      "k": 11,
+      "point": 0.183333,
+      "low": 0.095236,
+      "high": 0.304396,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 6
+      },
+      "1": {
+       "n": 20,
+       "full": 3
+      },
+      "2": {
+       "n": 20,
+       "full": 2
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 143,
+      "n": 900,
+      "rate": 0.158889
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        11,
+        49
+       ],
+       [
+        143,
+        757
+       ]
+      ],
+      "arm": {
+       "full": 11,
+       "n": 60,
+       "rate": 0.183333
+      },
+      "ref": {
+       "full": 143,
+       "n": 900,
+       "rate": 0.158889
+      },
+      "difference_pp": 2.4444,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.3631720725293439,
+      "odds_ratio": 1.1883830455259026,
+      "odds_ratio_haldane": 1.2263752507654946
+     },
+     "arm_minus_r5_pp": 2.4444
+    },
+    {
+     "window": 17,
+     "n": 60,
+     "full": 5,
+     "rate": 0.083333,
+     "cp95": {
+      "n": 60,
+      "k": 5,
+      "point": 0.083333,
+      "low": 0.027613,
+      "high": 0.183858,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 2
+      },
+      "1": {
+       "n": 20,
+       "full": 2
+      },
+      "2": {
+       "n": 20,
+       "full": 1
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 107,
+      "n": 900,
+      "rate": 0.118889
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        5,
+        55
+       ],
+       [
+        107,
+        793
+       ]
+      ],
+      "arm": {
+       "full": 5,
+       "n": 60,
+       "rate": 0.083333
+      },
+      "ref": {
+       "full": 107,
+       "n": 900,
+       "rate": 0.118889
+      },
+      "difference_pp": -3.5556,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.8521321247468245,
+      "odds_ratio": 0.6737468139337298,
+      "odds_ratio_haldane": 0.7314896291640478
+     },
+     "arm_minus_r5_pp": -3.5556
+    },
+    {
+     "window": 18,
+     "n": 60,
+     "full": 14,
+     "rate": 0.233333,
+     "cp95": {
+      "n": 60,
+      "k": 14,
+      "point": 0.233333,
+      "low": 0.133837,
+      "high": 0.360383,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 6
+      },
+      "1": {
+       "n": 20,
+       "full": 5
+      },
+      "2": {
+       "n": 20,
+       "full": 3
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 186,
+      "n": 900,
+      "rate": 0.206667
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        14,
+        46
+       ],
+       [
+        186,
+        714
+       ]
+      ],
+      "arm": {
+       "full": 14,
+       "n": 60,
+       "rate": 0.233333
+      },
+      "ref": {
+       "full": 186,
+       "n": 900,
+       "rate": 0.206667
+      },
+      "difference_pp": 2.6667,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.36206494353818275,
+      "odds_ratio": 1.1683029453015428,
+      "odds_ratio_haldane": 1.19464383522154
+     },
+     "arm_minus_r5_pp": 2.6667
+    }
+   ],
+   "per_seed": {
+    "0": {
+     "n": 80,
+     "full": 18,
+     "rate": 0.225,
+     "cp95": {
+      "n": 80,
+      "k": 18,
+      "point": 0.225,
+      "low": 0.139137,
+      "high": 0.332086,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 225,
+      "n": 1200,
+      "rate": 0.1875
+     }
+    },
+    "1": {
+     "n": 80,
+     "full": 15,
+     "rate": 0.1875,
+     "cp95": {
+      "n": 80,
+      "k": 15,
+      "point": 0.1875,
+      "low": 0.108914,
+      "high": 0.290328,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 409,
+      "n": 1200,
+      "rate": 0.340833
+     }
+    },
+    "2": {
+     "n": 80,
+     "full": 11,
+     "rate": 0.1375,
+     "cp95": {
+      "n": 80,
+      "k": 11,
+      "point": 0.1375,
+      "low": 0.070688,
+      "high": 0.232721,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 0,
+      "n": 1200,
+      "rate": 0.0
+     }
+    }
+   },
+   "pooled": {
+    "n": 240,
+    "full": 44,
+    "rate": 0.183333,
+    "cp95": {
+     "n": 240,
+     "k": 44,
+     "point": 0.183333,
+     "low": 0.136484,
+     "high": 0.238191,
+     "confidence": 0.95
+    },
+    "r5_reference": {
+     "full": 634,
+     "n": 3600,
+     "rate": 0.176111
+    },
+    "fisher_vs_r5": {
+     "table": [
+      [
+       44,
+       196
+      ],
+      [
+       634,
+       2966
+      ]
+     ],
+     "arm": {
+      "full": 44,
+      "n": 240,
+      "rate": 0.183333
+     },
+     "ref": {
+      "full": 634,
+      "n": 3600,
+      "rate": 0.176111
+     },
+     "difference_pp": 0.7222,
+     "alternative": "arm > ref (one-sided)",
+     "p_value": 0.4158623493521432,
+     "odds_ratio": 1.0502156698641603,
+     "odds_ratio_haldane": 1.0587908573399343
+    },
+    "arm_minus_r5_pp": 0.7222
+   },
+   "bomb_usage": {
+    "episodes": 240,
+    "counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 240
+    },
+    "mean": 3.0,
+    "median": 3.0,
+    "stdev": 0.0,
+    "bombs_used_total": 720,
+    "episodes_exhausted": 240,
+    "bomb_emits_total": 2367,
+    "first_bomb_decision": {
+     "n": 240,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "last_bomb_decision": {
+     "n": 240,
+     "mean": 460.3042,
+     "median": 450.5,
+     "q1": 417.0,
+     "q3": 507.25,
+     "min": 324.0,
+     "max": 646.0,
+     "stdev": 57.8597
+    },
+    "alive_frames": {
+     "n": 240,
+     "mean": 1538.2958,
+     "median": 1549.0,
+     "q1": 1376.0,
+     "q3": 1736.25,
+     "min": 995.0,
+     "max": 1800.0,
+     "stdev": 203.4537
+    },
+    "min_nearest_px": {
+     "n": 240,
+     "mean": 3.3159,
+     "median": 2.8704,
+     "q1": 2.1038,
+     "q3": 3.741,
+     "min": 0.3149,
+     "max": 15.3115,
+     "stdev": 2.273
+    }
+   },
+   "invalid_rows": 0,
+   "wall_s_total": 1091.282
+  },
+  "S3": {
+   "arm": "S3",
+   "thresholds": {
+    "3": 40.0,
+    "2": 30.0,
+    "1": 20.0
+   },
+   "thresholds_label": "40/30/20",
+   "files": {
+    "w11_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w11_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 6,
+     "sha256": "2c2fd26879d6e70394679720ad39609871d540ca927a196a39bf922b53615207",
+     "bytes": 110790
+    },
+    "w12_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w12_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 5,
+     "sha256": "3e0dcd8716e9a8be5ee8cd95bd211530a361a8fe7786ad98a68516502573eb97",
+     "bytes": 108219
+    },
+    "w17_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w17_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 6,
+     "sha256": "3451134045ae4a26f67aea71021d4fc7dc77662560e546e8e354885e4eb992a8",
+     "bytes": 102588
+    },
+    "w18_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w18_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 9,
+     "sha256": "24d5b8e07ab5df78c37733b6cbd19c21d16e8dbd9016ee4ad5483842200ad60a",
+     "bytes": 109128
+    },
+    "w11_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w11_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "0e791a6582cddb0300f9659a779749e372f4c5a5a41bc7f1a67107f47414bfa3",
+     "bytes": 109746
+    },
+    "w12_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w12_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 4,
+     "sha256": "59d9c6d0dc00756ca2ea5bde1420075836649854e890f879b6551d8c9660f2b5",
+     "bytes": 107568
+    },
+    "w17_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w17_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "d3fade05542050dce822ccdd31d4b01bcbf96bf2fccba4c860532c33284bfbcf",
+     "bytes": 100858
+    },
+    "w18_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w18_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "eefa26db3873df15ea42bfbdb7c7c9294f3b2edf4fae58635826a2c75b263b3b",
+     "bytes": 107707
+    },
+    "w11_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w11_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 6,
+     "sha256": "f512482389db3672855ed05a38351d6b56612fe0ab1c61c30cf5c9e3cac2dd8b",
+     "bytes": 110067
+    },
+    "w12_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w12_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 8,
+     "sha256": "047666589e67d8c432ae7cb3a6d8bf0cd5d731b96bfdaa05d4c5759fc440690f",
+     "bytes": 110642
+    },
+    "w17_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w17_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 1,
+     "sha256": "a10ca24026300ad3099e93974414fc257e746bfc1e72ed80a2a659181a9975f8",
+     "bytes": 100675
+    },
+    "w18_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S3_d900_w18_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 5,
+     "sha256": "c85ede18ea3e7cdc2af09b7fbed68b7b00d08bdbf2216188ea4ab307db6c647f",
+     "bytes": 109417
+    }
+   },
+   "rows": 240,
+   "expected_rows": 240,
+   "complete": true,
+   "per_window_table": [
+    {
+     "window": 11,
+     "n": 60,
+     "full": 15,
+     "rate": 0.25,
+     "cp95": {
+      "n": 60,
+      "k": 15,
+      "point": 0.25,
+      "low": 0.147186,
+      "high": 0.378596,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 6
+      },
+      "1": {
+       "n": 20,
+       "full": 3
+      },
+      "2": {
+       "n": 20,
+       "full": 6
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 198,
+      "n": 900,
+      "rate": 0.22
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        15,
+        45
+       ],
+       [
+        198,
+        702
+       ]
+      ],
+      "arm": {
+       "full": 15,
+       "n": 60,
+       "rate": 0.25
+      },
+      "ref": {
+       "full": 198,
+       "n": 900,
+       "rate": 0.22
+      },
+      "difference_pp": 3.0,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.3434844315403176,
+      "odds_ratio": 1.1818181818181819,
+      "odds_ratio_haldane": 1.2056079940210922
+     },
+     "arm_minus_r5_pp": 3.0
+    },
+    {
+     "window": 12,
+     "n": 60,
+     "full": 17,
+     "rate": 0.283333,
+     "cp95": {
+      "n": 60,
+      "k": 17,
+      "point": 0.283333,
+      "low": 0.174505,
+      "high": 0.414436,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 5
+      },
+      "1": {
+       "n": 20,
+       "full": 4
+      },
+      "2": {
+       "n": 20,
+       "full": 8
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 143,
+      "n": 900,
+      "rate": 0.158889
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        17,
+        43
+       ],
+       [
+        143,
+        757
+       ]
+      ],
+      "arm": {
+       "full": 17,
+       "n": 60,
+       "rate": 0.283333
+      },
+      "ref": {
+       "full": 143,
+       "n": 900,
+       "rate": 0.158889
+      },
+      "difference_pp": 12.4444,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.013561459130733668,
+      "odds_ratio": 2.092860627744349,
+      "odds_ratio_haldane": 2.1236333052985703
+     },
+     "arm_minus_r5_pp": 12.4444
+    },
+    {
+     "window": 17,
+     "n": 60,
+     "full": 10,
+     "rate": 0.166667,
+     "cp95": {
+      "n": 60,
+      "k": 10,
+      "point": 0.166667,
+      "low": 0.082929,
+      "high": 0.285219,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 6
+      },
+      "1": {
+       "n": 20,
+       "full": 3
+      },
+      "2": {
+       "n": 20,
+       "full": 1
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 107,
+      "n": 900,
+      "rate": 0.118889
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        10,
+        50
+       ],
+       [
+        107,
+        793
+       ]
+      ],
+      "arm": {
+       "full": 10,
+       "n": 60,
+       "rate": 0.166667
+      },
+      "ref": {
+       "full": 107,
+       "n": 900,
+       "rate": 0.118889
+      },
+      "difference_pp": 4.7778,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.18339565423501403,
+      "odds_ratio": 1.4822429906542056,
+      "odds_ratio_haldane": 1.534745567580014
+     },
+     "arm_minus_r5_pp": 4.7778
+    },
+    {
+     "window": 18,
+     "n": 60,
+     "full": 17,
+     "rate": 0.283333,
+     "cp95": {
+      "n": 60,
+      "k": 17,
+      "point": 0.283333,
+      "low": 0.174505,
+      "high": 0.414436,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 9
+      },
+      "1": {
+       "n": 20,
+       "full": 3
+      },
+      "2": {
+       "n": 20,
+       "full": 5
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 186,
+      "n": 900,
+      "rate": 0.206667
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        17,
+        43
+       ],
+       [
+        186,
+        714
+       ]
+      ],
+      "arm": {
+       "full": 17,
+       "n": 60,
+       "rate": 0.283333
+      },
+      "ref": {
+       "full": 186,
+       "n": 900,
+       "rate": 0.206667
+      },
+      "difference_pp": 7.6667,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.10878367019521515,
+      "odds_ratio": 1.517629407351838,
+      "odds_ratio_haldane": 1.5412468028720225
+     },
+     "arm_minus_r5_pp": 7.6667
+    }
+   ],
+   "per_seed": {
+    "0": {
+     "n": 80,
+     "full": 26,
+     "rate": 0.325,
+     "cp95": {
+      "n": 80,
+      "k": 26,
+      "point": 0.325,
+      "low": 0.22446,
+      "high": 0.438937,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 225,
+      "n": 1200,
+      "rate": 0.1875
+     }
+    },
+    "1": {
+     "n": 80,
+     "full": 13,
+     "rate": 0.1625,
+     "cp95": {
+      "n": 80,
+      "k": 13,
+      "point": 0.1625,
+      "low": 0.089462,
+      "high": 0.261837,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 409,
+      "n": 1200,
+      "rate": 0.340833
+     }
+    },
+    "2": {
+     "n": 80,
+     "full": 20,
+     "rate": 0.25,
+     "cp95": {
+      "n": 80,
+      "k": 20,
+      "point": 0.25,
+      "low": 0.15988,
+      "high": 0.359363,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 0,
+      "n": 1200,
+      "rate": 0.0
+     }
+    }
+   },
+   "pooled": {
+    "n": 240,
+    "full": 59,
+    "rate": 0.245833,
+    "cp95": {
+     "n": 240,
+     "k": 59,
+     "point": 0.245833,
+     "low": 0.192721,
+     "high": 0.305341,
+     "confidence": 0.95
+    },
+    "r5_reference": {
+     "full": 634,
+     "n": 3600,
+     "rate": 0.176111
+    },
+    "fisher_vs_r5": {
+     "table": [
+      [
+       59,
+       181
+      ],
+      [
+       634,
+       2966
+      ]
+     ],
+     "arm": {
+      "full": 59,
+      "n": 240,
+      "rate": 0.245833
+     },
+     "ref": {
+      "full": 634,
+      "n": 3600,
+      "rate": 0.176111
+     },
+     "difference_pp": 6.9722,
+     "alternative": "arm > ref (one-sided)",
+     "p_value": 0.005368172253767736,
+     "odds_ratio": 1.5249490213848755,
+     "odds_ratio_haldane": 1.532685548804182
+    },
+    "arm_minus_r5_pp": 6.9722
+   },
+   "bomb_usage": {
+    "episodes": 240,
+    "counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 240
+    },
+    "mean": 3.0,
+    "median": 3.0,
+    "stdev": 0.0,
+    "bombs_used_total": 720,
+    "episodes_exhausted": 240,
+    "bomb_emits_total": 2375,
+    "first_bomb_decision": {
+     "n": 240,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "last_bomb_decision": {
+     "n": 240,
+     "mean": 519.5625,
+     "median": 528.0,
+     "q1": 463.75,
+     "q3": 558.0,
+     "min": 368.0,
+     "max": 742.0,
+     "stdev": 66.5017
+    },
+    "alive_frames": {
+     "n": 240,
+     "mean": 1589.7667,
+     "median": 1599.5,
+     "q1": 1447.75,
+     "q3": 1796.5,
+     "min": 1108.0,
+     "max": 1800.0,
+     "stdev": 185.8431
+    },
+    "min_nearest_px": {
+     "n": 240,
+     "mean": 3.2819,
+     "median": 2.7764,
+     "q1": 2.0067,
+     "q3": 3.7198,
+     "min": 0.2693,
+     "max": 15.5944,
+     "stdev": 2.2817
+    }
+   },
+   "invalid_rows": 0,
+   "wall_s_total": 1141.873
+  },
+  "S4": {
+   "arm": "S4",
+   "thresholds": {
+    "3": 120.0,
+    "2": 90.0,
+    "1": 60.0
+   },
+   "thresholds_label": "120/90/60",
+   "files": {
+    "w11_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w11_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "dc801641b80e48722b38ded0c1f2e4719da505841849f221e6ff9bcc27fd881f",
+     "bytes": 107058
+    },
+    "w12_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w12_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 7,
+     "sha256": "e48eb9ea2cffcd79f3918bf6b2fc54e8fb95b5bdd89b155936a69ed97956a02b",
+     "bytes": 107237
+    },
+    "w17_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w17_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 1,
+     "sha256": "14b5a069a0259256d5553aa96167c79f26dbf262c540b729c4dae8b8a21b4f1e",
+     "bytes": 101428
+    },
+    "w18_seed0": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w18_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 7,
+     "sha256": "85a37062f92a5f69d1f1c3127411f014aa4980822c77a8744d0a12081eefe9f1",
+     "bytes": 108247
+    },
+    "w11_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w11_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 5,
+     "sha256": "dbe77852cf69b8d1a4351bb43c1c88df62e98c4ea3d225cd61d154373052577b",
+     "bytes": 105988
+    },
+    "w12_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w12_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 2,
+     "sha256": "1765a986ebfe73f7d02bdd0853d0609207ece174d0ee6eb5d0c94fda86dc0624",
+     "bytes": 106173
+    },
+    "w17_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w17_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 4,
+     "sha256": "f634b5204253db610cbb6ac4bc96f395373bef8652e1662e4c2a43248f4f9756",
+     "bytes": 100846
+    },
+    "w18_seed1": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w18_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 7,
+     "sha256": "1a3a4ac5b81d1ae959909e6d761ac6012e13a8a085fc74e22216e5aec63f6bfd",
+     "bytes": 107899
+    },
+    "w11_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w11_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 2,
+     "sha256": "c1c80720651e76da97f51c85c5baf4980280c732ea79ffcec504627023305bf1",
+     "bytes": 106703
+    },
+    "w12_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w12_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "1b443cbd90ea8f7cbd34ba519efe83877a987001ead169290029e732cb7ea85f",
+     "bytes": 105280
+    },
+    "w17_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w17_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 2,
+     "sha256": "48fb734fbb65e1ffc1d9e76ad1ba1147b3d847989f9c2628641c8d07300fde35",
+     "bytes": 98654
+    },
+    "w18_seed2": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8k0_rulesweep30/eval/eval_S4_d900_w18_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "1156e5ddea5c78dfff62cfea2f3b78e95c80563be65e4eaa6e2a4b2567ac680a",
+     "bytes": 107847
+    }
+   },
+   "rows": 240,
+   "expected_rows": 240,
+   "complete": true,
+   "per_window_table": [
+    {
+     "window": 11,
+     "n": 60,
+     "full": 10,
+     "rate": 0.166667,
+     "cp95": {
+      "n": 60,
+      "k": 10,
+      "point": 0.166667,
+      "low": 0.082929,
+      "high": 0.285219,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 3
+      },
+      "1": {
+       "n": 20,
+       "full": 5
+      },
+      "2": {
+       "n": 20,
+       "full": 2
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 198,
+      "n": 900,
+      "rate": 0.22
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        10,
+        50
+       ],
+       [
+        198,
+        702
+       ]
+      ],
+      "arm": {
+       "full": 10,
+       "n": 60,
+       "rate": 0.166667
+      },
+      "ref": {
+       "full": 198,
+       "n": 900,
+       "rate": 0.22
+      },
+      "difference_pp": -5.3333,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.8733967384185588,
+      "odds_ratio": 0.7090909090909091,
+      "odds_ratio_haldane": 0.7358405865775495
+     },
+     "arm_minus_r5_pp": -5.3333
+    },
+    {
+     "window": 12,
+     "n": 60,
+     "full": 12,
+     "rate": 0.2,
+     "cp95": {
+      "n": 60,
+      "k": 12,
+      "point": 0.2,
+      "low": 0.107841,
+      "high": 0.3233,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 7
+      },
+      "1": {
+       "n": 20,
+       "full": 2
+      },
+      "2": {
+       "n": 20,
+       "full": 3
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 143,
+      "n": 900,
+      "rate": 0.158889
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        12,
+        48
+       ],
+       [
+        143,
+        757
+       ]
+      ],
+      "arm": {
+       "full": 12,
+       "n": 60,
+       "rate": 0.2
+      },
+      "ref": {
+       "full": 143,
+       "n": 900,
+       "rate": 0.158889
+      },
+      "difference_pp": 4.1111,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.24919184138302028,
+      "odds_ratio": 1.3234265734265733,
+      "odds_ratio_haldane": 1.360501454793635
+     },
+     "arm_minus_r5_pp": 4.1111
+    },
+    {
+     "window": 17,
+     "n": 60,
+     "full": 7,
+     "rate": 0.116667,
+     "cp95": {
+      "n": 60,
+      "k": 7,
+      "point": 0.116667,
+      "low": 0.048215,
+      "high": 0.225716,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 1
+      },
+      "1": {
+       "n": 20,
+       "full": 4
+      },
+      "2": {
+       "n": 20,
+       "full": 2
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 107,
+      "n": 900,
+      "rate": 0.118889
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        7,
+        53
+       ],
+       [
+        107,
+        793
+       ]
+      ],
+      "arm": {
+       "full": 7,
+       "n": 60,
+       "rate": 0.116667
+      },
+      "ref": {
+       "full": 107,
+       "n": 900,
+       "rate": 0.118889
+      },
+      "difference_pp": -0.2222,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.5843130427766549,
+      "odds_ratio": 0.978839710809381,
+      "odds_ratio_haldane": 1.0347750489024126
+     },
+     "arm_minus_r5_pp": -0.2222
+    },
+    {
+     "window": 18,
+     "n": 60,
+     "full": 17,
+     "rate": 0.283333,
+     "cp95": {
+      "n": 60,
+      "k": 17,
+      "point": 0.283333,
+      "low": 0.174505,
+      "high": 0.414436,
+      "confidence": 0.95
+     },
+     "by_seed": {
+      "0": {
+       "n": 20,
+       "full": 7
+      },
+      "1": {
+       "n": 20,
+       "full": 7
+      },
+      "2": {
+       "n": 20,
+       "full": 3
+      }
+     },
+     "bombs_used_mean": 3.0,
+     "r5_reference": {
+      "full": 186,
+      "n": 900,
+      "rate": 0.206667
+     },
+     "fisher_vs_r5": {
+      "table": [
+       [
+        17,
+        43
+       ],
+       [
+        186,
+        714
+       ]
+      ],
+      "arm": {
+       "full": 17,
+       "n": 60,
+       "rate": 0.283333
+      },
+      "ref": {
+       "full": 186,
+       "n": 900,
+       "rate": 0.206667
+      },
+      "difference_pp": 7.6667,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.10878367019521515,
+      "odds_ratio": 1.517629407351838,
+      "odds_ratio_haldane": 1.5412468028720225
+     },
+     "arm_minus_r5_pp": 7.6667
+    }
+   ],
+   "per_seed": {
+    "0": {
+     "n": 80,
+     "full": 18,
+     "rate": 0.225,
+     "cp95": {
+      "n": 80,
+      "k": 18,
+      "point": 0.225,
+      "low": 0.139137,
+      "high": 0.332086,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 225,
+      "n": 1200,
+      "rate": 0.1875
+     }
+    },
+    "1": {
+     "n": 80,
+     "full": 18,
+     "rate": 0.225,
+     "cp95": {
+      "n": 80,
+      "k": 18,
+      "point": 0.225,
+      "low": 0.139137,
+      "high": 0.332086,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 409,
+      "n": 1200,
+      "rate": 0.340833
+     }
+    },
+    "2": {
+     "n": 80,
+     "full": 10,
+     "rate": 0.125,
+     "cp95": {
+      "n": 80,
+      "k": 10,
+      "point": 0.125,
+      "low": 0.061602,
+      "high": 0.217889,
+      "confidence": 0.95
+     },
+     "r5_reference": {
+      "full": 0,
+      "n": 1200,
+      "rate": 0.0
+     }
+    }
+   },
+   "pooled": {
+    "n": 240,
+    "full": 46,
+    "rate": 0.191667,
+    "cp95": {
+     "n": 240,
+     "k": 46,
+     "point": 0.191667,
+     "low": 0.143875,
+     "high": 0.24725,
+     "confidence": 0.95
+    },
+    "r5_reference": {
+     "full": 634,
+     "n": 3600,
+     "rate": 0.176111
+    },
+    "fisher_vs_r5": {
+     "table": [
+      [
+       46,
+       194
+      ],
+      [
+       634,
+       2966
+      ]
+     ],
+     "arm": {
+      "full": 46,
+      "n": 240,
+      "rate": 0.191667
+     },
+     "ref": {
+      "full": 634,
+      "n": 3600,
+      "rate": 0.176111
+     },
+     "difference_pp": 1.5556,
+     "alternative": "arm > ref (one-sided)",
+     "p_value": 0.2960755723009426,
+     "odds_ratio": 1.1092718462389022,
+     "odds_ratio_haldane": 1.1177535901596505
+    },
+    "arm_minus_r5_pp": 1.5556
+   },
+   "bomb_usage": {
+    "episodes": 240,
+    "counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 240
+    },
+    "mean": 3.0,
+    "median": 3.0,
+    "stdev": 0.0,
+    "bombs_used_total": 720,
+    "episodes_exhausted": 240,
+    "bomb_emits_total": 2358,
+    "first_bomb_decision": {
+     "n": 240,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "last_bomb_decision": {
+     "n": 240,
+     "mean": 458.7708,
+     "median": 457.5,
+     "q1": 417.0,
+     "q3": 493.25,
+     "min": 267.0,
+     "max": 614.0,
+     "stdev": 56.2607
+    },
+    "alive_frames": {
+     "n": 240,
+     "mean": 1532.2625,
+     "median": 1535.0,
+     "q1": 1389.5,
+     "q3": 1719.25,
+     "min": 1109.0,
+     "max": 1800.0,
+     "stdev": 195.2045
+    },
+    "min_nearest_px": {
+     "n": 240,
+     "mean": 3.4696,
+     "median": 2.8849,
+     "q1": 2.0195,
+     "q3": 3.8927,
+     "min": 0.2312,
+     "max": 17.9026,
+     "stdev": 2.5332
+    }
+   },
+   "invalid_rows": 0,
+   "wall_s_total": 948.255
+  }
+ },
+ "table": [
+  {
+   "arm": "S1",
+   "thresholds": "60/40/20",
+   "w11": 0.266667,
+   "w12": 0.183333,
+   "w17": 0.183333,
+   "w18": 0.333333,
+   "pooled_full": 58,
+   "pooled_n": 240,
+   "pooled_rate": 0.241667,
+   "cp95_low": 0.188918,
+   "cp95_high": 0.300917,
+   "bombs_mean": 3.0,
+   "p_value_vs_r5": 0.008181052687909158
+  },
+  {
+   "arm": "S2",
+   "thresholds": "100/80/60",
+   "w11": 0.233333,
+   "w12": 0.183333,
+   "w17": 0.083333,
+   "w18": 0.233333,
+   "pooled_full": 44,
+   "pooled_n": 240,
+   "pooled_rate": 0.183333,
+   "cp95_low": 0.136484,
+   "cp95_high": 0.238191,
+   "bombs_mean": 3.0,
+   "p_value_vs_r5": 0.4158623493521432
+  },
+  {
+   "arm": "S3",
+   "thresholds": "40/30/20",
+   "w11": 0.25,
+   "w12": 0.283333,
+   "w17": 0.166667,
+   "w18": 0.283333,
+   "pooled_full": 59,
+   "pooled_n": 240,
+   "pooled_rate": 0.245833,
+   "cp95_low": 0.192721,
+   "cp95_high": 0.305341,
+   "bombs_mean": 3.0,
+   "p_value_vs_r5": 0.005368172253767736
+  },
+  {
+   "arm": "S4",
+   "thresholds": "120/90/60",
+   "w11": 0.166667,
+   "w12": 0.2,
+   "w17": 0.116667,
+   "w18": 0.283333,
+   "pooled_full": 46,
+   "pooled_n": 240,
+   "pooled_rate": 0.191667,
+   "cp95_low": 0.143875,
+   "cp95_high": 0.24725,
+   "bombs_mean": 3.0,
+   "p_value_vs_r5": 0.2960755723009426
+  }
+ ],
+ "verdict": {
+  "P1": {
+   "requirement": "any arm >= 0.24 (R5 + 6.4 pp)",
+   "hits": [
+    "S1",
+    "S3"
+   ],
+   "passed": true
+  },
+  "P2": {
+   "requirement": "that arm vs R5, one-sided Fisher p < 0.05",
+   "hits": [
+    "S1",
+    "S3"
+   ],
+   "passed": true
+  },
+  "P3": {
+   "requirement": "bomb-usage distribution reported (descriptive)",
+   "bomb_usage_mean": {
+    "S1": 3.0,
+    "S2": 3.0,
+    "S3": 3.0,
+    "S4": 3.0
+   }
+  },
+  "P4": {
+   "requirement": "per-window table reported (descriptive)"
+  },
+  "S-flat": {
+   "condition": "all arms <= 17.6111 % and none significant",
+   "observed_rates": {
+    "S1": 0.241667,
+    "S2": 0.183333,
+    "S3": 0.245833,
+    "S4": 0.191667
+   },
+   "held": false
+  },
+  "S-nonmono": {
+   "order_late_to_early": [
+    "S3",
+    "S1",
+    "R0",
+    "S2",
+    "S4"
+   ],
+   "sequence": [
+    {
+     "arm": "S3",
+     "rate": 0.245833
+    },
+    {
+     "arm": "S1",
+     "rate": 0.241667
+    },
+    {
+     "arm": "R0",
+     "rate": 0.176111
+    },
+    {
+     "arm": "S2",
+     "rate": 0.183333
+    },
+    {
+     "arm": "S4",
+     "rate": 0.191667
+    }
+   ],
+   "monotone": false,
+   "inversions": [
+    {
+     "from": "S3",
+     "to": "S1",
+     "rate_from": 0.245833,
+     "rate_to": 0.241667
+    },
+    {
+     "from": "S1",
+     "to": "R0",
+     "rate_from": 0.241667,
+     "rate_to": 0.176111
+    }
+   ],
+   "note": "threshold vs rate is checked on the late -> early order S3, S1, R0 (published), S2, S4"
+  },
+  "best_arm": "S3",
+  "best_rate": 0.245833,
+  "stop_condition": "S-win",
+  "per_arm": {
+   "S1": {
+    "P1": {
+     "requirement": "pooled 900-decision rate >= 0.24",
+     "observed": 0.241667,
+     "cp95": {
+      "n": 240,
+      "k": 58,
+      "point": 0.241667,
+      "low": 0.188918,
+      "high": 0.300917,
+      "confidence": 0.95
+     },
+     "passed": true
+    },
+    "P2": {
+     "requirement": "significantly better than the published R5 634/3,600 = 17.6111 % (one-sided Fisher, p < 0.05)",
+     "p_value": 0.008181052687909158,
+     "difference_pp": 6.5556,
+     "passed": true
+    },
+    "complete": true,
+    "rows": 240,
+    "bomb_usage_mean": 3.0
+   },
+   "S2": {
+    "P1": {
+     "requirement": "pooled 900-decision rate >= 0.24",
+     "observed": 0.183333,
+     "cp95": {
+      "n": 240,
+      "k": 44,
+      "point": 0.183333,
+      "low": 0.136484,
+      "high": 0.238191,
+      "confidence": 0.95
+     },
+     "passed": false
+    },
+    "P2": {
+     "requirement": "significantly better than the published R5 634/3,600 = 17.6111 % (one-sided Fisher, p < 0.05)",
+     "p_value": 0.4158623493521432,
+     "difference_pp": 0.7222,
+     "passed": false
+    },
+    "complete": true,
+    "rows": 240,
+    "bomb_usage_mean": 3.0
+   },
+   "S3": {
+    "P1": {
+     "requirement": "pooled 900-decision rate >= 0.24",
+     "observed": 0.245833,
+     "cp95": {
+      "n": 240,
+      "k": 59,
+      "point": 0.245833,
+      "low": 0.192721,
+      "high": 0.305341,
+      "confidence": 0.95
+     },
+     "passed": true
+    },
+    "P2": {
+     "requirement": "significantly better than the published R5 634/3,600 = 17.6111 % (one-sided Fisher, p < 0.05)",
+     "p_value": 0.005368172253767736,
+     "difference_pp": 6.9722,
+     "passed": true
+    },
+    "complete": true,
+    "rows": 240,
+    "bomb_usage_mean": 3.0
+   },
+   "S4": {
+    "P1": {
+     "requirement": "pooled 900-decision rate >= 0.24",
+     "observed": 0.191667,
+     "cp95": {
+      "n": 240,
+      "k": 46,
+      "point": 0.191667,
+      "low": 0.143875,
+      "high": 0.24725,
+      "confidence": 0.95
+     },
+     "passed": false
+    },
+    "P2": {
+     "requirement": "significantly better than the published R5 634/3,600 = 17.6111 % (one-sided Fisher, p < 0.05)",
+     "p_value": 0.2960755723009426,
+     "difference_pp": 1.5556,
+     "passed": false
+    },
+    "complete": true,
+    "rows": 240,
+    "bomb_usage_mean": 3.0
+   }
+  }
+ },
+ "invalid_rows": 0,
+ "notes": [
+  "No training and no collection: this file only evaluates.",
+  "The candidate head is frozen; only the bomb-rule thresholds move.",
+  "R0 (80/60/40) is the published 634/3,600 and is not re-run.",
+  "The 12 (seed, window) cells are not independent samples; the pooled rate carries its exact (Clopper-Pearson) interval.",
+  "Arms share the generator seed with the H2s round, so an arm is paired with H2s/R5 only up to the first divergent bomb decision."
+ ]
+}

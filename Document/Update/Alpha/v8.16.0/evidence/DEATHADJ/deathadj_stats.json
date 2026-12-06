@@ -1,0 +1,2724 @@
+{
+ "schema": "v8160-deathadj-stats/1",
+ "producer": "tools/rl/v8g0_deathadj.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged bomb rule, 900-decision death-adjacent sampling: the last 20 decisions before the death, 36-way labels at H = 120/240/600)",
+ "created_at": "2026-11-22T14:27:20+0800",
+ "prereg": "Document/Update/Alpha/v8.16.0/PREREGISTRATION_DEATHADJ_001.md",
+ "requirement": "P0 per horizon: >= 50 % of the states must have max(alive_frames) < H, and >= 20 % of those critical states must have best bomb=1 > best bomb=0; S-nodiff iff no horizon reaches the diff gate",
+ "sampling": {
+  "kind": "death-adjacent",
+  "window_decisions": 20,
+  "window_frames": 40,
+  "rule": "the last N = 20 decisions before the death: [death_decision - 19 .. death_decision]",
+  "behaviour": "v4.5.0 `S` stochastic + R5 `staged` (80/60/40 px), rolled until death, cap 900 decisions (1800 frames); an episode that does not die is discarded",
+  "windows": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "max_consecutive_no_death": 10,
+  "horizons": [
+   120,
+   240,
+   600
+  ],
+  "label_source": "one 36-child run to H = 600; alive(H) = min(alive(600), H), verified in the smoke and in every cell with --verify-h 1"
+ },
+ "cells": [
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed0_w11.jsonl",
+   "sha256": "749d5783578121dc0c0b240d4e34ad85de536573384e78840e8ec45e47ea02f7",
+   "bytes": 1986538,
+   "rows": 180,
+   "states": 60,
+   "seed": 0,
+   "window": 11,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed0_w12.jsonl",
+   "sha256": "03b490d0e412809617a0089329f55a87073c3e5fc0bc5cec9034136f7b4f2e52",
+   "bytes": 1988141,
+   "rows": 180,
+   "states": 60,
+   "seed": 0,
+   "window": 12,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed0_w17.jsonl",
+   "sha256": "c57a40ea49a0c36c8f8601d9f3adcfe0ecdf9af21f5b28d1fae12dbc6cf71b5f",
+   "bytes": 1980476,
+   "rows": 180,
+   "states": 60,
+   "seed": 0,
+   "window": 17,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed0_w18.jsonl",
+   "sha256": "8757deaf53369f1f35c7eda91bed3da27c1b3ec1c79900c73c8e8e7fa2180031",
+   "bytes": 1981163,
+   "rows": 180,
+   "states": 60,
+   "seed": 0,
+   "window": 18,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed1_w11.jsonl",
+   "sha256": "12b6e2ac42679556828ab9a75568d0bc941b4cfcc9364ac81b51be4050e23df1",
+   "bytes": 1992917,
+   "rows": 180,
+   "states": 60,
+   "seed": 1,
+   "window": 11,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed1_w12.jsonl",
+   "sha256": "1743cab490f0612c502784d2ddc0d21bd43a20ca63d8093be7fd2564362598d9",
+   "bytes": 1982805,
+   "rows": 180,
+   "states": 60,
+   "seed": 1,
+   "window": 12,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed1_w17.jsonl",
+   "sha256": "d272448844060f4abd4f28316d8bc0f20e92674e5171a50308cd35bffa61ae6a",
+   "bytes": 1984538,
+   "rows": 180,
+   "states": 60,
+   "seed": 1,
+   "window": 17,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed1_w18.jsonl",
+   "sha256": "4095fc063bbb1288b280a7461066402a5d8311d9fc8792b7444d9e4c5e15d3ba",
+   "bytes": 1983227,
+   "rows": 180,
+   "states": 60,
+   "seed": 1,
+   "window": 18,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed2_w11.jsonl",
+   "sha256": "5b385f4bb188d5a23468abec01a8cb5b0a929a2d902889ee311018a29fbf0dcf",
+   "bytes": 1967264,
+   "rows": 180,
+   "states": 60,
+   "seed": 2,
+   "window": 11,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed2_w12.jsonl",
+   "sha256": "ac57e4db1621d5500fed4e28da159b8864237d7c587257e5d491b55a3fbe5b9e",
+   "bytes": 1966698,
+   "rows": 180,
+   "states": 60,
+   "seed": 2,
+   "window": 12,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed2_w17.jsonl",
+   "sha256": "c3470afbac611da3e43d8780c718355e27e4b5e4c0430d332c20b535e87753ff",
+   "bytes": 1964812,
+   "rows": 180,
+   "states": 60,
+   "seed": 2,
+   "window": 17,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels/seed2_w18.jsonl",
+   "sha256": "463e03b6581687d08d0415c631efdaa3bccff75c037a6f7f6103fe72920cf6cc",
+   "bytes": 1966904,
+   "rows": 180,
+   "states": 60,
+   "seed": 2,
+   "window": 18,
+   "episodes": 3,
+   "by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "positives": 0
+  }
+ ],
+ "cell_count": 12,
+ "collect_cells": [
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed0_w11.json",
+   "seed": 0,
+   "window": 11,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 824.0,
+    "median": 823.0,
+    "q1": 821.5,
+    "q3": 826.75,
+    "min": 821.0,
+    "max": 828.0,
+    "stdev": 3.2249
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.9699,
+    "median": 4.2142,
+    "q1": 3.3256,
+    "q3": 4.8437,
+    "min": 0.1307,
+    "max": 7.6674,
+    "stdev": 1.7319
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 22,
+      "derived_safe_actions": 22,
+      "label_wall_s": 2.6994
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 20,
+      "derived_safe_actions": 20,
+      "label_wall_s": 4.367
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 0,
+    "window": 11,
+    "episode": 0,
+    "decision": 809,
+    "frame": 10281
+   },
+   "wall_s": 285.518,
+   "labels_sha256": "749d5783578121dc0c0b240d4e34ad85de536573384e78840e8ec45e47ea02f7",
+   "labels_bytes": 1986538,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed0_w12.json",
+   "seed": 0,
+   "window": 12,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 2,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 719.3333,
+    "median": 721.0,
+    "q1": 675.25,
+    "q3": 763.0,
+    "min": 660.0,
+    "max": 777.0,
+    "stdev": 52.3399
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 4.4173,
+    "median": 4.463,
+    "q1": 3.7135,
+    "q3": 5.4783,
+    "min": 0.0988,
+    "max": 6.7939,
+    "stdev": 1.4663
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 26,
+      "derived_safe_actions": 26,
+      "label_wall_s": 2.8097
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 8,
+      "derived_safe_actions": 8,
+      "label_wall_s": 3.9222
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 0,
+    "window": 12,
+    "episode": 0,
+    "decision": 758,
+    "frame": 10179
+   },
+   "wall_s": 328.767,
+   "labels_sha256": "03b490d0e412809617a0089329f55a87073c3e5fc0bc5cec9034136f7b4f2e52",
+   "labels_bytes": 1988141,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed0_w17.json",
+   "seed": 0,
+   "window": 17,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 810.6667,
+    "median": 854.0,
+    "q1": 734.0,
+    "q3": 876.5,
+    "min": 694.0,
+    "max": 884.0,
+    "stdev": 91.3601
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.5421,
+    "median": 3.6367,
+    "q1": 3.1977,
+    "q3": 4.1512,
+    "min": 0.1854,
+    "max": 5.9109,
+    "stdev": 1.2007
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 16,
+      "derived_safe_actions": 16,
+      "label_wall_s": 2.0861
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 12,
+      "derived_safe_actions": 12,
+      "label_wall_s": 3.3643
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 0,
+    "window": 17,
+    "episode": 0,
+    "decision": 865,
+    "frame": 10393
+   },
+   "wall_s": 258.058,
+   "labels_sha256": "c57a40ea49a0c36c8f8601d9f3adcfe0ecdf9af21f5b28d1fae12dbc6cf71b5f",
+   "labels_bytes": 1980476,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed0_w18.json",
+   "seed": 0,
+   "window": 18,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 1,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 846.0,
+    "median": 850.0,
+    "q1": 807.25,
+    "q3": 883.75,
+    "min": 793.0,
+    "max": 895.0,
+    "stdev": 45.7209
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.2796,
+    "median": 3.4977,
+    "q1": 2.5106,
+    "q3": 4.2731,
+    "min": 0.196,
+    "max": 5.7273,
+    "stdev": 1.4553
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 8,
+      "derived_safe_actions": 8,
+      "label_wall_s": 1.8039
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 2,
+      "derived_safe_actions": 2,
+      "label_wall_s": 1.9847
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 0,
+    "window": 18,
+    "episode": 0,
+    "decision": 831,
+    "frame": 10325
+   },
+   "wall_s": 252.181,
+   "labels_sha256": "8757deaf53369f1f35c7eda91bed3da27c1b3ec1c79900c73c8e8e7fa2180031",
+   "labels_bytes": 1981163,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed1_w11.json",
+   "seed": 1,
+   "window": 11,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 4,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 784.3333,
+    "median": 781.0,
+    "q1": 760.0,
+    "q3": 809.5,
+    "min": 753.0,
+    "max": 819.0,
+    "stdev": 29.6288
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 4.258,
+    "median": 3.8601,
+    "q1": 2.7309,
+    "q3": 6.0014,
+    "min": 0.1117,
+    "max": 8.4784,
+    "stdev": 2.1424
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 32,
+      "derived_safe_actions": 32,
+      "label_wall_s": 3.0479
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 22,
+      "derived_safe_actions": 22,
+      "label_wall_s": 5.0444
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 1,
+    "window": 11,
+    "episode": 0,
+    "decision": 800,
+    "frame": 10263
+   },
+   "wall_s": 334.279,
+   "labels_sha256": "12b6e2ac42679556828ab9a75568d0bc941b4cfcc9364ac81b51be4050e23df1",
+   "labels_bytes": 1992917,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed1_w12.json",
+   "seed": 1,
+   "window": 12,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 786.0,
+    "median": 812.0,
+    "q1": 721.25,
+    "q3": 844.25,
+    "min": 691.0,
+    "max": 855.0,
+    "stdev": 76.0579
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.7357,
+    "median": 3.9774,
+    "q1": 2.8368,
+    "q3": 4.6633,
+    "min": 0.1834,
+    "max": 6.7423,
+    "stdev": 1.6011
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 14,
+      "derived_safe_actions": 14,
+      "label_wall_s": 2.2565
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 10,
+      "derived_safe_actions": 10,
+      "label_wall_s": 3.4018
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 1,
+    "window": 12,
+    "episode": 0,
+    "decision": 836,
+    "frame": 10335
+   },
+   "wall_s": 270.178,
+   "labels_sha256": "1743cab490f0612c502784d2ddc0d21bd43a20ca63d8093be7fd2564362598d9",
+   "labels_bytes": 1982805,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed1_w17.json",
+   "seed": 1,
+   "window": 17,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 3,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 658.0,
+    "median": 646.0,
+    "q1": 622.75,
+    "q3": 696.25,
+    "min": 615.0,
+    "max": 713.0,
+    "stdev": 44.8018
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.7187,
+    "median": 4.0127,
+    "q1": 2.7228,
+    "q3": 4.9091,
+    "min": 0.0976,
+    "max": 6.5479,
+    "stdev": 1.7062
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 14,
+      "derived_safe_actions": 14,
+      "label_wall_s": 2.2086
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 12,
+      "derived_safe_actions": 12,
+      "label_wall_s": 3.306
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 1,
+    "window": 17,
+    "episode": 1,
+    "decision": 596,
+    "frame": 9855
+   },
+   "wall_s": 293.903,
+   "labels_sha256": "d272448844060f4abd4f28316d8bc0f20e92674e5171a50308cd35bffa61ae6a",
+   "labels_bytes": 1984538,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed1_w18.json",
+   "seed": 1,
+   "window": 18,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 826.3333,
+    "median": 837.0,
+    "q1": 772.5,
+    "q3": 877.5,
+    "min": 751.0,
+    "max": 891.0,
+    "stdev": 63.1527
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.3066,
+    "median": 3.7074,
+    "q1": 2.836,
+    "q3": 4.2686,
+    "min": 0.1881,
+    "max": 5.3544,
+    "stdev": 1.3219
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 10,
+      "derived_safe_actions": 10,
+      "label_wall_s": 1.8714
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 8,
+      "derived_safe_actions": 8,
+      "label_wall_s": 2.5846
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 1,
+    "window": 18,
+    "episode": 0,
+    "decision": 872,
+    "frame": 10407
+   },
+   "wall_s": 244.207,
+   "labels_sha256": "4095fc063bbb1288b280a7461066402a5d8311d9fc8792b7444d9e4c5e15d3ba",
+   "labels_bytes": 1983227,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed2_w11.json",
+   "seed": 2,
+   "window": 11,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 603.6667,
+    "median": 633.0,
+    "q1": 558.75,
+    "q3": 641.25,
+    "min": 534.0,
+    "max": 644.0,
+    "stdev": 54.1873
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.8231,
+    "median": 4.103,
+    "q1": 3.2855,
+    "q3": 4.7269,
+    "min": 0.1506,
+    "max": 6.3358,
+    "stdev": 1.47
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 18,
+      "derived_safe_actions": 18,
+      "label_wall_s": 2.2334
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 14,
+      "derived_safe_actions": 14,
+      "label_wall_s": 3.6589
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 2,
+    "window": 11,
+    "episode": 0,
+    "decision": 614,
+    "frame": 9891
+   },
+   "wall_s": 270.697,
+   "labels_sha256": "5b385f4bb188d5a23468abec01a8cb5b0a929a2d902889ee311018a29fbf0dcf",
+   "labels_bytes": 1967264,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed2_w12.json",
+   "seed": 2,
+   "window": 12,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 631.6667,
+    "median": 594.0,
+    "q1": 592.5,
+    "q3": 680.25,
+    "min": 592.0,
+    "max": 709.0,
+    "stdev": 59.9088
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.1108,
+    "median": 3.2214,
+    "q1": 2.5475,
+    "q3": 3.9314,
+    "min": 0.2155,
+    "max": 5.0237,
+    "stdev": 1.2011
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 10,
+      "derived_safe_actions": 10,
+      "label_wall_s": 1.6675
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 10,
+      "derived_safe_actions": 10,
+      "label_wall_s": 2.4553
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 2,
+    "window": 12,
+    "episode": 0,
+    "decision": 573,
+    "frame": 9809
+   },
+   "wall_s": 225.933,
+   "labels_sha256": "ac57e4db1621d5500fed4e28da159b8864237d7c587257e5d491b55a3fbe5b9e",
+   "labels_bytes": 1966698,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed2_w17.json",
+   "seed": 2,
+   "window": 17,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 535.3333,
+    "median": 497.0,
+    "q1": 452.0,
+    "q3": 628.25,
+    "min": 437.0,
+    "max": 672.0,
+    "stdev": 109.2093
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.3473,
+    "median": 3.161,
+    "q1": 2.293,
+    "q3": 4.4516,
+    "min": 0.2228,
+    "max": 6.9608,
+    "stdev": 1.6214
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 6,
+      "derived_safe_actions": 6,
+      "label_wall_s": 1.4903
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 4,
+      "derived_safe_actions": 4,
+      "label_wall_s": 1.8769
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 2,
+    "window": 17,
+    "episode": 0,
+    "decision": 478,
+    "frame": 9619
+   },
+   "wall_s": 239.0,
+   "labels_sha256": "c3470afbac611da3e43d8780c718355e27e4b5e4c0430d332c20b535e87753ff",
+   "labels_bytes": 1964812,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/collect/seed2_w18.json",
+   "seed": 2,
+   "window": 18,
+   "status": "complete",
+   "states": 60,
+   "rows": 180,
+   "death_episodes": 3,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "states_by_H": {
+    "120": 60,
+    "240": 60,
+    "600": 60
+   },
+   "bombs_at_death_counts": {
+    "0": 3
+   },
+   "death_decision_quantiles": {
+    "n": 6,
+    "mean": 583.0,
+    "median": 647.0,
+    "q1": 479.0,
+    "q3": 671.0,
+    "min": 423.0,
+    "max": 679.0,
+    "stdev": 124.759
+   },
+   "label_cost_s": {
+    "n": 60,
+    "mean": 3.4129,
+    "median": 3.8498,
+    "q1": 2.8258,
+    "q3": 4.4559,
+    "min": 0.2008,
+    "max": 5.6007,
+    "stdev": 1.5202
+   },
+   "nesting": {
+    "H_max": 600,
+    "checked": {
+     "120": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 20,
+      "derived_safe_actions": 20,
+      "label_wall_s": 2.2733
+     },
+     "240": {
+      "actions": 36,
+      "mismatched_actions": 0,
+      "first_mismatch": null,
+      "direct_safe_actions": 12,
+      "derived_safe_actions": 12,
+      "label_wall_s": 3.4078
+     }
+    },
+    "mismatches": 0,
+    "all_match": true,
+    "seed": 2,
+    "window": 18,
+    "episode": 0,
+    "decision": 404,
+    "frame": 9471
+   },
+   "wall_s": 245.051,
+   "labels_sha256": "463e03b6581687d08d0415c631efdaa3bccff75c037a6f7f6103fe72920cf6cc",
+   "labels_bytes": 1966904,
+   "error": null,
+   "label_checks": {
+    "labels_36": 60,
+    "bomb1_press_honoured": 0,
+    "bomb1_noop_due_to_invuln": 1080,
+    "bomb1_anomalies": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 60
+   }
+  }
+ ],
+ "states": 720,
+ "label_rows": 2160,
+ "labels": 25920,
+ "labels_per_horizon": 25920,
+ "episodes": 36,
+ "nesting_checks": {
+  "states": 720,
+  "mismatches": 0,
+  "alive_is_truncation": true
+ },
+ "definitions": {
+  "critical": "max(alive_frames over the 36 actions) < H",
+  "diff": "max(alive_frames over the 18 bomb=1 branches) > max(alive_frames over the 18 bomb=0 branches) of the same state, at the same H",
+  "p0_critical_min": 0.5,
+  "p0_diff_min": 0.2,
+  "target_states_per_horizon": 600
+ },
+ "by_H": {
+  "120": {
+   "H": 120,
+   "states": 720,
+   "p0": {
+    "critical_fraction": 0.081944,
+    "critical_fraction_gate": 0.5,
+    "critical_met": false,
+    "diff_fraction_of_critical": 0.0,
+    "diff_fraction_gate": 0.2,
+    "diff_met": false,
+    "pass": false
+   },
+   "overall": {
+    "H": 120,
+    "states": 720,
+    "critical": 59,
+    "critical_fraction": 0.081944,
+    "diff_states_of_critical": 0,
+    "diff_fraction_of_critical": 0.0,
+    "diff_states_all": 0,
+    "diff_fraction_all": 0.0,
+    "rule_positives": 0,
+    "rule_positive_fraction": 0.0,
+    "all_36_safe_states": 4,
+    "all_36_dead_states": 59,
+    "mean_alive_frames_over_36": 64.7497,
+    "max_alive_frames": {
+     "n": 720,
+     "mean": 110.4542,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 0.0,
+     "max": 120.0,
+     "stdev": 32.1115
+    },
+    "best_bomb0": {
+     "n": 720,
+     "mean": 110.4542,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 0.0,
+     "max": 120.0,
+     "stdev": 32.1115
+    },
+    "best_bomb1": {
+     "n": 720,
+     "mean": 110.4542,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 0.0,
+     "max": 120.0,
+     "stdev": 32.1115
+    },
+    "delta_alive_frames": {
+     "n": 720,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "bomb1_better": 0,
+    "bomb1_equal": 720,
+    "bomb1_worse": 0,
+    "critical_at_death_decision": 36,
+    "states_at_death_decision": 36
+   },
+   "by_bombs_remaining": {
+    "3": {
+     "H": 120,
+     "states": 0,
+     "critical": 0,
+     "critical_fraction": null,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": null,
+     "rule_positives": 0,
+     "rule_positive_fraction": null,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": null,
+     "max_alive_frames": {
+      "n": 0
+     },
+     "best_bomb0": {
+      "n": 0
+     },
+     "best_bomb1": {
+      "n": 0
+     },
+     "delta_alive_frames": {
+      "n": 0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 0,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "2": {
+     "H": 120,
+     "states": 0,
+     "critical": 0,
+     "critical_fraction": null,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": null,
+     "rule_positives": 0,
+     "rule_positive_fraction": null,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": null,
+     "max_alive_frames": {
+      "n": 0
+     },
+     "best_bomb0": {
+      "n": 0
+     },
+     "best_bomb1": {
+      "n": 0
+     },
+     "delta_alive_frames": {
+      "n": 0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 0,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "1": {
+     "H": 120,
+     "states": 0,
+     "critical": 0,
+     "critical_fraction": null,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": null,
+     "rule_positives": 0,
+     "rule_positive_fraction": null,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": null,
+     "max_alive_frames": {
+      "n": 0
+     },
+     "best_bomb0": {
+      "n": 0
+     },
+     "best_bomb1": {
+      "n": 0
+     },
+     "delta_alive_frames": {
+      "n": 0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 0,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "0": {
+     "H": 120,
+     "states": 720,
+     "critical": 59,
+     "critical_fraction": 0.081944,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 4,
+     "all_36_dead_states": 59,
+     "mean_alive_frames_over_36": 64.7497,
+     "max_alive_frames": {
+      "n": 720,
+      "mean": 110.4542,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 0.0,
+      "max": 120.0,
+      "stdev": 32.1115
+     },
+     "best_bomb0": {
+      "n": 720,
+      "mean": 110.4542,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 0.0,
+      "max": 120.0,
+      "stdev": 32.1115
+     },
+     "best_bomb1": {
+      "n": 720,
+      "mean": 110.4542,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 0.0,
+      "max": 120.0,
+      "stdev": 32.1115
+     },
+     "delta_alive_frames": {
+      "n": 720,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 720,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 36,
+     "states_at_death_decision": 36
+    }
+   },
+   "by_decisions_before_death": {
+    "0": {
+     "H": 120,
+     "states": 36,
+     "critical": 36,
+     "critical_fraction": 1.0,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 36,
+     "mean_alive_frames_over_36": 0.5556,
+     "max_alive_frames": {
+      "n": 36,
+      "mean": 0.5556,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.504
+     },
+     "best_bomb0": {
+      "n": 36,
+      "mean": 0.5556,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.504
+     },
+     "best_bomb1": {
+      "n": 36,
+      "mean": 0.5556,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.504
+     },
+     "delta_alive_frames": {
+      "n": 36,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 36,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 36,
+     "states_at_death_decision": 36
+    },
+    "1-4": {
+     "H": 120,
+     "states": 144,
+     "critical": 23,
+     "critical_fraction": 0.159722,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 23,
+     "mean_alive_frames_over_36": 47.7392,
+     "max_alive_frames": {
+      "n": 144,
+      "mean": 102.1319,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 2.0,
+      "max": 120.0,
+      "stdev": 41.595
+     },
+     "best_bomb0": {
+      "n": 144,
+      "mean": 102.1319,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 2.0,
+      "max": 120.0,
+      "stdev": 41.595
+     },
+     "best_bomb1": {
+      "n": 144,
+      "mean": 102.1319,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 2.0,
+      "max": 120.0,
+      "stdev": 41.595
+     },
+     "delta_alive_frames": {
+      "n": 144,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 144,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "5-9": {
+     "H": 120,
+     "states": 180,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": 68.8543,
+     "max_alive_frames": {
+      "n": 180,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "best_bomb0": {
+      "n": 180,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "best_bomb1": {
+      "n": 180,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "delta_alive_frames": {
+      "n": 180,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 180,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "10-19": {
+     "H": 120,
+     "states": 360,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 4,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": 75.921,
+     "max_alive_frames": {
+      "n": 360,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "best_bomb0": {
+      "n": 360,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "best_bomb1": {
+      "n": 360,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "delta_alive_frames": {
+      "n": 360,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 360,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    }
+   }
+  },
+  "240": {
+   "H": 240,
+   "states": 720,
+   "p0": {
+    "critical_fraction": 0.0875,
+    "critical_fraction_gate": 0.5,
+    "critical_met": false,
+    "diff_fraction_of_critical": 0.0,
+    "diff_fraction_gate": 0.2,
+    "diff_met": false,
+    "pass": false
+   },
+   "overall": {
+    "H": 240,
+    "states": 720,
+    "critical": 63,
+    "critical_fraction": 0.0875,
+    "diff_states_of_critical": 0,
+    "diff_fraction_of_critical": 0.0,
+    "diff_states_all": 0,
+    "diff_fraction_all": 0.0,
+    "rule_positives": 0,
+    "rule_positive_fraction": 0.0,
+    "all_36_safe_states": 0,
+    "all_36_dead_states": 63,
+    "mean_alive_frames_over_36": 100.3285,
+    "max_alive_frames": {
+     "n": 720,
+     "mean": 220.2944,
+     "median": 240.0,
+     "q1": 240.0,
+     "q3": 240.0,
+     "min": 0.0,
+     "max": 240.0,
+     "stdev": 65.0795
+    },
+    "best_bomb0": {
+     "n": 720,
+     "mean": 220.2944,
+     "median": 240.0,
+     "q1": 240.0,
+     "q3": 240.0,
+     "min": 0.0,
+     "max": 240.0,
+     "stdev": 65.0795
+    },
+    "best_bomb1": {
+     "n": 720,
+     "mean": 220.2944,
+     "median": 240.0,
+     "q1": 240.0,
+     "q3": 240.0,
+     "min": 0.0,
+     "max": 240.0,
+     "stdev": 65.0795
+    },
+    "delta_alive_frames": {
+     "n": 720,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "bomb1_better": 0,
+    "bomb1_equal": 720,
+    "bomb1_worse": 0,
+    "critical_at_death_decision": 36,
+    "states_at_death_decision": 36
+   },
+   "by_bombs_remaining": {
+    "3": {
+     "H": 240,
+     "states": 0,
+     "critical": 0,
+     "critical_fraction": null,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": null,
+     "rule_positives": 0,
+     "rule_positive_fraction": null,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": null,
+     "max_alive_frames": {
+      "n": 0
+     },
+     "best_bomb0": {
+      "n": 0
+     },
+     "best_bomb1": {
+      "n": 0
+     },
+     "delta_alive_frames": {
+      "n": 0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 0,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "2": {
+     "H": 240,
+     "states": 0,
+     "critical": 0,
+     "critical_fraction": null,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": null,
+     "rule_positives": 0,
+     "rule_positive_fraction": null,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": null,
+     "max_alive_frames": {
+      "n": 0
+     },
+     "best_bomb0": {
+      "n": 0
+     },
+     "best_bomb1": {
+      "n": 0
+     },
+     "delta_alive_frames": {
+      "n": 0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 0,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "1": {
+     "H": 240,
+     "states": 0,
+     "critical": 0,
+     "critical_fraction": null,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": null,
+     "rule_positives": 0,
+     "rule_positive_fraction": null,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": null,
+     "max_alive_frames": {
+      "n": 0
+     },
+     "best_bomb0": {
+      "n": 0
+     },
+     "best_bomb1": {
+      "n": 0
+     },
+     "delta_alive_frames": {
+      "n": 0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 0,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "0": {
+     "H": 240,
+     "states": 720,
+     "critical": 63,
+     "critical_fraction": 0.0875,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 63,
+     "mean_alive_frames_over_36": 100.3285,
+     "max_alive_frames": {
+      "n": 720,
+      "mean": 220.2944,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 0.0,
+      "max": 240.0,
+      "stdev": 65.0795
+     },
+     "best_bomb0": {
+      "n": 720,
+      "mean": 220.2944,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 0.0,
+      "max": 240.0,
+      "stdev": 65.0795
+     },
+     "best_bomb1": {
+      "n": 720,
+      "mean": 220.2944,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 0.0,
+      "max": 240.0,
+      "stdev": 65.0795
+     },
+     "delta_alive_frames": {
+      "n": 720,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 720,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 36,
+     "states_at_death_decision": 36
+    }
+   },
+   "by_decisions_before_death": {
+    "0": {
+     "H": 240,
+     "states": 36,
+     "critical": 36,
+     "critical_fraction": 1.0,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 36,
+     "mean_alive_frames_over_36": 0.5556,
+     "max_alive_frames": {
+      "n": 36,
+      "mean": 0.5556,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.504
+     },
+     "best_bomb0": {
+      "n": 36,
+      "mean": 0.5556,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.504
+     },
+     "best_bomb1": {
+      "n": 36,
+      "mean": 0.5556,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.504
+     },
+     "delta_alive_frames": {
+      "n": 36,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 36,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 36,
+     "states_at_death_decision": 36
+    },
+    "1-4": {
+     "H": 240,
+     "states": 144,
+     "critical": 26,
+     "critical_fraction": 0.180556,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 26,
+     "mean_alive_frames_over_36": 75.5968,
+     "max_alive_frames": {
+      "n": 144,
+      "mean": 201.5972,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 2.0,
+      "max": 240.0,
+      "stdev": 85.5653
+     },
+     "best_bomb0": {
+      "n": 144,
+      "mean": 201.5972,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 2.0,
+      "max": 240.0,
+      "stdev": 85.5653
+     },
+     "best_bomb1": {
+      "n": 144,
+      "mean": 201.5972,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 2.0,
+      "max": 240.0,
+      "stdev": 85.5653
+     },
+     "delta_alive_frames": {
+      "n": 144,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 144,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "5-9": {
+     "H": 240,
+     "states": 180,
+     "critical": 1,
+     "critical_fraction": 0.005556,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 1,
+     "mean_alive_frames_over_36": 108.2784,
+     "max_alive_frames": {
+      "n": 180,
+      "mean": 239.7889,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 202.0,
+      "max": 240.0,
+      "stdev": 2.8324
+     },
+     "best_bomb0": {
+      "n": 180,
+      "mean": 239.7889,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 202.0,
+      "max": 240.0,
+      "stdev": 2.8324
+     },
+     "best_bomb1": {
+      "n": 180,
+      "mean": 239.7889,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 202.0,
+      "max": 240.0,
+      "stdev": 2.8324
+     },
+     "delta_alive_frames": {
+      "n": 180,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 180,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "10-19": {
+     "H": 240,
+     "states": 360,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": 116.2236,
+     "max_alive_frames": {
+      "n": 360,
+      "mean": 240.0,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 240.0,
+      "max": 240.0,
+      "stdev": 0.0
+     },
+     "best_bomb0": {
+      "n": 360,
+      "mean": 240.0,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 240.0,
+      "max": 240.0,
+      "stdev": 0.0
+     },
+     "best_bomb1": {
+      "n": 360,
+      "mean": 240.0,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 240.0,
+      "max": 240.0,
+      "stdev": 0.0
+     },
+     "delta_alive_frames": {
+      "n": 360,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 360,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    }
+   }
+  },
+  "600": {
+   "H": 600,
+   "states": 720,
+   "p0": {
+    "critical_fraction": 0.829167,
+    "critical_fraction_gate": 0.5,
+    "critical_met": true,
+    "diff_fraction_of_critical": 0.0,
+    "diff_fraction_gate": 0.2,
+    "diff_met": false,
+    "pass": false
+   },
+   "overall": {
+    "H": 600,
+    "states": 720,
+    "critical": 597,
+    "critical_fraction": 0.829167,
+    "diff_states_of_critical": 0,
+    "diff_fraction_of_critical": 0.0,
+    "diff_states_all": 0,
+    "diff_fraction_all": 0.0,
+    "rule_positives": 0,
+    "rule_positive_fraction": 0.0,
+    "all_36_safe_states": 0,
+    "all_36_dead_states": 597,
+    "mean_alive_frames_over_36": 134.3921,
+    "max_alive_frames": {
+     "n": 720,
+     "mean": 448.7931,
+     "median": 491.5,
+     "q1": 404.0,
+     "q3": 559.25,
+     "min": 0.0,
+     "max": 600.0,
+     "stdev": 161.8134
+    },
+    "best_bomb0": {
+     "n": 720,
+     "mean": 448.7931,
+     "median": 491.5,
+     "q1": 404.0,
+     "q3": 559.25,
+     "min": 0.0,
+     "max": 600.0,
+     "stdev": 161.8134
+    },
+    "best_bomb1": {
+     "n": 720,
+     "mean": 448.7931,
+     "median": 491.5,
+     "q1": 404.0,
+     "q3": 559.25,
+     "min": 0.0,
+     "max": 600.0,
+     "stdev": 161.8134
+    },
+    "delta_alive_frames": {
+     "n": 720,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "bomb1_better": 0,
+    "bomb1_equal": 720,
+    "bomb1_worse": 0,
+    "critical_at_death_decision": 36,
+    "states_at_death_decision": 36
+   },
+   "by_bombs_remaining": {
+    "3": {
+     "H": 600,
+     "states": 0,
+     "critical": 0,
+     "critical_fraction": null,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": null,
+     "rule_positives": 0,
+     "rule_positive_fraction": null,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": null,
+     "max_alive_frames": {
+      "n": 0
+     },
+     "best_bomb0": {
+      "n": 0
+     },
+     "best_bomb1": {
+      "n": 0
+     },
+     "delta_alive_frames": {
+      "n": 0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 0,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "2": {
+     "H": 600,
+     "states": 0,
+     "critical": 0,
+     "critical_fraction": null,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": null,
+     "rule_positives": 0,
+     "rule_positive_fraction": null,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": null,
+     "max_alive_frames": {
+      "n": 0
+     },
+     "best_bomb0": {
+      "n": 0
+     },
+     "best_bomb1": {
+      "n": 0
+     },
+     "delta_alive_frames": {
+      "n": 0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 0,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "1": {
+     "H": 600,
+     "states": 0,
+     "critical": 0,
+     "critical_fraction": null,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": null,
+     "diff_states_all": 0,
+     "diff_fraction_all": null,
+     "rule_positives": 0,
+     "rule_positive_fraction": null,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 0,
+     "mean_alive_frames_over_36": null,
+     "max_alive_frames": {
+      "n": 0
+     },
+     "best_bomb0": {
+      "n": 0
+     },
+     "best_bomb1": {
+      "n": 0
+     },
+     "delta_alive_frames": {
+      "n": 0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 0,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "0": {
+     "H": 600,
+     "states": 720,
+     "critical": 597,
+     "critical_fraction": 0.829167,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 597,
+     "mean_alive_frames_over_36": 134.3921,
+     "max_alive_frames": {
+      "n": 720,
+      "mean": 448.7931,
+      "median": 491.5,
+      "q1": 404.0,
+      "q3": 559.25,
+      "min": 0.0,
+      "max": 600.0,
+      "stdev": 161.8134
+     },
+     "best_bomb0": {
+      "n": 720,
+      "mean": 448.7931,
+      "median": 491.5,
+      "q1": 404.0,
+      "q3": 559.25,
+      "min": 0.0,
+      "max": 600.0,
+      "stdev": 161.8134
+     },
+     "best_bomb1": {
+      "n": 720,
+      "mean": 448.7931,
+      "median": 491.5,
+      "q1": 404.0,
+      "q3": 559.25,
+      "min": 0.0,
+      "max": 600.0,
+      "stdev": 161.8134
+     },
+     "delta_alive_frames": {
+      "n": 720,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 720,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 36,
+     "states_at_death_decision": 36
+    }
+   },
+   "by_decisions_before_death": {
+    "0": {
+     "H": 600,
+     "states": 36,
+     "critical": 36,
+     "critical_fraction": 1.0,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 36,
+     "mean_alive_frames_over_36": 0.5556,
+     "max_alive_frames": {
+      "n": 36,
+      "mean": 0.5556,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.504
+     },
+     "best_bomb0": {
+      "n": 36,
+      "mean": 0.5556,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.504
+     },
+     "best_bomb1": {
+      "n": 36,
+      "mean": 0.5556,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.504
+     },
+     "delta_alive_frames": {
+      "n": 36,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 36,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 36,
+     "states_at_death_decision": 36
+    },
+    "1-4": {
+     "H": 600,
+     "states": 144,
+     "critical": 118,
+     "critical_fraction": 0.819444,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 118,
+     "mean_alive_frames_over_36": 102.8958,
+     "max_alive_frames": {
+      "n": 144,
+      "mean": 398.4931,
+      "median": 457.5,
+      "q1": 308.0,
+      "q3": 555.25,
+      "min": 2.0,
+      "max": 600.0,
+      "stdev": 199.8137
+     },
+     "best_bomb0": {
+      "n": 144,
+      "mean": 398.4931,
+      "median": 457.5,
+      "q1": 308.0,
+      "q3": 555.25,
+      "min": 2.0,
+      "max": 600.0,
+      "stdev": 199.8137
+     },
+     "best_bomb1": {
+      "n": 144,
+      "mean": 398.4931,
+      "median": 457.5,
+      "q1": 308.0,
+      "q3": 555.25,
+      "min": 2.0,
+      "max": 600.0,
+      "stdev": 199.8137
+     },
+     "delta_alive_frames": {
+      "n": 144,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 144,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "5-9": {
+     "H": 600,
+     "states": 180,
+     "critical": 150,
+     "critical_fraction": 0.833333,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 150,
+     "mean_alive_frames_over_36": 146.5583,
+     "max_alive_frames": {
+      "n": 180,
+      "mean": 490.0444,
+      "median": 508.5,
+      "q1": 443.0,
+      "q3": 560.25,
+      "min": 202.0,
+      "max": 600.0,
+      "stdev": 94.6903
+     },
+     "best_bomb0": {
+      "n": 180,
+      "mean": 490.0444,
+      "median": 508.5,
+      "q1": 443.0,
+      "q3": 560.25,
+      "min": 202.0,
+      "max": 600.0,
+      "stdev": 94.6903
+     },
+     "best_bomb1": {
+      "n": 180,
+      "mean": 490.0444,
+      "median": 508.5,
+      "q1": 443.0,
+      "q3": 560.25,
+      "min": 202.0,
+      "max": 600.0,
+      "stdev": 94.6903
+     },
+     "delta_alive_frames": {
+      "n": 180,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 180,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    },
+    "10-19": {
+     "H": 600,
+     "states": 360,
+     "critical": 293,
+     "critical_fraction": 0.813889,
+     "diff_states_of_critical": 0,
+     "diff_fraction_of_critical": 0.0,
+     "diff_states_all": 0,
+     "diff_fraction_all": 0.0,
+     "rule_positives": 0,
+     "rule_positive_fraction": 0.0,
+     "all_36_safe_states": 0,
+     "all_36_dead_states": 293,
+     "mean_alive_frames_over_36": 154.291,
+     "max_alive_frames": {
+      "n": 360,
+      "mean": 493.1111,
+      "median": 503.0,
+      "q1": 435.0,
+      "q3": 564.25,
+      "min": 249.0,
+      "max": 600.0,
+      "stdev": 89.8925
+     },
+     "best_bomb0": {
+      "n": 360,
+      "mean": 493.1111,
+      "median": 503.0,
+      "q1": 435.0,
+      "q3": 564.25,
+      "min": 249.0,
+      "max": 600.0,
+      "stdev": 89.8925
+     },
+     "best_bomb1": {
+      "n": 360,
+      "mean": 493.1111,
+      "median": 503.0,
+      "q1": 435.0,
+      "q3": 564.25,
+      "min": 249.0,
+      "max": 600.0,
+      "stdev": 89.8925
+     },
+     "delta_alive_frames": {
+      "n": 360,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "bomb1_better": 0,
+     "bomb1_equal": 360,
+     "bomb1_worse": 0,
+     "critical_at_death_decision": 0,
+     "states_at_death_decision": 0
+    }
+   }
+  }
+ },
+ "verdict": {
+  "name": "S-nodiff",
+  "diff_gate": 0.2,
+  "horizons_reaching_gate": [],
+  "train_horizon": null,
+  "rule": "the smallest H with diff_fraction_of_critical >= 20 % is the one to train with (work order); S-nodiff iff none",
+  "p0_all_pass": false
+ },
+ "bombs_at_death": {
+  "counts": {
+   "0": 36
+  },
+  "counts_sorted": {
+   "0": 36
+  },
+  "episodes": 36,
+  "requirement": "expected to be almost all 0: the R5 rule spends the bombs before the death it cannot avoid"
+ },
+ "pooled": {
+  "bombs_remaining_counts": {
+   "0": 720
+  },
+  "decisions_before_death_counts": {
+   "19": 36,
+   "18": 36,
+   "17": 36,
+   "16": 36,
+   "15": 36,
+   "14": 36,
+   "13": 36,
+   "12": 36,
+   "11": 36,
+   "10": 36,
+   "9": 36,
+   "8": 36,
+   "7": 36,
+   "6": 36,
+   "5": 36,
+   "4": 36,
+   "3": 36,
+   "2": 36,
+   "1": 36,
+   "0": 36
+  },
+  "nearest_all_px": {
+   "n": 720,
+   "mean": 27.0323,
+   "median": 20.4575,
+   "q1": 16.4365,
+   "q3": 36.5316,
+   "min": 0.4901,
+   "max": 85.8451,
+   "stdev": 18.4804
+  },
+  "rule_bomb_counts": {
+   "0": 720
+  },
+  "death_decisions": {
+   "n": 36,
+   "mean": 717.3611,
+   "median": 717.0,
+   "q1": 645.5,
+   "q3": 821.5,
+   "min": 423.0,
+   "max": 895.0,
+   "stdev": 125.0943
+  }
+ },
+ "label_checks": {
+  "labels_36": 720,
+  "bomb1_press_honoured": 0,
+  "bomb1_noop_due_to_invuln": 12960,
+  "bomb1_anomalies": 0,
+  "bomb0_spent_a_bomb": 0,
+  "states_without_a_bomb_left": 720,
+  "death_episodes": 36,
+  "no_death_episodes": 10
+ },
+ "labels_file": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels_deathadj.jsonl",
+  "sha256": "2bffac3be71f8166f72afee0d47588b0ed03d30cb9226f5e56b6320f08bb252d",
+  "bytes": 23745483,
+  "rows": 2160
+ },
+ "reference_v815": {
+  "arm": "v8.15.0 CRITICAL-001 — screen of the 10,008 v8.11 states",
+  "states": 10008,
+  "critical": 0,
+  "source": "Document/Update/Alpha/v8.15.0/evidence/CRITICAL/RUN.md (recomputed by --mode recount-v811 in this round)"
+ }
+}

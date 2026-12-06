@@ -1,0 +1,76 @@
+{
+ "schema": "v830-bombpol-equivalence/1",
+ "producer": "tools/rl/v830_bombpol.py (live engine, HarnessClient role=shadow)",
+ "created_at": "2026-11-22T09:09:03+0800",
+ "prereg": "Document/Update/Alpha/v8.3.0/PREREGISTRATION_BOMBPOL_001.md (no prereg claim: this is the copy's proof)",
+ "requirement": "`run_episode36` with the bomb bit forced to 0 must be the v8.0.0 loop on the engine: the same action sequence must give the same episode fields through both loops",
+ "reference": "tools/rl/v800_bomb.py::run_episode_bomb (--bomb-rule none)",
+ "action_sequence": "cand = (window*7 + episode*3 + index*5) % 18 (model-free)",
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "policy_seed": 0,
+ "windows": [
+  12
+ ],
+ "episodes": 4,
+ "budget_decisions": 300,
+ "fields": [
+  "frames",
+  "alive_frames",
+  "first_death_offset",
+  "first_death_frame",
+  "return_decisions",
+  "decisions_executed",
+  "survived",
+  "terminal",
+  "bombs_start",
+  "bombs_end",
+  "bombs_used"
+ ],
+ "episodes_compared": [
+  {
+   "window": 12,
+   "episode": 0,
+   "actions_compared": 33,
+   "action_sequence_identical": true,
+   "field_differences": {},
+   "identical": true
+  },
+  {
+   "window": 12,
+   "episode": 1,
+   "actions_compared": 97,
+   "action_sequence_identical": true,
+   "field_differences": {},
+   "identical": true
+  },
+  {
+   "window": 12,
+   "episode": 2,
+   "actions_compared": 99,
+   "action_sequence_identical": true,
+   "field_differences": {},
+   "identical": true
+  },
+  {
+   "window": 12,
+   "episode": 3,
+   "actions_compared": 65,
+   "action_sequence_identical": true,
+   "field_differences": {},
+   "identical": true
+  }
+ ],
+ "all_pass": true,
+ "error": null,
+ "wall_s": 6.426
+}

@@ -1,0 +1,76 @@
+{
+ "schema": "v560-curr-diff/1",
+ "before": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v560_curr/before_run/v432_fork_arm.py",
+  "lines": 2127
+ },
+ "after": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+  "lines": 2407
+ },
+ "diff_artifact": "/mnt/d/WorkShop/Touhou_RL/.tmp_v560_curr/runner.diff",
+ "diff_rc": 1,
+ "unified_hunks": 10,
+ "lines_added": 283,
+ "lines_removed": 3,
+ "difflib_opcodes": 12,
+ "replacements": [
+  {
+   "before": "LEARNERS = (\"frozen\", \"repair\", \"terminal\", \"thresh\")",
+   "after": "LEARNERS = (\"frozen\", \"repair\", \"terminal\", \"thresh\", \"curr\")"
+  },
+  {
+   "before": "        if learner in (\"repair\", \"terminal\", \"thresh\"):",
+   "after": "        if learner in (\"repair\", \"terminal\", \"thresh\", \"curr\"):"
+  },
+  {
+   "before": "                             \"the decision count reaches 300, +1 again at 600)\")",
+   "after": "                             \"the decision count reaches 300, +1 again at 600); \"\n                             \"'curr' is v5.6.0 CURR-001 §1 (the same update with \"\n                             \"§1's curriculum of four marks {75, 150, 300, 600}, \"\n                             \"each +1 on first reach, at most +4 per episode)\")"
+  }
+ ],
+ "frozen_blocks": {
+  "def run_episode": true,
+  "def returns_to_go": true,
+  "def normalise_returns": true,
+  "def terminal_rewards": true,
+  "def thresh_rewards": true,
+  "def ema_baseline": true,
+  "def normalise_returns_ema": true,
+  "def learn_frozen": true,
+  "def learn_repair": true,
+  "def learn_terminal": true,
+  "def summarise": true,
+  "class ForkParent": true,
+  "def build_private_data_dir": true,
+  "def run_gate": true
+ },
+ "frozen_blocks_untouched": [
+  "def run_episode",
+  "def returns_to_go",
+  "def normalise_returns",
+  "def terminal_rewards",
+  "def thresh_rewards",
+  "def ema_baseline",
+  "def normalise_returns_ema",
+  "def learn_frozen",
+  "def learn_repair",
+  "def learn_terminal",
+  "def summarise",
+  "class ForkParent",
+  "def build_private_data_dir",
+  "def run_gate"
+ ],
+ "frozen_blocks_touched": [],
+ "what_changed": [
+  "module docstring: new ``--learner curr`` section",
+  "LEARNERS: ('frozen','repair','terminal','thresh') -> ('frozen','repair','terminal','thresh','curr') — the default is still frozen",
+  "CURR_* constants (marks {75,150,300,600}, EMA span 200, degenerate std 1e-8, S-sparse 50%)",
+  "new curr_rewards() (thresh_rewards with §1's four marks)",
+  "learner_config('curr') branch",
+  "decide(): the entropy buffer gate gains 'curr'",
+  "new learn_curr() closure (learn_thresh with the mark set replaced) + curr_stats",
+  "the learn dispatch gains 'curr'; stats['curr'] and arm['curr'] are gated on the flag",
+  "--learner help text gains 'curr'"
+ ],
+ "unchanged": "run_episode, returns_to_go, normalise_returns, thresh_rewards, terminal_rewards, ema_baseline, normalise_returns_ema, learn_frozen, learn_repair, learn_terminal, normalise_returns_ema, summarise, ForkParent, build_private_data_dir, run_gate, and the frozen §2.4 table"
+}

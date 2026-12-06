@@ -1,0 +1,129 @@
+{
+ "schema": "v8110-eventsample-rule-target-stats/1",
+ "producer": "tools/rl/v8b0_eventsample.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged bomb rule, event-driven sampling)",
+ "created_at": "2026-11-22T13:43:55+0800",
+ "prereg": "Document/Update/Alpha/v8.11.0/PREREGISTRATION_EVENTSAMPLE_001.md",
+ "requirement": "prereg §4's rule_target_stats.json: the distribution of the R5 rule's own target (rule_bomb) and whether the 36 counterfactual labels agree that a bomb buys frames at the sampled states",
+ "rule": {
+  "name": "staged",
+  "thresholds_px": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "source": "Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md §1 (implemented in tools/rl/v800_bomb.py::rule_gate / STAGED_THRESHOLDS)"
+ },
+ "states": 10008,
+ "rule_bomb_counts": {
+  "1": 1199,
+  "0": 8809
+ },
+ "delta_definition": "max alive_frames over the 18 bomb=1 branches minus max alive_frames over the 18 bomb=0 branches of the same state (H = 120 frames)",
+ "label_matrix": {
+  "all_36_safe_states": 6572,
+  "all_36_safe_fraction": 0.656675,
+  "mean_alive_frames_over_36": 118.5613,
+  "mean_safe_fraction": 0.954364,
+  "mean_safe_actions": 34.3571,
+  "states_best_bomb1_strictly_better": 0,
+  "states_best_bomb1_strictly_worse": 0,
+  "states_best_bomb1_equal": 10008,
+  "note": "H = 120 frames with 18 dodge candidates: when every state already has a bomb=0 action that survives the whole horizon, the counterfactual labels cannot express what a bomb is worth, and no sampling distribution or loss weight can recover that information"
+ },
+ "segments": {
+  "3": {
+   "states": 902,
+   "rule_positives": 160,
+   "bomb1_better": 0,
+   "bomb1_equal": 902,
+   "bomb1_worse": 0,
+   "all_36_safe_states": 21,
+   "all_36_safe_fraction": 0.023282,
+   "mean_alive_frames_over_36": 116.9093,
+   "mean_safe_fraction": 0.896311,
+   "at_rule_positives": {
+    "bomb1_better": 0,
+    "bomb1_equal": 160,
+    "bomb1_worse": 0,
+    "all_36_safe_states": 0
+   },
+   "delta_alive_frames": {
+    "n": 902,
+    "mean": 0.0,
+    "median": 0.0,
+    "q1": 0.0,
+    "q3": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "stdev": 0.0
+   }
+  },
+  "2": {
+   "states": 6382,
+   "rule_positives": 852,
+   "bomb1_better": 0,
+   "bomb1_equal": 6382,
+   "bomb1_worse": 0,
+   "all_36_safe_states": 3950,
+   "all_36_safe_fraction": 0.618928,
+   "mean_alive_frames_over_36": 118.2081,
+   "mean_safe_fraction": 0.944288,
+   "at_rule_positives": {
+    "bomb1_better": 0,
+    "bomb1_equal": 852,
+    "bomb1_worse": 0,
+    "all_36_safe_states": 720
+   },
+   "delta_alive_frames": {
+    "n": 6382,
+    "mean": 0.0,
+    "median": 0.0,
+    "q1": 0.0,
+    "q3": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "stdev": 0.0
+   }
+  },
+  "1": {
+   "states": 2724,
+   "rule_positives": 187,
+   "bomb1_better": 0,
+   "bomb1_equal": 2724,
+   "bomb1_worse": 0,
+   "all_36_safe_states": 2601,
+   "all_36_safe_fraction": 0.954846,
+   "mean_alive_frames_over_36": 119.9359,
+   "mean_safe_fraction": 0.997196,
+   "at_rule_positives": {
+    "bomb1_better": 0,
+    "bomb1_equal": 187,
+    "bomb1_worse": 0,
+    "all_36_safe_states": 187
+   },
+   "delta_alive_frames": {
+    "n": 2724,
+    "mean": 0.0,
+    "median": 0.0,
+    "q1": 0.0,
+    "q3": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "stdev": 0.0
+   }
+  }
+ },
+ "labels_checks": {
+  "labels_36": 10008,
+  "bomb1_press_honoured": 72180,
+  "bomb1_noop_due_to_invuln": 107964,
+  "bomb1_anomalies": 0,
+  "bomb0_spent_a_bomb": 0,
+  "replay_checks": 46088,
+  "replay_mismatches": 0,
+  "anomaly_kinds": {
+   "spent": 72180,
+   "noop_due_to_invuln": 107964
+  }
+ }
+}

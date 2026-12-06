@@ -1,0 +1,183 @@
+{
+ "schema": "v860-bombdag-preflight/1",
+ "producer": "tools/rl/v860_bombdag.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged bomb rule)",
+ "created_at": "2026-11-22T11:06:15+0800",
+ "prereg": {
+  "path": "Document/Update/Alpha/v8.6.0/PREREGISTRATION_BOMBDAGGER_001.md",
+  "frozen": true,
+  "single_factor": "the behaviour policy that decides which states get labelled: v4.5.0 `S` only (bombs always 3) -> v4.5.0 `S` + R5 staged rule (bombs 3/2/1)"
+ },
+ "pins": {
+  "pinned": {
+   "tools/rl/v450_cf_label.py": {
+    "sha256": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "expected": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "match": true
+   },
+   "tools/rl/v432_fork_arm.py": {
+    "sha256": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "expected": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "match": true
+   },
+   "tools/rl/v431_arm_a.py": {
+    "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "expected": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "match": true
+   },
+   "tools/rl/v431_dense_driver.py": {
+    "sha256": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "expected": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "match": true
+   },
+   "tools/rl/v800_bomb.py": {
+    "sha256": "5d85bcb016a0eebbfb0fd101b2406c1841d8481468e057104b67c57120c0d7bf",
+    "expected": "5d85bcb016a0eebbfb0fd101b2406c1841d8481468e057104b67c57120c0d7bf",
+    "match": true
+   },
+   "tools/rl/v830_bombpol.py": {
+    "sha256": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "expected": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "match": true
+   },
+   "touhou_rl/v420/contracts.py": {
+    "sha256": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "expected": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "match": true
+   },
+   "touhou_rl/v400/gym/actions.py": {
+    "sha256": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "expected": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "match": true
+   }
+  },
+  "all_match": true,
+  "prereg": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v8.6.0/PREREGISTRATION_BOMBDAGGER_001.md",
+   "exists": true,
+   "sha256": "8df9bdc7bd0cf068f3ec33e5e38a9ad7438d74fb490381e561d9d7c3aa9b0426",
+   "bytes": 4516
+  },
+  "self": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v860_bombdag.py",
+   "sha256": "7b1f91194d52ab2c0031b0edd7b0af784968de5ae26c72ffabd9a273f6dc25d8",
+   "bytes": 106144
+  }
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "feature_dim": 106,
+ "action_space": {
+  "candidates": 18,
+  "bombs": [
+   0,
+   1
+  ],
+  "actions": 36,
+  "encoding": "action = cand * 2 + bomb",
+  "bomb1_semantics": "cand_to_mask(cand, 1) on the label's first frame, cand_to_mask(cand, 0) afterwards (v8.3.0 §1, unchanged)"
+ },
+ "behaviour": {
+  "policy": "v4.5.0 `S` — .tmp_v450_cf/ckpt/seed{0,1,2}/round2.pt",
+  "kind": "stochastic",
+  "temperature": 1.0,
+  "generator": "torch.Generator().manual_seed(seed*1000+7)",
+  "checkpoints": {
+   "0": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+    "expected": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+   },
+   "1": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed1/round2.pt",
+    "expected": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+   },
+   "2": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+    "expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   }
+  },
+  "bomb_rule": "staged",
+  "thresholds_px": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "bomb_rule_source": "Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md §1 (implemented in tools/rl/v800_bomb.py::rule_gate / STAGED_THRESHOLDS)",
+  "bomb_rule_gate": "nearest_all_px < threshold and bombs_remaining > 0"
+ },
+ "frozen": {
+  "TRAIN_WINDOWS": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "DEV_WINDOWS": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "train_seeds": [
+   0,
+   1,
+   2
+  ],
+  "H": 120,
+  "budgets_decisions": [
+   300,
+   600,
+   900
+  ],
+  "decisions_cap": 300,
+  "decision_frames": 2,
+  "episodes_per_window": 300,
+  "lr": 0.001,
+  "batch": 256,
+  "epochs": 200,
+  "hidden": 64,
+  "p0_min_states": 200,
+  "quota_default": 420,
+  "max_episodes_default": 10
+ },
+ "references": {
+  "v830_bombpol": {
+   "arm": "v8.3.0 BOMBPOL-001 — behaviour policy v4.5.0 `S` (never bombs), the same 36-way labels on 5,166 states whose bombs_remaining is always 3",
+   "episodes_per_budget": 3600,
+   "survived": {
+    "300": 3598,
+    "600": 700,
+    "900": 22
+   },
+   "rate": {
+    "300": 0.999444,
+    "600": 0.194444,
+    "900": 0.006111
+   },
+   "bombs_used_per_episode": {
+    "3": 3600
+   },
+   "first_bomb_decision_median": 0.0,
+   "source": "Document/Update/Alpha/v8.3.0/evidence/BOMBPOL/diagnostics.json (budgets 300/600/900)"
+  },
+  "rule_r5": {
+   "arm": "v8.4.0 R5 `staged` — script rule: bombs 3 -> 80 px, 2 -> 60 px, 1 -> 40 px, `nearest_all_px < threshold`, bombs > 0",
+   "episodes_per_budget": 3600,
+   "rate": {
+    "300": 1.0,
+    "600": 0.7705,
+    "900": 0.1938
+   },
+   "source": "quoted from Document/Update/Alpha/v8.6.0/PREREGISTRATION_BOMBDAGGER_001.md §1's table (100 / 77.05 / 19.38).  Cross-reference, not recomputed here: Document/Update/Alpha/v8.4.0/evidence/BOMBRULE2/RUN.md §0/§3 measured R5 at 600 decisions as 77.1111 % (2,776/3,600), 0.06 pp above the quoted 77.05 %; the published v8.4.0 tree carries no 300/900-decision R5 table, so those two remain quoted only."
+  }
+ },
+ "all_pass": true
+}

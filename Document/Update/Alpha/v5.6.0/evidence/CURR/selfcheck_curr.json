@@ -1,0 +1,250 @@
+{
+ "schema": "v560-curr-selfcheck/1",
+ "what": "offline arithmetic checks of the --learner curr reward, its returns-to-go, its declared degeneracy and its fail-closed guards. No engine, no data, no statistics.",
+ "runner": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+ "checks": [
+  {
+   "name": "marks_are_75_150_300_600",
+   "passed": true,
+   "marks": [
+    75,
+    150,
+    300,
+    600
+   ]
+  },
+  {
+   "name": "mark_count_is_4",
+   "passed": true,
+   "marks": [
+    75,
+    150,
+    300,
+    600
+   ]
+  },
+  {
+   "name": "min_decisions_is_600",
+   "passed": true,
+   "value": 600
+  },
+  {
+   "name": "gamma_is_0.99",
+   "passed": true,
+   "value": 0.99
+  },
+  {
+   "name": "sparse_threshold_is_0.50",
+   "passed": true,
+   "value": 0.5
+  },
+  {
+   "name": "entropy_beta_is_0.01",
+   "passed": true,
+   "value": 0.01
+  },
+  {
+   "name": "adam_lr_is_3e-3",
+   "passed": true,
+   "value": 0.003
+  },
+  {
+   "name": "clip_is_1.0",
+   "passed": true,
+   "value": 1.0
+  },
+  {
+   "name": "reward_vector_lengths_0_600",
+   "passed": true,
+   "offenders": []
+  },
+  {
+   "name": "crossed_set_is_first_reach_0_600",
+   "passed": true,
+   "offenders": []
+  },
+  {
+   "name": "paid_indices_are_mark_minus_1",
+   "passed": true,
+   "offenders": []
+  },
+  {
+   "name": "reward_sum_is_number_of_marks",
+   "passed": true,
+   "offenders": []
+  },
+  {
+   "name": "at_most_four_payments",
+   "passed": true
+  },
+  {
+   "name": "g_closed_form_gamma_0.99",
+   "passed": true,
+   "offenders": []
+  },
+  {
+   "name": "std_zero_iff_walked_lt_75",
+   "passed": true,
+   "offenders": []
+  },
+  {
+   "name": "degenerate_fallback_formula",
+   "passed": true,
+   "offenders": []
+  },
+  {
+   "name": "ema_alpha_is_2_over_201",
+   "passed": true,
+   "value": 0.009950248756218905
+  },
+  {
+   "name": "ema_recursion",
+   "passed": true,
+   "got": 0.547581668003109,
+   "want": 0.5475816680031095
+  },
+  {
+   "name": "guard_empty_episode",
+   "passed": true
+  },
+  {
+   "name": "guard_over_budget",
+   "passed": true
+  },
+  {
+   "name": "guard_budget_below_600",
+   "passed": true
+  },
+  {
+   "name": "death_shape_is_accepted_not_raised",
+   "passed": true
+  },
+  {
+   "name": "guard_shape_inconsistent",
+   "passed": true
+  },
+  {
+   "name": "learners_include_the_four_old_and_curr",
+   "passed": true,
+   "learners": [
+    "frozen",
+    "repair",
+    "terminal",
+    "thresh",
+    "curr"
+   ]
+  },
+  {
+   "name": "parser_default_learner_still_frozen",
+   "passed": true,
+   "needle": "parser.add_argument(\"--learner\", default=\"frozen\""
+  },
+  {
+   "name": "learner_config_marks",
+   "passed": true,
+   "value": [
+    75,
+    150,
+    300,
+    600
+   ]
+  },
+  {
+   "name": "learner_config_sparse_50",
+   "passed": true,
+   "value": 0.5
+  },
+  {
+   "name": "learner_config_prereg_path",
+   "passed": true,
+   "value": "Document/Update/Alpha/v5.6.0/PREREGISTRATION_CURR_001.md §1"
+  },
+  {
+   "name": "learner_config_frozen_unchanged_shape",
+   "passed": true,
+   "keys": null
+  },
+  {
+   "name": "learner_config_repair_unchanged_shape",
+   "passed": true,
+   "keys": [
+    "ema_baseline",
+    "entropy",
+    "entropy_beta",
+    "gamma",
+    "loss",
+    "normalisation",
+    "normalisation_eps",
+    "normalisation_std_call",
+    "normalisation_std_unbiased",
+    "optimizer",
+    "prereg",
+    "returns_to_go",
+    "reward",
+    "unchanged"
+   ]
+  },
+  {
+   "name": "learner_config_terminal_unchanged_shape",
+   "passed": true,
+   "keys": [
+    "degenerate_rule",
+    "degenerate_std_threshold",
+    "ema_alpha",
+    "ema_baseline",
+    "ema_init",
+    "ema_span",
+    "ema_update_order",
+    "entropy",
+    "entropy_beta",
+    "gamma",
+    "loss",
+    "normalisation",
+    "normalisation_eps",
+    "normalisation_std_call",
+    "normalisation_std_unbiased",
+    "optimizer",
+    "prereg",
+    "returns_to_go",
+    "reward",
+    "unchanged"
+   ]
+  },
+  {
+   "name": "learner_config_thresh_unchanged_shape",
+   "passed": true,
+   "keys": [
+    "degenerate_rule",
+    "degenerate_std_threshold",
+    "ema_alpha",
+    "ema_baseline",
+    "ema_init",
+    "ema_of",
+    "ema_span",
+    "ema_update_order",
+    "entropy",
+    "entropy_beta",
+    "gamma",
+    "loss",
+    "normalisation",
+    "normalisation_eps",
+    "normalisation_std_call",
+    "normalisation_std_unbiased",
+    "optimizer",
+    "prereg",
+    "returns_to_go",
+    "reward",
+    "reward_marks",
+    "reward_per_mark",
+    "sparse_threshold",
+    "sparse_threshold_source",
+    "unchanged"
+   ]
+  }
+ ],
+ "total": 32,
+ "passed": 32,
+ "failed": 0,
+ "failures": [],
+ "verdict": "PASS"
+}

@@ -56,22 +56,21 @@ def event_meta(manifest):
     return meta
 
 
-def scored_rows(event):
+def scored_rows(rows_count):
     """Exactly the rows the trainer scores: burnin16 then non-overlapping 32."""
     rows = []
-    for _event, start in seq.windows([dict(features=event['steps'])]):
+    for _event, start in seq.windows([dict(features=range(rows_count))]):
         rows.extend(range(start, start + 32))
     return torch.tensor(sorted(set(rows)), dtype=torch.long)
 
 
-def truth(event, rows):
-    labels = event['labels']
+def truth(labels, steps, rows):
     positive = labels['action_positive'][rows]
     action = positive.to(torch.int64).argmax(-1)
     valid = labels['action_valid'][rows] & positive.any(-1)
     previous = []
     for row in rows.tolist():
-        value = event['steps'][row].get('previous_actual_candidate')
+        value = steps[row].get('previous_actual_candidate')
         previous.append(-1 if value is None else int(value))
     return action, valid, torch.tensor(previous, dtype=torch.long)
 
@@ -87,7 +86,10 @@ def metrics(action, valid, previous, predicted, majority=None):
     recalls = [float(correct[action == value].float().mean()) for value in classes]
     defined = previous >= 0
     changed = defined & (action != previous)
-    hold_correct = predicted[defined] == previous[defined]
+    # The hold-last baseline is a *predictor*: it must be scored against the truth,
+    # not against the model.  (The first version of this tool compared it with the
+    # model's own predictions and reported 4%, which is not a baseline at all.)
+    hold_correct = action[defined] == previous[defined]
     result = dict(
         supervised_rows=total,
         accuracy=float(correct.float().mean()),
@@ -122,8 +124,9 @@ def predict(model, features, base_logits, history, device, rows=None):
 def _training_actions(data, meta):
     actions = []
     for event in data['train']:
-        rows = scored_rows(meta[event['event_id']])
-        action, valid, _previous = truth(meta[event['event_id']], rows)
+        info = meta[event['event_id']]
+        rows = scored_rows(len(info['steps']))
+        action, valid, _previous = truth(event['labels'], info['steps'], rows)
         actions.extend(action[valid].tolist())
     return actions
 
@@ -146,8 +149,8 @@ def playfield_ablation(backbone, model, manifest, events, meta, device):
                 features.append(backbone.forward_core(batch)['features'].cpu())
             features = torch.cat(features)
             base_logits = backbone.policy_head(features.to(device)).cpu()
-            rows = scored_rows(info)
-            action, valid, previous = truth(info, rows)
+            rows = scored_rows(len(info['steps']))
+            action, valid, previous = truth(event['labels'], info['steps'], rows)
             collected['action'].append(action)
             collected['valid'].append(valid)
             collected['previous'].append(previous)
@@ -190,8 +193,9 @@ def evaluate(manifest, cache_index, baseline, run, protocol_path, out, *, ablati
     majority = max(sorted(set(train_actions)), key=train_actions.count)
     per_event, pooled = {}, dict(action=[], valid=[], previous=[], predicted=[])
     for event in data['validation']:
-        rows = scored_rows(meta[event['event_id']])
-        action, valid, previous = truth(meta[event['event_id']], rows)
+        info = meta[event['event_id']]
+        rows = scored_rows(len(info['steps']))
+        action, valid, previous = truth(event['labels'], info['steps'], rows)
         predicted = predict(model, event['features'], event['base_logits'], event['history'], device, rows)
         per_event[event['event_id']] = metrics(action, valid, previous, predicted, majority)
         pooled['action'].append(action)
@@ -220,6 +224,81 @@ def evaluate(manifest, cache_index, baseline, run, protocol_path, out, *, ablati
     return result
 
 
+def sealed_test(manifest, cache_index, baseline, run, protocol_path, validation_report, out):
+    """The single, separate test read.  Refuses to run twice or out of order."""
+    manifest, cache_index, baseline, run = map(Path, (manifest, cache_index, baseline, run))
+    out = Path(out)
+    if out.exists():
+        raise SystemExit('sealed test evaluation already exists; it is produced once')
+    protocol = _json(protocol_path)
+    if protocol.get('schema') not in PROTOCOL_SCHEMAS or protocol.get('frozen') is not True:
+        raise SystemExit('frozen preregistration required')
+    validation = _json(validation_report)
+    report = _json(run / 'report.json')
+    if validation.get('split') != 'validation' or validation.get('test_sealed') is not True:
+        raise SystemExit('the validation report must exist and must not contain test numbers')
+    if validation['heads_sha256'] != file_sha(run / 'research-heads.pt'):
+        raise SystemExit('validation report was produced for a different checkpoint')
+    if report.get('test_used') is not False:
+        raise SystemExit('training report must show test_used=false')
+    backbone, data, provenance = seq.prepare(manifest, cache_index, baseline)
+    meta = event_meta(manifest)
+    device = torch.device(provenance['compute_protocol']['device'])
+    model = TacticalPolicy(backbone, TacticalConfig(arm=report['config']['arm'],
+                                                   feature_dim=backbone.config.trunk_hidden))
+    model.heads.load_state_dict(torch.load(run / 'research-heads.pt', map_location='cpu',
+                                           weights_only=True)['heads'])
+    model.eval().to(device)
+    train_actions = _training_actions(data, meta)
+    majority = max(sorted(set(train_actions)), key=train_actions.count)
+    per_event, pooled = {}, dict(action=[], valid=[], previous=[], predicted=[])
+    with torch.no_grad():
+        for event_id, info in sorted(meta.items()):
+            if info['split'] != 'test':
+                continue
+            # The trainer never loads test tensors, so this evaluator loads them
+            # itself -- once -- straight from the sealed dataset assets and
+            # verifies every file against the manifest's recorded SHA first.
+            assets = {}
+            for name, ref in (('pixels', info['inputs']['pixels']),
+                              ('history', info['inputs']['history']),
+                              ('labels', info['labels'])):
+                path = (info['_dir'] / ref['path']).resolve()
+                if file_sha(path) != ref['sha256']:
+                    raise SystemExit(f'{event_id}: test {name} asset SHA mismatch')
+                assets[name] = torch.load(path, map_location='cpu', weights_only=True)
+            features = []
+            for offset in range(0, len(info['steps']), 16):
+                batch = {k: v[offset:offset + 16].to(device) for k, v in assets['pixels'].items()}
+                features.append(backbone.forward_core(batch)['features'].cpu())
+            features = torch.cat(features)
+            base_logits = backbone.policy_head(features.to(device)).cpu()
+            rows = scored_rows(len(info['steps']))
+            action, valid, previous = truth(assets['labels'], info['steps'], rows)
+            predicted = predict(model, features, base_logits, assets['history'], device, rows)
+            per_event[event_id] = metrics(action, valid, previous, predicted, majority)
+            pooled['action'].append(action)
+            pooled['valid'].append(valid)
+            pooled['previous'].append(previous)
+            pooled['predicted'].append(predicted)
+    summary = metrics(*(torch.cat(pooled[k]) for k in ('action', 'valid', 'previous', 'predicted')),
+                      majority=majority)
+    macro = [m['accuracy'] for m in per_event.values() if m.get('supervised_rows')]
+    summary['per_event_macro_accuracy'] = float(sum(macro) / len(macro)) if macro else None
+    result = dict(
+        schema='v376-f2-eval-report/1', split='test',
+        objective='f2_behavior_cloning', original_G4=False,
+        protocol=dict(path=str(protocol_path), sha256=file_sha(protocol_path), frozen=protocol['frozen']),
+        validation_report_sha256=file_sha(validation_report),
+        single_read=True, order='produced after the frozen protocol and the validation report',
+        manifest_sha256=file_sha(manifest), baseline_sha256=file_sha(baseline),
+        run_report_sha256=file_sha(run / 'report.json'), heads_sha256=file_sha(run / 'research-heads.pt'),
+        config=report['config'], summary=summary, per_event=per_event,
+        limitation=protocol['evaluation']['claim_limitation'])
+    _write_new(out, result)
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest', type=Path, required=True)
@@ -229,9 +308,18 @@ def main(argv=None):
     parser.add_argument('--protocol', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--no-ablation', action='store_true')
+    parser.add_argument('--sealed-test', action='store_true',
+                        help='single test read; requires the frozen validation report')
+    parser.add_argument('--validation-report', type=Path, default=None)
     args = parser.parse_args(argv)
-    result = evaluate(args.manifest, args.cache_index, args.baseline, args.run,
-                      args.protocol, args.out, ablation=not args.no_ablation)
+    if args.sealed_test:
+        if args.validation_report is None:
+            parser.error('--sealed-test requires --validation-report')
+        result = sealed_test(args.manifest, args.cache_index, args.baseline, args.run,
+                             args.protocol, args.validation_report, args.out)
+    else:
+        result = evaluate(args.manifest, args.cache_index, args.baseline, args.run,
+                          args.protocol, args.out, ablation=not args.no_ablation)
     print(json.dumps(result['summary'], indent=2))
     return 0
 

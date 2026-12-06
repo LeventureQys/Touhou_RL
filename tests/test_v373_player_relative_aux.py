@@ -27,11 +27,17 @@ import json
 import numpy as np
 import pytest
 import torch
-from tools.rl import v373_player_relative_aux as pl
-from tools.rl import v373_privileged_aux as r23
-from tools.rl import v373_spatial_fuse as r22
-from tools.rl import v373_telegraph as r21
-from tools.rl import v373_valid_curriculum as r20
+try:
+    from tools.rl import v373_player_relative_aux as pl
+    from tools.rl import v373_privileged_aux as r23
+    from tools.rl import v373_spatial_fuse as r22
+    from tools.rl import v373_telegraph as r21
+    from tools.rl import v373_valid_curriculum as r20
+except (FileNotFoundError, ModuleNotFoundError, KeyError) as exc:
+    # Module-level `F1_EVENTS = f1_events()` reads the round18 manifest/tables, so collection
+    # dies before any test can be reported. The v3.7.3 evidence is gone for good.
+    pytest.skip('v3.7.3 证据已随 pre-v4.0.0 清理删除, tools.rl v3.7.3 import failed: '
+                f'{type(exc).__name__}: {exc}', allow_module_level=True)
 from touhou_rl.tactical_policy import TacticalConfig, TacticalPolicy, bos_history
 from touhou_rl.tactical_scenarios import WorldState
 from touhou_rl.tactical_synthetic_closed_loop import pixel_stack

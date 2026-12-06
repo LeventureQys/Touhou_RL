@@ -1,0 +1,90 @@
+{
+  "schema": "v420-learn-controlled/1",
+  "wp": "WP420-03",
+  "task": "T04",
+  "version": "4.2.0",
+  "purpose": "first controlled learning round on the joined two-frame corpus: A0 (executed target) and A0v (verified teacher target) plus the layer-1 fit",
+  "owner": "T04 writes and runs this config; the protocol below was frozen before the run",
+
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T04/evaldata",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "data_dir_note": "this is the WRITABLE COPY of the game data made by .tmp_v420_t04/make_evaldata.sh; /root/v400-data/** is never written. th08.dat / thbgm.dat are symlinks to the read-only originals",
+  "local_config_note": "configs/v420/local.json is deliberately NOT overlaid here: it points data_dir at /root/v400-data/game, which a real-engine run must not use as its working directory",
+  "evaluator": "tools/rl/v410_student_eval.py",
+  "evaluator_note": "read-only reuse; T04 does not modify the evaluator",
+
+  "seeds": [10, 11, 12],
+  "seed_purpose": "train",
+  "seed_note": "the three train seeds of the joined two-frame corpus (d1-s0d1-n3300-seed{10,11,12}-shard); dev 1000-1019 is never trained on and confirm 61000-61499 is never read",
+
+  "protocol": {
+    "arms": ["A0", "A0v"],
+    "targets": {"A0": "executed", "A0v": "chosen_verified"},
+    "seed": 0,
+    "steps": 5000,
+    "batch_size": 128,
+    "optimiser": "adam",
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "grad_clip": 0.5,
+    "device": "auto",
+    "deterministic": true,
+    "curve_every": 100,
+    "eval_batch_size": 128,
+    "frozen_before_run": true,
+    "protocol_note": "the plan's screening budget: seed 0 / 5,000 steps / batch 128 / Adam / lr 1e-4 / wd 0 / clip 0.5; extending to 20,000 steps is a separate conditional decision and is not taken in this round"
+  },
+
+  "split": {
+    "by": "shard",
+    "holdout_stride": 5,
+    "holdout_offset": 4,
+    "holdout_fraction": 0.2,
+    "holdout_rule": "every 5th slot of each shard (row_index % 5 == 4) is holdout; A0/A0v never train on it",
+    "holdout_note": "an in-corpus split of three training seeds; it is not a clean generalisation set and not a dev/confirm split"
+  },
+
+  "layer1": {
+    "slots": 256,
+    "steps": 300,
+    "lr": 0.003,
+    "weight_decay": 0.0,
+    "batch_size": 256,
+    "seed": 0,
+    "device": "cpu",
+    "curve_every": 25,
+    "arms": ["A0", "A0v"],
+    "protocol_note": "identical to the T02alpha trainability probe (Adam lr 3e-3, wd 0, full batch 256, 300 steps, seed 0, CPU) so the two measurements are comparable; the 256 slots are drawn from the train split only",
+    "claim_note": "this proves the corpus and the label can be fitted end to end. It is not generalisation, not an ability, and not G420-2. Cost error is n/a because the corpus has no cost label."
+  },
+
+  "dataset_run_id": "T04",
+  "checkpoint_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T04/checkpoints",
+  "checkpoint_schema": "v410-wp04-bc-arm-checkpoint/1",
+  "checkpoint_note": "written with arm=B0 / family=probe / model_class=touhou_rl.v410.student.diagnostics.ProbeNet / parameters=731802 so the frozen tools/rl/v410_student_eval.py loads it unchanged; the v4.2.0 arm name travels in v420_arm",
+
+  "ruler": {
+    "suite": "S1N",
+    "stage": 0,
+    "difficulty": "normal",
+    "max_frames": 19887,
+    "obs_window": "consecutive",
+    "device": "cpu",
+    "timeout": 240.0,
+    "xvfb": true,
+    "standard_s1n_stop_on_death": false,
+    "diag_first_death_stop_on_death": true,
+    "dev_seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009,
+                  1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+    "ruler_note": "DIAG-FIRST-DEATH is the old 0/20 convention (--stop-on-death); standard S1N omits the flag, so a death is survivable and the episode runs to game_over / stage_clear / the 19,887-frame cap"
+  },
+
+  "notes": [
+    "the training run consumes the corpus: this is the step that closes G420-0's L1 'consumed' requirement, not a G420-0 verdict by itself",
+    "no engine is started by the train subcommand; the development evaluation is driven separately and its argv comes from touhou_rl.v420.eval.build_legacy_eval_argv",
+    "checkpoints, curves and logs stay under .tmp_v420_data/T04; only the small JSON evidence is version-controlled"
+  ]
+}

@@ -1,0 +1,2806 @@
+{
+ "schema": "v8180-earlybomb-collect/1",
+ "producer": "tools/rl/v8j0_earlybomb.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + **no bomb at all**, 900-decision death stop, sampling window `decisions_before_death` in [30, 60] = 60-120 frames before the death, 36-way labels at H = 120/240/600)",
+ "created_at": "2026-11-22T15:07:21+0800",
+ "prereg": "Document/Update/Alpha/v8.18.0/PREREGISTRATION_EARLYBOMB_001.md",
+ "seed": 0,
+ "window": 18,
+ "quota": 75,
+ "decisions_cap": 900,
+ "max_episodes": 30,
+ "H_max": 600,
+ "horizons": [
+  120,
+  240,
+  600
+ ],
+ "decisions_budget": 900,
+ "max_consecutive_no_death": 10,
+ "sampling_windows": [
+  11,
+  12,
+  17,
+  18
+ ],
+ "window_requested": "tight",
+ "window_name": "tight",
+ "window_lo": null,
+ "window_hi": null,
+ "window_census": null,
+ "window_auto_choice": null,
+ "window_source": "the 2026-11-22 smoke and the work order's follow-up: the prereg §1 window [30, 60] (60-120 frames) measured H=120 diff = 0 because bomb=0 still outlives the horizon from 82-120 frames away, so the sampled window is [20, 40] (decisions_before_death, 40-80 frames) with [10, 30] (20-60 frames) as the fallback",
+ "actions_per_state": 36,
+ "state_rows_per_state": 3,
+ "sampling": {
+  "kind": "early-death-adjacent",
+  "rule": "decisions_before_death = death_decision - decision, kept inside the chosen window",
+  "nearest_bullets_recorded": 12,
+  "player_state_recorded_per_decision": true
+ },
+ "behaviour": {
+  "policy": "v4.5.0 `S` (frozen DAgger student, round2.pt)",
+  "ckpt": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+  "ckpt_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+  "kind": "stochastic",
+  "generator_seed": 7,
+  "bomb_rule": "none",
+  "bomb_rule_description": "never: fired = 0 at every decision, so every sampled state has 3 bombs",
+  "roll_out": "until death, cap 900 decisions (1800 frames)",
+  "mask_schedule": "cand_to_mask(cand, bomb) on the decision's first frame, cand_to_mask(cand, 0) afterwards"
+ },
+ "bomb1_semantics": "cand_to_mask(cand, 1) on the label's first frame, cand_to_mask(cand, 0) on frames 2..H (v8.3.0 §1)",
+ "pins": {
+  "pinned": {
+   "tools/rl/v450_cf_label.py": {
+    "sha256": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "expected": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "match": true
+   },
+   "tools/rl/v432_fork_arm.py": {
+    "sha256": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "expected": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "match": true
+   },
+   "tools/rl/v431_arm_a.py": {
+    "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "expected": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "match": true
+   },
+   "tools/rl/v431_dense_driver.py": {
+    "sha256": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "expected": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "match": true
+   },
+   "tools/rl/v800_bomb.py": {
+    "sha256": "5d85bcb016a0eebbfb0fd101b2406c1841d8481468e057104b67c57120c0d7bf",
+    "expected": "5d85bcb016a0eebbfb0fd101b2406c1841d8481468e057104b67c57120c0d7bf",
+    "match": true
+   },
+   "tools/rl/v830_bombpol.py": {
+    "sha256": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "expected": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "match": true
+   },
+   "tools/rl/v860_bombdag.py": {
+    "sha256": "3433ae743cc224cae436b6e2192654e30eabe5f05f9053218969e52bdc47cf8a",
+    "expected": "3433ae743cc224cae436b6e2192654e30eabe5f05f9053218969e52bdc47cf8a",
+    "match": true
+   },
+   "tools/rl/v400_make_cfg.py": {
+    "sha256": "a8c2aabcdda5e5ad1d77e1df6b95d83ff7cab5243d1e757556903d83f1306817",
+    "expected": "a8c2aabcdda5e5ad1d77e1df6b95d83ff7cab5243d1e757556903d83f1306817",
+    "match": true
+   },
+   "touhou_rl/v420/contracts.py": {
+    "sha256": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "expected": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "match": true
+   },
+   "touhou_rl/v420/counterfactual.py": {
+    "sha256": "c1f8cae4c5ff8d36fc7d0ea4a5a908bb6bbe83cbc0218474ab647786d38eb9d8",
+    "expected": "c1f8cae4c5ff8d36fc7d0ea4a5a908bb6bbe83cbc0218474ab647786d38eb9d8",
+    "match": true
+   },
+   "touhou_rl/v400/gym/actions.py": {
+    "sha256": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "expected": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "match": true
+   },
+   "touhou_rl/v400/gym/protocol.py": {
+    "sha256": "9081402dcf699b8efebb473690218a66ebc48900971f0b127f39a31f4c156eb1",
+    "expected": "9081402dcf699b8efebb473690218a66ebc48900971f0b127f39a31f4c156eb1",
+    "match": true
+   }
+  },
+  "all_match": true,
+  "prereg": {
+   "path": "Document/Update/Alpha/v8.18.0/PREREGISTRATION_EARLYBOMB_001.md",
+   "exists": true,
+   "sha256": "d4bbb00946ce184914981d306ea540288c39cf06d3d6b77c2d7cb7737f00a57e",
+   "bytes": 4301
+  },
+  "self": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v8j0_earlybomb.py",
+   "sha256": "017344212cee22481436a395a14e44dc0dcb0cae9c5f3aa7fe1cc5cf3edca6fc",
+   "bytes": 178352
+  }
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "labels_path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed0_w18.jsonl",
+ "status": "skipped",
+ "error": null,
+ "episodes": [
+  {
+   "episode": 0,
+   "decisions": 33,
+   "frames": 65,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 32,
+   "death_frames_executed": 1,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 33
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 6,
+    "DYING": 27
+   },
+   "prefix": null,
+   "window": null,
+   "window_census": null,
+   "pass1_s": 0.729,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     18.4431
+    ],
+    [
+     2,
+     0,
+     3,
+     15.6875
+    ],
+    [
+     3,
+     0,
+     3,
+     14.0324
+    ],
+    [
+     4,
+     0,
+     3,
+     10.8471
+    ],
+    [
+     5,
+     0,
+     3,
+     5.2224
+    ],
+    [
+     6,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     7,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     8,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     9,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     10,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     11,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     12,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     13,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     14,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     15,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     16,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     17,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     18,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     19,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     20,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     21,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     22,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     23,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     24,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     25,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     26,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     27,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     28,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     29,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     30,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     31,
+     2,
+     3,
+     2.8634
+    ],
+    [
+     32,
+     2,
+     3,
+     2.8634
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  },
+  {
+   "episode": 1,
+   "decisions": 31,
+   "frames": 61,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 30,
+   "death_frames_executed": 1,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 31
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 4,
+    "DYING": 27
+   },
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   },
+   "window": null,
+   "window_census": null,
+   "pass1_s": 0.539,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     17.8632
+    ],
+    [
+     2,
+     0,
+     3,
+     11.9672
+    ],
+    [
+     3,
+     0,
+     3,
+     5.4591
+    ],
+    [
+     4,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     5,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     6,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     7,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     8,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     9,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     10,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     11,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     12,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     13,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     14,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     15,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     16,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     17,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     18,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     19,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     20,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     21,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     22,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     23,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     24,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     25,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     26,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     27,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     28,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     29,
+     2,
+     3,
+     3.0431
+    ],
+    [
+     30,
+     2,
+     3,
+     3.0431
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  },
+  {
+   "episode": 2,
+   "decisions": 33,
+   "frames": 66,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 32,
+   "death_frames_executed": 2,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 33
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 6,
+    "DYING": 27
+   },
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   },
+   "window": null,
+   "window_census": null,
+   "pass1_s": 0.786,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     17.8632
+    ],
+    [
+     2,
+     0,
+     3,
+     15.0066
+    ],
+    [
+     3,
+     0,
+     3,
+     13.0161
+    ],
+    [
+     4,
+     0,
+     3,
+     9.0113
+    ],
+    [
+     5,
+     0,
+     3,
+     6.0078
+    ],
+    [
+     6,
+     2,
+     3,
+     4.559
+    ],
+    [
+     7,
+     2,
+     3,
+     4.559
+    ],
+    [
+     8,
+     2,
+     3,
+     4.559
+    ],
+    [
+     9,
+     2,
+     3,
+     4.559
+    ],
+    [
+     10,
+     2,
+     3,
+     4.559
+    ],
+    [
+     11,
+     2,
+     3,
+     4.559
+    ],
+    [
+     12,
+     2,
+     3,
+     4.559
+    ],
+    [
+     13,
+     2,
+     3,
+     4.559
+    ],
+    [
+     14,
+     2,
+     3,
+     4.559
+    ],
+    [
+     15,
+     2,
+     3,
+     4.559
+    ],
+    [
+     16,
+     2,
+     3,
+     4.559
+    ],
+    [
+     17,
+     2,
+     3,
+     4.559
+    ],
+    [
+     18,
+     2,
+     3,
+     4.559
+    ],
+    [
+     19,
+     2,
+     3,
+     4.559
+    ],
+    [
+     20,
+     2,
+     3,
+     4.559
+    ],
+    [
+     21,
+     2,
+     3,
+     4.559
+    ],
+    [
+     22,
+     2,
+     3,
+     4.559
+    ],
+    [
+     23,
+     2,
+     3,
+     4.559
+    ],
+    [
+     24,
+     2,
+     3,
+     4.559
+    ],
+    [
+     25,
+     2,
+     3,
+     4.559
+    ],
+    [
+     26,
+     2,
+     3,
+     4.559
+    ],
+    [
+     27,
+     2,
+     3,
+     4.559
+    ],
+    [
+     28,
+     2,
+     3,
+     4.559
+    ],
+    [
+     29,
+     2,
+     3,
+     4.559
+    ],
+    [
+     30,
+     2,
+     3,
+     4.559
+    ],
+    [
+     31,
+     2,
+     3,
+     4.559
+    ],
+    [
+     32,
+     2,
+     3,
+     4.559
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  },
+  {
+   "episode": 3,
+   "decisions": 41,
+   "frames": 81,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 40,
+   "death_frames_executed": 1,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 41
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 14,
+    "DYING": 27
+   },
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   },
+   "window": null,
+   "window_census": null,
+   "pass1_s": 1.053,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     18.4431
+    ],
+    [
+     2,
+     0,
+     3,
+     13.5514
+    ],
+    [
+     3,
+     0,
+     3,
+     11.422
+    ],
+    [
+     4,
+     0,
+     3,
+     11.3089
+    ],
+    [
+     5,
+     0,
+     3,
+     11.4217
+    ],
+    [
+     6,
+     0,
+     3,
+     11.6862
+    ],
+    [
+     7,
+     0,
+     3,
+     9.9903
+    ],
+    [
+     8,
+     0,
+     3,
+     8.4348
+    ],
+    [
+     9,
+     0,
+     3,
+     6.6949
+    ],
+    [
+     10,
+     0,
+     3,
+     7.3909
+    ],
+    [
+     11,
+     0,
+     3,
+     10.7118
+    ],
+    [
+     12,
+     0,
+     3,
+     9.1966
+    ],
+    [
+     13,
+     0,
+     3,
+     4.9679
+    ],
+    [
+     14,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     15,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     16,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     17,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     18,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     19,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     20,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     21,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     22,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     23,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     24,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     25,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     26,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     27,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     28,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     29,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     30,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     31,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     32,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     33,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     34,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     35,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     36,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     37,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     38,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     39,
+     2,
+     3,
+     3.4239
+    ],
+    [
+     40,
+     2,
+     3,
+     3.4239
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  },
+  {
+   "episode": 4,
+   "decisions": 37,
+   "frames": 73,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 36,
+   "death_frames_executed": 1,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 37
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 10,
+    "DYING": 27
+   },
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   },
+   "window": null,
+   "window_census": null,
+   "pass1_s": 1.012,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     21.3856
+    ],
+    [
+     2,
+     0,
+     3,
+     22.3586
+    ],
+    [
+     3,
+     0,
+     3,
+     19.0917
+    ],
+    [
+     4,
+     0,
+     3,
+     14.6981
+    ],
+    [
+     5,
+     0,
+     3,
+     10.6068
+    ],
+    [
+     6,
+     0,
+     3,
+     6.2144
+    ],
+    [
+     7,
+     0,
+     3,
+     5.8162
+    ],
+    [
+     8,
+     0,
+     3,
+     9.4183
+    ],
+    [
+     9,
+     0,
+     3,
+     6.3601
+    ],
+    [
+     10,
+     2,
+     3,
+     3.989
+    ],
+    [
+     11,
+     2,
+     3,
+     3.989
+    ],
+    [
+     12,
+     2,
+     3,
+     3.989
+    ],
+    [
+     13,
+     2,
+     3,
+     3.989
+    ],
+    [
+     14,
+     2,
+     3,
+     3.989
+    ],
+    [
+     15,
+     2,
+     3,
+     3.989
+    ],
+    [
+     16,
+     2,
+     3,
+     3.989
+    ],
+    [
+     17,
+     2,
+     3,
+     3.989
+    ],
+    [
+     18,
+     2,
+     3,
+     3.989
+    ],
+    [
+     19,
+     2,
+     3,
+     3.989
+    ],
+    [
+     20,
+     2,
+     3,
+     3.989
+    ],
+    [
+     21,
+     2,
+     3,
+     3.989
+    ],
+    [
+     22,
+     2,
+     3,
+     3.989
+    ],
+    [
+     23,
+     2,
+     3,
+     3.989
+    ],
+    [
+     24,
+     2,
+     3,
+     3.989
+    ],
+    [
+     25,
+     2,
+     3,
+     3.989
+    ],
+    [
+     26,
+     2,
+     3,
+     3.989
+    ],
+    [
+     27,
+     2,
+     3,
+     3.989
+    ],
+    [
+     28,
+     2,
+     3,
+     3.989
+    ],
+    [
+     29,
+     2,
+     3,
+     3.989
+    ],
+    [
+     30,
+     2,
+     3,
+     3.989
+    ],
+    [
+     31,
+     2,
+     3,
+     3.989
+    ],
+    [
+     32,
+     2,
+     3,
+     3.989
+    ],
+    [
+     33,
+     2,
+     3,
+     3.989
+    ],
+    [
+     34,
+     2,
+     3,
+     3.989
+    ],
+    [
+     35,
+     2,
+     3,
+     3.989
+    ],
+    [
+     36,
+     2,
+     3,
+     3.989
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  },
+  {
+   "episode": 5,
+   "decisions": 45,
+   "frames": 90,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 44,
+   "death_frames_executed": 2,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 45
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 18,
+    "DYING": 27
+   },
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   },
+   "window": null,
+   "window_census": null,
+   "pass1_s": 1.311,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     16.9142
+    ],
+    [
+     2,
+     0,
+     3,
+     11.9672
+    ],
+    [
+     3,
+     0,
+     3,
+     8.6802
+    ],
+    [
+     4,
+     0,
+     3,
+     7.5813
+    ],
+    [
+     5,
+     0,
+     3,
+     7.7621
+    ],
+    [
+     6,
+     0,
+     3,
+     12.647
+    ],
+    [
+     7,
+     0,
+     3,
+     17.0222
+    ],
+    [
+     8,
+     0,
+     3,
+     21.4329
+    ],
+    [
+     9,
+     0,
+     3,
+     24.5642
+    ],
+    [
+     10,
+     0,
+     3,
+     23.9735
+    ],
+    [
+     11,
+     0,
+     3,
+     25.041
+    ],
+    [
+     12,
+     0,
+     3,
+     24.1115
+    ],
+    [
+     13,
+     0,
+     3,
+     20.4218
+    ],
+    [
+     14,
+     0,
+     3,
+     15.484
+    ],
+    [
+     15,
+     0,
+     3,
+     10.9775
+    ],
+    [
+     16,
+     0,
+     3,
+     7.817
+    ],
+    [
+     17,
+     0,
+     3,
+     7.8458
+    ],
+    [
+     18,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     19,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     20,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     21,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     22,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     23,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     24,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     25,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     26,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     27,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     28,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     29,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     30,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     31,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     32,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     33,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     34,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     35,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     36,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     37,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     38,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     39,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     40,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     41,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     42,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     43,
+     2,
+     3,
+     3.5296
+    ],
+    [
+     44,
+     2,
+     3,
+     3.5296
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  },
+  {
+   "episode": 6,
+   "decisions": 31,
+   "frames": 61,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 30,
+   "death_frames_executed": 1,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 31
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 4,
+    "DYING": 27
+   },
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   },
+   "window": null,
+   "window_census": null,
+   "pass1_s": 0.802,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     16.1581
+    ],
+    [
+     2,
+     0,
+     3,
+     10.537
+    ],
+    [
+     3,
+     0,
+     3,
+     6.0814
+    ],
+    [
+     4,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     5,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     6,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     7,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     8,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     9,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     10,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     11,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     12,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     13,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     14,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     15,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     16,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     17,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     18,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     19,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     20,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     21,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     22,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     23,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     24,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     25,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     26,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     27,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     28,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     29,
+     2,
+     3,
+     4.3255
+    ],
+    [
+     30,
+     2,
+     3,
+     4.3255
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  },
+  {
+   "episode": 7,
+   "decisions": 41,
+   "frames": 81,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 40,
+   "death_frames_executed": 1,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 41
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 14,
+    "DYING": 27
+   },
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   },
+   "window": null,
+   "window_census": null,
+   "pass1_s": 1.014,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     18.4431
+    ],
+    [
+     2,
+     0,
+     3,
+     13.5514
+    ],
+    [
+     3,
+     0,
+     3,
+     8.4767
+    ],
+    [
+     4,
+     0,
+     3,
+     5.0373
+    ],
+    [
+     5,
+     0,
+     3,
+     6.9527
+    ],
+    [
+     6,
+     0,
+     3,
+     10.4588
+    ],
+    [
+     7,
+     0,
+     3,
+     14.1094
+    ],
+    [
+     8,
+     0,
+     3,
+     10.6548
+    ],
+    [
+     9,
+     0,
+     3,
+     9.1963
+    ],
+    [
+     10,
+     0,
+     3,
+     9.3502
+    ],
+    [
+     11,
+     0,
+     3,
+     8.7024
+    ],
+    [
+     12,
+     0,
+     3,
+     9.0386
+    ],
+    [
+     13,
+     0,
+     3,
+     5.672
+    ],
+    [
+     14,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     15,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     16,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     17,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     18,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     19,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     20,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     21,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     22,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     23,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     24,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     25,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     26,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     27,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     28,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     29,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     30,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     31,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     32,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     33,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     34,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     35,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     36,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     37,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     38,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     39,
+     2,
+     3,
+     4.2117
+    ],
+    [
+     40,
+     2,
+     3,
+     4.2117
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  },
+  {
+   "episode": 8,
+   "decisions": 38,
+   "frames": 76,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 37,
+   "death_frames_executed": 2,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 38
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 11,
+    "DYING": 27
+   },
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   },
+   "window": null,
+   "window_census": null,
+   "pass1_s": 1.222,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     17.8632
+    ],
+    [
+     2,
+     0,
+     3,
+     13.0885
+    ],
+    [
+     3,
+     0,
+     3,
+     8.6802
+    ],
+    [
+     4,
+     0,
+     3,
+     5.5863
+    ],
+    [
+     5,
+     0,
+     3,
+     6.5794
+    ],
+    [
+     6,
+     0,
+     3,
+     10.4989
+    ],
+    [
+     7,
+     0,
+     3,
+     13.537
+    ],
+    [
+     8,
+     0,
+     3,
+     12.4385
+    ],
+    [
+     9,
+     0,
+     3,
+     9.6173
+    ],
+    [
+     10,
+     0,
+     3,
+     6.9682
+    ],
+    [
+     11,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     12,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     13,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     14,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     15,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     16,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     17,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     18,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     19,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     20,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     21,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     22,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     23,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     24,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     25,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     26,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     27,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     28,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     29,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     30,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     31,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     32,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     33,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     34,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     35,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     36,
+     2,
+     3,
+     2.7935
+    ],
+    [
+     37,
+     2,
+     3,
+     2.7935
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  },
+  {
+   "episode": 9,
+   "decisions": 33,
+   "frames": 66,
+   "died": true,
+   "terminal": "first_death",
+   "death_decision": 32,
+   "death_frames_executed": 2,
+   "bombs_start": 3,
+   "bombs_end": null,
+   "bombs_used": null,
+   "bomb_emits": 0,
+   "states_labelled": 0,
+   "fires": 0,
+   "bombs_remaining_counts": {
+    "3": 33
+   },
+   "bomb_decision_counts": {},
+   "player_state_counts": {
+    "ALIVE": 6,
+    "DYING": 27
+   },
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   },
+   "window": null,
+   "window_census": null,
+   "pass1_s": 0.817,
+   "pass2_s": null,
+   "replay_checks": 0,
+   "replay_mismatches": 0,
+   "player_state_trace": [
+    [
+     0,
+     0,
+     3,
+     18.2876
+    ],
+    [
+     1,
+     0,
+     3,
+     18.4431
+    ],
+    [
+     2,
+     0,
+     3,
+     16.7892
+    ],
+    [
+     3,
+     0,
+     3,
+     13.6073
+    ],
+    [
+     4,
+     0,
+     3,
+     10.4282
+    ],
+    [
+     5,
+     0,
+     3,
+     6.5265
+    ],
+    [
+     6,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     7,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     8,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     9,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     10,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     11,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     12,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     13,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     14,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     15,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     16,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     17,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     18,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     19,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     20,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     21,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     22,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     23,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     24,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     25,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     26,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     27,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     28,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     29,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     30,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     31,
+     2,
+     3,
+     3.8172
+    ],
+    [
+     32,
+     2,
+     3,
+     3.8172
+    ]
+   ],
+   "death_player_state": "DYING",
+   "rejected": "early_death"
+  }
+ ],
+ "states": 0,
+ "death_episodes": 0,
+ "no_death_episodes": 0,
+ "invalid_episodes": 0,
+ "min_death_decision": 120,
+ "min_death_decision_source": "the 2026-11-22 smoke: a death at decision 45 turned the [30, 60] window into decisions 0..15 (the first 0.5 s after the prefix), where bomb=0 survives the horizon by construction -> diff would be a structural 0, not a measurement; the work order therefore requires death_decision >= 300 (>= 120 if too rare, recorded in RUN.md)",
+ "early_death_episodes": 10,
+ "death_decisions_rejected": [
+  32,
+  30,
+  32,
+  40,
+  36,
+  44,
+  30,
+  40,
+  37,
+  32
+ ],
+ "states_by_H": {
+  "120": 0,
+  "240": 0,
+  "600": 0
+ },
+ "consecutive_no_death": 0,
+ "consecutive_no_death_max": 0,
+ "window_skipped_after": 10,
+ "skip_reason": "10 consecutive episodes died earlier than decision 120, so no window state can be sampled in the mid/late game",
+ "nesting": null,
+ "nesting_verified": null,
+ "replay_checks": 0,
+ "replay_mismatches": 0,
+ "player_state_counts": {
+  "ALIVE": 93,
+  "DYING": 270
+ },
+ "player_state_by_before_death": {},
+ "bombs_remaining_counts": {
+  "3": 363
+ },
+ "decisions_before_death_counts": {},
+ "death_decision_quantiles": {
+  "n": 0
+ },
+ "bombs_at_death_counts": {},
+ "label_checks": {
+  "labels_36": 0,
+  "bomb1_press_honoured": 0,
+  "bomb1_press_ignored": 0,
+  "bomb1_spent_one": 0,
+  "bomb1_spent_two_or_more": 0,
+  "bomb1_spent_amounts": {},
+  "bomb1_noop_due_to_invuln": 0,
+  "bomb0_spent_a_bomb": 0,
+  "states_by_player_state": {},
+  "bomb1_anomalies": 0,
+  "states_without_a_bomb_left": 0
+ },
+ "gate": {
+  "hello_role_shadow": true,
+  "park_ok": true,
+  "park_frame": "8663",
+  "threads_1": true,
+  "all_pass": true,
+  "prefix": {
+   "hash_checks": 2165,
+   "hash_mismatches": 0,
+   "final_frame": 8663,
+   "wall_s": 6.066
+  }
+ },
+ "cfg": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/data/v8j0-collect-s0-w18/w18/th08.cfg",
+  "sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+  "bytes": 60,
+  "fields": {
+   "musicMode": 0,
+   "playSounds": 0,
+   "musicVolume": 0,
+   "sfxVolume": 0
+  },
+  "problems": [],
+  "muted_four_zero": true
+ },
+ "wall_s": 112.18,
+ "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/data/v8j0-collect-s0-w18/w18",
+ "consecutive_rejected": 10,
+ "consecutive_rejected_max": 10,
+ "label_cost_s": {
+  "n": 0
+ },
+ "pass1_cost_s": {
+  "n": 10,
+  "mean": 0.9285,
+  "median": 0.9145,
+  "q1": 0.79,
+  "q3": 1.0433,
+  "min": 0.539,
+  "max": 1.311,
+  "stdev": 0.2363
+ },
+ "pass2_cost_s": {
+  "n": 0
+ },
+ "labels_total": 0,
+ "label_rows": 0,
+ "labels_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "labels_bytes": 0
+}

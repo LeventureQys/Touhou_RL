@@ -1,0 +1,91 @@
+{
+ "schema": "v830-bombpol-ckpt-assertions/1",
+ "producer": "tools/rl/v830_bombpol.py (live engine, HarnessClient role=shadow)",
+ "created_at": "2026-11-22T09:08:25+0800",
+ "phase": "start",
+ "requirement": "checklist item 1: the behaviour-policy source of the 5,166 states is the frozen v4.5.0 DAgger chain, whose final checkpoints are round2.pt = 4abee069…/a93746bb…/c69960fc…; the protected sources must not have moved",
+ "why": "the states of `.tmp_v600_obsp/labels_pipe.jsonl` were produced by round 0 = uniform random and rounds 1/2 = the previous round's greedy K=12 checkpoint of the same seed (v4.5.0 protocol), so the three frozen round2.pt are the end of that behaviour chain",
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "ckpts": {
+  "0": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+   "exists": true,
+   "sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+   "expected": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+   "expected_prefix": "4abee069",
+   "match": true,
+   "bytes": 34387
+  },
+  "1": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed1/round2.pt",
+   "exists": true,
+   "sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+   "expected": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+   "expected_prefix": "a93746bb",
+   "match": true,
+   "bytes": 34387
+  },
+  "2": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+   "exists": true,
+   "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "expected_prefix": "c69960fc",
+   "match": true,
+   "bytes": 34387
+  }
+ },
+ "protected": {
+  "tools/rl/v432_fork_arm.py": {
+   "exists": true,
+   "sha256": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+   "bytes": 123448
+  },
+  "tools/rl/v450_cf_label.py": {
+   "exists": true,
+   "sha256": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+   "bytes": 67077
+  },
+  "tools/rl/v431_arm_a.py": {
+   "exists": true,
+   "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+   "bytes": 15697
+  },
+  "tools/rl/v600_obs_pipe.py": {
+   "exists": true,
+   "sha256": "edf02c6831bbb896e30c115b6f6805bde16c417b69a0e201308ffe3fe9c4fae4",
+   "bytes": 118080
+  },
+  "tools/rl/v800_bomb.py": {
+   "exists": true,
+   "sha256": "f884a4be1abebb2bc55ce93bd5d3cb1bea31b26dc3c26b2d98cdbfa15a0bb918",
+   "bytes": 82372
+  },
+  "touhou_rl/v420/contracts.py": {
+   "exists": true,
+   "sha256": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+   "bytes": 56321
+  },
+  "touhou_rl/v400/gym/actions.py": {
+   "exists": true,
+   "sha256": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+   "bytes": 3813
+  }
+ },
+ "v830_bomb_py": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v830_bombpol.py",
+  "sha256": "298f3258efd907c513142b39ffbf08d18a8aebc8e6b074c91240f4bdb3910a21"
+ },
+ "all_pass": true,
+ "v600_labels": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v600_obsp/labels_pipe.jsonl",
+  "sha256": "eeb2f9d6429dbc1430d48b1d18d0b1c127e851d86e476fa26a70124e94e04260",
+  "expected": "eeb2f9d6429dbc1430d48b1d18d0b1c127e851d86e476fa26a70124e94e04260",
+  "match": true
+ }
+}

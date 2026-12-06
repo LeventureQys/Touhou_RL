@@ -1,0 +1,33 @@
+# v5.6.0 CURR-001 verify — 2026-11-21T23:43:08.917853+08:00
+# round_start = 2026-11-21T23:00:00+08:00
+
+## 1. published files (manifest -> disk)
+[PASS] published_sha256_match (31 files)
+[PASS] no_unexpected_files_in_published_dir — []
+[PASS] round_engine_processes_zero — 0: []
+[PASS] any_engine_processes_zero — 0
+[PASS] code_tree_untouched_except_runner — []
+[PASS] writes_only_in_allowed_paths — []
+      concurrent-round writes (not this round, listed by name): ['Document/Update/Alpha/v5.5.0/evidence/THRESH/ANALYSIS.md', 'Document/Update/Alpha/v5.5.0/evidence/THRESH/analysis.json', 'Document/Update/Alpha/v5.7.0/PREREGISTRATION_CF600_001.md', 'tools/rl/v570_cf600.py']
+        Document/Update/Alpha/v5.5.0/evidence/THRESH/ANALYSIS.md: 2026-11-21T23:17:24.607784+08:00 sha256 73d894168b1bd16a… — concurrent round (matching prefix)
+        Document/Update/Alpha/v5.5.0/evidence/THRESH/analysis.json: 2026-11-21T23:17:24.607279+08:00 sha256 d96f15bb73d88647… — concurrent round (matching prefix)
+        Document/Update/Alpha/v5.7.0/PREREGISTRATION_CF600_001.md: 2026-11-21T23:08:06.639425+08:00 sha256 5bdd2a28b47a4f71… — concurrent round (matching prefix)
+        tools/rl/v570_cf600.py: 2026-11-21T23:16:43.592020+08:00 sha256 2d0daf85d5a8e7c2… — concurrent v5.7.0 CF600 round (its PREREGISTRATION_CF600_001.md is written in the same window; this round's argv never mentions the file, and tools/rl/__pycache__/v570_cf600.*.pyc appears alongside it, i.e. that round imported it)
+[PASS] asset_trees_untouched — []
+
+## 2. identities
+[PASS] runner_sha256_matches_manifest — c018758b0ecdb851…
+[PASS] before_copy_is_the_pre_change_runner — cf8d38a42ecff34b…
+[PASS] engine_sha256_matches_manifest — 691bfd77b7eca336…
+[PASS] runner_changed_this_round
+[PASS] checkpoint_hashes_match
+[PASS] run_md_table_matches_disk (28 hashes seen)
+
+## warnings (non-fatal)
+- .pyc rewritten (derived): tools/rl/__pycache__/v432_fork_arm.cpython-310.pyc
+- .pyc rewritten (derived): tools/rl/__pycache__/v570_cf600.cpython-310.pyc
+- .pyc rewritten (derived): tools/rl/__pycache__/v570_cf600.cpython-312.pyc
+
+manifest.json sha256 8dc00e306c5e5baf3fe6d86e8c1b9c98bd715fc5349ce9c0f7fc453aece891aa
+failures: 0
+VERDICT: PASS

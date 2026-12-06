@@ -1,0 +1,159 @@
+{
+  "schema": "v420-a1-setsup-train/1",
+  "wp": "WP420-02",
+  "task": "T08",
+  "version": "4.2.0",
+  "purpose": "round 2 of the set-supervision experiment: change ONLY the loss form (set_mass -> uniform_in_set) on the same 138 training states, the same hyperparameters and the same evaluation, to test whether the round-1 failure of -log sum_{a in S} pi(a|s) is specific to that form. L = -sum_{a in S} (1/|S|) * log pi(a|s) puts a uniform target inside the set, which is the direct counter to the round-1 single-action collapse (NE on 20/20 DIAG episodes, one length 669 for all 20).",
+  "owner": "T08 writes and runs this config; every value below was frozen before the training run",
+  "frozen_before_run": true,
+
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/setloss-eval-data",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "data_dir_note": "unused by the trainer; the evaluation uses private cp -a copies of .tmp_v420_data/T06/engine-data-gamesrc under .tmp_v420_data/T08/setloss-eval/{arm}-{ruler}. /root/v400-data/** is never written by this task",
+  "local_config_note": "configs/v420/local.json is deliberately NOT declared: it points data_dir at /root/v400-data/game, which a real-engine run must never use as its working directory",
+
+  "a1_corpus": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.2.0/evidence/T08/a1_safe_set_full.json",
+  "a1_corpus_sha256": "d6da8ea80eab2a2bc967c7802a6aa4d47a590fc500afa4f02b575351e7c482ef",
+  "a1_corpus_note": "byte-identical to round 1: the same 200 states x 18 arms, the same 178 proper states",
+
+  "captures": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/setsup/obs",
+  "captures_note": "read-only reuse of round 1's 178 obs-v3 captures (the .npz files whose captured tensors re-derive A1's recorded student argmax); this round captures nothing new",
+
+  "init_checkpoint": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+  "init_checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+  "init_checkpoint_note": "the same A0 start as round 1, loaded through the frozen v4.1.0 loader which re-checks the digest",
+  "checkpoint_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/setloss/checkpoints",
+
+  "one_factor": {
+    "changed": "the set-loss form only",
+    "held": [
+      "the 138 train / 40 holdout states (ancestor split seed % 5 == 4, states_in_both = [])",
+      "seed 0 / 5,000 steps / batch 128 / adam / lr 1e-4 / weight_decay 0.0 / grad_clip 0.5 / cuda / strict determinism",
+      "the A0 init checkpoint (same sha256) and the A1 corpus + captures (same sha256)",
+      "the evaluation: tools/rl/v420_eval_shoot.py --shoot-pulse-period 48 --obs-window consecutive, dev seeds 1000-1019, 20 episodes per ruler, stage 0 / normal / max-frames 19887 / cpu / timeout 240",
+      "the two rulers (diag = --stop-on-death, s1n = standard)"
+    ]
+  },
+
+  "filter": {
+    "keep": "2 <= |S| <= 17 and all 18 arms valid",
+    "exclude": {
+      "|S| = 0": "no candidate survived H=120; there is no safe set to put mass on",
+      "|S| = 1": "no set structure: the loss degenerates to a single-action CE A0/A0v already use",
+      "|S| = 18": "no constraint: every candidate survived only because H=120 is a truncation window ending 30-120 frames before the recorded death"
+    },
+    "no_padding": "an excluded state is reported with its index, seed, frame and |S|; none is replaced, filled or re-weighted"
+  },
+
+  "protocol": {
+    "seed": 0,
+    "steps": 5000,
+    "batch_size": 128,
+    "optimiser": "adam",
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "grad_clip": 0.5,
+    "device": "cuda",
+    "deterministic": true,
+    "curve_every": 100,
+    "eval_batch_size": 128,
+    "protocol_note": "the T04 A0 protocol, byte-for-byte the round-1 protocol: only the loss form changes",
+    "forbidden": [
+      "a second factor: no reward change, no budget change, no PPO coefficient, no gamma/tau/lr/temperature change",
+      "1M or 5M steps",
+      "tuning the loss form after seeing the result (uniform_in_set is pre-registered here)"
+    ]
+  },
+
+  "loss": {
+    "mode": "uniform_in_set",
+    "main": "L_set = -sum_{a in S} (1/|S|) * log pi(a|s)",
+    "optimised": "L_set only (batch mean)",
+    "diagnostic": "L_unsafe = -log (1 - sum_{a not in S} pi(a|s)), computed under torch.no_grad, never optimised",
+    "diagnostic_note": "the diagnostic stays the set-mass complement. In this form it is NOT equal to the optimised loss (that identity belongs to set_mass only); it is reported next to the loss and never added to it",
+    "gradient": "dL/dz_a = p_a - 1[a in S]/|S|: inside S the target logits are uniform, so concentrating all of S's mass on one member cannot drive the loss to 0",
+    "why_this_form": "round 1 named the mechanism: single-action collapse (NE on 20/20 DIAG episodes, all 20 episodes exactly 669 frames / 600 score / 335 decisions, NE share 0.587). uniform_in_set is the strongest single-factor test of that mechanism: it removes set_mass's indifference inside the set, and it changes nothing else",
+    "selector_note": "the mode travels in this config key (loss.mode) because tools/rl/v420.py is read-only this round; the same selector is available as --loss on .tmp_v420_setloss/run_setsup.py",
+    "hinge_not_run": {
+      "form": "L = max(0, m - log sum_{a in S} pi(a) + log sum_{a not in S} pi(a))",
+      "margin": 0.6931471805599453,
+      "margin_note": "m = ln 2, one e-fold of odds; frozen before the run and only honoured by the hinge form",
+      "why_not_run": "only one form may be run this round; uniform_in_set attacks the named mechanism most directly, and the hinge would be a second run, not a second factor"
+    }
+  },
+
+  "split": {
+    "by": "ancestor (state level, ancestor disjoint)",
+    "holdout_modulus": 5,
+    "holdout_remainder": 4,
+    "rule": "every state of seed s goes to holdout iff s % 5 == 4, otherwise to train",
+    "holdout_note": "a split of the 178 A1 states; it is not a development or confirmation split, and the A1 labels themselves come from A0's TRAIN trajectories",
+    "no_leakage": "no state is on both sides and no seed is on both sides; recomputed from the two sides by touhou_rl/v420/setsup.py::check_split_leakage"
+  },
+
+  "round1_reference": {
+    "source": "Document/Update/Alpha/v4.2.0/evidence/T08/a1_setsup_train.json and A1_SETSUP_TRAIN.md",
+    "loss_form": "set_mass = -log sum_{a in S} pi(a|s)",
+    "holdout_set_hit": 0.55,
+    "uniform_random_reference_holdout": 0.5389,
+    "train_set_hit": 1.0,
+    "holdout_l_set": 3.543519,
+    "diag_frames_mean": 669.0,
+    "s1n_frames_mean": 1859.35,
+    "diag_distinct_lengths": 1,
+    "diag_ne_share": 0.587,
+    "stage_clear": 0,
+    "checkpoint_sha256": "7bacab5e23492f4bda7dc30cc8c256de8067ef25c6c08b559ed014219c2bcfba"
+  },
+
+  "evaluation": {
+    "instrument": "tools/rl/v420_eval_shoot.py",
+    "instrument_note": "the NEW instrument: it releases SHOOT for one frame every --shoot-pulse-period decisions, which is the only way the engine can leave an end-of-stage wait and report stage_clear; the old instruments structurally cannot report a clear (T08 CLEAR_REACHABILITY.md)",
+    "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009,
+              1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+    "seed_partition": "dev",
+    "episodes_per_ruler": 20,
+    "rulers": {
+      "diag": {"stop_on_death": true, "description": "DIAG-FIRST-DEATH: stop at the first death"},
+      "s1n": {"stop_on_death": false, "description": "standard S1N: a death is survivable, run to game_over / stage_clear / the frame cap"}
+    },
+    "stage": 0,
+    "difficulty": "normal",
+    "max_frames": 19887,
+    "shoot_pulse_period": 48,
+    "obs_window": "consecutive",
+    "device": "cpu",
+    "timeout": 240.0,
+    "xvfb": true,
+    "serial": "the 8 five-seed blocks run strictly one after another; only one heavy process exists at a time",
+    "baseline": "R0 = the same A0 checkpoint through the same instrument: diag 1650.4 / s1n 2824.35 (n=20 each, T08 CLEAR_REMEASURE.md). Not re-run this round; the numbers are copied from that evidence file"
+  },
+
+  "decision_rule": {
+    "pre_registered": true,
+    "mechanism": "holdout set-hit > 0.5389 + 0.10 = 0.6389 (strict >); 0.5389 is the hit rate of a uniform-over-18 policy on the same 40 holdout states (mean |S|/18)",
+    "no_collapse": "the 20 DIAG episodes do not all have the same length (at least 3 distinct frame counts) AND the NE share is < 0.50 (NE decisions / all decisions, pooled over the 20 DIAG episodes)",
+    "capability": "stage_clear >= 1 over the 40 episodes (diag + s1n together)",
+    "frames": "diag mean frames >= 1650.4 OR s1n mean frames >= 2824.35 (the R0 new-instrument baseline, n=20 each)",
+    "branches": {
+      "1": "mechanism AND no-collapse: the loss form is one cause; worth enlarging the corpus",
+      "2": "no-collapse only: the collapse is a form problem and generalisation is a data problem (two independent defects)",
+      "3": "mechanism only: the collapse has another cause",
+      "4": "neither: data scale is the only constraint; another loss form is useless",
+      "5": "a clear was reported: first capability evidence (still single seed / n=20 / no interval)"
+    },
+    "branch_precedence": "5 first (a clear is the strongest event); otherwise 1-4 from (mechanism, no-collapse)"
+  },
+
+  "limits": [
+    "this is NOT R1: R1 is the v4.1.0 WP02 curve this project never ran; this is a T08 continuation of WP420-02",
+    "single training seed (0), n=20 dev episodes per ruler, no confidence interval: a clear rate of 1/40 is a description, not a rate estimate",
+    "no confirm seeds (61000-61499) and no legacy 60000-60199 are read",
+    "the A1 states sit on A0's TRAIN trajectories (seeds 3042-3091), so they are a diagnostic localisation, not a dev or generalisation corpus",
+    "the old instrument cannot report stage_clear at all, so no old number can be compared with the new numbers",
+    "this round changes the loss form and nothing else: corpus size, reward, budget and PPO stay exactly as they were"
+  ]
+}

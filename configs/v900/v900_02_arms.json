@@ -1,0 +1,99 @@
+{
+  "schema": "v900.arms/1",
+  "batch": "V900-02/b1",
+  "purpose": "Frozen arm definitions for tools/rl/v900_dagger_arena.py. The tool verifies every field below and reports frozen.config_freeze.matches; a mismatch is a contract break, not a tuning knob.",
+  "panel": {
+    "train_roots": [9000, 9015],
+    "eval_roots": [9100, 9111],
+    "families": ["train", "holdout"],
+    "task": {"name": "gate", "difficulty": 1},
+    "decision_frames": 2,
+    "episode_frames": 216
+  },
+  "encoder": {
+    "features": 74,
+    "neighbors": 12,
+    "layout": "2 player-cell values + 12 nearest bullets x (dx, dy, vx, vy, radius, valid)",
+    "reference": "tools/rl/v900_state_smoke.py::encode",
+    "parity_requirement": "max_abs_diff == 0.0 on the 1,728 training states"
+  },
+  "learner": {
+    "hidden": [64, 64],
+    "lr": 0.003,
+    "batch": 128,
+    "updates": 600,
+    "optimizer": "Adam",
+    "loss": "cross_entropy",
+    "inits": [0, 1, 2],
+    "torch_threads": 1
+  },
+  "arms": {
+    "bc_baseline": {
+      "features": 74,
+      "labels": "geometry_full",
+      "note": "A-arm reproduction target: top1 0.8200231194496155, closed loop 0/12"
+    },
+    "dagger_full_teacher": {
+      "features": 74,
+      "labels": "geometry_full",
+      "on_policy": true,
+      "rollout_roots": "range(9000, 9016)"
+    },
+    "dagger_no_goal_teacher": {
+      "features": 74,
+      "labels": "geometry_no_goal",
+      "on_policy": true,
+      "rollout_roots": "range(9000, 9016)"
+    },
+    "mlp_plus_geometry_scores": {
+      "features": 92,
+      "score_count": 18,
+      "uses_goal": false,
+      "score_source": "decoded from the same 74-dim input plus the constant VELOCITIES table",
+      "labels": "geometry_full",
+      "note": "projectile TTL is not part of the 74-dim information set, so no bullet is masked out by its remaining lifetime"
+    },
+    "open_loop_time_only": {
+      "name": "v900_02.time_only.v1",
+      "feature_count": 7,
+      "features": ["t", "t^2", "t^3", "sx", "sy", "sx*t", "sy*t"],
+      "definition": "t = arena.frame / duration; (sx, sy) = (episode.start - LOW) / SPAN",
+      "forbids": ["projectiles", "position", "goal", "waves", "frame_history", "duration"]
+    }
+  },
+  "teachers": {
+    "full": {
+      "function": "touhou_rl.training_arena.geometry_action",
+      "reads": ["arena.position", "arena.projectiles", "arena.frame", "arena.episode.goal[frame + 4]", "VELOCITIES"]
+    },
+    "no_goal": {
+      "function": "tools/rl/v900_dagger_arena.py::geometry_no_goal(NoGoalView)",
+      "reads": ["position", "projectiles", "VELOCITIES"],
+      "forbids": ["episode.goal", "episode.waves", "frame", "duration"],
+      "verified_by": "NoGoalView.__slots__ = ('position', 'projectiles')"
+    }
+  },
+  "dagger": {
+    "rounds_min": 3,
+    "refit_from_scratch_each_round": true,
+    "teachers_are_fixed_so_relabelling_is_a_no_op": true
+  },
+  "controls": {
+    "random": {"generator": "numpy default_rng([init, root])", "actions": 18},
+    "best_constant": {"action": 5, "source": "V900-01 constant selection"},
+    "geometry_no_goal": {"function": "geometry_no_goal(NoGoalView)"},
+    "geometry_full": {"function": "touhou_rl.training_arena.geometry_action"},
+    "constant_0": {"action": 0}
+  },
+  "budget": {
+    "limit_decisions": 40000,
+    "limit_cpu_hours": 2,
+    "engine_episodes": 0
+  },
+  "metrics": {
+    "majority_floor_reference": 0.6765,
+    "class_views": [18, 17],
+    "merged_actions": [0, 9],
+    "merge_reason": "VELOCITIES[0] == VELOCITIES[9] == (0, 0)"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "v900.consequence_points/1",
+  "batch": "V900-03/b1",
+  "purpose": "Frozen ancestor point-selection rule for tools/rl/v900_consequence_arena.py. Written from state-only metrics before any consequence branch was rolled out. The tool recomputes the selection, must reproduce calibration_selection exactly, and records the file SHA-256.",
+  "frozen_before_consequences": true,
+  "frozen_note": "Calibration ran only the continuation trajectory and state-only 8-frame clearance (pilot_points.log / pilot_points.json). No 18-action branch was executed before this file was written.",
+  "roots": {
+    "train_pool": [9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014, 9015],
+    "selected": [9000, 9002, 9004, 9006, 9008, 9010, 9012, 9014],
+    "rule": "range(9000, 9016)[::2]: every second frozen training root, so the eight roots span the whole 9000-9015 range without looking at any outcome."
+  },
+  "task": {
+    "name": "gate",
+    "difficulty": 1,
+    "family": "train",
+    "decision_frames": 2,
+    "duration_frames": 216
+  },
+  "continuation": {
+    "name": "geometry_no_goal",
+    "definition": "argmax(safety_scores(position, projectiles) * 4), the reference safety term with the goal/remaining term removed",
+    "reads": ["position", "projectiles[:, x, y, vx, vy, radius, ttl]", "VELOCITIES", "LOW", "HIGH", "SCALE", "PLAYER_RADIUS"],
+    "forbids": ["episode", "goal", "waves", "frame", "duration"],
+    "whitelist": "NoGoalView.__slots__ = ('position', 'projectiles')",
+    "must_reproduce": {"train": 4, "holdout": 2, "roots_per_family": 12}
+  },
+  "risk_metric": {
+    "name": "static_player_min_clearance_8",
+    "definition": "min over t = 1..8 game frames of min over live projectiles of ||player_position - (bullet_xy + t * bullet_v)|| - bullet_radius - PLAYER_RADIUS, divided by SCALE (arena pixels); the player is held at the current position and each bullet is extrapolated with its current velocity",
+    "bullet_filter": "TTL > 0; a sample with t > TTL is excluded because the bullet expires",
+    "source": "same arithmetic as tools/rl/v900_info_ablation.py::static_danger_scores with horizon 8",
+    "units": "arena pixels"
+  },
+  "candidate_filter": {
+    "frame_min": 32,
+    "frame_max": 168,
+    "min_active_projectiles": 16,
+    "max_gap_pixels": 24.0,
+    "rationale": "frame_min keeps the 16 branches affordable (<= 92 decisions per branch); frame_max leaves at least 48 game frames; min_active_projectiles excludes empty-sky states; max_gap_pixels requires at least one projectile projected within 24 px over the next 8 frames, so the low-risk point is still a threat state rather than a trivially safe state."
+  },
+  "selection": {
+    "high_risk": "candidate with the minimum gap8; tie-break earliest frame",
+    "low_risk": "candidate with the maximum gap8 among candidates at least 8 game frames away from the high-risk frame; tie-break earliest frame",
+    "separation_frames_min": 8,
+    "per_root": 2,
+    "fail_closed": "if any selected root has no candidate or no separated low-risk candidate, the tool stops without rolling out branches"
+  },
+  "calibration_selection": [
+    {"root": 9000, "kind": "high", "frame": 106, "gap8": -4.82, "active": 21},
+    {"root": 9000, "kind": "low", "frame": 84, "gap8": 23.96, "active": 22},
+    {"root": 9002, "kind": "high", "frame": 100, "gap8": 9.37, "active": 21},
+    {"root": 9002, "kind": "low", "frame": 120, "gap8": 23.97, "active": 21},
+    {"root": 9004, "kind": "high", "frame": 72, "gap8": 13.76, "active": 21},
+    {"root": 9004, "kind": "low", "frame": 164, "gap8": 22.74, "active": 20},
+    {"root": 9006, "kind": "high", "frame": 100, "gap8": 7.4, "active": 20},
+    {"root": 9006, "kind": "low", "frame": 60, "gap8": 23.98, "active": 32},
+    {"root": 9008, "kind": "high", "frame": 132, "gap8": -5.5, "active": 21},
+    {"root": 9008, "kind": "low", "frame": 120, "gap8": 23.14, "active": 21},
+    {"root": 9010, "kind": "high", "frame": 130, "gap8": 2.3, "active": 20},
+    {"root": 9010, "kind": "low", "frame": 120, "gap8": 23.4, "active": 20},
+    {"root": 9012, "kind": "high", "frame": 46, "gap8": -4.88, "active": 21},
+    {"root": 9012, "kind": "low", "frame": 32, "gap8": 22.01, "active": 21},
+    {"root": 9014, "kind": "high", "frame": 100, "gap8": 9.61, "active": 22},
+    {"root": 9014, "kind": "low", "frame": 146, "gap8": 23.47, "active": 31}
+  ],
+  "branch_protocol": {
+    "branches_per_point": 19,
+    "enumerated_actions": 18,
+    "controls": ["zero_intervention", "original_action_repeat"],
+    "first_action_only": "one 2-frame action is overridden; every later decision uses the same frozen continuation policy",
+    "equivalence": "the enumerated branch of the continuation action, the explicit original-action repeat and the zero-intervention branch must share an identical per-decision state digest sequence"
+  },
+  "budget": {
+    "limit_decisions": 60000,
+    "limit_cpu_hours": 2,
+    "engine_episodes": 0,
+    "torch_threads": 1
+  }
+}

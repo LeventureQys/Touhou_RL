@@ -1,0 +1,208 @@
+now: 2026-11-21T20:34:41+08:00  (2026-11-21T12:34:41Z)
+
+=== 1. engine processes: mine vs everyone else's
+th08-modern_total=59
+th08-modern_mine=0
+--- mine (must be empty):
+  (none)
+--- not mine (untouched; first 10 of 64):
+105318 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s2-r2/w13 --rl-control 0,1 --rl-role shadow
+106693 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s2-r2/w13 --rl-control 0,1 --rl-role shadow
+106733 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s2-r2/w14 --rl-control 0,1 --rl-role shadow
+118600 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s2-r2/w14 --rl-control 0,1 --rl-role shadow
+118633 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s2-r2/w15 --rl-control 0,1 --rl-role shadow
+129137 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s1-r2/w13 --rl-control 0,1 --rl-role shadow
+133652 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s0-r2/w13 --rl-control 0,1 --rl-role shadow
+138808 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s2-r2/w15 --rl-control 0,1 --rl-role shadow
+138809 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s2-r2/w15 --rl-control 0,1 --rl-role shadow
+138810 /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern --data-dir /mnt/d/WorkShop/Touhou_RL/.tmp_v480_hz/data/collect-s2-r2/w15 --rl-control 0,1 --rl-role shadow
+
+=== 2. the runner and the engine binary
+ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b  tools/rl/v432_fork_arm.py
+691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6  /root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern
+--- git status of the runner (untracked new file in v4.3.2; CRLF dirty is pre-existing):
+?? tools/rl/v432_fork_arm.py
+--- git diff --stat of the runner:
+(empty diffstat above = no tracked-content change)
+
+=== 3. frozen trees: newest mtime inside each
+    (this round wrote NONE of these; see 3b for who wrote the newer entries)
+    round started: 2026-11-21 19:25:00 (first v4.7.0 write)
+Document/Update/Alpha/v4.3.1 -> 2026-11-21 12:40:21.1220282000 Document/Update/Alpha/v4.3.1/evidence/R57/audit_suite.json
+Document/Update/Alpha/v4.3.2 -> 2026-11-21 15:06:54.1364180000 Document/Update/Alpha/v4.3.2/PREREGISTRATION_FORK_001.md
+Document/Update/Alpha/v4.3.3 -> 2026-11-21 15:39:06.5539463000 Document/Update/Alpha/v4.3.3/evidence/REPAIR/SHA256SUMS
+Document/Update/Alpha/v4.4.0 -> 2026-11-21 19:49:08.1121429000 Document/Update/Alpha/v4.4.0/evidence/TERM/analysis.json
+Document/Update/Alpha/v4.5.0 -> 2026-11-21 19:49:08.1130106000 Document/Update/Alpha/v4.5.0/evidence/CF/CROSS_ROUND.md
+Document/Update/Alpha/v4.6.0 -> 2026-11-21 20:09:04.5693807000 Document/Update/Alpha/v4.6.0/evidence/MA/manifest.json
+touhou_rl -> 2026-11-16 06:09:17.9500385000 touhou_rl/v430/__pycache__/learn.cpython-310.pyc
+tools/rl/v431_arm_a.py -> 2026-11-15 23:58:27.9511530000 tools/rl/v431_arm_a.py
+tools/rl/v400_make_cfg.py -> 2026-11-07 14:06:09.6569466000 tools/rl/v400_make_cfg.py
+tools/rl/v431_audio_cfg_audit.py -> 2026-11-15 15:53:02.0269462000 tools/rl/v431_audio_cfg_audit.py
+.tmp_v450_cf -> 2026-11-21 19:28:54.0137226000 .tmp_v450_cf/scripts/verify_evidence.py
+
+=== 3b. anything newer than 2026-11-21 19:25:00 inside those frozen trees
+    (these belong to OTHER agents working in parallel: the v4.4.0/v4.5.0
+     analysis agent published analysis.json / CROSS_ROUND.md at 19:49, and
+     the v4.6.0 MA round is still writing. This round's own writes are
+     listed in section 4 and are confined to .tmp_v470_bcrl/** and
+     Document/Update/Alpha/v4.7.0/**.)
+  2026-11-21 19:25:42.1873774000 .tmp_v450_cf/data/prod-s1-es/w18/th08.cfg
+  2026-11-21 19:25:42.2938984000 .tmp_v450_cf/data/prod-s1-es/w18/backup/score_1.261121.bak
+  2026-11-21 19:25:42.2958976000 .tmp_v450_cf/runs/prod-s1-es/w18-stderr.log
+  2026-11-21 19:25:42.6120506000 .tmp_v450_cf/data/prod-s1-es/w18/score.dat
+  2026-11-21 19:25:42.8234620000 .tmp_v450_cf/data/prod-s1-es/w18/modern-files.txt
+  2026-11-21 19:26:09.7417587000 .tmp_v450_cf/eval/seed1/eval_stochastic_dev.jsonl
+  2026-11-21 19:26:09.7637578000 .tmp_v450_cf/eval/seed1/eval_stochastic_dev.summary.json
+  2026-11-21 19:26:09.7637578000 .tmp_v450_cf/logs/seed1.log
+  2026-11-21 19:26:09.7667577000 .tmp_v450_cf/runs/prod-s1-es/run.log
+  2026-11-21 19:26:09.9611410000 .tmp_v450_cf/logs/seed1_exit_codes.txt
+  2026-11-21 19:26:20.8185023000 .tmp_v450_cf/scripts/report_numbers.py
+  2026-11-21 19:26:31.6275835000 .tmp_v450_cf/audio_audit.json
+  2026-11-21 19:27:16.5165834000 .tmp_v450_cf/scripts/inspect_v432.py
+  2026-11-21 19:28:32.0602966000 .tmp_v450_cf/scripts/assemble_evidence.py
+  2026-11-21 19:28:54.0137226000 .tmp_v450_cf/scripts/verify_evidence.py
+  2026-11-21 19:29:04.4563683000 Document/Update/Alpha/v4.5.0/evidence/CF/RUN.md
+  2026-11-21 19:29:06.0625053000 Document/Update/Alpha/v4.5.0/evidence/CF/labels_round0.jsonl
+  2026-11-21 19:29:06.2604776000 Document/Update/Alpha/v4.5.0/evidence/CF/labels_round1.jsonl
+  2026-11-21 19:29:06.4570858000 Document/Update/Alpha/v4.5.0/evidence/CF/labels_round2.jsonl
+  2026-11-21 19:29:06.5245935000 Document/Update/Alpha/v4.5.0/evidence/CF/collect_outcomes.json
+  2026-11-21 19:29:06.5546055000 Document/Update/Alpha/v4.5.0/evidence/CF/train/seed0_round0.json
+  2026-11-21 19:29:06.5686609000 Document/Update/Alpha/v4.5.0/evidence/CF/train/seed0_round1.json
+  2026-11-21 19:29:06.5816607000 Document/Update/Alpha/v4.5.0/evidence/CF/train/seed0_round2.json
+  2026-11-21 19:29:06.5956606000 Document/Update/Alpha/v4.5.0/evidence/CF/train/seed1_round0.json
+  2026-11-21 19:29:06.6106606000 Document/Update/Alpha/v4.5.0/evidence/CF/train/seed1_round1.json
+  2026-11-21 19:29:06.6236633000 Document/Update/Alpha/v4.5.0/evidence/CF/train/seed1_round2.json
+  2026-11-21 19:29:06.6366604000 Document/Update/Alpha/v4.5.0/evidence/CF/train/seed2_round0.json
+  2026-11-21 19:29:06.6506621000 Document/Update/Alpha/v4.5.0/evidence/CF/train/seed2_round1.json
+  2026-11-21 19:29:06.6626612000 Document/Update/Alpha/v4.5.0/evidence/CF/train/seed2_round2.json
+  2026-11-21 19:29:06.6716611000 Document/Update/Alpha/v4.5.0/evidence/CF/train_index.json
+  2026-11-21 19:29:06.7280122000 Document/Update/Alpha/v4.5.0/evidence/CF/eval_greedy.jsonl
+  2026-11-21 19:29:06.7596024000 Document/Update/Alpha/v4.5.0/evidence/CF/eval_greedy_summary.json
+  2026-11-21 19:29:06.8097255000 Document/Update/Alpha/v4.5.0/evidence/CF/eval_stochastic.jsonl
+  2026-11-21 19:29:06.8380855000 Document/Update/Alpha/v4.5.0/evidence/CF/eval_stochastic_summary.json
+  2026-11-21 19:29:06.8590866000 Document/Update/Alpha/v4.5.0/evidence/CF/labeller_selfcheck.json
+  2026-11-21 19:29:06.8710851000 Document/Update/Alpha/v4.5.0/evidence/CF/audio_audit.json
+  2026-11-21 19:29:06.8800866000 Document/Update/Alpha/v4.5.0/evidence/CF/fidelity_d3.json
+  2026-11-21 19:29:06.8897667000 Document/Update/Alpha/v4.5.0/evidence/CF/labels_stats.json
+  2026-11-21 19:29:06.9458104000 Document/Update/Alpha/v4.5.0/evidence/CF/manifest.json
+  2026-11-21 19:30:17.0667539000 Document/Update/Alpha/v4.6.0/PREREGISTRATION_MA_001.md
+  2026-11-21 19:34:17.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/fidelity_d3.json
+  2026-11-21 19:34:29.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/labeller_selfcheck.json
+  2026-11-21 19:36:27.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/labels_round0.jsonl
+  2026-11-21 19:36:31.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed0_round0.json
+  2026-11-21 19:36:33.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed1_round0.json
+  2026-11-21 19:36:36.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed2_round0.json
+  2026-11-21 19:36:39.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed3_round0.json
+  2026-11-21 19:36:42.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed4_round0.json
+  2026-11-21 19:38:47.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/labels_round1.jsonl
+  2026-11-21 19:38:50.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed0_round1.json
+  2026-11-21 19:38:53.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed1_round1.json
+  2026-11-21 19:38:56.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed2_round1.json
+  2026-11-21 19:38:58.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed3_round1.json
+  2026-11-21 19:39:01.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/train/seed4_round1.json
+  2026-11-21 19:39:16.0000000000 Document/Update/Alpha/v4.6.0/evidence/MA/labels_stats.json
+  2026-11-21 19:49:08.1121429000 Document/Update/Alpha/v4.4.0/evidence/TERM/ANALYSIS.md
+  2026-11-21 19:49:08.1121429000 Document/Update/Alpha/v4.4.0/evidence/TERM/analysis.json
+  2026-11-21 19:49:08.1121429000 Document/Update/Alpha/v4.5.0/evidence/CF/analysis.json
+  2026-11-21 19:49:08.1130106000 Document/Update/Alpha/v4.5.0/evidence/CF/ANALYSIS.md
+  2026-11-21 19:49:08.1130106000 Document/Update/Alpha/v4.5.0/evidence/CF/CROSS_ROUND.md
+    (count: 74)
+
+=== 4. this round's own footprint (top-level sizes)
+26M	.tmp_v470_bcrl
+17M	Document/Update/Alpha/v4.7.0
+--- dirs created by this round:
+  .tmp_v470_bcrl/audio_cfg_audit_self.json
+  .tmp_v470_bcrl/audit_audio_self.py
+  .tmp_v470_bcrl/bcrl_seed0.pt
+  .tmp_v470_bcrl/bcrl_seed1.pt
+  .tmp_v470_bcrl/bcrl_seed2.pt
+  .tmp_v470_bcrl/check_ckpt_chain.sh
+  .tmp_v470_bcrl/commands.tsv
+  .tmp_v470_bcrl/compare_det.py
+  .tmp_v470_bcrl/detcheck_compare.json
+  .tmp_v470_bcrl/detcheck_seed1_w17.jsonl
+  .tmp_v470_bcrl/diagnostics.json
+  .tmp_v470_bcrl/diagnostics.py
+  .tmp_v470_bcrl/e2e_init
+  .tmp_v470_bcrl/eval_armA_seed0.jsonl
+  .tmp_v470_bcrl/eval_armA_seed1.jsonl
+  .tmp_v470_bcrl/eval_armA_seed2.jsonl
+  .tmp_v470_bcrl/exec.sh
+  .tmp_v470_bcrl/fidelity_v470.json
+  .tmp_v470_bcrl/final_status.txt
+  .tmp_v470_bcrl/init_assertions.json
+  .tmp_v470_bcrl/logs
+  .tmp_v470_bcrl/make_final_status.sh
+  .tmp_v470_bcrl/make_negctl.py
+  .tmp_v470_bcrl/make_negctl_logs.sh
+  .tmp_v470_bcrl/make_run_md.py
+  .tmp_v470_bcrl/negctl
+  .tmp_v470_bcrl/negctl_logs.txt
+  .tmp_v470_bcrl/peek_eval_summaries.py
+  .tmp_v470_bcrl/peek_fidelity.py
+  .tmp_v470_bcrl/peek_index.py
+  .tmp_v470_bcrl/peek_train_summaries.py
+  .tmp_v470_bcrl/peek_v450.py
+  .tmp_v470_bcrl/progress.sh
+  .tmp_v470_bcrl/publish.py
+  .tmp_v470_bcrl/run_controls.sh
+  .tmp_v470_bcrl/run_e2e_init.sh
+  .tmp_v470_bcrl/run_eval_all.sh
+  .tmp_v470_bcrl/run_md_verify.json
+  .tmp_v470_bcrl/run_negctl.sh
+  .tmp_v470_bcrl/run_train_all.sh
+  .tmp_v470_bcrl/show_controls.py
+  .tmp_v470_bcrl/show_diag.py
+  .tmp_v470_bcrl/show_init.py
+  .tmp_v470_bcrl/train_seed0.jsonl
+  .tmp_v470_bcrl/train_seed1.jsonl
+  .tmp_v470_bcrl/train_seed2.jsonl
+  .tmp_v470_bcrl/v470_init_assert.py
+  .tmp_v470_bcrl/verify_run_md.py
+  .tmp_v470_bcrl/work
+  .tmp_v470_bcrl/zerostep_eval_seed0.jsonl
+  .tmp_v470_bcrl/zerostep_eval_seed1.jsonl
+  .tmp_v470_bcrl/zerostep_eval_seed2.jsonl
+  Document/Update/Alpha/v4.7.0/PREREGISTRATION_BCRL_001.md
+  Document/Update/Alpha/v4.7.0/evidence
+  Document/Update/Alpha/v4.7.0/evidence/BCRL
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/RUN.md
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/audio_cfg_audit_self.json
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/audit_audio_self.py
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/check_ckpt_chain.sh
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/commands.tsv
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/compare_det.py
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/detcheck_compare.json
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/detcheck_seed1_w17.jsonl
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/diagnostics.json
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/diagnostics.py
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/eval_armA_seed0.jsonl
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/eval_armA_seed1.jsonl
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/eval_armA_seed2.jsonl
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/exec.sh
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/fidelity_v470.json
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/final_status.txt
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/init_assertions.json
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/make_negctl.py
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/make_run_md.py
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/manifest.json
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/negctl_logs.txt
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/progress.sh
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/publish.py
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/run_controls.sh
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/run_e2e_init.sh
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/run_eval_all.sh
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/run_negctl.sh
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/run_train_all.sh
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/train_seed0.jsonl
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/train_seed1.jsonl
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/train_seed2.jsonl
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/v470_init_assert.py
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/verify_run_md.py
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/zerostep_eval_seed0.jsonl
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/zerostep_eval_seed1.jsonl
+  Document/Update/Alpha/v4.7.0/evidence/BCRL/zerostep_eval_seed2.jsonl
+
+=== 5. audio: this round's own cfg audit (rerun at snapshot time)
+cfg_found=43 muted=43 audible=0 size_not_60=0 all_muted=True -> /mnt/d/WorkShop/Touhou_RL/.tmp_v470_bcrl/audio_cfg_audit_self.json

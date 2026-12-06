@@ -2,7 +2,7 @@
 
 > 本文件描述 **本机当前实际可用** 的工程资产。v4.1.0 的资产（引擎、数据集、checkpoint、运行目录）**不会上传到 GitHub/远端**；远端只能同步代码与文档，资产必须在同一台机器上，或由你显式复制/挂载到相同路径。
 >
-> 机器上的状态：目标已 **paused**（第 102 轮），G410-0 已 passed；G410-1 教师 100/100 过面但 8px/数据腿未结；G410-2…G410-7 未通过。不要因为本文件存在就认为某个门通过。
+> 旧 WP05 目标保持 **paused**（第 102 轮），G410-0 已 passed；G410-1 教师 100/100 过面但 8px/数据腿未结；G410-2…G410-7 未通过。新的完整 Normal 稳定通关目标为 **active、未达标**，按用户确认的两批全新种子至少61/64、每批至少30/32验收。不要因为本文件存在就认为某个门通过。
 
 ## 1. 主机与路径
 
@@ -6561,3 +6561,1648 @@ sha256sum: 'Document/Update/Alpha/v4.1.0/README.md'$'\r': No such file or direct
 
 - 引擎启动 **1**、静音 2/2、账本 2 行无未结。
 - 限制：只验了 `cand 5` 一个分支；"重汇帧数"只测了这一个点。
+
+## 86 V900 LONG-01 资产登记
+
+LONG-01 工单（`Document/Update/Alpha/v9.0.0/TRAINING_HOST_REQUEST_LONG_01_TO_05.md`）的全部新增资产。
+**真实引擎 0 局**、未读取任何游戏资产、未删除或移动任何既有资产；本节只**新增**登记。
+
+### 86.1 登记范围：**75 个文件 / 8,911,548 B**
+
+| 路径 | 字节 | SHA-256（前 16） |
+| --- | ---: | --- |
+| `tools/rl/v900_long01.py` | 106,549 | `36e3f8a7835fe46a…` |
+| `tests/test_v900_long01.py` | 26,634 | `75e8cc9eeca08e96…` |
+| `configs/v900/long01/a.json` | 4,002 | `12caa8f39c6b094c…` |
+| `configs/v900/long01/b.json` | 4,788 | `9b971d532c143d67…` |
+| `configs/v900/long01/c.json` | 3,157 | `cf1a749d63eeeb6a…` |
+| `configs/v900/long01/c2.json` | 3,556 | `1c53f485b6cacbe5…` |
+| `Document/Update/Alpha/v9.0.0/LONG_01_PREREG.md` | 10,093 | `51abfbd0760b5ea2…` |
+| `Document/Update/Alpha/v9.0.0/LONG_01_BATCH_A.md` | 10,740 | `bf99e4a520b9a75f…` |
+| `Document/Update/Alpha/v9.0.0/LONG_01_BATCH_B.md` | 11,206 | `35fef0dc1500432a…` |
+| `Document/Update/Alpha/v9.0.0/LONG_01_BATCH_C.md` | 5,981 | `78543fe9bbfe4ba1…` |
+| `Document/Update/Alpha/v9.0.0/LONG_01_BATCH_C2.md` | 10,522 | `eb4e4d5653a2b5cd…` |
+| `Document/Update/Alpha/v9.0.0/LONG_01_FINAL.md` | 4,461 | `6bd65d3fcc601b84…` |
+| `Document/Update/Alpha/v9.0.0/LONG_02_PREREG.md` | 9,581 | `51cb40f47865e949…` |
+| `.tmp_v900_LONG_01_a/long01_a.json` | 398,625 | `7701b62acc71868a…` |
+| `.tmp_v900_LONG_01_a/verify.json` | 5,788 | `50428495a52c6a15…` |
+| `.tmp_v900_LONG_01_a/ledger.json` | 1,944 | `6e33a91df73ed676…` |
+| `.tmp_v900_LONG_01_a/roots.json` | 4,383 | `23e32ff0260f04e8…` |
+| `.tmp_v900_LONG_01_a/wiring_audit.json` | 69,865 | `5c0cd803c77a1237…` |
+| `.tmp_v900_LONG_01_a/cells/base74_0.json` | 27,769 | `43749707a72d9339…` |
+| `.tmp_v900_LONG_01_a/cells/dup4_0.json` | 24,552 | `e11bc7b4009a6d31…` |
+| `.tmp_v900_LONG_01_a/cells/history4_0.json` | 29,184 | `172b767f57499436…` |
+| `.tmp_v900_LONG_01_b/long01_b.json` | 1,043,380 | `09d7538e55abeed6…` |
+| `.tmp_v900_LONG_01_b/verify.json` | 11,425 | `76157d76edf3a55e…` |
+| `.tmp_v900_LONG_01_b/ledger.json` | 1,340 | `060c9f5b85da5173…` |
+| `.tmp_v900_LONG_01_b/roots.json` | 4,383 | `6da69be386ec3ea0…` |
+| `.tmp_v900_LONG_01_b/wiring_audit.json` | 69,865 | `d2d814ecd25ffba7…` |
+| `.tmp_v900_LONG_01_b/localization.json` | 237,049 | `334363fbdd69f24b…` |
+| `.tmp_v900_LONG_01_b/cells/base74_0.json` | 27,768 | `1cec4ff21299161a…` |
+| `.tmp_v900_LONG_01_b/cells/base74_1.json` | 28,369 | `8e5c3e9e59b3bf21…` |
+| `.tmp_v900_LONG_01_b/cells/base74_2.json` | 28,738 | `25b32814a56aa3da…` |
+| `.tmp_v900_LONG_01_b/cells/dup4_0.json` | 24,552 | `2e62d8556741a712…` |
+| `.tmp_v900_LONG_01_b/cells/dup4_1.json` | 27,677 | `f3d682d64ad16fd3…` |
+| `.tmp_v900_LONG_01_b/cells/dup4_2.json` | 26,705 | `aa420896ae8420b5…` |
+| `.tmp_v900_LONG_01_b/cells/history4_0.json` | 29,184 | `6f0608c3a74bc67a…` |
+| `.tmp_v900_LONG_01_b/cells/history4_1.json` | 28,672 | `ba10a291318d2951…` |
+| `.tmp_v900_LONG_01_b/cells/history4_2.json` | 27,828 | `3416ee23683ab2ea…` |
+| `.tmp_v900_LONG_01_c/long01_c.json` | 284,283 | `a1cdc1f98eadd229…` |
+| `.tmp_v900_LONG_01_c/verify.json` | 11,652 | `3a7e372fe06cc8bc…` |
+| `.tmp_v900_LONG_01_c/ledger.json` | 932 | `3d5ff833304cb428…` |
+| `.tmp_v900_LONG_01_c/roots.json` | 4,638 | `5cd16b92b8ba54a6…` |
+| `.tmp_v900_LONG_01_c/wiring_audit.json` | 69,865 | `3d2ec7074c19db4b…` |
+| `.tmp_v900_LONG_01_c/cells/base74_0.json` | 60,671 | `02b4211a5348b306…` |
+| `.tmp_v900_LONG_01_c/cells/base74_1.json` | 66,334 | `a88caed4202b6241…` |
+| `.tmp_v900_LONG_01_c/cells/base74_2.json` | 66,531 | `d3ffbb455a1c2854…` |
+| `.tmp_v900_LONG_01_c/cells/dup4_0.json` | 58,963 | `0ed6c081f64a08b9…` |
+| `.tmp_v900_LONG_01_c/cells/dup4_1.json` | 59,667 | `644c3db9107871e6…` |
+| `.tmp_v900_LONG_01_c/cells/dup4_2.json` | 60,851 | `ef125021080e01c4…` |
+| `.tmp_v900_LONG_01_c/cells/history4_0.json` | 66,778 | `49459eee540c73ac…` |
+| `.tmp_v900_LONG_01_c/cells/history4_1.json` | 67,372 | `745dce5fb3d857ac…` |
+| `.tmp_v900_LONG_01_c/cells/history4_2.json` | 62,257 | `493cd7321804a640…` |
+| `.tmp_v900_LONG_01_c2/long01_c2.json` | 288,297 | `184827fc2f8e8951…` |
+| `.tmp_v900_LONG_01_c2/verify.json` | 16,084 | `2e70d4d17a69e9e4…` |
+| `.tmp_v900_LONG_01_c2/ledger.json` | 593 | `64bcfedb6d0822ea…` |
+| `.tmp_v900_LONG_01_c2/roots.json` | 4,580 | `e19698ca3c410a0e…` |
+| `.tmp_v900_LONG_01_c2/wiring_audit.json` | 69,865 | `f267421f322ae17b…` |
+| `.tmp_v900_LONG_01_c2/dev_b_opened.json` | 731 | `4f7f6512b2fc0840…` |
+| `.tmp_v900_LONG_01_c2/cells/base74_0.json` | 60,156 | `fa42e9826bbea1ee…` |
+| `.tmp_v900_LONG_01_c2/cells/base74_1.json` | 64,427 | `150b04cad79811f6…` |
+| `.tmp_v900_LONG_01_c2/cells/base74_2.json` | 67,251 | `0e2f6475aeccbbaf…` |
+| `.tmp_v900_LONG_01_c2/cells/dup4_0.json` | 55,849 | `e029e22a959ccf1d…` |
+| `.tmp_v900_LONG_01_c2/cells/dup4_1.json` | 59,812 | `82f177dd99b33a73…` |
+| `.tmp_v900_LONG_01_c2/cells/dup4_2.json` | 61,889 | `4f49a6a70c4c87b7…` |
+| `.tmp_v900_LONG_01_c2/cells/history4_0.json` | 63,960 | `11f13b4d526894cb…` |
+| `.tmp_v900_LONG_01_c2/cells/history4_1.json` | 62,137 | `f445f5b3ed8122fd…` |
+| `.tmp_v900_LONG_01_c2/cells/history4_2.json` | 61,809 | `32fbf67c6127cbf2…` |
+| `.tmp_v900_LONG_01_b/freeze/base74_0.pt` | 361,505 | `9b5d2160880059fa…` |
+| `.tmp_v900_LONG_01_b/freeze/base74_1.pt` | 361,505 | `c9065353d3cf51bc…` |
+| `.tmp_v900_LONG_01_b/freeze/base74_2.pt` | 361,505 | `50031deab530ec79…` |
+| `.tmp_v900_LONG_01_b/freeze/dup4_0.pt` | 588,489 | `4733d712a7e3d0af…` |
+| `.tmp_v900_LONG_01_b/freeze/dup4_1.pt` | 588,489 | `de94638bf943ee9b…` |
+| `.tmp_v900_LONG_01_b/freeze/dup4_2.pt` | 588,489 | `7bf89fe19aabdbc5…` |
+| `.tmp_v900_LONG_01_b/freeze/freeze.json` | 26,446 | `d81ed4a56ba72295…` |
+| `.tmp_v900_LONG_01_b/freeze/history4_0.pt` | 588,857 | `1ffb1e7b9de7d10f…` |
+| `.tmp_v900_LONG_01_b/freeze/history4_1.pt` | 588,857 | `579c032095c5fbbe…` |
+| `.tmp_v900_LONG_01_b/freeze/history4_2.pt` | 588,857 | `e83495f3ed6a71c2…` |
+
+### 86.2 未逐个登记的内容（可从已登记文件重建或已汇总进回执）
+
+- `.tmp_v900_LONG_01_a/pytest/`：pytest `--basetemp`，测试可重建；用例本身已登记。
+- `.tmp_v900_LONG_01_c/run1/`：C 批第一次运行（配置缺 `wiring_audit`）的副本，其九格数值与正式运行**逐位相同**并已写入 `LONG_01_BATCH_C.md` §4。
+- `.tmp_v900_LONG_01_*/reference/*.json`：参考策略逐根行；汇总值在主报告 `references` 段。
+- `.tmp_v900_LONG_01_*/pytest/`、`run_stdout*.txt`：过程日志。
+
+### 86.3 校验与复跑
+
+```bash
+sha256sum -c ASSET_SYNC.sha256          # 含本节全部行
+python -m pytest -p no:cacheprovider --basetemp .tmp_v900_LONG_01_a/pytest -q tests/test_v900_long01.py
+python -B tools/rl/v900_long01.py verify --config configs/v900/long01/c2.json --run-dir .tmp_v900_LONG_01_c2
+```
+
+### 86.4 冻结权重（工单交付项）
+
+9 个 `.pt` 已在上表登记；每个文件的 `file_sha256`、重建后的 `model_digest`、四次拟合的权重链 SHA、优化器/RNG/generator 状态摘要都在
+`.tmp_v900_LONG_01_b/freeze/freeze.json` 内，并由 `verify` 独立重算比对。
+
+## 87 V900 LONG-02 批次 A 资产登记
+
+LONG-02（失败分解 + 目标字段 + 配对训练 + 筛选 + 复验）的全部新增资产。
+**真实引擎 0 局**、未读取游戏资产、未删除或移动任何既有资产。
+
+### 87.1 登记范围：**70 个文件 / 6,316,656 B**
+
+| 路径 | 字节 | SHA-256（前 16） |
+| --- | ---: | --- |
+| `.tmp_v900_LONG_02_a/cells/base74w_0.json` | 35,028 | `babc641b82ebd05c…` |
+| `.tmp_v900_LONG_02_a/cells/base74w_1.json` | 36,001 | `52a4111970311f13…` |
+| `.tmp_v900_LONG_02_a/cells/base74w_2.json` | 34,143 | `90a74b6f9c83c152…` |
+| `.tmp_v900_LONG_02_a/ledger.json` | 1,154 | `769e65071d9aa8a9…` |
+| `.tmp_v900_LONG_02_a/long02_a.json` | 72,737 | `8471fa77013bb47a…` |
+| `.tmp_v900_LONG_02_a/observability.json` | 6,296 | `e343a5f9ddd32d7a…` |
+| `.tmp_v900_LONG_02_a/roots.json` | 3,106 | `964cc1b6156efab2…` |
+| `.tmp_v900_LONG_02_a/verify.json` | 3,415 | `7ccda293204829c2…` |
+| `.tmp_v900_LONG_02_b/cells/base74w_0.json` | 35,028 | `565009c3601b41f1…` |
+| `.tmp_v900_LONG_02_b/cells/base74w_1.json` | 36,001 | `7eb448fd6bc89029…` |
+| `.tmp_v900_LONG_02_b/cells/base74w_2.json` | 34,143 | `fb91df0cef528a71…` |
+| `.tmp_v900_LONG_02_b/cells/goal_rel_0.json` | 38,272 | `da4232b518f3efb0…` |
+| `.tmp_v900_LONG_02_b/cells/goal_rel_1.json` | 35,489 | `06e30252ed410c74…` |
+| `.tmp_v900_LONG_02_b/cells/goal_rel_2.json` | 35,591 | `13fb0bcc0f6b43fa…` |
+| `.tmp_v900_LONG_02_b/cells/goal_zero_0.json` | 37,542 | `b6a4638c1beb281c…` |
+| `.tmp_v900_LONG_02_b/cells/goal_zero_1.json` | 35,491 | `b26237d5037b10f4…` |
+| `.tmp_v900_LONG_02_b/cells/goal_zero_2.json` | 35,192 | `9dbb66634f88c415…` |
+| `.tmp_v900_LONG_02_b/freeze/base74w_0.pt` | 361,517 | `83eb38e6e28df488…` |
+| `.tmp_v900_LONG_02_b/freeze/base74w_1.pt` | 361,517 | `ae5db37e7dab11f3…` |
+| `.tmp_v900_LONG_02_b/freeze/base74w_2.pt` | 361,517 | `c5fe6d998c184be4…` |
+| `.tmp_v900_LONG_02_b/freeze/freeze.json` | 7,824 | `95469b559c796876…` |
+| `.tmp_v900_LONG_02_b/freeze/goal_rel_0.pt` | 364,601 | `436717c02f0a366c…` |
+| `.tmp_v900_LONG_02_b/freeze/goal_rel_1.pt` | 364,601 | `e29a582eeba55fe1…` |
+| `.tmp_v900_LONG_02_b/freeze/goal_rel_2.pt` | 364,601 | `a1919ef1d97ca358…` |
+| `.tmp_v900_LONG_02_b/freeze/goal_zero_0.pt` | 364,613 | `80ae837f33df1f92…` |
+| `.tmp_v900_LONG_02_b/freeze/goal_zero_1.pt` | 364,613 | `dd35851f43083b99…` |
+| `.tmp_v900_LONG_02_b/freeze/goal_zero_2.pt` | 364,613 | `75eb40eac9a2160c…` |
+| `.tmp_v900_LONG_02_b/ledger.json` | 929 | `49014b8565f88762…` |
+| `.tmp_v900_LONG_02_b/long02_b.json` | 153,734 | `a3391f1eb9cfcc71…` |
+| `.tmp_v900_LONG_02_b/observability.json` | 6,296 | `1a363182829c2fb9…` |
+| `.tmp_v900_LONG_02_b/roots.json` | 3,106 | `b4c8f9ddb7968f0e…` |
+| `.tmp_v900_LONG_02_b/verify.json` | 5,494 | `5f50b2d4caf76af0…` |
+| `.tmp_v900_LONG_02_c/cells/base74w_0.json` | 88,390 | `b92131bb798dfe7e…` |
+| `.tmp_v900_LONG_02_c/cells/base74w_1.json` | 91,743 | `3cc1e193c4bcb05c…` |
+| `.tmp_v900_LONG_02_c/cells/base74w_2.json` | 86,944 | `230ba773d5b7ae9f…` |
+| `.tmp_v900_LONG_02_c/cells/goal_rel_0.json` | 96,180 | `47ec4848b504a013…` |
+| `.tmp_v900_LONG_02_c/cells/goal_rel_1.json` | 94,620 | `123aa70c8c1c612b…` |
+| `.tmp_v900_LONG_02_c/cells/goal_rel_2.json` | 93,984 | `93d7a2ba5f34fcd6…` |
+| `.tmp_v900_LONG_02_c/cells/goal_zero_0.json` | 99,234 | `f8ca1f656546f461…` |
+| `.tmp_v900_LONG_02_c/cells/goal_zero_1.json` | 95,859 | `8891a1412c1fc7bb…` |
+| `.tmp_v900_LONG_02_c/cells/goal_zero_2.json` | 88,510 | `b2280f6393eef664…` |
+| `.tmp_v900_LONG_02_c/ledger.json` | 579 | `7797911fa70fe295…` |
+| `.tmp_v900_LONG_02_c/long02_c.json` | 260,916 | `e1d4761046c706e7…` |
+| `.tmp_v900_LONG_02_c/observability.json` | 6,296 | `fabb354b2f8c3da4…` |
+| `.tmp_v900_LONG_02_c/roots.json` | 3,308 | `e3e70c2174e94197…` |
+| `.tmp_v900_LONG_02_c/verify.json` | 6,016 | `e946095d63d7e41a…` |
+| `.tmp_v900_LONG_02_c2/cells/base74w_0.json` | 93,630 | `d20699180aec57e0…` |
+| `.tmp_v900_LONG_02_c2/cells/base74w_1.json` | 96,087 | `0c66772dd8b30f3b…` |
+| `.tmp_v900_LONG_02_c2/cells/base74w_2.json` | 91,084 | `ae98df5b3d9e9b8b…` |
+| `.tmp_v900_LONG_02_c2/cells/goal_rel_0.json` | 95,710 | `d3f629bf53cf79d8…` |
+| `.tmp_v900_LONG_02_c2/cells/goal_rel_1.json` | 89,049 | `c5ef12b951f6b5f6…` |
+| `.tmp_v900_LONG_02_c2/cells/goal_rel_2.json` | 95,128 | `d0e945971a890547…` |
+| `.tmp_v900_LONG_02_c2/cells/goal_zero_0.json` | 97,851 | `1355bda12ca00099…` |
+| `.tmp_v900_LONG_02_c2/cells/goal_zero_1.json` | 95,850 | `fbb811639723c8c7…` |
+| `.tmp_v900_LONG_02_c2/cells/goal_zero_2.json` | 88,507 | `568984523d1f6b9b…` |
+| `.tmp_v900_LONG_02_c2/dev_b2_opened.json` | 669 | `d67a3db907c34e98…` |
+| `.tmp_v900_LONG_02_c2/ledger.json` | 580 | `de33c6e47e924abd…` |
+| `.tmp_v900_LONG_02_c2/long02_c2.json` | 264,068 | `8c11fdd0bd62a898…` |
+| `.tmp_v900_LONG_02_c2/observability.json` | 6,296 | `66db80607684224f…` |
+| `.tmp_v900_LONG_02_c2/roots.json` | 3,310 | `56f03dbbcc31d76c…` |
+| `.tmp_v900_LONG_02_c2/verify.json` | 6,022 | `5394b0e4bada4a77…` |
+| `Document/Update/Alpha/v9.0.0/LONG_02_BATCH_A.md` | 7,420 | `5d526fd8831140b9…` |
+| `Document/Update/Alpha/v9.0.0/LONG_02_BATCH_B_C.md` | 7,015 | `2fcdca13e5e5f815…` |
+| `Document/Update/Alpha/v9.0.0/LONG_02_PREREG.md` | 9,581 | `51cb40f47865e949…` |
+| `configs/v900/long02/a.json` | 3,929 | `16731304004d68f0…` |
+| `configs/v900/long02/b.json` | 3,509 | `d67ead74fb9c64f0…` |
+| `configs/v900/long02/c.json` | 2,834 | `bf6fc136341300b6…` |
+| `configs/v900/long02/c2.json` | 3,154 | `940703c5f500c855…` |
+| `tests/test_v900_long02.py` | 12,275 | `b4424e55930c4811…` |
+| `tools/rl/v900_long02.py` | 66,314 | `0d357c2f01641d38…` |
+
+### 87.2 未逐个登记的内容
+
+- `.tmp_v900_LONG_02_*/pytest/`：pytest basetemp；`run_stdout.txt`：过程日志。
+- LONG-01 的资产在 §86。
+
+### 87.3 校验与复跑
+
+```bash
+sha256sum -c ASSET_SYNC.sha256
+python -m pytest -p no:cacheprovider --basetemp .tmp_v900_LONG_02_a/pytest -q tests/test_v900_long02.py
+python -B tools/rl/v900_long02.py verify --config configs/v900/long02/c2.json --run-dir .tmp_v900_LONG_02_c2
+```
+
+## 88 v9.0 原创场 edge 像素蒸馏（2026-11-29，研究端实测）
+
+复用 V900-04 b8 的 74 维 edge 状态学生，初始化 0 的四次拟合权重摘要与历史证据逐项一致。像素策略读取四帧画面、画面 HUD 和八个已执行动作。真实引擎 0 局。实验使用 Windows Python 3.12、PyTorch 2.14.1+cu132 和 RTX 4070 SUPER。
+
+- `.tmp_v900_pixel_edge_smoke_20261129/` 保存 4 根接线试跑的计划、结果及两份权重。
+- `.tmp_v900_pixel_edge_20261129/` 保存首轮计划、逐根结果、复现的状态教师权重和三初始化的 BC、DAgger 权重。普通示范及学生回访只使用原规则训练根。训练实验脚本 SHA-256 为 `c12461bcd79935ed762d573013b4199d5c6c3c3f557618d560e945fe2953df0d`。
+- `.tmp_v900_pixel_edge_recovery_20261129/` 保存恢复训练的计划、逐根结果和三初始化的普通续训、恢复续训权重。从首轮的 DAgger 权重出发，两个续训臂各使用 5,184 条回放样本、4,346 条新样本及 1,200 次更新。恢复臂在新根的普通两规则评测均为 32/32；单方向扰动为 21、21、23/32，普通续训对照为 9、12、14/32。逐方向乱序的两段扰动为 25、24、22/32，难度二为 15、17、12/32。恢复实验脚本 SHA-256 为 `646e78c33232af6c4a9f3a5c466530b9404e820775b7cd10354f35b5e59b6b28`。
+
+三次运行退出码均为 0。独立重算逐根分母、事件、配对区间和权重 SHA-256，从三份恢复 checkpoint 重跑完整单方向扰动面板，逐根结果一致。原创场和 b8 现有测试合计 19 passed。主要产物在 `ASSET_SYNC.sha256` 逐件登记，pytest 临时文件留在接线试跑目录。
+
+复跑使用新的输出目录。
+
+```powershell
+python -B tools/rl/v900_pixel_distill.py --smoke --output .tmp_v900_pixel_edge_smoke_replay
+python -B tools/rl/v900_pixel_distill.py --device cuda --output .tmp_v900_pixel_edge_replay
+python -B tools/rl/v900_pixel_distill.py --device cuda --recovery-from .tmp_v900_pixel_edge_replay --output .tmp_v900_pixel_edge_recovery_replay
+```
+
+## 89 原创场 edge 二级视觉续训（2026-11-29，研究端实测）
+
+`.tmp_v900_pixel_edge_level2_20261129/` 保存状态教师筛选、根与训练预算、逐根成绩、开环对照、独立重放和六份视觉权重。三个初始化从 §88 的 `recovery_*.pt` 续训。两臂各完成 1,200 次共享拟合与 900 次分支拟合，保留一级常规与恢复回放。二级只从原规则采集教师示范或学生访问状态。新教师在独立二级面板的两个规则均为 48/48。真实引擎 0 局。
+
+二级另一规则的旧视觉成绩为 34/31/27，每个初始化各 48 根。普通续训为 44/29/24，加入学生访问轨迹的 DAgger 为 48/41/34。DAgger 中两个初始化的根级配对 95% 下界大于零，且各自一级扰动面板翻负 5/48，恰好达到本批保留线。一级常规三个初始化全部 48/48。二级扰动为 29/22/14，旧视觉为 18/19/15。
+
+训练运行退出码 0，耗时 103.45 秒。六份权重 SHA-256 与结果相符，三个 DAgger 权重各重放二级另一规则的全部 48 根，与保存结果逐根相同。原创场和 b8 现有测试合计 19 passed。权重和主要证据在 `ASSET_SYNC.sha256` 逐件登记。
+
+复跑使用新的输出目录。
+
+```powershell
+python -B tools/rl/v900_pixel_edge_level2.py --device cuda --initial .tmp_v900_pixel_edge_20261129 --recovery .tmp_v900_pixel_edge_recovery_20261129 --output .tmp_v900_pixel_edge_level2_replay
+```
+
+## 90 原创场 edge 视觉三级课程（2026-11-29，本机实测）
+
+`.tmp_v900_pixel_edge_curriculum_20261129/` 记录教师筛选、训练计划、两套规则的逐根结果、九份权重和独立复验。从 §89 的三个 `dagger_*.pt` 续训，依次训练一级与二级恢复、三个难度混合、二级与三级学生访问状态。两套规则均参与训练，评测根与训练、教师筛选根互斥。学生只读取渲染画面、HUD 和自己的已执行动作。真实引擎 0 局。
+
+课程结束时，第二套规则的三级普通开局从 9/6/4 提高到 23/35/28，每个初始化各评 48 根，三个初始化的根级配对 95% 下界均大于零。二级普通开局为 47/48/43，三级两段扰动为 7/10/8。三份最终权重各重放完整三级普通面板并逐根复现，九份权重校验值一致。
+
+```powershell
+python -B tools/rl/v900_pixel_edge_curriculum.py --device cuda --initial .tmp_v900_pixel_edge_20261129 --level2 .tmp_v900_pixel_edge_level2_20261129 --out .tmp_v900_pixel_edge_curriculum_replay
+```
+
+## 91 原创场 edge 早段恢复续训与独立复验（2026-11-29，本机实测）
+
+`.tmp_v900_pixel_edge_refine_20261129/` 记录均匀抽样和加重接管后前 40 帧的两种续训，各三份权重。起点是 §90 三份 `student_rollouts_*.pt`，每臂每初始化 1,450 次更新。两臂使用相同数量、来自两套规则的成功教师样本。在 64 个新根上复验，根与 §90 的教师筛选、训练、评测根及本批训练根互斥。模拟器训练与复验退出码均为 0。真实引擎 0 局。
+
+§90 冻结权重在第二套规则的一级普通为 62/64/64、二级普通为 63/64/63、三级普通为 27/47/36、三级两段扰动为 5/9/10，均为每初始化 64 根。均匀抽样续训的三级普通为 20/38/30、三级扰动为 9/7/6。加重早段续训的两项分别为 25/30/32、2/7/6。保留 §90 权重作为跨规则基线。
+
+同样 64 根上，拥有未来弹道的五动作规划器在三级两套规则的普通开局均为 64/64，扰动后均为 17/64，其中每组 18 局在交还控制前死亡。核对了 2,736 帧的活弹预测和栅格占用，三级课程与恢复实验的权重和主要报告均已登记。第二批对九份相关权重做 SHA-256 核验，对六组 64 根面板独立重跑，逐根结果一致。原创场与 b8 的现有测试 19 passed。
+
+```powershell
+python -B tools/rl/v900_pixel_edge_recovery_refine.py --device cuda --initial .tmp_v900_pixel_edge_20261129 --curriculum .tmp_v900_pixel_edge_curriculum_20261129 --from-stage student_rollouts --out .tmp_v900_pixel_edge_refine_replay
+```
+
+## 92 原创场 edge 在线 PPO 首批（2026-11-29，本机实测）
+
+从 §90 三份 `student_rollouts_*.pt` 开始在线 PPO。策略和价值估计均读取画面、HUD 与自身动作历史。两个规则均进入训练，三档难度按 12/24/60 条并行轨迹分配。环境终局回报加上首次到达标记的 0.18 奖励。实际行为按温度采样，策略更新受旧行为概率比和冻结起点策略的 KL 约束。记录真实交互帧数、有效决策、PPO 采样数和统计。真实 TH08 运行 0 局。
+
+- `.tmp_v900_pixel_edge_ppo_smoke_20261129/` 和 `.tmp_v900_pixel_edge_ppo_resume_20261129/` 保存一轮接线和恢复结果。停在第 1 轮后恢复，与不中断执行 2 轮的策略、价值模型、优化器和随机数状态逐张量一致。
+- `.tmp_v900_pixel_edge_ppo_pilot_20261129/` 保存三组每组 12 轮的结果、最终视觉权重和第 4/8/12 轮恢复点。累计真实模拟决策 308,633，训练净耗时约 38 秒。48 个新评测根上，第二套规则的三级普通开局由 22/28/28 提升到 33/37/42，三个初始化的配对 95% 区间下界均为正。
+
+三次运行退出码 0。核对了 GAE 终止遮罩、视觉策略 logits 一致性和 8 条标量/批量闭环轨迹。现有模拟器和 PPO 测试共 46 passed。
+
+```powershell
+python -B tools/rl/v900_pixel_edge_ppo.py --device cuda --source .tmp_v900_pixel_edge_curriculum_20261129 --out .tmp_v900_pixel_edge_ppo_pilot_replay --updates 12 --lanes 96 --probe-count 48 --probe-root 105000
+```
+
+## 93 原创场 edge 在线 PPO 48 轮续训（2026-11-29，本机实测）
+
+`.tmp_v900_pixel_edge_ppo_extended_20261129/` 从 §92 继续到每初始化 48 轮。三初始化累计 1,277,544 个模拟决策，其中本段新增 968,911。评测使用另外 64 个根，三类权重在相同根上复验。
+
+第二套规则的三级普通开局，原始视觉权重为 27/45/38，PPO 12 轮为 37/48/49，PPO 48 轮达 48/59/58。相对 12 轮的根级配对增益有两组 95% 区间下界为正，另一组下界为零。三级双方向扰动从 17/21/18 升到 25/21/25。续训、账本与复验核对均退出 0，恢复前的 12 轮记录逐项相同。
+
+```powershell
+python -B tools/rl/v900_pixel_edge_ppo.py --device cuda --source .tmp_v900_pixel_edge_curriculum_20261129 --resume-from .tmp_v900_pixel_edge_ppo_pilot_20261129 --out .tmp_v900_pixel_edge_ppo_extended_replay --updates 48 --lanes 96 --save-every 12 --probe-count 64 --probe-root 105200
+```
+
+## 94 原创场 edge 在线 PPO 96 轮续训（2026-11-29，本机实测）
+
+`.tmp_v900_pixel_edge_ppo_long_20261129/` 保存 64/80/96 轮断点、最终视觉权重、三档权重逐根对照与核验。累计训练 2,598,336 个有效环境决策，5,192,220 个模拟帧，三段训练合计约 299 秒，另有评测耗时。三初始化从 §93 逐项恢复账本。真实 TH08 运行 0 局。
+
+两套规则参与训练。在 64 个独立新根上，第二套规则三级普通开局的四档成绩依次为 30/52/42（原始）、45/50/55（12 轮）、60/61/58（48 轮）、55/60/63（96 轮）。双方向扰动依次是 12/16/13、16/18/18、22/19/23、19/20/21。96 轮在第一套规则的三级普通开局三个模型均为 64/64，但对第二套规则普通和扰动面板，相对 48 轮三个配对区间均未达到正下界。第二套规则的三级扰动有 20/64 局在交还控制前死亡。48 轮的三份状态适合作为下一轮恢复训练的起点。
+
+训练及独立校验退出码均为 0，核对了 288 条训练账本、最终权重及断点哈希。三份 96 轮权重分别重跑三级第二套规则的普通和扰动面板，共六组 64 根，逐根结果一致。
+
+```powershell
+python -B tools/rl/v900_pixel_edge_ppo.py --device cuda --source .tmp_v900_pixel_edge_curriculum_20261129 --resume-from .tmp_v900_pixel_edge_ppo_extended_20261129 --out .tmp_v900_pixel_edge_ppo_long_replay --updates 96 --lanes 96 --save-every 16 --probe-count 64 --probe-root 105400
+```
+
+## 95 原创连续开局模拟器与首次遭遇裁判（2026-11-29，本机实测）
+
+`.tmp_v900_approach_demo_20261129/` 保存完整 2,936 帧回放、四张关键帧拼图、基础对照逐根成绩和校验。模拟器连续保留动作历史、位置及在场弹体，存活跨过两处段界后，在自然终点发出首次遭遇事件。CPU 与 CUDA 对 1,468 个决策的事件全部一致，抽查画面、HUD 与动作历史一致。验证了截取采样窗口的价值 bootstrap，以及恢复后 32 个后续决策逐项一致。新场景使用原创画面、发射与运动规则，真实 TH08 运行 0 局。
+
+固定动作由额外训练规则种子筛选。独立完整场景的三套规则各 40 根，几何老师成功 28/31/31，最强固定动作成功 0/0/0。`.tmp_v900_approach_smoke_20261129/` 则保存两种初始化接线试跑的权重、恢复点和结果。试跑退出 0，能力以完整训练批为准。加入新场景的模拟器与 PPO 测试共 50 passed。
+
+```powershell
+python -B -m touhou_rl.training_arena replay .tmp_v900_approach_demo_20261129/reference_trace.json
+```
+
+## 96 原创开局三段课程等预算对照（2026-11-29，本机实测）
+
+`.tmp_v900_approach_training_20261129/` 保存迁移与随机初始化各三组的示范拟合、640/1,472/2,936 帧课程、完整自然开局成绩和恢复点。两臂共用 16,189 条教师样本，各模型监督拟合 1,300 次。在线每臂使用 1,032,192 条策略转移，含末批取整的实际交互决策为迁移臂 1,034,901、随机臂 1,034,521。采样跨批保留未结束的轨迹，完成的槽位补进新根。累计执行约 512 秒并退出 0。
+
+三个独立生成规则各使用 40 个新根，其中 `crosswind` 整族留出。六个策略各规则均 0/40 到达首次遭遇。在第二套已练规则中，迁移臂进入最后阶段为 34/28/36，随机臂为 34/22/26。最终事件尚无可测的迁移增益。逐臂核对采样窗口、根、分母及 42 份权重和恢复点的 SHA-256。
+
+```powershell
+python -B tools/rl/v900_approach_train.py --device cuda --source .tmp_v900_pixel_edge_ppo_extended_20261129 --out .tmp_v900_approach_training_replay --stage-updates 6 8 14 --decisions 12288 --bc-updates 1300 --eval-roots 40
+```
+
+## 97 原创开局段界与闭环纠偏续训（2026-11-29，本机实测）
+
+- `.tmp_v900_approach_recovery_20261129/` 从 §96 的三份迁移权重开始，比较自然开局与混入段界前 48 帧的实录中途状态，新增 591,413 个 PPO 环境决策。段界库来自两套训练规则，各段界 56 个快照，保留现场弹体、画面和动作历史。两臂均在 40 个新根上从帧 0 评测。第二套训练规则进入末段为自然 34/33/34、段界方案 34/34/29，两臂所有完整抵达均为 0。
+- `.tmp_v900_approach_corrections_20261129/` 在等监督预算下比较完整几何轨迹和按学生轨迹补标签，各三初始化。CUDA 教师与标量几何策略核对 865 个决策，动作全部一致。闭环补标新增 162,531 个有效模拟决策。第二套训练规则进入末段针对冻结起点从 27/29/27 降至 10/19/0。两种训练均无完整抵达。
+
+运行及核验各自退出 0，独立重载六组候选并按原 120 路布局重跑，逐根结果一致。把三族同批改为单族运行时，失败帧逐根结果有差异。报告使用固定评测布局。两批的训练根和最终评测根分别登记。
+
+```powershell
+python -B tools/rl/v900_approach_recovery.py --device cuda --source .tmp_v900_approach_training_20261129 --out .tmp_v900_approach_recovery_replay --rounds 8 --eval-roots 40
+python -B tools/rl/v900_approach_corrections.py --device cuda --source .tmp_v900_approach_training_20261129 --out .tmp_v900_approach_corrections_replay
+```
+
+## 98 原创开局纯画面诊断（2026-11-29，本机实测）
+
+`.tmp_v900_approach_pixelref_20261129/` 保存从画面提取玩家、弹体短时轨迹及引导标记的规则策略。策略保留最近一次可见的引导位置。先用 8 个第一套规则的开发根选择参数，在另外 40 个共同根上评三套规则。纯画面策略完整抵达 31/29/23，当前几何状态参照 24/27/33，§96 的三个迁移神经模型全为 0/40。规则参照提供像素可解的证据。三套规则各重放一条成功轨迹，逐根报告一致。实际 TH08 启动 0 次。
+
+```powershell
+python -B tools/rl/v900_approach_pixel_reference.py --out .tmp_v900_approach_pixelref_replay
+```
+
+## 99 TH08 纯画面开局、首中 Boss 与第一面
+
+2026-11-29，本机实测。上轮冻结开局权重在 `.tmp_v900_th08_pixel_recovery_20261129/`。本轮真实轨迹和标签在 `.tmp_v901_boss_parent_train/`、`.tmp_v901_boss_labels/` 与 `.tmp_v901_boss_specialists/`。视觉定位权重在 `.tmp_v901_aim/`，新种子击破复核在 `.tmp_v901_audit_aimdry_check/` 和 `.tmp_v901_audit_aimstock_check/`。
+
+第一面教师弹体标签在 `.tmp_v901_hazard_truth/`，预测器在 `.tmp_v901_hazard_net/`，自然过面权重为 `.tmp_v901_flight/flight45_1.pt`。原始评测在 `.tmp_v901_flight45_stagepulse/`、`.tmp_v901_flight45_stagefresh/`、`.tmp_v901_flight45_carry/`，独立引擎重放在 `.tmp_v901_audit_flight45_stage/replay-1003/`。第二面教师弹体标签在 `.tmp_v901_stage2_truth_r3/`，两面联合训练在 `.tmp_v901_two_stage_net/` 和 `.tmp_v901_two_stage_flight/`。受击后的成对引擎分支、画面和初版模型在 `.tmp_v901_rescue_trials/`、`.tmp_v901_rescue_collect/` 和 `.tmp_v901_rescue/`。原始资产留在本机。见[训练与验收记录](Document/Update/Alpha/v9.0.0/TH08_FIRST_MIDBOSS_2026_11_29.md)。
+
+第二面已过面的冻结权重在 `.tmp_v901_action_model/risk55_1.pt`，来自两面真实学生轨迹 `.tmp_v901_onpolicy_hazards/` 和同一状态的动作分支 `.tmp_v901_action_trials/`。新种子复核在 `.tmp_v901_audit_risk55_stage2fresh/`，成功局的独立重放在 `.tmp_v901_risk55_fresh_replay1155/`。三面教师标注、后段轨迹和重新渲染的画面分别位于 `.tmp_v901_stage3_truth/`、`.tmp_v901_third_stage_teacher/` 和 `.tmp_v901_stage3_tail_pixels/`。配对原生彩色感知数据与权重分别在 `.tmp_v901_rgb_probe/` 和 `.tmp_v901_native_fit/`。各策略和相应的原始资产均在本机保留。
+
+## 100 原创开局第三段同状态接管诊断
+
+`.tmp_v900_approach_seam_takeover_20261129/results.json` 记录 §96 的三份迁移策略在同一已曝光的 40 个第二套规则种子上的后段诊断。由各自学生运行到第三段入口帧 1,952，再从同一快照比较学生续行、几何状态教师接管和 §98 纯画面规则策略接管。三组入口存活分母为 34、28、36。学生均 0 局抵达，几何教师分别为 26、20、28，纯画面规则策略为 32、24、26。纯画面策略只读取渲染帧与 HUD，并保留最近可见引导点。诊断比较的是完整控制器，不能单独归因于网络容量、时序记忆或训练目标。原始运行和配对校验退出码均为 0。真实引擎 0 局。
+
+## 101 原创开局分段控制与末段巡航
+
+`.tmp_v900_approach_policy_search_20261129/` 用自然抵达结果选择三段的动作规划参数。输入与模拟器机制沿用 §98。已练两族用于搜索和开发，另外 48 个新根用于三族确认。成绩由 40/35/27 提高到 44/38/39，留出族根级配对差增加 25 个百分点，95% 区间 +8.3 至 +43.8 个百分点。
+
+`.tmp_v900_approach_lure_control_20261129/` 比较在同一末段入口保持跟随引导或更换巡航方式，按完整终局选择较宽的水平巡航。新的 64 根三族配对中，原始画面规则为 49/53/36，冻结分段策略为 53/57/41，加入巡航为 59/61/43。三族平均相对原始增加 13.0 个百分点，按共享根重采样的 95% 区间为 +4.2 至 +21.9 个百分点。巡航单独相对分段策略的区间包含零。分段策略跨 48 根和 64 根两批的留出族合计从 63/112 提高到 80/112，根级配对区间 +2.7 至 +28.6 个百分点。逐根结算和历史视觉基线复跑通过。真实引擎 0 局。
+
+```powershell
+python -B tools/rl/v900_approach_policy_search.py --out .tmp_v900_approach_policy_search_replay --workers 6
+python -B tools/rl/v900_approach_lure_control.py --source .tmp_v900_approach_policy_search_20261129 --out .tmp_v900_approach_lure_control_replay --workers 7
+python -B tools/rl/v900_approach_lure_control.py --replay-from .tmp_v900_approach_lure_control_20261129/results.json --seed 112300 --family crosswind
+```
+
+## 102 原创开局反事实学习与介入频率
+
+`.tmp_v900_approach_counterfactual_20261129/` 保存来自 261 个同状态分支的 19 臂存活标签、三份训练权重和 394,922 个实际采样决策的账本。在 112 帧范围内，92 个状态至少有一条候选胜过原动作续行，19 个状态至少有一条候选更差。根隔离的留存样本上，纠偏门选中 19 个状态，实际重放中 16 个改善 112 帧存活，14 个改善最终抵达，两项都没有翻负。该切片按状态抽样，不能当作自然开局成功率。
+
+在自然开局反复启用纠偏时，每局平均介入约 10–15 次。48 个独立新根三族完整抵达由 40/37/24 降到 16/15/8。`.tmp_v900_approach_control_gate_20261129/` 冻结同一批权重，把在线动作限制为单次或有间隔的纠偏。开发根选出单次方案，独立三族结果为 40/35/27，配对基线为 41/31/29。各族配对区间均跨零。两批运行和统计核对通过。原创训练场与 PPO 相关用例 50 passed。真实引擎 0 局。
+
+```powershell
+python -B tools/rl/v900_approach_counterfactual.py --out .tmp_v900_approach_counterfactual_replay --workers 6
+python -B tools/rl/v900_approach_control_gate.py --source .tmp_v900_approach_counterfactual_20261129 --out .tmp_v900_approach_control_gate_replay --workers 6
+```
+
+## 103 原创开局末段单次战术选择
+
+`.tmp_v900_approach_tactic_router_20261129/` 在第 2,048 帧从同一策略前缀和模拟器快照试跑各巡航战术，标签采用 2,936 帧完整抵达。三份分类器从两种熟悉规则学习单次切换，策略特征来自渲染帧与已有 HUD。拟合根选出固定 `patrol` 对照，开发根选出神经选择阈值。`.tmp_v900_approach_tactic_confirm_20261129/` 在第二批 64 个新根上复验三条冻结策略，两批确认根互不重叠，也与收集、留存和开发根均无交集。
+
+合并两批确认时，每族分母均为 128。三列依次为原宽幅巡航、固定切换、神经选择，`train` 为 120/116/116，`holdout` 为 118/118/120，未参与训练的 `crosswind` 为 76/103/91。`crosswind` 固定切换相对原策略增加 21.1 个百分点，根级配对 95% 区间为 +11.7 至 +30.5 个百分点。神经选择相对原策略增加 11.7 个百分点，区间为 +4.7 至 +18.8 个百分点。相对固定切换，神经选择低 9.4 个百分点，区间为 −16.4 至 −3.1 个百分点。两个熟悉族中，固定切换相对原策略的区间均跨零。两次运行退出码均为 0，第二批六次整局重放与逐根账本完全一致。真实引擎 0 局。
+
+```powershell
+python -B tools/rl/v900_approach_tactic_router.py --source .tmp_v900_approach_lure_control_20261129 --out .tmp_v900_approach_tactic_router_replay --workers 7
+python -B tools/rl/v900_approach_tactic_router.py --confirm-only --source .tmp_v900_approach_tactic_router_20261129 --out .tmp_v900_approach_tactic_confirm_replay --seed-start 114800 --count 64 --workers 7
+python -B tools/rl/v900_approach_tactic_router.py --replay-fixed-from .tmp_v900_approach_tactic_confirm_20261129/results.json --seed 114800 --family crosswind
+```
+
+## 104 原创开局末段巡航参数搜索
+
+`.tmp_v900_approach_patrol_search_20261129/` 对 §103 的固定切换基线按完整抵达筛选末段参数。拟合和开发各用独立种子，两套已见规则各跑难度 1 和 2。候选和基线均在第 2,048 帧切换到横坐标 34、94，高度 124 的巡航。候选把避弹预测从 16 改为 12 帧、安全余量从 8 改为 6.5、目标吸引权重从 0.4 改为 0.65。拟合四组总抵达从 84/96 到 91/96，开发四组从 106/128 到 124/128。
+
+三套规则独立测试每档各 96 根。难度 1 中 `train` 88→88、`holdout` 88→91、`crosswind` 85→88。难度 2 中依次 78→88、73→90、84→87。难度 2 的前两套规则配对增益的 95% 区间分别为 +2.1 至 +18.8、+8.3 至 +27.1 个百分点。`crosswind` 两个区间均跨零。六个候选整局重放和六个历史基线重放逐局吻合。模拟器与 PPO 相关测试 50 项通过。真实引擎 0 局。
+
+```powershell
+python -B tools/rl/v900_approach_patrol_search.py --source .tmp_v900_approach_tactic_router_20261129/results.json --out .tmp_v900_approach_patrol_search_replay --workers 7
+python -B tools/rl/v900_approach_patrol_search.py --replay --source .tmp_v900_approach_patrol_search_20261129/results.json --seed 116400 --family crosswind --difficulty 1
+```
+
+## 105 末段避弹参数的独立复验和逐项对照
+
+`.tmp_v900_approach_patrol_ablation_20261129/` 在每族每档 48 个新根对照整套候选、原基线以及逐项还原预测帧数、安全余量和目标吸引权重的三套变体。合并 §104 和本次互不重叠的确认根后，分母均为 144。难度 1 的 `crosswind` 由 122/144 到 134/144，配对 95% 区间 +2.8 至 +14.6 个百分点。难度 2 的已见两族由 115/144 到 131/144 及 111/144 到 133/144，两组配对区间均大于零。难度 2 的 `crosswind` 从 125/144 到 132/144，配对区间包含零。合并数据只使用两次共同测试的冻结基线和候选。
+
+新批次 `crosswind` 难度 1 中，完整候选 46/48，恢复 16 帧预测后为 39/48。恢复目标吸引权重 0.4 的变体在六组中均持平或多抵达，因此后续单独冻结该变体再测。此变体的选择已看过这一批 `crosswind` 结果。十二次直接重放逐局吻合，真实引擎 0 局。
+
+```powershell
+python -B tools/rl/v900_approach_patrol_search.py --ablate --source .tmp_v900_approach_patrol_search_20261129/results.json --out .tmp_v900_approach_patrol_ablation_replay --workers 8
+```
+
+## 106 末段配置的第三批确认
+
+`.tmp_v900_approach_patrol_confirm_20261129/` 在 96 个新根上比较原固定巡航、§104 冻结候选和 §105 恢复旧吸引权重的变体，三族均跑两档。`crosswind` 难度 1 三臂为 70/89/89，难度 2 为 82/94/95。冻结候选与变体在六组的差异均很小，项目保留曾在筛选阶段留出整个 `crosswind` 的 §104 配置作为本轮模拟器基线。
+
+三批独立新根共 240 个，原固定巡航与 §104 候选使用相同种子。`crosswind` 难度 1 从 192/240 到 223/240，配对 95% 区间 +7.9 至 +18.3 个百分点；难度 2 从 207/240 到 226/240，区间 +2.9 至 +12.9 个百分点。两套已见规则难度 2 分别由 190/240 到 226/240、185/240 到 219/240。难度 1 分别由 226/240 到 224/240、226/240 到 231/240，区间均包含零。六次第三批配置重放逐局吻合。真实引擎 0 局。
+
+```powershell
+python -B tools/rl/v900_approach_patrol_search.py --confirm-variant restore_pull --source .tmp_v900_approach_patrol_ablation_20261129/results.json --out .tmp_v900_approach_patrol_confirm_replay --workers 10
+```
+
+## 107 以整局抵达学习等待与切换
+
+`.tmp_v900_approach_temporal_20261129/` 以 §103 固定切换为默认路径。到末段的 0、48、96、160、256、416 帧可选择等待，或接管并执行六种战术之一到终局。输入为渲染帧、已有 HUD 与策略记忆。拟合用两套已见规则各两档，共 320 次开局、1,858 个可决策状态。另用 128 次开发开局、732 个可决策状态选择配置。15,540 路反事实分支累计处理 10,770,631 帧。43 个拟合基线失败局都至少有一个候选分支能救回，依赖事后知道结局。该值用于核对候选覆盖率。
+
+用按根交叉拟合的下游返回作为等待目标，比较岭回归和小型神经网络。开发选择了阈值 0.24 的岭模型，固定时机搜索保留原基线。`.tmp_v900_approach_temporal_confirm_20261129/` 使用第二批独立根。两批的 `crosswind` 难度 1 合计从 84/112 到 87/112，配对区间包含零；难度 2 从 39/48 到 33/48。`crosswind` 难度 1 有 90/112 局触发切换，两个已见规则分别 9/112 和 20/112。十二次模型重放和三十六次分支对照一致。保留 §106 的固定巡航配置。真实引擎 0 局。
+
+```powershell
+python -B tools/rl/v900_approach_temporal_policy.py --source .tmp_v900_approach_tactic_router_20261129/results.json --out .tmp_v900_approach_temporal_replay --workers 10
+python -B tools/rl/v900_approach_temporal_policy.py --confirm-only --source .tmp_v900_approach_temporal_20261129 --out .tmp_v900_approach_temporal_confirm_replay --seed-start 115700 --count 48 --with-level-two --workers 7
+```
+
+## 108 第一关无渲染独立逻辑程序
+
+用户将当前目标转为无渲染、可快速并行的实际逻辑环境。本轮先验证 obs-v3 原生环境，再在隔离源码快照中构建独立 `th08-sim`。发布包 `.tmp_v903_simulator_release_20261129/` 包含二进制、完整源码快照、MIT 许可证、构建身份和验证索引。二进制 SHA-256 为 `0662c553d5b1d932933eb5b55ffe0cf73596dc02c5cb567d856d91ebf4bd77c4`。运行时读取本机游戏归档，计算使用 CPU 多进程。
+
+`.tmp_v903_logic_verified_20261129/` 比较四条第一关真实输入，共 46,919 帧。25 字段逐帧哈希、89 次完整危险物导出和最终状态全部吻合。参考为固定 rl_v3，引擎身份见 §2。八实例批量推进 100,662 帧/秒，计入启动为 52,131 帧/秒。共享内存逐帧在线接口 30,159 帧/秒。`.tmp_v903_release_smoke_20261129/` 用发布包运行八个不同种子的双帧交互，8,192 帧约 57,012 帧/秒。这些数值均包含接口开销。
+
+`.tmp_v903_logic_interaction_20261129/` 在三条轨迹第 4,096 帧后核对 1,536 次在线决策，另有不同种子不同动作的 1,024 次并行决策，全部吻合。`.tmp_v903_logic_stress_20261129/` 的五轮八实例重复同一完整参考输入，共 485,560 帧，全部哈希吻合。
+
+构建资产原始路径为 WSL `/root/touhou-sim-{logic,fast,o2,shared,shared-safe}-20261129/`。`fast` 为链接失败候选，`o2` 和 `shared` 为额外编译优化候选，`shared-safe` 是发布构建，发布包已保存其源码和二进制。较早的 `.tmp_v903_logic_shared_20261129/` 和 `.tmp_v903_logic_release_20261129/` 有进程异常退出，保留现场。完整索引及限制见 [模拟器报告](Document/Update/Alpha/v9.0.0/LOGIC_SIMULATOR_2026_11_29.md)。
+
+早期接口核对保存在 `.tmp_v902_native_audit_20261129/` 和 `.tmp_v902_native_verified_20261129/`。后者 256 帧输入及独立影子哈希一致。v903 的 `smoke`、`smoke_fixed`、`logic_validation`、`logic_checked`、`logic_o2`、`logic_final`、`logic_shared`、`live_vector`、`logic_release` 后缀目录均是本轮调试或中间对照，日期后缀为 `_20261129`。这些目录与最终证据一并保留。
+
+```bash
+/root/v400-venv/bin/python -B tools/simulator/run.py --binary .tmp_v903_simulator_release_20261129/bin/th08-sim --game /root/v400-data/game --out .tmp_logic_example --seeds 23011 23012 23013 23014 23015 23016 23017 23018 --decisions 512 --frames-per-decision 2
+```
+
+## 109 第一关无渲染状态策略训练
+
+2026-11-30，本机训练。使用 §108 发布程序执行实际第一关 Normal，状态和危险物导出作为输入，每四帧决策一次。网络输出 72 种移动、低速、射击和 Bomb 组合。教师先搜索八组参数，再提供示范和模型自身状态的纠正标签。两批各四轮纠正训练及两批各四轮 PPO 的权重、轨迹与结果分别保存在 `.tmp_v904_logic_training_20261129/`、`.tmp_v904_logic_dagger_20261130/`、`.tmp_v904_logic_reinforce_20261130/` 和 `.tmp_v904_logic_dagger_refine_20261130/`。
+
+当前选中 `.tmp_v904_logic_dagger_refine_20261130/dagger-2.pt`，SHA-256 为 `ed731f34128f4058f9d6bdabc81a64cccb7859a27e344e833cecfa85408a059e`。其独立八局为 8/8，同一冻结权重在 `.tmp_v904_logic_confirmation_20261130/` 的另外 16 局为 16/16。24 局累计失误 20 次。共同 16 种子的几何教师为 16/16、零失误，最初模型为 0/16，PPO 分支为 14/16。当前能力属于逻辑状态策略，视觉模型成绩另行验证。
+
+`.tmp_v904_logic_verified_20261130/verification.json` 核对 64 条共同评测记录，并独立复算选中网络的 46,732 次动作。三条成功轨迹在原固定 rl_v3 引擎重放，最终状态一致，278 个完整输入向量一致。`.tmp_v904_deployment_smoke_20261130/` 复验了部署入口。
+
+早期训练器曾根据失误及生命值提前判断游戏结束。修正为引擎实际 game-over 标志后，第二批纠正训练、较强初值 PPO 和共同验收均重跑或新跑。旧记录保留。第一轮教师接口错误在 `.tmp_v904_teacher_probe_20261129/`，两局基线在 `.tmp_v904_teacher_baseline_20261129/`。
+
+`.tmp_v904_training_inventory_20261130/manifest.json` 保存 1,302 个产物的 SHA-256。本轮 416 条训练、评测及部署重放记录共推进 4,000,960 个游戏帧、1,000,240 次决策，包含相同种子在不同策略间的配对重跑。所有记录音频均关闭。详见 [训练与验证报告](Document/Update/Alpha/v9.0.0/LOGIC_TRAINING_2026_11_30.md)。
+
+```bash
+/root/v400-venv/bin/python -B tools/rl/v904_logic_learning.py eval --binary .tmp_v903_simulator_release_20261129/bin/th08-sim --game /root/v400-data/game --source .tmp_v904_logic_dagger_refine_20261130 --out .tmp_v904_model_example --seeds 25600 25601 --workers 2
+```
+
+## 110 第一关继续训练、原生补救标签与冻结验证
+
+2026-11-30，本机继续工作，替代 §109 的当前推荐状态策略为 `.tmp_v907_rescue_refined_20261130/rescue-1000.ts`，SHA-256 `102fae90a1ce4c7cd92c4e95203b06546ebb7a4ef25216052f6600a3f245044d`。其父模型 `.tmp_v905_continuation_20261130/candidate-2.pt` 的 SHA-256 为 `cd9a069205e42197273cbbe6e61fe04e942b7ac30f00beb08ecc7710c30c2677`。无渲染二进制仍为 §108 的固定发布文件，未修改。
+
+八轮延续采集与训练、恢复后的完整评测在 `.tmp_v905_continuation_20261130/`。最初缺参数现场在 `.tmp_v905_continuous_20261130/`。曾有 WSL 关闭打断评测，完成轨迹按身份核对后保留，只补齐缺失单元。
+
+`.tmp_v906_rescue_probe_20261130/` 保存 16 条采集、15 条原生分支重放和诊断。种子 26015 初始化哈希无法复现，保留并排除出标签；`verified_subset.json` 明确 31 个相关取样状态、29 个立即保命正例和 8 个原模型未立即放 Bomb 的状态。这些不是独立事件数，亦不等于可避免死亡数。
+
+`.tmp_v907_entry_validation_20261130/` 保存 12 次相同实际起点的验证。LogicEnv 默认接受实际内部第 2 帧，拒绝并重启偏移起点，日志不篡改状态。`.tmp_v907_rescue_training_20261130/` 是首次导出失败现场；`.tmp_v907_rescue_refined_20261130/` 保存完成的 3,000 次 Bomb 头更新和三个 `.ts`。原八种子开发集打平，26200 段两臂实际均为父模型，不算新头增益。
+
+`.tmp_v908_rescue_comparison_20261130/` 保存新增 16 种子选型和首批 32 种子留出；`.tmp_v908_rescue_confirmation_20261130/` 保存冻结后的第二批 32 种子。共同 64 种子两版均过关，累计失误 21→10，11 个种子改善、无退化。`.tmp_v909_logic_checked_20261130/` 核对 128 条记录及 397,102 个神经网络动作；三条轨迹在原 rl_v3 重放共 36,604 帧，最终状态及 288 个完整特征向量一致。`.tmp_v909_deployment_smoke_20261130/` 保存部署入口复验。
+
+`.tmp_v909_simulator_hud_verified_20261130/` 为最终交互回归，通过 1,471 次前缀后在线比较及 1,024 次混合实例决策。结束点通过参考 HUD 核对原生 game-over。`.tmp_v909_logic_verified_20261130/`、`.tmp_v909_simulator_regression_20261130/`、`.tmp_v909_simulator_checked_20261130/`、`.tmp_v909_simulator_verified_20261130/` 为审核脚本或结束条件测试的中间失败现场，不能作为通过证据。
+
+`.tmp_v910_movement_training_20261130/` 继续采集 16 局、训练两轮移动残差。开发集失误 16/8 对原模型 1 次，保留原模型。26800 段实际重复两臂为同一冻结权重，各 32/32、失误 4 次，只计 32 个独立根。三组不同留出根共 96/96、累计失误 14 次，尚未零失误。
+
+`.tmp_v911_training_inventory_20261130/manifest.json` 封存上述明确目录中的 4,669 个真实文件及执行源码快照。共有 650 条完整记录、7,991,976 帧、1,997,994 次决策，包含配对臂、重复开发与部署重放；不是 650 个独立种子。702 份配置全部静音，可出声 0 份。资产和游戏归档软链保持本机，不上传。详细限制、命令和结论见 [本轮报告](Document/Update/Alpha/v9.0.0/LOGIC_CONTINUATION_2026_11_30.md)。
+
+## 111 Normal 连续整局训练
+
+2026-11-30，用户明确目标改为当前角色自然开局连续通过 Normal 主线，不能再用第一关过关作为最终能力。采用真实关卡逻辑、自然资源、无续关，记录实际 1→2→3→4B→5→6B 路径及原生 `gameCleared=1`、Ending 状态、`numRetries=0`。本节整局结果与 §109–110 的第一关成绩分开。
+
+`.tmp_v912_campaign_runtime_20261130/` 新增只读 SIMSTATUS 指令以读取原生通关状态，二进制 SHA `f3aa1e953c947c1522474fc68b764758274a7b5c26d93786de27e9505c831d1e`。`.tmp_v912_normal_baseline_20261130/` 的原第一关网络两局均在第二关失败。`.tmp_v912_normal_teacher_20261130/` 两局教师原生通过 6B；`.tmp_v912_campaign_regression_20261130/` 是首轮交互回归。
+
+完整示范 `.tmp_v913_normal_demonstrations_20261130/` 四局到达 6B，其中仅一局确认最终通关。`.tmp_v913_normal_training_20261130/` 保存 5,000 次初始更新、四轮各 2,400 次纠正更新和留出评测；普通状态网络整局留出为 0/8。五个通关分类单测退出 0；命令指定 `.tmp_v914_normal_pytest_20261130` 为 basetemp，但测试未请求临时文件，未实际生成该目录。
+
+`.tmp_v915_risk_demonstrations_20261130/` 是停止的低效重复风险特征采集，未完成轨迹；停止时长纠正另存。`.tmp_v915_risk_fast_demonstrations_20261130/` 保存两个完整的原生风险示范。`.tmp_v916_risk_training_20261130/` 保存学习几何动作价值、射击与 Bomb 的小网络，权重 SHA `e58259052f0a5d1e9854361dce84b5da039e81c82f22d25c031ec8548e977328`。原异步引擎上的四个新种子为 1/4 最终通关，不能据此声称稳定完成。`.tmp_v917_normal_teacher_search_20261130/` 的四种教师配置在两个共同整局种子上均 0/2。
+
+`.tmp_v918_normal_verified_20261130/`、`.tmp_v918_reference_diagnostic_20261130/`、`.tmp_v918_native_diagnostic_20261130/` 记录原异步跨关重放失败：固定参考与模拟器自身重放都在第二关出现加载时点差异。这些目录不构成通过证据。
+
+`.tmp_v919_normal_optimization_20261130/` 是 TorchScript 参数访问失败现场。`.tmp_v919_normal_refined_20261130/` 保存原生整局回报的五组参数搜索，开发选出候选 3；独立八局 0/8。不得用其中的开发成功代替独立成功。
+
+`.tmp_v920_campaign_runtime_20261130/` 保存新的协作加载调度构建和保留绘制链的同调度参考构建，附各自源码压缩包、许可证与构建身份。headless SHA `9a3d4f9e7c3c499fd556f02e0284b5ba9109953f667d368d14e853ebf7f13497`，draw reference SHA `249cf84b2a71e53a851e411f2976f6533e542f389b06de8928189d2b3eb9e68d`。加载线程仅在既有 Sleep 等待点与主帧交替运行，不改资源、种子或物理状态。原始 WSL 构建目录为 `/root/touhou-sim-normal-{serial,draw-reference}-20261130/`；最初状态导出构建在 `/root/touhou-sim-normal-20261130/`。复制包是本机权威保留件。
+
+`.tmp_v920_serial_regression_20261130/` 通过交互与混合实例回归。`.tmp_v920_serial_campaign_20261130/` 两局均抵达 6B 后失败；`.tmp_v920_serial_verified_20261130/` 复算 117,882 次网络动作，并将 28000 的 115,750 帧完整失败轨迹在保留绘制链参考中重放，最终 25 项状态、路径及 453 个抽查完整输入一致。此证据覆盖失败轨迹，不能冒充成功轨迹。`.tmp_v920_optimized_confirmation_20261130/` 的四个新种子为 0/4。
+
+`.tmp_v921_normal_correction_20261130/` 用 475,565 条真实决策及 143 个教师 Bomb 正例继续训练 10,000 次；四局均抵达 6B，但最终 0/4。
+
+`.tmp_v923_native_labels_20261130/` 从四条可复现轨迹的受击前采集 96 个相关状态，共 1,824 个原生分支，其中 96 个完全原样后缀对照均与父轨迹相同，父进程不变。38 个状态的候选动作有不同后果，23 个状态存在优于原后缀的动作；不是独立事件数或可避免死亡数。
+
+`.tmp_v924_native_value_training_20261130/` 保存基于上述实际后果训练的动作风险残差，推理不调用原生分支，留出为 0/4。`.tmp_v925_focus_optimization_20261130/` 的聚焦偏好探索留出也为 0/4，均未晋级。
+
+`.tmp_v926_temporal_search_20261130/` 的动作保持偏好选型得到 `candidate-1.ts`，SHA `1aa21fca4c466c2de77f25373e4532de631942a034325d3613686bd30676d3af`。其留出 1/4；`.tmp_v931_temporal_confirmation_20261130/` 冻结复验 1/8。`.tmp_v932_normal_ppo_20261130/` 的开发选择保留初值，在另八个新种子中 2/8；`.tmp_v936_ppo_checked_20261130/` 证明该初值动作函数与原权重严格等价，因此相同行为三组不同种子合计 **4/20**，四局均完整通过 Normal 6B、无续关。当前能力不稳定，不能表述为 100% 通关。
+
+`.tmp_v931_normal_success_verified_20261130/`、`.tmp_v934_temporal_verified_20261130/`、`.tmp_v937_normal_ppo_replayed_20261130/` 核对 20 局的 1,204,485 次网络动作。四次成功共 532,864 帧在保留绘制链参考中完整重放，最终状态、路径和抽查输入一致。`.tmp_v938_full_hashes_20261130/` 另对两条完整成功输入共 266,752 帧核对逐帧 25 字段哈希，零不匹配；原在线与逐帧采样的派生 RNG 观测原点差异另记，不篡改状态。
+
+两轮整局 PPO 实际使用 383,221 次在策略决策、2,250 个优化器步骤；开发结果退化，保留旧策略。`.tmp_v936_ppo_checked_20261130/` 独立核验全部策略概率、回报及 8,192 次随机采样的精确复现，并核对训练参数有变化、基础网络不变。`.tmp_v936_ppo_verified_20261130/` 是低效解压审核脚本的停止现场，保留且不算通过。
+
+`.tmp_v927_resource_search_20261130/` 主动 Bomb 偏好留出 0/4；`.tmp_v929_normal_planning_20261130/` 原生短程规划教师在第五关失败，不算纯网络成绩；`.tmp_v930_spatial_goal_search_20261130/` 空间目标 y=416 留出 1/4；`.tmp_v933_temporal_spatial_20261130/` 组合配置在另一批种子上 1/4。这些不同策略的结果不混进所选策略 4/20。
+
+`.tmp_v935_normal_deployment_20261130/` 使用冻结配置入口重跑一个失败种子、一个成功种子，全部输入、动作和最终状态与原记录一致；复跑不是新留出。配置在 `configs/normal/campaign_temporal.json`，入口 `tools/rl/v935_normal_policy.py` 验证模型和环境 SHA 后运行。后补的验证元数据与旧快照差异单列，所有推理参数相同。
+
+详细命令、验证范围和限制见 [Normal 整局训练报告](Document/Update/Alpha/v9.0.0/NORMAL_CAMPAIGN_2026_11_30.md)。本轮新资产在本机保存，不上传；旧 WP05 暂停状态、原引擎和既有 checkpoint 未覆盖。
+
+`.tmp_v939_campaign_inventory_20261130/manifest.json` 封存本轮 38 个明确实验根的 1,953 个真实文件及执行源码快照。189 条完整整局训练、评测和复跑记录内合计 17,165,616 帧、7,899,848 次决策，包含教师、候选、重复开发种子和部署复跑，不是 189 个独立留出种子。235 份配置全部静音，可出声为 0。分支与参考重放另有原始证据，不混入这些整局记录统计。该封存命令退出 0。
+
+## 112 稳定 Normal 第一期（进行中）
+
+用户明确确认 95% 稳定验收：同一冻结策略，两批各32个全新种子，至少61/64、每批至少30/32，完整主线且无续关。当前4/20不达标。协议 `configs/normal/stability_protocol.json`，工作报告 [稳定 Normal](Document/Update/Alpha/v9.0.0/NORMAL_STABILITY_2026_11_30.md)。
+
+`.tmp_v940_sampling_pilot_20261130/` 保存配对贪心/温度1/0.25/0.1诊断；四臂各0/2，温度0.1累计失误较少但不是总体增益证明。`.tmp_v941_prefix_cache_20261130/` 保存20个真实原始输入前缀及逐项重放核验，首次加载期截点失败现场保留，恢复使用新尝试路径。原评测根28800–28803、29400–29407、29700–29707已明确转入新阶段训练，不能再算新模型独立留出。
+
+`.tmp_v942_stable_normal_20261130/` 正在运行共享动作条件的 PPO：按自然前缀重放到后半程，资源实际继承，12轮、每轮8局，保存每轮模型、优化器和回执。`.tmp_v943_warm_verified_20261130/` 为完整策略与前缀训练集成的复现检查。全部使用 §111 已验证二进制，未改物理或旧资产，音频关闭。当前均未代表95%验收通过。
+
+前缀集成初查发现结局轮询延迟52帧，旧失败现场保留；修正后 `.tmp_v943_warm_verified_fixed_20261130/verification.json` 两条后半程轨迹72,936次决策及最终状态严格复现，退出0。`.tmp_v944_stable_audit_20261130/audit.json` 首轮259,977次决策概率及8,192个随机动作核验通过，退出0。
+
+`.tmp_v945_failure_audit_20261130/` 保存20条训练轨迹的死亡/Bomb归因，124次死亡（后半程123次）中没有携带未用Bomb的记录。`.tmp_v946_hit_diagnostics_20261130/` 保存20个训练种子的175个真实受击转移重放，`.tmp_v947_collision_source_20261130/` 补充三个训练种子的原生 PLAYER 与完整近场危险物切片。均为诊断、不是新独立评测。新开发面板初值2/8、第二轮1/8，不足以证明改善；目标继续进行。
+
+## 113 稳定训练的原生输入与危险物观测诊断
+
+`.tmp_v948_collision_source_all_states_20261130/` 保留击中后转为消退状态的近场弹体；`.tmp_v953_input_latency_20261130/verification.json` 原生18分支实测一帧动作延迟，父状态未变。`.tmp_v949_observer_release_20261130/ecl/`（SHA `a8960f7b…`）与 `all/`（SHA `8cc1e27b…`）是新增只读ECL矩形/碰撞归因的隔离引擎资产，源码包和构建日志随本机发布副本保存；原WSL构建分别为 `/root/v949_ecl_observer_20261130`、`/root/v952_full_collision_observer_20261130`。旧引擎未覆盖。
+
+`.tmp_v950_custom_observer_verified_20261130/` 四条完整轨迹519,838帧、`.tmp_v952_collision_verified_20261130/` 两条完整轨迹251,230帧，跟原无渲染引擎的逐帧状态哈希均零差异。`.tmp_v950_ecl_hit_scope_20261130/` 进一步记录宽激光在原生受击时点的出现；部分攻击首次生效在两次观测之间，观测覆盖不能冒充零受击证明。
+
+`.tmp_v951_ecl_screen_20261130/` 同4个训练根上2/4完整通过，旧策略1/4；属于观测改进筛查，不是独立留出或新的梯度训练。`.tmp_v954_phase_screen_20261130/` 是延迟与激光预测消融，`.tmp_v956_ecl_development_20261130/` 正在完整在线开发面板上检查观测候选。冻结候选身份在 `configs/normal/ecl_observed_candidate.json`。详细范围见稳定训练报告。所有新运行保持静音，95%最终验收尚未触发。
+
+组合消融已退出0：`.tmp_v954_phase_screen_20261130/results.json` 的 `phase` 1/4、`phase-ecl` 3/4，均为训练根筛查。组合基础模型SHA `4ca53d55…`。`.tmp_v961_phase_ecl_ppo_20261130/` 已启动24轮×8局的实际强化学习段，先跑完整在线开发基线，尚未跑完。`.tmp_v959_policy_export_check_20261130/` 为新观测模式标志的模型导出检查，不计游戏能力。
+
+`.tmp_v960_stable_audit_round5_20261130/` 是扩大复核时遇到全确定性批次的审核脚本失败现场；原始首轮审核通过结论不变，不能把该失败现场称作5轮通过。修正空随机批处理后，扩大复核另写 `.tmp_v960_stable_audit_fixed_20261130/`。`.tmp_v955_acceptance_registry_20261130/` 仅在首次分配最终面板时建立；当前没有最终验收，不能声称目录已产生证据。
+
+`.tmp_v960_stable_audit_fixed_20261130/audit.json` 已完成前6轮1,607,226次决策及49,152个随机采样的复核，退出0。原训练段第4轮2/8仍是当前保留的开发结果，扩大审核通过不代表能力达到95%。组合观测的新24轮训练段持续进行。
+
+`.tmp_v962_stability_inventory_20261130/manifest.json` 封存18个已收束实验根的713个文件，包含24条整局/后半程重放记录、2,934,146帧、1,047,945条策略决策；含重复、失败和训练根，不是24个独立留出。90份配置全部静音。正在写入的原训练段、新24轮段与开发面板不在此静态清单中，它们的冻结计划和模型另按身份索引；执行源快照区分当前检查源码与各运行自行保存的源码。
+
+## 114 组合观测5/8开发基线与原生动作标签（目标仍active）
+
+组合观测基础策略已完整在线开发5/8，证据 `.tmp_v961_phase_ecl_ppo_20261130/initial-dev-*`。`.tmp_v967_phase_panel_audited_20261130/` 复核全部516,986个神经动作及前三关基线一致性；`.tmp_v968_phase_full_hashes_20261130/` 对两条成功轨迹269,376帧与绘制链参考逐帧哈希零差异，均退出0。冻结配置 `configs/normal/phase_ecl_candidate.json`。仅ECL观测方案的 `.tmp_v956_ecl_development_20261130/` 仍为2/8。新24轮首轮训练采集5/8，模型与优化器已保存，尚不算PPO开发收益，更未达到95%。
+
+新增教师资产：`.tmp_v964_counterfactual_release_20261130/`（WSL `/root/v964_counterfactual_runtime_20261130`，SHA `dd634dce…`）父进程逐帧重放通过，但子进程只读命令输出通道失败，现场 `.tmp_v965_closed_loop_pilot_20261130/` 保留。修复构建 `.tmp_v966_counterfactual_release_20261130/`（WSL `/root/v966_counterfactual_control_20261130`，SHA `93943610…`）经18分支通道核验及251,230帧整局哈希核验，证据 `.tmp_v966_child_channel_verified_20261130/` 与 `.tmp_v966_counterfactual_verified_20261130/`。
+
+`.tmp_v965_closed_loop_fixed_20261130/` 保存12个训练状态、216个首动作候选的原生后果和控制复现；12个状态均有更好候选，79个候选不受击、不死亡且不消耗Bomb，退出0。它是训练标签，推理不接入原生分支，不构成独立通关验收。`.tmp_v969_sampled_q_pilot_20261130/` 为加入正常安全状态与随机源轨迹的标签扩展检查，结果另列。原引擎、已有模型和WP05资产均未改动。
+
+## 115 PPO第4轮开发7/8，首次冻结最终面板（进行中）
+
+主线 `.tmp_v961_phase_ecl_ppo_20261130/policy-4.ts`（SHA `579ee496…`）完整开发7/8；`.tmp_v979_ppo_round4_audited_20261130/` 复核524,636个神经动作，`.tmp_v979_ppo_round4_hashes_20261130/` 两条成功轨迹266,496帧与绘制链参考零哈希差异，均退出0。冻结配置 `configs/normal/phase_ppo_candidate.json`。`.tmp_v980_frozen_acceptance_20261130/` 已启动该策略的64个全新种子最终验收；面板注册 `.tmp_v955_acceptance_registry_20261130/panel-000.json` 占用38000–38031及38100–38131，尚未得到验收结果，目标保持active。
+
+旧 `.tmp_v942_stable_normal_20261130/` 比较段12轮已结束，退出0，保留其第4轮2/8，末轮0/8。新主线24轮仍在运行。`.tmp_v971_phase_ppo_audit_20261130/` 复核新主线首轮307,879次决策及8,192个随机动作，退出0。
+
+新增训练数据 `.tmp_v970_closed_loop_dataset_20261130/` 为231个状态、4,158个候选的真实原生后果，93个有差异、79个可改善，退出0。`.tmp_v969_sampled_q_pilot_20261130/` 12个状态通过控制复现；`.tmp_v972_enriched_q_dataset_20261130/` 加入小样本后共255条记录、249个不同原轨迹行，补充120个当前实体特征并逐项重放验证，退出0。`.tmp_v973_native_q_training_20261130/` 两个后果网络各拟合5,000步，均保留。紧凑网络的完整开发 `.tmp_v974_native_q_development_20261130/` 1/8，保守版本 `.tmp_v975_conservative_development_20261130/` 0/8，未采用；`.tmp_v975_conservative_q_20261130/` 保存标定及模型。局部预测收益不作为整局收益。
+
+`.tmp_v976_learning_diagnostics_20261130/` 保存真实状态下的上下文饱和和观测耗时；`.tmp_v978_normalized_ppo_20261130/` 已启动归一化及奖励尺度的12轮对照，其冻结基础为主线第2轮模型，初始残差0，只使用训练数据预训练价值分支。所有模型与新私有目录继续静音，旧引擎、checkpoint及WP05暂停快照保持原样；资产仅在本机保存。
+
+
+## 116 首次95%面板失败与原生数值观测（本机新增）
+
+`.tmp_v980_frozen_acceptance_20261130/results.json`已结束，退出0，19/25完整通关、6失败、无技术错误，`passed=false`。未运行的39个种子也随panel-000全部退役；总目标未完成，下一面板必须重新分配。主线第6轮开发4/8，仍保留第4轮7/8。
+
+新增只读数值编码构建均在独立WSL路径：`/root/v981_native_features_20261130`（首版）、`/root/v983_native_features_fixed_20261130`（修正单精度排序）、`/root/v986_native_features_unsigned_20261130`（修正旧无符号生命口径）、`/root/v988_native_features_optimized_20261130`（仅新编码器优化）。Windows发布副本将存`.tmp_v988_native_release_20261130/`各版本，原二进制不覆盖。首版/中间失败现象不得当完全一致证据。
+
+`.tmp_v982_native_observation_compare_20261130/`、`.tmp_v983_native_observation_fixed_20261130/`保存抽样比对；`.tmp_v984_fast_replay_20261130/`保存完整比对发现的敌机哨兵差异；修正后的`.tmp_v986_fast_replay_fixed_20261130/`对133248次决策的动作、2帧状态哈希零差异，基础特征最大误差5.96e-8、风险最大误差1.63e-6，退出0。`.tmp_v985_fast_parity_20261130/`是两个已曝光开发根的批量在线复跑，不计新留出。`.tmp_v988_fast_replay_optimized_20261130/`为编码器优化构建的独立复核，结果另列。
+
+训练覆盖新配置`configs/normal/stability_expanded_protocol.json`划出256个训练根和32个开发根，当前是新段规划，不能声称已完成256局训练。新资产仅本机留存，声音始终关闭，旧WP05暂停快照和既有资产不改。
+
+
+Windows发布副本`.tmp_v988_native_release_20261130/`现已实际保存四个版本的二进制、冻结源码包、构建日志和身份；采用`optimized/th08-sim` SHA `0ad87e11…`，WSL训练路径见上。完整数值/动作/2帧哈希验证`.tmp_v988_fast_replay_optimized_20261130/`已退出0；`.tmp_v991_native_full_hashes_20261130/`266496帧与绘制链参考哈希零差异；`.tmp_v990_fast_parity_audit_20261130/`133248个在线动作与原生奖励通过。`.tmp_v992_retired_acceptance_audit_20261130/`1619694个神经动作及25局最终标志复核通过，19/25失败面板结论不变。
+
+`.tmp_v989_diverse_normal_ppo_20261130/`新8轮×32根训练段已启动，正在32根开发基线检查；计划和冻结执行源码已保存。后续checkpoint/采集归该本机新目录，不上传。旧24轮主线和12轮归一化对照继续运行。没有恢复旧WP05或覆盖旧资产。
+
+
+## 117 长程奖励、数值排序补验与GPU优化（进行中）
+
+`.tmp_v989_diverse_normal_ppo_20261130/`原生V1初值开发20/32，首轮32根采样20/32，后者是训练数据，不作最终成绩。`.tmp_v993_diverse_baseline_audit_20261130/`、`.tmp_v997_fresh_sampling_audit_20261130/`保存开发动作与首批508871次决策/8192个随机抽样的复核。`.tmp_v994_long_credit_diagnostics_20261130/`保存实际探索/GAE跨度诊断；`.tmp_v995_paired_credit_20261130/`保存相同8条新训练轨迹的两种lambda更新模型/优化器，32根开发评测仍在进行。
+
+`.tmp_v996_fresh_observation_compare_20261130/`为35100激光标量平方舍入排序差异的失败现场（退出1），`.tmp_v998_sort_probe_20261130/`为实测诊断。新只读构建WSL`/root/v999_native_features_scalar_power_20261130`、Windows`.tmp_v999_native_release_20261130/`，SHA `f4a50d69…`；源码包、日志和二进制均已保存。`.tmp_v999_sort_probe_fixed_20261130/`、`.tmp_v999_fresh_observation_fixed_20261130/`和`.tmp_v999_fast_replay_scalar_power_20261130/`记录修复后独立检查。当前训练仍固定旧V1，已知差异没有抹掉，更没有替换原游戏逻辑。
+
+`.tmp_v1000_gpu_gradient_probe_20261130/`是性能探针，不是通关训练；`.tmp_v1002_gpu_update_check_20261130/`完成真实508871决策的CUDA PPO更新及CPU参数导出验证，模型/优化器均保留。新`.tmp_v1001_gpu_native_ppo_20261130/`实际启动512个新训练根33000–33511、16轮×32局，计划和源码身份已保存；只对优化使用GPU，沿用已冻结原生V1采样，最终验收将使用同一后端和新面板。当前未有新最终验收通过，目标仍active；新增资产仅本机留存。
+
+
+## 118 新状态策略26/32及优化器续训（本机进行中）
+
+`.tmp_v1003_diverse_update_audit_20261130/`复核旧结构首轮2058475次决策/32768个随机抽样/12063步；`.tmp_v1009_gpu_batch_audit_20261130/`复核GPU首轮2042918次决策/32768抽样/11973步，均退出0。`.tmp_v995_paired_credit_20261130/`配对结束：短跨度18/32、长跨度20/32，初值20/32，没有独立通关率增益证明。
+
+新只读阶段构建WSL`/root/v1004_native_phase_20261130`、Windows`.tmp_v1004_phase_release_20261130/`（二进制SHA `e941a003…`）保存二进制、构建日志、源码包。`.tmp_v1004_phase_features_verified_20261130/`和`.tmp_v1006_phase_training_data_20261130/`合计8条508871次决策的增强数据：原394维精确不变、2帧状态哈希零差异，附加128个当前自有ECL计时等只读输入，无未来指令读取或资源写入。`.tmp_v1005_phase_policy_check_20261130/`保存新结构零残差初值与精确输出复算；`.tmp_v1007_phase_collector_check_20261130/`仅短接口检验。
+
+`.tmp_v1008_phase_feature_training_20261130/`保存两臂同数据PPO、每臂2982步及实际行为等价证明、模型/优化器、派生训练数据和完整开发。屏蔽阶段信息臂完整26/32、182死，共同初值20/32；完整2069192个动作审核在`.tmp_v1011_masked_full_audit_20261130/`，部分先行审核在`.tmp_v1011_masked_partial_audit_20261130/`，均不算新留出。`.tmp_v1014_masked_behavior_20261130/`证实前三关834120个决策保持精确行为，固定开发面净增6胜；阶段启用臂完整结果仍待结束。
+
+`.tmp_v1012_masked_continuation_20261130/`已恢复较好候选的完整优化器状态，新增34000–34255共256个训练根、16轮×16局。隐藏保活PID28708创建于2026-11-30T13:55:26.5193871+08:00，命令wsl.exe -d Ubuntu --exec /bin/sleep21600，原始准确命令和身份在keepalive.json。旧扩大结构段第二轮16/32，已按控制指令SIGINT结束；`.tmp_v1013_control_shutdown_20261130/`确认PID16209退出及无该段引擎遗留，退出1是预期KeyboardInterrupt，所有旧模型/数据/中断现场未删未改。旧WP05仍暂停。
+
+`tools/rl/v1010_native_acceptance.py`与冻结配置工具准备新后端最终门。`.tmp_v1010_native_baseline_audit_20261130/`及`.tmp_v1010_gate_evidence_20261130/`是实际20/32初值被拒绝的负向检查：退出2，无新面板分配，不是通过61/64的证据。当前没有新最终面板成功，26/32开发不达95%。新资产只在本机，所有新引擎实例静音，无资产上传。
+
+
+§118补充：阶段信息两臂最终为masked26/32、phase14/32，结果完整退出0，启用阶段方案未采用。较好模型SHA `e11c5a46…`及`configs/normal/phase_masked_development.json`已冻结，但明确只是26/32开发候选。`.tmp_v1018_masked_success_hashes_20261130/`两条新增成功输入268544帧与绘制链参考哈希零差异、退出0。旧GPU结构第二轮21/32，已主动SIGINT停止；其request/verification均追加在`.tmp_v1013_control_shutdown_20261130/`，无资产删除，所有部分现场保留。
+
+`.tmp_v1012_masked_continuation_20261130/`256根续训继续，前三轮各16局及模型/优化器已产生，仍以开发26/32为保留结果。`.tmp_v1017_masked_round1_dev_20261130/`是同32根的额外开发快照评测。`.tmp_v1019_full_credit_probe_20261130/`保存同一真实16局数据与同一优化器的lambda1更新、CPU/CUDA随机状态终点等价核验及待完成开发面。其模型/优化器为本机新增资产，不算已取得95%。负向门历史源码以匹配原配置SHA的恢复副本写在既有门证据根的新historical_sources目录；没有覆盖既有证据。当前所有主线新运行静音，无新最终面板通过，旧WP05保持暂停。
+
+
+进一步续行：`.tmp_v1017_masked_round1_dev_20261130/`已完整19/32，最佳26/32未替换。`.tmp_v1019_full_credit_probe_20261130/`的lambda1对照已实际更新5943步；`.tmp_v1022_stochastic_development_20261130/`开始同快照固定采样规则的32根开发，不计最终或训练成绩。`.tmp_v1021_masked_online_replay_20261130/`是保留模型的两个开发根在线重复核验；`.tmp_v1020_masked_identity_20261130/`是对应身份配置与源码快照，不能当作95%验收。额外开发面、重复和新策略统计不混合；最终新种子仍未分配。
+
+
+§118后续资产：`.tmp_v1024_primary_revert_20261130/`记录26/32主线续训第4轮降至8/32后主动SIGINT，PID33723已退、无其引擎残留；第5轮16条原始采样和全部旧资产保留。目标继续active。lambda1对照v1019已结束15/32，退步快照随机开发v1022已结束13/32；两条最佳模型在线重复v1021全部输入/事件及最终状态相等，batch2与原batch8复现2/2，不计新留出。
+
+`.tmp_v1023_best_anchor_probe_20261130/`保存相同16条数据改KL参考的实际CUDA更新、模型及待结束开发；`.tmp_v1026_retained_stochastic_dev_20261130/`为26/32模型自身的固定随机规则开发。`.tmp_v1025_clear_probability_probe_20261130/`为初始化读取效率问题主动中止的现场，源码与初值未覆盖；修正后的`.tmp_v1027_clear_probability_probe_20261130/`保存完整1013909条演员初值精确等价证明、原生通关概率训练计划及将产生的新模型/优化器/开发数据。新目标只用最终完整通关1/失败0，原源轨迹不改；所有新实例仍为私有静音配置和dummy音频。新资产只在本机，未上传；新最终种子尚未分配。
+
+
+## 119 末关分组采集、原生通关目标与验证缓存（本机续行）
+
+v1023更换KL参考的完整开发20/32，v1027纯原生通关目标完整22/32，均未替换最佳26/32。`.tmp_v1028_clear_probability_update_audit_20261130/`复核真实1013909条源决策、导出/优化器/冻结先验及概率范围。`.tmp_v1026_retained_stochastic_dev_20261130/`最佳模型温度0.1完整开发11/32；`.tmp_v1031_retained_low_temperature_dev_20261130/`温度0.01为20/32，均为同32个开发根，不是独立最终成绩。
+
+`.tmp_v1029_terminal_group_collection_20261130/`保存36000–36015共16个新训练根各4次自然开局、仅6B探索的64条轨迹，共8101686帧、36次训练成功；6组有不同成败，所有重复早期输入/动作精确相等。`.tmp_v1032_terminal_sampling_audit_20261130/`核验其中一胜一负的125194条决策/4096个随机动作。`.tmp_v1038_terminal_group_update_20261130/`保存只学9个6B系数、冻结前五关的分组终局回报训练，尚无完整开发结果；新初值、模型、优化器和数据均为本机资产，不上传。
+
+`.tmp_v1035_terminal_prefix_cache_20261130/`和`.tmp_v1036_terminal_prefix_diagnostic_20261130/`为要求全部25字段相等而失败的缓存现场，保留不删、不用作通过证据。差异已定位为观察者计数原点stage_generation；新`.tmp_v1037_terminal_prefix_verified_20261130/`16条共1590360帧验证退出0，全部522维输入/物理资源/原生标志相同，原点差异逐项记录。缓存只可用于早期演员不变的训练，最终仍完整在线。`.tmp_v1034_policy_lineage_20261130/`保存明确祖先SHA和种子曝光核验；`.tmp_v1030_semantic_checks_20261130/`仅6个单测与语法检查。所有新游戏实例仍静音；目标active、无新最终面板分配、旧WP05保持暂停。
+
+
+§119补充：v1038已完成744128个6B随机状态上的4362个CUDA更新，模型SHA`216feda4…`；`.tmp_v1039_terminal_group_update_audit_20261130/`核对64条原生标签/留一优势/音频、导出和优化器/冻结基底、参数界限及12432个真实早期状态的严格演员等价，退出0。完整开发仍运行，尚未替换原26/32。v1037缓存完整复算795180个早期神经动作；15条观察原点差异均保留。两类缓存失败现场也保留，未覆盖。
+
+
+## 120 整局参数探索、续跑一致性及失败对照（本机进行中）
+
+v1038完整开发已为23/32，保留26/32不变。`.tmp_v1040_terminal_prefix_parity_20261130/`为结局检测计数起点未对齐的失败现场，`.tmp_v1041_terminal_parameter_search_20261130/`为等待旧证明而在训练前主动中止的启动器，均保留。`.tmp_v1042_terminal_prefix_parity_20261130/`修正后两条33656次末关决策与完整在线逐项相同、退出0；cold_repeat另证明134208条完整在线决策未因前缀检测修正改变。
+
+`.tmp_v1043_terminal_parameter_search_20261130/`保存4代×8候选的9参数小扰动确定性终局回报探索，16个训练根基线11/16、第2代提高13/16、第3代保留。`.tmp_v1049_es_candidate_audit_20261130/`复核该13/16候选全部230430次末关神经动作/原生事件/奖励及前缀/自然reset/音频，退出0。`.tmp_v1048_es_generation2_development_20261130/`是此冻结候选的完整在线32根开发，仍进行中。`.tmp_v1047_broad_movement_search_20261130/`是更大移动系数范围的独立探索，零残差初值相同16训练根仍11/16。前缀只用于训练，最终入口仍要求自然开局、无前缀、冻结模型和全新64根。
+
+`.tmp_v1044_bomb_exploration_diagnostics_20261130/`保存实际1273个中弹前库存/冷却可用状态的Bomb分布诊断，以及本机Player.cpp成本规则原文/SHA。`.tmp_v1046_proactive_bomb_search_20261130/`7阈值共112局训练全部完成，无优于11/16者，启用成绩11/4/3/3/1/1/1；未采用。其selection_complete保存否定选择，随后主动停止重复禁用基线开发，退出1为预期SIGINT，shutdown核验无遗留进程。旧模型、失败现场及部分开发均保留，无新最终面板分配，旧WP05保持暂停，所有实例静音，新增资产只在本机。
+
+
+§120后续：v1043小范围搜索4代已实际评估520局，最终13/16训练；相同冻结模型的完整v1048开发23/32，未采用。v1043主动停止重复开发，退出1为预期SIGINT，training_search_complete/reused_development/shutdown记录均保留，所有原始资产不删。v1047宽移动探索第2代训练12/16，仍在跑。
+
+`.tmp_v1051_phase_failures_20261130/`保存实际训练轨迹中当前Boss自有主ECL编号的中弹/死亡分布及逐条来源；`.tmp_v1052_phase50_parameter_search_20261130/`开始编号50的单上下文移动修正搜索（2代），零初值训练11/16；`.tmp_v1053_phase_gate_audit_20261130/`对真实非零候选检查292个目标状态发生变化、21969个目标外状态logits精确不变，退出0。前者是诊断和新训练，后者是门控证据，都不算95%能力证明。当前最优仍为26/32开发，最终注册只有已失败退役panel-000，旧WP05独立暂停，所有新游戏私有配置静音。
+
+
+§120收束补充：旧v96124轮完整退出0，累计41967个优化步骤，保留历史第4轮7/8；旧v97812轮也已退出0、保留第2轮6/8，均非当前32根或最终95%证据。其后续模型、优化器及数据纳入关键索引。v1047第4代保留12/16训练候选，当前完整开发在跑；v1052第1代暂留11/16，仍在训练。13/16候选v1048完整23/32未采用，当前最好仍26/32开发，未有新最终面板。
+
+
+## 121 扩充真实训练根与完整结局教师（本机续行，2026-11-30）
+
+保留最优仍为`.tmp_v1008_phase_feature_training_20261130/masked/policy.ts`，SHA `e11c5a460a4261e0997f602e51a7ec4491529dd74f8eca1761865ce91e9c3d67`，已曝光开发26/32；未有95%最终面板通过。旧WP05继续暂停，不改其快照，全部新资产仅本机留存，不上传。
+
+v1047宽移动探索完整开发已退出0、24/32，未采用。v1052单上下文搜索2代272局训练结束，仍11/16零修正；主动停止重复开发的退出1为预期SIGINT，shutdown_verified确认无遗留本段进程。其zero_actor_repeat_verified核对前16个重复开发根共1052544次决策的522维输入、动作、时间、事件和奖励逐项相同，不当新增独立成绩。
+
+`.tmp_v1054_timer_diagnostics_20261130/`记录当前自有Boss计时字段的真实变化；新代码`v1054_temporal_phase_policy.py`加入基于当前Boss时钟的sin/cos横移修正。`.tmp_v1055_phase50_temporal64_20261130/`在启动DEBUG报告threads2时严格中止、退出1，第一代完成的120局候选数据全部保留，计划第二代未完成。`.tmp_v1056_phase50_temporal128_20261130/`两代完成、退出0，仍选择零修正11/16，重复完整开发26/32，不是新提升。原生二进制始终e941a003，只改策略或启动前只读核验。
+
+`.tmp_v1057_diverse_prefix_collection_20261130/`已退出0：64个新训练根36400–36463从自然开局完整在线采集，冻结参考37/64、388次死亡；全部64都进入6B，没有丢弃早期失败。复算3196556个早期神经动作，并由原生输入重放6393112帧，全部522维及物理/资源/原生标志相同，观察原点字段差异单列，重放本身共615.07秒。manifest明确训练用途，不能用作最终64根。
+
+`.tmp_v1058_terminal_branch_teacher_20261130/`已退出0：从8个失败轨迹的末次致命中弹前状态出发，36种移动/Focus×Bomb组合各强制2帧，再由冻结演员跑到真实整局结局，288次试验、30条成功、2个成败混合状态。每个关键状态先重放实际过去输入，并观测最后2帧以恢复光线运动历史；全部522维精确恢复，8条原失败续跑的全部数组/结局/结束帧先逐项相同，才允许分支。教师使用未来试跑只在采集期，结果不是学生或留出成绩。
+
+`.tmp_v1060_macro_branch_teacher_20261130/`8帧版本因一个启动threads2失败退出1，35组280条完整数据保留；`.tmp_v1065_macro_teacher_recovery_20261130/`只在新目录补跑缺失choice9、退出0，并以各来源SHA组装288条完整标签：48条成功、4个混合状态。旧错误现场不覆盖。
+
+`.tmp_v1063_terminal_teacher_training_20261130/`真实完成1500步CUDA监督蒸馏，模型/优化器均保留，SHA `a8f291b111b008c7833db96498582b28ce7fab7ffb438fe9059e522ec6abe2bc`；固定完整基底，仅在6B ALIVE且当前上下文71修正移动。教师标签2/2拟合、成功参考动作保留率93.49%，实际8个失败状态学生救回2局；64训练根完整36/64、389次死亡，低于参考37/64，未采用。拟合不是能力证明。`.tmp_v1069_teacher_student_audit_20261130/`正在独立复算其64条训练续跑，仍不作最终验收。
+
+`.tmp_v1067_macro_teacher_training_20261130/`已完成1800步CUDA，25条不同真实教师状态全部拟合，成功参考动作保留率91.68%；仅上下文67/71的ALIVE6B移动可变，实际8个失败状态仍仅救回2局，64训练根检查进行中。`.tmp_v1068_supported_teacher_20261130/`保留同一已训练头和基底，增加仅使用当前阶段、位置、18个候选余量、当前Boss计时的教师支持范围；三个半径在训练状态比较，最窄版本实际救回4/8，尚非自然整局提升。`.tmp_v1070_supported_teacher_development_20261130/`正对该固定最窄版本进行自然开局完整在线32根开发。
+
+`.tmp_v1061_extended_branch_teacher_20261130/`正扩大到64训练根中全部27条失败轨迹，36种合法动作各持续最多32帧，再续跑整局。全部27个状态已先完成522维恢复和原续跑精确验证，原始缓存及基线留存；尚未采完972次分支，不得报为完成数据集或通关率。
+
+启动诊断`.tmp_v1064_startup_thread_probe_20261130/`512次真实静音空闲启动均为1线程、退出0，没有复现偶发threads2，原因未证实。LogicEnv仅在RESET前且curState=-1/globals=0/subthread=0/frames=0的空闲边界最多等0.5秒，逐次DEBUG留痕；仍必须回到threads1才可RESET，非空闲变化或持续多线程仍报错。`.tmp_v1066_startup_cold_parity_20261130/`实际冷启动完整35115轨迹57320次决策/全部522维/动作/事件/奖励/结束25字段与旧版本逐项相同、退出0；这里只证明这条实际轨迹，不外推线程根因。
+
+本段新增代码为`tools/rl/v1054_temporal_phase_policy.py`、`v1057_diverse_prefix_collection.py`、`v1058_terminal_branch_teacher.py`、`v1060_macro_branch_teacher.py`、`v1061_extended_branch_teacher.py`、`v1062_terminal_teacher_policy.py`、`v1063_terminal_teacher_training.py`、`v1064_startup_thread_probe.py`、`v1065_recover_macro_teacher.py`、`v1067_macro_teacher_training.py`、`v1068_supported_teacher.py`，以及采集器显式训练分支和通用训练审计目录参数。各运行保留启动时源码快照，不宣称在途热更新。所有实例私有静音cfg、SDL_AUDIODRIVER=dummy且核验；无新最终面板分配，目标保持active。
+
+
+§121补充：`.tmp_v1069_teacher_student_audit_20261130/verification.json`已退出0，独立核对v1063全部64条训练续跑、864367次神经决策/原生事件/奖励/自然reset/前缀/静音，确认36/64，未作为最终证明。`.tmp_v1071_startup_guard_check_20261130/`四类显式DEBUG元数据故障注入检查通过；瞬时多线程元数据必须回到1且原生reset身份不变，持续/非空闲变化必须在任何RESET前拒绝；这不是实际物理threads2复现。其optimizer_verification核对两版真实checkpoint与优化器保存参数完全一致、Adam步数各1500/1800、完整基底不变。`.tmp_v1072_earlier_branch_teacher_20261130/`按相同64训练根的27个失败，在致命中弹前最多64帧开始32帧合法动作分支，已启动，以免只在太晚的陷阱中采样；仍须每条先验证完整原续跑，不使用最终种子。`.tmp_v1073_continuation_20261130/`保存本段索引检查和续行快照。v1068三个支持半径在8个训练失败状态救回4/3/3，选最窄，完整64训练根和32在线开发仍在跑。
+
+
+§121继续：v1067未加范围限制的8帧蒸馏学生完整退出0，64训练根33/64、386死，未采用。v1068最窄支持版本完整退出0，为41/64、384死；相同训练根新增36404/36408/36409/36412四胜、原37胜无退步。它正好修复四个教师采样失败案例，只说明训练集修正，尚无泛化证明。冻结模型`candidate-0/policy.ts` SHA `2e09c190f4e4e28833cdb183d1e6ce3c430f05db6306f5e6c785d9d450575d23`，26/32旧开发最好暂不替换。v1070完整在线开发首16局16/16，与旧模型同组结果一致，剩16局还未结论。`.tmp_v1076_supported_student_audit_20261130/`正独立复算41/64全部训练续跑；`.tmp_v1077_supported_student_cold_20261130/`正对新增36404/36412做无前缀完整在线一致性检查，均不是最终验收。
+
+`.tmp_v1074_long_teacher_training_20261130/`已启动持续管线，但当前仅等待v1061/v1072两份972分支的完整真实结果，不能宣称3000步已执行。完整数据到齐后按获胜宏动作训练最小动作排序修正，保护原有成功动作间距，并测试两个范围版本的完整64训练根；仅训练不低于37/64的候选继续完整32在线开发。`.tmp_v1078_raw_teacher_control_20261130/`同步等待这个真实3000步checkpoint，随后测试完全相同学习权重、去除支持范围的对照，检查能否超出局部训练状态泛化。两条管线均保存等待计划和源码，不分配最终种子，不恢复WP05，不将等待当训练或完成。
+
+
+§121验证补充：v1076独立审计完整退出0，核对41/64全部875737次末关神经动作及原生事件/奖励/静音。v1077两条新增胜36404/36412的真正自然开局、无前缀在线重跑已退出0，共262336帧/131168次决策；99788次早期决策与已验证原参考输入逐项同，31380次末关决策与已审计新学生逐项同，原生结局和资源相同，只有明确记录的stage_generation观察原点差异。`.tmp_v1080_supported_success_hashes_20261130/`正将这两条完整成功输入与同协作加载器绘制参考逐帧25字段哈希对照，尚待结果。
+
+`.tmp_v1079_supported_transfer_diagnostics_20261130/`完整退出0，64根配对的60条原轨迹整个末关数组不变，仅4个教师失败案例被修复，没有额外训练根上的行为迁移。这支持“局部修正”解释，不能把41/64宣传为泛化。`.tmp_v1075_reposition_diagnostics_20261130/`只读源码与真实失败记录：27次末次致命中弹前128帧，5例含无敌状态3，2例连续ALIVE不足64帧；Player.cpp允许无敌状态移动，出生1/濒死2不移动。它是后续重定位采样的线索，没有因果救回证明，也不能概括全部失败。
+
+
+## 122 长程教师、完整动作、泛化失败与新的采集（本机续行）
+
+目标仍active，最好已曝光开发仍为26/32，没有分配新的最终面板。以下都是同一e941a003无渲染真实逻辑后端，不改游戏资源、脚本、物理或原生过关判据；旧WP05保持暂停，所有新实例私有静音配置且SDL_AUDIODRIVER=dummy，资产不上网。
+
+v1061完整结束：全部27条原失败基线先逐项恢复，36输入×27根共972次32帧教师试验，60条完整成功，10个成败混合状态。v1072提前最多64帧的版本也完整结束，共972次、78条成功、13个混合状态。它们是教师候选次数，绝不当作学生通关率。
+
+`.tmp_v1074_long_teacher_training_20261130/`完整执行3000步最小动作排序修正，593个不同教师状态、20355个成功参考锚点，仅上下文67/71可变。两个支持半径的64训练根为52/64和43/64，所选52/64完整在线开发仍26/32，182次死亡、4138384帧；没有泛化增益。`.tmp_v1078_raw_teacher_control_20261130/`相同学习权重去掉支持范围仅33/64训练，未进入开发。`.tmp_v1081_completed_teacher_training_20261130/`先使用已完整结束的v1061数据独立更新3000步，265个教师状态，两个范围训练46/64和44/64，选46/64，完整开发26/32。`.tmp_v1082_completed_teacher_raw_control_20261130/`其不带范围版本训练39/64，完整开发24/32，未采用。固定状态附近的成功不能代替泛化，保留旧26/32不变。
+
+`.tmp_v1083_two_intervention_teacher_20261130/`完整结束，72次教师试验、12条成功，只修复2个试点中的36401一根。两根此前32帧一次修正全部无完整成功；新方法把真实首次干预后的剩余失败输入接入第二个干预点，重放全部真实过去输入、恢复522维并先逐项复现两条失败基线，再试8帧的第二次干预。36401第一次修正单独仍失败，但与第二次修正组合可真实完整通关，给两段输入以耦合的完整结局标签。父链SHA、原生标志和全部过去按键都保留。采集器仅对mode=branch_probe显式允许这种教师历史，普通缓存学生评测仍拒绝；最终验收仍拒绝所有前缀和教师模式。
+
+`.tmp_v1084_teacher_representability_20261130/`独立读取17个选定真实获胜宏、272步输入：8个宏含无法由纯移动残差逐步复现的输入，共51步（50步射击选择、1步Bomb选择不同；条件logit差0.666–7.240）。理由是每个移动的同一个残差不能改变其4种射击/Bomb的条件排序。这里只证明这些输入片段的表示限制，不证明所有通关策略不可能，也不把每个开关差异都当成通关因果。
+
+`.tmp_v1085_full_input_teacher_training_20261130/`扩为完整72动作修正，使用两份完整教师和耦合树标签，共616状态、20419锚点、3000步真实CUDA更新，完整输入拟合率99.675%，冻结基底不变。最窄/较宽支持训练51/64、52/64，所选52/64完整开发仍26/32，4138960帧；`.tmp_v1086_full_input_raw_control_20261130/`同权重无范围仅25/64，未采用。首次脚本在任何训练前有括号语法错误退出1，保留在`.tmp_v1085_script_check_20261130/`；修正并通过语法检查后才生成上述真实模型和优化器，未伪称第一次启动成功。
+
+`.tmp_v1087_shared_action_teacher_20261130/`将完整72分数改为各方向共享的几何头，加入当前主脚本嵌入、每候选风险/方向/前动作/先验条件分数，去除显式总帧正余弦和分数输入。已真实更新3000步，616状态上的完整输入拟合96.916%。最窄训练45/64，第二半径和完整开发仍在跑。`.tmp_v1088_shared_action_raw_control_20261130/`无范围对照训练28/64，未采用，不能把结构修改本身声称为提升。`.tmp_v1090_full_action_update_audit_20261130/`独立复核v1085/v1087的全部保存张量与优化器快照一致、Adam均3000步、完整基底不变，全部616个真实活跃教师状态的Python与TorchScript logits最大差0，退出0。
+
+`.tmp_v1089_diverse_training_reference_20261130/`已启动36500–36627这128个新训练根的自然开局完整参考采集，逐条复算早期神经动作并验证原生前缀。它们用于增加训练覆盖，不是最终验收。实际未完成数量看progress/manifest，不把计划128算成已完成128。新增通用参数也明确把任何帧上限中止记为incomplete，保留记录且阻止使用不完整清单，不伪装原生死亡。
+
+`.tmp_v1091_failure_target_diagnostics_20261130/`记录一个采样缺口：36405末次原生死亡前的可移动状态为INVULNERABLE3，随后两帧内变为DYING2；旧选择器只寻找ALIVE0到DYING2，选到了约2836帧前的编号50中弹，而实际末次死亡前为编号55。记录里没有更晚的0-to2跳转，不代表没有3-to2的实际受击。`.tmp_v1092_event_aligned_teacher_20261130/`已启动按原生死亡事件对齐、允许可移动0/3状态的教师，先验证原失败后，再探索全部72输入各8/32帧；尚待完整结果。它没有改写游戏状态。
+
+`.tmp_v1093_invulnerability_control_20261130/`已启动独立控制对照：仅在6B实际无敌3时，把网络内部的观察副本当作ALIVE来选择不依赖Bomb的移动方向，保留实际观察下该方向的射击/Bomb选择。真实环境和记录观察不变，没有梯度更新，不能叫新训练。禁用版本在真实无敌样本上与原演员逐项同；启用版本TorchScript/Python检查通过，之后完整64训练根和必要的32冷启动开发继续实际测量。
+
+保活helper已按既有授权续建：Windows PID11324、启动2026-11-30T19:08:42.643475+08:00，命令wsl.exe -d Ubuntu --exec /bin/sleep21600，期限至次日01:08左右，隐藏窗口。身份记录在v1073/keepalive_20261130_190842.json；旧PID28708会自然到期。只在目标完成或用户停止时清理身份匹配的自有helper，不能触碰别的进程。所有当前结果仍不足以通过95%最终验收。
+
+
+## 123 私有原生分支验证与128根教师采样（本机 Codex / WSL，2026-11-30）
+
+v1087共享几何头完整结束：两个支持版本训练均45/64，所选版本完整在线开发26/32，未替换原最佳。v1089新的36500–36627共128个训练根采集完整结束，参考86/128、744次死亡、16423050帧；全部128前缀验证，usable=true，无缺失。这些均不是全新最终验收种子。v1092事件对齐的36405无敌状态教师144次全部失败；v1093无敌移动控制完整64训练根36/64，均未采用。
+
+新增原生分支只在各自新路径构建，不改旧e941a003后端、游戏脚本/资源/碰撞或WP05。`tools/simulator/build_private_fork.py`复制已冻结源码，`private_fork_data.hpp`为每个实际OS fork子进程建独立私有cwd、60字节静音cfg和存档副本，继承SDL_AUDIODRIVER=dummy并核验；只读游戏归档文件描述符重新独立打开且保留实际偏移，拒绝继承可写普通文件。原生522编码器不变，不进行游戏状态序列化或资源写入。
+
+`.tmp_v1094_private_fork_release_20261130/`（WSL `/root/v1094_private_fork_20261130`，二进制e7ad2516…）只完成构建；v1095探针退出1，因原CHILD白名单拒绝SIMSHM，失败现场保留。`.tmp_v1096_private_fork_shm_release_20261130/`（WSL `/root/v1096_private_fork_shm_20261130`，二进制c178b495…）仅为教师增加`SIMSHM /dev/shm/touhou_fork_`命令前缀，无报文格式变化；v1097运行未产生完成证明，v1098复跑退出1，定位到原生SIMSHM使用stdout回复而模板stdout为/dev/null，导致实际child-read超时。两版不部署为采样基础，不将其视为物理验证通过。
+
+`.tmp_v1099_private_fork_stdout_release_20261130/`（WSL `/root/v1099_private_fork_stdout_20261130/build/th08-sim`）把新SPAWN子进程stdout接入其实际私有回复管道，二进制SHA `d4442316daa99e8fb67e5eb530d906ca864300bc092849100a55512b6d87c14f`，源码包SHA `33da205aa54e3d2ea706906f858c7b5d2cb5c92af43eb588efc038786ce9aecc`。不是修改旧二进制。仅教师使用该版本；普通学生开发及最终入口仍默认e941a003。
+
+v1100实际成功续跑探针退出0：从36404第100044帧的真实地址空间分支，14586次2帧决策全部25字段/522维/冷却/推进/原生标志与独立e941a003及原真实成功轨迹一致，113次全部危险物导出相同，最终129216帧原生cleared1、supervisor9、practice/retries0。兄弟分支采取不同真实动作后父实例及另一分支保持不变；三者私有目录不同且配置静音。两次fork创建合计实测0.042524秒，只是此探针测量，未当作全面训练加速倍数。
+
+v1101 exercise.py退出0：3条各4096帧的真实稠密前缀、共1471次在线决策、非法输入拒绝、fresh reset及4实例1024次混合输入均与独立旧引擎一致。v1102 verify.py退出0：1100/1101共24182逐帧25字段哈希0差异，所有512帧边界危险物检查一致；1/2/4/8并行与单实例哈希相同，另1/4/8实例逐帧交互512步一致。这些仍仅覆盖实际测试范围和相同协作加载器，不声称零售引擎普遍等价或学生能力提升。
+
+新增`ForkPhaseEnv`不能reset，继承的是实际父状态，仅供教师；v985准备槽位入口严格要求branch_probe和实际ForkPhaseEnv，普通学生和最终验收不接受该路径。v1103四候选试点退出0：新训练失败36503的全部原续跑输入/事件/奖励/原生结局先精确复现，再试四个32帧输入，得到2条完整成功。这是教师标签，不是学生胜率。
+
+`.tmp_v1104_diverse_fork_teachers_20261130/`正在对新128根的全部42条失败按实际最后原生死亡/受击（允许ALIVE0及可移动INVULNERABLE3）选择提前最多64帧的状态，36个移动/Focus×Bomb候选各32帧，再用冻结网络至实际完整结局。每根只重放一次真实过去输入，先核对全部522维和完整原失败续跑，然后从相同真实快照fork候选。两个采样进程，每个最多12个并发分支，全部自然资源、不续关、不渲染、始终静音。1512是计划数，完成数量仅按progress/results统计，不把在途当完成。
+
+完整Normal目标尚未达到61/64及每批30/32门槛，未分配新最终面板；旧26/32冻结策略保留。新构建、教师原始数据、模型和失败现场全部本机留存，不上传或删除。
+
+
+## 124 教师动作身份修正、扩充训练与连续纠错试点（2026-11-30）
+
+v1104已完整退出0：42个新失败训练根的1512次32帧试验，共84条完整成功，15个成败混合根；每根均先严格恢复原失败续跑。最初汇总按共同seed排序，兄弟分支完成先后不同，导致choice与嵌入episode顺序错位。实际每个choice目录中的episode/trajectory、强制动作和结局是完整真实数据；v1106独立逐文件核验1512个轨迹SHA、首状态、每个强制输入及其mask、原生结局和基线证明，在新`.tmp_v1106_fork_teacher_manifest_20261130/manifest.json`重新绑定身份，记录1228项旧汇总错位。原汇总和失败代码快照保留，不把错标签投入训练。新采样器按真实child_pid/forced_action配对；v1108真实四候选重跑和v1109独立核对均退出0，错位0项。
+
+`.tmp_v1107_diverse_teacher_training_20261130/`已真实执行6000步CUDA更新，1021个不同教师状态、48158个保留行为锚点，完整72动作拟合96.670%。增加15个新根的成功宏标签及两组共192根的真实参考状态，基础网络全部冻结。共享几何头仅在6B上下文67/71的可移动状态0/3作用；此版移除精确Boss时钟支持框，比较按当前位置/风险的两个空间范围及基线动作风险门，不靠同一时钟点记忆。原始模型SHA `bcda67c27f8107cdbba75545f5e8fb7d907d8d48c4cbcff345ef3c57396365c2`；三个候选的128训练根真实续跑仍进行中。`.tmp_v1113_diverse_raw_control_20261130/`测完全相同6000步权重的无范围对照，也未出完整结论。尚不声称胜率提升或替换26/32最佳。
+
+`.tmp_v1111_diverse_update_audit_20261130/verification.json`已退出0：实际Adam各参数状态均6000步，所有导出张量与优化器保存完全一致，完整基础网络与原冻结版本逐项相同；全部1021个真实教师状态Python/TorchScript logits最大差0，另2048个真实早期输入严格等于原演员。这是更新和导出证明，不是通关能力验收。
+
+`.tmp_v1110_two_step_fork_teacher_20261130/`对第一次干预全部失败的8个新根继续试第二次8帧干预，288次完整结局试验、14条成功、4个新可修复根36516/36518/36529/36539。每条真实过去由原自然前缀和第一次实际干预续跑组合，重新核对522维和完整原失败续跑，完整决策计数延续自然起点；不写入游戏状态或资源。`.tmp_v1112_two_step_fork_manifest_20261130/`独立核验所有288条身份和强制动作/结局，退出0、错位0。第一次干预单独失败，只有最终真实成功才可给两段输入正标签，目前6000步学生未使用这批后来采完的数据。
+
+`tools/rl/v1114_receding_horizon_teacher.py`为训练用连续纠错教师试点：每次从当前实际状态向前试96帧；预见原生失误时，试36种32帧合法动作及冻结网络后续，选更少/更晚失误的实际分支，每次只提交8帧后重规划。安全分支可提交32帧。所有真正提交的522维输入必须逐步与所查分支相同，查询不得改变父状态/哈希；最终成败仍由真实Ending/cleared验收，短期排序不是正标签、不是部署策略或独立通关成绩。
+
+首个`.tmp_v1114_receding_horizon_teacher_20261130/`在实际6B初始状态PARK被threads2安全检查拒绝、退出1，未得到游戏结局。新版仅在原地只读观测DEBUG最多0.5秒，必须回到单线程且父25字段/哈希不变，原生PARK安全门原封保留；在新`.tmp_v1115_receding_horizon_teacher_20261130/`重试，不覆盖旧现场，尚待结果。
+
+当前95%最终门仍未通过，无新最终面板，旧WP05保持暂停，全部实例私有静音配置及dummy驱动；所有新增引擎、数据、模型与失败现场均为本机资产，不上传。
+
+
+## 125 连续纠错教师三条真实成功与当前状态蒸馏（2026-11-30）
+
+v1115只读等待0.5秒仍被实际2线程/subthread1拒绝、退出1，证据说明6B首次进入处是协作加载边界，不是已证实的瞬时退出线程。后续没有改原生安全门：加载期间由原冻结演员真实推进2帧并记入实际输入，直到DEBUG单线程且subthread0才允许PARK。`.tmp_v1116_receding_horizon_teacher_20261130/`使用这条路径，旧失败现场保留。查询不改父状态/哈希；每个实际提交的522维观察都必须与所选真实分支逐项相同。
+
+连续纠错试点三条已全部实际完整通关且各自退出0：36512共130620帧、37次纠错、17192次实际6B决策、127119次教师未来试跑决策；36505共137340帧、73次纠错；36516共135708帧、50次纠错。三者进入6B前的死亡分别3/2/4，最终仍3/2/4，即实际6B均零新增死亡；这3根都是原参考失败根，不是随机留出95%验收。它们需要真实未来查询，因此只是训练教师能力，不是学生或部署成绩。
+
+`.tmp_v1119_mpc_full_hashes_20261130/`、`.tmp_v1122_mpc_36505_full_hashes_20261130/`、`.tmp_v1123_mpc_36516_full_hashes_20261130/`均退出0：组合各自真实自然前缀和MPC实际提交输入，分别由d4442316分支版、e941a003旧逻辑版及同协作加载器绘制参考从自然开局完整重放。403668个完整游戏帧的25字段哈希在三版间全部一致，最终状态/原生标志相同，所有cleared1、supervisor9、practice/retries0，在线观察原点例外单列。这不外推为零售版本普遍等价。
+
+36512教师17192条实际状态中，与同一冻结网络逐步重算不同的输入为91条，分布到当前Boss脚本19/31/55/61/67/71/77/80/84。旧蒸馏仅覆盖67/71，因而此前即使宏教师拟合很高，也没有这些跨阶段的连续纠错示范。这里是观察到的覆盖差异，不声称已证明学生失败唯一根因。
+
+`.tmp_v1120_mpc_distillation_20261130/`已启动新的10000步训练管线，先等待三条真实成功及独立逐帧证明，再提取真正偏离原网络的可移动状态输入；不把查询本身当学生数据或把未来查询用于学生推理。当前数据集1448个教师状态、128492个成功行为保留锚点。新的共享动作头读取全部弹体/光线几何、当前可移动状态、冷却和解释器上下文，482维上下文输入，仍只接受当前522维逻辑状态；基础网络冻结，上下文去除6/7的原始总帧/分数，但保留18/19的时间正余弦。先比较无支持框和仅当前位置/风险支持的两个学生，完整128训练根非退步后才继续32根自然开局开发。真实更新进度看optimizer/update文件，不将等待或计划10000算作完成。
+
+旧v1107第一个空间范围已完整128训练根86/128，与参考持平：新增36520/36530/36552/36562四胜，同时丢失36502/36568/36576/36579四胜，没有净提升；其余范围及v1113无范围对照按实际文件继续记录，原26/32最佳不替换。
+
+`.tmp_v1121_mpc_collection_20261130/`扩充8条训练失败根，按实测失败上下文34/61/67/71轮转选择36570/36540/36518/36503/36564/36529/36513/36602，2个采样进程，仍使用96帧真实未来试跑、最多32帧候选动作、8帧实际纠错提交。每个失败/未完成都保留，只有实际完整原生结局才算教师成功，尚未报为8条成功。两个后来试点额外保存短期候选的原生受击/死亡标签，明确只对应96帧，不伪装成整局反事实成败。
+
+第一期61/64及每批30/32最终门仍未达标，当前学生最佳仍26/32已曝光开发；无新最终面板，WP05保持暂停，全部运行私有静音配置和SDL_AUDIODRIVER=dummy，新增资产仅本机保留。
+
+
+## 126 扩充MPC成功、纯示范对照与冻结运行源码（2026-11-30）
+
+v1121共8个不同训练种子的任务已结束，7条直接真实完整通关，36570最初被PARK的setup1安全门拒绝（threads1不代表加载已完成），不算原生游戏失败。v1125在新路径保留全部原生门槛，加载边界继续真实网络输入直到setup0，恢复36570并完整通关137436帧。原失败现场、日志和报告不覆盖。v1126独立核对这8个不同种子共1083456帧，在分支新版、旧逻辑版及绘制参考三构建中的25字段逐帧哈希全部一致，各自实际6B零新增死亡。连同前3条，已有11个原训练失败根的真实MPC成功、1487124个完整游戏帧的独立三构建一致证据；不能当作11个学生成功或95%留出验收。
+
+v1120混合旧宏与3条MPC示范已完成10000步，1448教师状态、128492锚点，拟合99.240%；v1124独立核对10000步Adam、所有导出张量/冻结基底、1448个真实输入和2048个早期不变输入，退出0。但该无范围学生完整训练只有74/128，未采用。v1128新对照只使用3条连续MPC成功中真正偏离原网络的427个可移动状态，不混入一次性固定宏；10000步真实更新后动作拟合100%，v1133独立更新审计通过。它的128根完整学生测量仍进行中，前40根为31/40，同组原参考27/40，仅是已曝光训练进展，不能报为独立泛化或最终95%。
+
+v1113旧6000步无范围对照完整75/128，未进入开发。v1107第一空间范围完整86/128，第二范围完整75/128。第三个候选在导出时失败，退出1：运行期间修改了TorchScript检查源文件，已加载Python函数的源码行号与磁盘版本错位，导致delta签名被错误编译；没有伪装为完成，也不重跑已完成模型训练。
+
+`.tmp_v1129_frozen_python_runtime_20261130/`已冻结1003个Python源文件，清单SHA `fd56c4e00e3b832a685a0adb2df501a3ff3fa412d8146ff1c4293eedd7263efa`，只包含代码，不含引擎/数据/checkpoint。后续训练直接在该不可变源码目录执行，以原工作区为cwd读取本机资产，TorchScript只检查这份固定源码，不再读取运行中修改的文件。第一次在复制未完成前启动的导入退出1，未进入训练、未创建运行资产；复制完整结束后才重新启动。
+
+v1127在等待扩充数据时主动SIGINT退出1，尚无本轮优化器更新，保留其等待和源码快照。相同计划在新`.tmp_v1130_mpc_expanded_frozen_20261130/`从固定源码继续，加载真实v1120头权重并使用后续8条已验证MPC示范。`.tmp_v1135_mpc_only_expanded_frozen_20261130/`则只用全部11条MPC示范，从v1128真实头权重继续10000步，旧宏不参与其正标签。这两份新数据/训练仍按实际plan/update/results判断，不将计划步数当已完成。
+
+v1120的第二候选也遭遇同一旧源码检查问题，第一份128局数据和真实10000步权重完整保留。`tools/rl/v1131_resume_candidates.py`先逐项检查1003份固定源码SHA及保存优化器/完整冻结基底，再在新目录只导出和测量缺失候选：`.tmp_v1132_geometry_candidate2_recovery_20261130/`补旧6000步风险门候选，`.tmp_v1137_mpc_mixed_support_recovery_20261130/`补混合MPC的空间范围候选，不重复已有训练或覆写失败路径；选择完后仅非退步候选才跑完整32自然开局开发。
+
+v1121工作进程在启动时已加载旧教师函数。其根目录sources为该实际版本；之后个别子任务复制的磁盘文件可能已包含更新，不能把子任务后拷贝当在途代码热更新证明。新固定运行目录避免这类来源混淆，所有原始拷贝保留，已有独立实际输入/状态/三构建逐帧证据仍分别有效。
+
+`.tmp_v1134_mpc_dagger_36512_20261130/`开始在当前v1128学生实际走到的状态上采集连续纠错：安全时执行冻结学生的真实未来输入，预见失误时用原参考网络续跑的合法动作候选纠正，再重新规划。严格核对学生的完整早期基底等于参考，只在6B作用，记录学生/教师/前缀的独立SHA，所有提交仍逐项等于真实分支。它是新Normal训练采样，不恢复旧WP05；尚无本试点结局或学生改进结论。`.tmp_v1136_short_horizon_teacher_36512_20261130/`另测试32帧前瞻的教师，检查较短前瞻能否保留整局成功、生成更贴近当前可观测危险的示范；这是假设验证，不能把短期避免失误算通关。
+
+当前学生最佳仍为26/32已曝光开发，尚未通过61/64及每批30/32最终门，无新最终种子分配。全部新实例仍私有静音cfg、dummy驱动，原生fork门槛不放宽，资产仅本机、旧WP05保持暂停。
+
+
+## 127 原生短期标签、双时域当前观察与前两关资源保存（2026-11-30 22:45）
+
+继续执行用户已授权的本机 Codex / WSL Normal 训练；不是 DeepSeek 训练端回执。保留学生 e11c5a46 的26/32已曝光开发成绩，61/64且每批30/32最终门尚未通过，无新最终面板；旧WP05保持暂停。以下教师成功不能当作纯网络学生成功。
+
+学生完整测量已收束：v1128纯3条MPC示范为86/128训练、23/32开发；v1130扩充混合示范为80/128训练；v1135纯11条示范为88/128训练、21/32开发；v1132补导出后选择旧空间范围为86/128训练、24/32开发；v1137补空间范围为79/128训练。均未替换最佳模型。v1142实际12000步学习原生32帧风险，训练96/128，但自然开局开发21/32，证据表明训练提升未转成开发提升，不采用。
+
+v1141修复早先v1138清单numpy整数序列化失败，保留原失败目录；有效数据36864条原网络实际轨迹状态（12288正标签、24576采样负标签）和605组真实宏动作分支（21780个已观察动作结果）。标签仅指接下来32帧内零Bomb受击或原生计数死亡，不是整局结局；宏动作固定32帧。v1143独立旧逻辑重放6个安全/不安全分支，首次受击/死亡步与标签一致，退出0。训练拟合不是泛化验收。
+
+DualHorizonEnv在原522输入之外附加已有原生编码器的32帧几何投影54维，合计576维；只读取当前几何，不推进未来逻辑或查询未来随机数。原522、25字段状态和哈希必须逐项不变，每次读取advanced0。v1145自然完整67904次决策验证原522全部相同、最终原生Ending相同，退出0。v1148对192条原自然轨迹和10条教师轨迹共202个实际输入重放任务完成，37469条选定状态全部原522一致。v1150已完成12000步；宏训练拟合91.956%、采样负例特异度98.629%，完整训练测量仍以其results为准，未采用。v1156单独测量显式当前几何过滤控制器，没有新增神经权重，不能报为纯网络强化成绩。
+
+v1134 DAgger教师在当前学生状态上实际完整通关131100帧、最终3次全局死亡；v1136仅32帧前瞻教师实际完整通关130908帧、最终3次全局死亡。v1162/v1163分别从真实自然开局的全部实际输入重放，分支版/旧逻辑/同协作加载绘制参考三构建逐帧25字段哈希全部相同，原生cleared1、supervisor9、practice/retries0；观察原点差异单列。二者仍是未来查询教师，不是网络通关率。
+
+v1144自然开局教师只在后半程允许纠错，36570实际完整通关136188帧、全局死亡2次。更严格的v1154仅在4B和5关使用未来32帧纠错，6B完全交回原冻结网络，实际通关129756帧、全局死亡5次、19次前两关纠错，进入6B前累计死亡由原参考5次降至1次。v1158/v1159对两条全部实际输入的三构建逐帧哈希验证均退出0、无不匹配。这是资源保存路径可行的一个真实案例，尚非多种子泛化或唯一因果证明。
+
+v1157已完成8个训练种子中的24个4B/5真实状态、864次固定32帧动作分支；父状态/哈希始终不变，输出576当前观察与真正原生受击/死亡标签。v1160在新目录提取192条自然参考轨迹的4B/5风险标签并逐条重放附加只读几何观察，仍在运行。v1161继续7个训练种子的自然完整4B/5教师采集，6B继续冻结网络。v1165/v1166新学生仅允许4B/5普通可移动状态纠错，前3关、无敌期和6B保持原网络；从真实双时域风险头继续优化。所有模型范围选择和完整评测均自然冷启动，不允许复用旧6B缓存冒充新策略的前5关结果。
+
+当前所有新实例继续使用私有60字节静音cfg和SDL_AUDIODRIVER=dummy；原生PARK加载/线程安全门不放宽。旧资产、失败现场、冻结源码和checkpoint保留，本机新增资产不上传。新TorchScript类源码在运行期间保持不变；实际优化器步数、最终结局和退出码以对应目录记录为准。
+
+
+## 128 前两关教师8/8、实际参数更新与连续动作示范（2026-11-30 23:08）
+
+v1161新增7条自然完整教师采集已退出0，36564/36540/36602/36512/36505/36516/36503均实际Normal通关，6B始终由原冻结网络控制。它们在原128训练参考中均失败；连同v1154的36570，构成8个已选失败训练根从原0/8到教师8/8的真实结果，不是随机学生泛化。v1170对新增7条共929316完整游戏帧在分支版、旧逻辑版、同协作加载绘制参考三构建中逐帧验证25字段哈希全部一致，退出0；连同v1158，资源保存教师共1059072帧有独立三构建证明。全部原生cleared1、supervisor9、practice/retries0。
+
+v1160已完成192条真实自然轨迹重放：33184个4B/5状态、8608个原生32帧危险正标签，原522全部精确复现，附加54维只读几何预测零推进。v1168把8条教师实际走到的97个查询状态加入24组早期分支，得到33281基线状态、121组宏状态及4356个已观察动作结果。只有查询中的原网络基线分支用于基线风险标签，不把已纠正教师的后续输入冒充原网络未来。
+
+v1166与v1169各完成6000步真实AdamW更新，分别使用24/121组宏数据。宏训练拟合99.769%/96.281%，不是通关率；v1173/v1174独立检查各自全部导出张量、完整冻结基底、6000步优化器和2072/2169个真实输入Python/JIT动作，均退出0。旧v1142和v1150的两份12000步风险网络也由v1167分别独立更新审计通过；双时域v1150完整训练84/128，未达到86/128参考，不进入开发，不采用。
+
+v1175在v1166学生36500完整自然冷启动实际轨迹上验证68768次决策：保留的原522逐项相同，4B/5普通移动状态的全部576维相同，网络动作与最终原生状态全部相同；在该策略明确不作用的状态把辅助54维定义为零填充，省去45816次不影响策略的几何查询。新ResourceLogicEnv明确记录这份观察口径，不把填充冒充真实几何。验证退出0后，仅向已核对PID217986/227134的本轮评测父进程发送SIGINT，退出1；两份6000步权重、旧目录、已完成冷启动局及中途现场保留。v1176/v1177从原权重和完全相同的两组阈值续跑，只复用实际已完整结束且身份一致的冷启动局，其余从第一关自然开局，无额外梯度步数、不复用旧6B缓存。中断用于已验证的等价提速，不算训练失败或能力通过。
+
+v1172只保留PS0风险纠错的独立6B对照已完整128训练根85/128，低于原86/128，因此按预定门槛不跑开发，不采用。该结果不支持“禁用PS3就能改善训练”的猜测；原宏数据605组的确全部PS0、全部Bomb0，但不能把这个覆盖差异直接断言为失败原因。v1156显式当前几何过滤混合控制器完整训练93/128；它没有新增神经权重，也未报为新的最佳学生。
+
+v1178正在推进更贴近教师实际执行的对照：从8条实际教师完整成功中逐项重算原网络，找到208个真实偏离输入；逐条重放并补齐576当前观察，连同4096个教师未改变动作状态和5075个原参考安全锚点落盘。新v1180以全部实际2帧动作示范学习持续8帧纠错行为，基础网络冻结，作用范围为4B/5、PS0、Bomb0，只用当前状态；6000步更新以其update/optimizer为准。先在16训练根比较无空间限制与当前位置/危险几何支持范围，未达同组原参考则停止该候选，不以局部拟合代替完整通关。
+
+当前仍保留e11c5a46学生26/32已曝光开发；未通过61/64且每批30/32的95%最终门，没有分配新的最终种子。新采集/训练属于当前Normal工作，旧WP05保持暂停；所有游戏私有配置静音、dummy驱动，所有新旧本机资产保留且不上传。
+
+
+## 129 扩充38条真实成功、6B修复及判定层梯度停滞定位（2026-12-01 00:30）
+
+v1185对剩余34个原失败训练根的采集已结束，30条自然完整Normal成功，4条在6B失败，执行错误0。四条为36547/36549/36559/36560；进入6B时死亡/余命/Bomb分别2/3/1、1/4/0、4/1/1、2/3/0，最后都死亡6。这是前两关保资源策略的实测限制，不声称只保资源已足够95%。v1186对30条成功的4000776完整游戏帧在分支版、旧逻辑版、同协作加载绘制参考中逐帧验证25字段哈希一致，退出0。加上原8条，共38个已选失败训练根有真实成功教师；它们不等于学生38次通过或新种子泛化。
+
+v1187已从这38条真实成功轨迹提取20513个实际状态，其中1057个教师输入确实偏离原冻结网络，另有19456个教师原样动作和5075个原参考安全锚点；原522通过实际输入重放逐项相同，补充的54维为只读当前几何，零未来推进。v1201以原v1180真实6000步动作头与Adam状态继续10000步，计划总16000步，基础网络完整冻结；是否完成以optimizer/update/results为准，不将计划当已更新。
+
+v1188独立检查资源学生在36503/36505两条新增成功中的134144次实际网络决策、动作掩码、奖励和原生标志，退出0；v1189对两条268288完整游戏帧在旧逻辑与绘制参考中逐帧哈希一致。该候选也有丢失原胜局，不能只凭这两条救回宣称净进步。v1184在保留208条训练教师动作的前提下加入1分切换门，首16训练仅10/16，低于原12/16，按预定门槛停止，不采用。离线锚点变化减少不保证实际通关改善。
+
+v1190把8条教师路径中全部普通移动、Bomb0状态加入介入判定：81516行、208正例，所选物理输入在该数据内没有精确标签冲突；不据此外推完全可观测。v1193实际重放76441条教师状态并补齐当前54几何，合并5075个已验证锚点，全部原522一致。v1192完成6000步仅训练“何时调用动作头”的判定，动作头全部冻结；0.5/0.95阈值在8条示范训练根上的实际完整通关为7/8与6/8。选择0.5后继续完整128训练及达门后的32自然冷启动开发，仍未替换26/32最佳。
+
+v1194在自然全流程中扩展6B纠错：候选看96帧，只在原生受击/死亡将发生于32帧内时纠错，并缩短安全提交，避免一次提交跨过反应窗口。36549完整通关137724帧、全局死亡1；v1198三构建全部逐帧哈希一致，退出0。v1199继续其他3条资源策略失败根，36547/36559已实际完整通关、全局死亡0/1，36560以实际episode为准。旧失败路径保留，未来查询只属于教师，不能当学生能力。
+
+v1196提取3条原6B连续教师的25936个实际状态、427次真正偏离动作，并补充4027个真正96帧安全的原参考锚点，合计29963行当前576。安全锚点按完整原生后续96帧核对；没有把32帧安全冒充96帧安全。冻结动作体为v1128的10000步模型，427个教师动作原本全部可拟合。v1197新的6000步时钟判定仅在3条示范中1/3通过，未达预定3/3门；0.95对照0/3，不进入128或开发。
+
+v1202从上述6000步判定及Adam状态继续12000步，真实总18000；只在原网络与动作体实际分歧的1845个负例上判别，并加强困难正负例。实际3条示范仍仅1/3、2/3，未达门、不采用。4个正例始终漏判。v1203独立定位到它们在71号攻击连续8帧中，位置、上一动作和当前脚本计时确实变化，但判定分数逐位相同；实际18000步模型的64/64个adaptive tanh单元全部饱和，context、clock_projection、adaptive首层的梯度范数均为0。原时钟权重范数4.305、优化器8参数状态，证明时钟确实参与更新，问题不是漏加该参数。
+
+v1204/v1205仅替换该判定层为Linear→LayerNorm→SiLU→Linear，载入真实18000步旧权重，结构变化后重置优化器训练新6000步，动作体和游戏逻辑保持完整冻结。在同4个真实状态上的新初始模型实测前述三组梯度范数恢复为0.113477/0.087248/0.583754，输出也随状态变化。这个证据只证明梯度停滞的修正，是否学会、是否实际通关仍以新update、3条示范、128训练和冷启动开发为准。
+
+当前第一期95%最终验收仍未通过，原e11c5a46的26/32已曝光开发成绩保留；没有分配新最终面板。所有游戏实例继续私有静音60字节cfg与dummy音频驱动，原生fork安全门保留，旧WP05保持暂停，全部旧资产/失败现场/权重不删除、不覆盖、不上传。本机Codex/WSL实测不冒充DeepSeek回执。为持续工作替换了本轮自有WSL保活进程，现Windows PID34944至2026-12-01 05:20；旧自有11324在核对身份后停止，不影响游戏/训练资产。
+
+
+## 130 普通敌机覆盖、动作残差饱和修正与当前学生DAgger（本机Codex/WSL持续实测）
+
+最新整局结果尚未达标：v1176资源24组策略训练86/128、自然冷启动开发18/32；v1177资源121组策略训练89/128、开发15/32；v1180密集资源动作策略训练85/128，未进入开发；v1192资源介入判定训练93/128、开发23/32。v1201真实从6000步继续到16000步，但首16训练仅11/16，低于原12/16，按预定门停止。均未替换e11c5a46的26/32已曝光开发成绩，无新最终种子分配。
+
+v1205归一化判定拟合了原427/427纠错，但示范仍2/3。v1203随后核对完整示范，发现36505有10个真实纠错发生在普通敌机阶段，旧Boss限制令动作体和门控无法执行。v1206/v1209将范围改为6B、可移动PS0/3、Bomb0，v1212动作体真实继续至8250细调步，拟合437/437；v1210新6000步门控在3条示范全部实际Normal通关且6B无新增死亡，但完整128训练仅83/128，低于原86/128，不跑开发。该结果说明局部拟合修正有效，泛化仍不足。v1211训练时TorchScript/inference_mode不兼容的失败现场保留，v1212改用no_grad后完成，不能把失败步骤算成已保存更新。
+
+v1215扩充全部11条已验证6B教师轨迹：169315个实际当前状态、1653个真实偏离动作，加7724个原生96帧安全锚点，共177039行当前576。1653中1602发生在旧Boss范围，51为普通敌机阶段，不能遗漏后者。v1218从真实8250步Adam状态继续12000步至20250，拟合1649/1653并保留全部旧437；v1219继续4000步至24250仍1649/1653。两份plan中的newly_covered_ordinary_enemy_corrections字段属于术语错误：1216是相对原3条示范新增的全部纠错，不全是普通敌机；其中普通敌机总数仍为51，旧证据文件不改写。
+
+剩余4个动作的原参考分差均小于2.2，远低于32分修正上限；实际原始纠错输出都约-6至-8，经16*tanh后接近共同-16，差别被压小。旧动作头梯度非零，不能声称又是完全梯度归零。v1224在有界变换前减去72动作残差的共同均值，消除与动作排序无关的偏移；初始时会改变旧拟合，因此明确重置优化器重新训练，而非冒充原策略完全等价。v1225真实10000步后1653/1653，包括原4个错误全部拟合，基础网络全部冻结。v1227独立核对其10000步Adam计数、所有导出张量、完整原网络和5708个实际输入Python/JIT动作，退出0；对v1210的6000步判定及4494个实际输入、v1226的12000步判定及5707个输入也独立审计退出0。训练拟合和导出一致都不等于整局泛化。
+
+v1199另外3条完整反应式教师全部成功：36547为135804帧/死亡0，36559为134844帧/死亡1，36560为138780帧/死亡0，v1200全输入三构建逐帧哈希一致、退出0。连同v1194的36549，原42个失败训练根现已有38条资源型加4条完整纠错型成功教师路径；它们来自不同控制器，不是单一冻结学生42/42。
+
+v1217在v1210当前576学生自己丢失的36507胜局上采集：实际135804帧Normal成功，51次未来查询纠错、最终死亡3；v1220完整自然输入三构建逐帧哈希全同、退出0。v1222继续36510/36514/36525三条学生实际丢失胜局，全部真实完整通关138108/138780/134364帧、死亡3/2/3，各自完整输入三构建验证退出0。v1216曾因候选接收循环混用了其他分支的上一动作，被精确观察相等门拦截退出1，现场保留；v1217已改为每个分支自己的上一动作，不能使用v1216作训练验收。
+
+v1221明确区别学生0464a279、原参考前缀e11c5a46和专家e11c5a46三种身份，不伪造学生SHA。对上述4条当前学生DAgger状态逐项重放，原522和附加54全部等于实际保存576；新增64196个状态、580个相对原参考的真实偏离，合计233511教师状态、2233正例，加旧7724锚点为241235行。v1229从已验证10000步居中动作体继续学习新增数据；v1228正在从原完整成功训练局中补充96帧安全状态，v1230合并后由v1231继续门控训练。最终是否改善仍以其真实整局results及自然冷启动开发为准。
+
+v1010最终验收适配器新增native576-dual-v1及native576-resource-v1，强制检查对应真实观察编码器和尺寸；95%门不变。v1213对实际18/32冷启动开发逐步独立审计后执行拒绝路径验证：退出2拒绝低于30/32，生产种子注册表未变、未分配新最终面板；专项测试1passed、退出0。这只是门的负路径验证，不能算模型最终验收。
+
+所有新实例继续使用私有60字节静音cfg、四音频字段0、SDL_AUDIODRIVER=dummy，并保留fork原生安全门。旧WP05暂停状态未动，旧资产/失败/模型不删除、不覆盖、不上传；当前新增内容仅本机。第一期仍未完成，最终仍要求同一冻结策略两批全新32种子至少61/64且每批30/32。
+
+
+## 131 更宽判定的完整示范复现、原有胜局安全覆盖与提速验证
+
+v1228对原192训练根中的123个完整原网络胜局补充96帧安全状态，逐项实际重放原522与当前54，共124813个576状态，全部观察零推进，退出0；不包含开发或最终种子。v1230将其与11条旧教师、4条当前学生DAgger及旧7724锚点合并，共366048行、2233正例。v1229保留全部1653旧纠错并学会580新增纠错，从真实10000步Adam继续8000至18000，2233/2233拟合；v1227对其18000步计数、冻结原网络、全部导出张量及6285个实际输入独立审计退出0。
+
+小判定器继续到20000步的v1231仅11/15示范实际通关，低于预定12/15门，不跑128；更激进的top64困难负例和margin训练v1232至24000步仅5/15，不采用。v1235在真实366048行中检查相反标签的有效物理输入别名，未发现完全相同输入冲突；20000步模型有366个有效错判，错误状态中context tanh饱和比例仅2.124%，context/clock梯度范数78.33/52.57，不能把这次问题再说成完全梯度归零。
+
+v1238/v1239改用536个当前物理输入、96个当前脚本计时周期特征和72个原网络相对分数，进入704→512→256→1、LayerNorm/SiLU判定器。基础网络和2233/2233动作体保持冻结，没有真实未来查询；新优化器16000步，15示范14/15，完整128仍以results为准。v1242独立验证16000步、全部冻结/导出张量、6305个实际输入动作，退出0。
+
+v1243从该组实际15000步最少分类错误checkpoint和Adam状态继续8000步至23000，将学习率降到0.00001并每200步刷新困难样本。后段2233个正例全部超过0.95，57082个会真实改变动作的负例在0.5/0.95均零误介入。两种阈值在15条训练示范上都实际完整Normal15/15、全局死亡总46；选择0.5的checkpoint为74e3f19202b1bb1454d160fac0f6bba2f151b95979934a98626e6b1264f3dfcd。v1242再次独立核对23000步及6305个实际输入，退出0。它是示范复现，不是新种子95%通关；仍需完整128训练及达门后的32自然冷启动开发。
+
+v1247专门保留热前缀口径，独立审计上述15条的263130次真正2帧网络后缀动作、掩码、原生资源/死亡/换关与奖励、原前缀身份及完整冻结基底，退出0，没有把热启动改写成冷启动。v1249复核14条在教师首次通关帧之前的全部输入完全一致，记录器只多采样4或36个Ending帧；36507有较早的实际输入差别，但仍同样实际成功、最终全局死亡3。不能把15条都说成整段输入逐位相同。v1250取36512和36507两条实际网络完整输入，共266432帧，从自然开局在旧逻辑/同加载绘制参考中逐帧25字段哈希一致，原生cleared1、supervisor9、practice/retries0，退出0；这是训练示范物理核验，不能复用作新最终种子的验收。
+
+v1234独立汇总原42个失败训练根的成功教师证据，逐项校验轨迹、来源记录、完整输入证明和原生状态：38条仅4B/5资源纠错、4条完整反应纠错，42个种子集合与原失败集合完全相等，退出0；明确same_frozen_policy=false、student_acceptance=false。v1244抽查前8失败及前8成功原训练轨迹，实际可用Bomb且冷却0的受击窗口没有漏按Bomb，因此本轮没有凭猜测增加Bomb补丁。
+
+v1240/v1241另外组合冻结的资源学生1192与6B学生1226，不增加梯度，4148个真实输入Python/JIT与所选子模型动作一致。必须从第一关自然冷启动，不复用原6B缓存；首16为13/16，按预定门继续128，尚未采用。v1226单独完整128为92/128，开发以实际最终results为准。
+
+CampaignLogicEnv明确把辅助54维只用于4B/5普通移动零Bomb和6B可移动零Bomb状态，其余为明确的零填充，原522仍实际读取。v1246在冻结组合网络的完整自然冷启动67904次实际决策上验证原522、作用状态全部576、所有网络动作和最终原生状态完全一致，避开60048次无效辅助观察，退出0。v1253正在对当前74e3f192网络自身的完整实际后缀另做相等验证；通过之前不改动其正在运行的评测。v1254为新路径复制运行器，只增加明确的新编码器白名单，原前缀、自然资源和SHA门都保留。运行中的原源码及已有证据未改写。
+
+此刻原e11c5a46的26/32已曝光开发仍是保留的最好结果；新候选未获独立完整冷启动资格审计，也未分配新的最终面板。所有数据、失败现场和权重留本机，旧WP05保持暂停，音频私有60字节cfg四字段0、dummy驱动和核验持续生效，最终61/64且每批30/32门不变。
+
+
+## 132 同冻结策略切换已验证评测接口与端到端教师数据扩展
+
+v1253对74e3f192冻结网络的36507完整17722次实际热后缀决策，原522、作用状态全部576、每个网络动作及原生最终状态全部一致，避免1487次无用辅助观察，退出0；结合v1246完整冷启动67904次决策证明，新的CampaignLogicEnv没有推进或改写游戏逻辑。v1252在实际网络输入上比较CPU批次8/16/32与1/2/4线程，当前网络2线程32批为0.10945ms/输入，原1线程8批0.26459ms/输入，全部记录动作一致；这仅是神经推理计时，不能直接宣称整局速度提升2.4倍。
+
+v1255在所有模型及观察证明均完成后，核对本轮自有父PID426652的完整命令、工作目录和启动ticks5198746，仅对该评测进程发送SIGINT。该进程在receive_fast_step处因KeyboardInterrupt退出1，属于主动切换评测，不是梯度训练失败。切换前后optimizer、raw_policy及candidate-0/policy三份SHA逐位相同，真实23000步Adam与所有权重未动；旧完成局和中途现场全部保留。新目录.tmp_v1255_terminal_evaluation_continuation_20261130明确引用旧55条已完成实际局（44次通关、原观察编码标签保留），剩余使用新CampaignLogicEnv、32并行批、2推理线程；没有重复计为新种子。128训练门仍86，达门后在同一冻结74e3f192上做32局自然冷启动开发，16并行批、同一新编码器，每个实际动作最后用1线程独立重算审计。当前未分配新最终面板。
+
+v1248已对原123个成功训练根补充4B/5普通移动零Bomb、原生未来96帧安全的121751个当前576状态，全部原522与只读额外观察实际重放通过、退出0。v1256正在把已独立证实完整成功的42条资源/完整纠错教师，在4B/5及6B三个作用阶段中的全部实际偏离动作及每条最多2048未改动作状态取出，重放补齐真实当前576，并与原15条6B/当前学生轨迹和两类胜局锚点合并，为下一步统一资源与终关策略提供训练基础。它仍是多种教师的数据，不是一个冻结学生42/42，也不是新的训练或验收已完成。
+
+v1010增加native576-campaign-v1映射，并冻结CampaignLogicEnv、DualHorizonEnv与PhaseLogicEnv完整源码闭包、实际观察标签及576尺寸。资格仍要求32个真正自然冷启动开发样本独立审计至少30/32；最终仍两批新32各至少30/32且合计61/64，所有最终网络动作重算和两条完整绘制参考哈希核验均保留。旧WP05暂停未动，全部新旧本机资产及失败现场保留，所有新实例cfg静音和dummy驱动保持生效。
+
+
+## 133 26/32完整冷启动复核、保留完整胜局与新增64训练根
+
+v1255的74e3f192冻结候选完整128训练为91/128，完整自然冷启动开发为26/32；前16的15/16并未保持到后一批。v990独立重算全部32条共2068860次真实网络动作、掩码、奖励及原生标志，退出0。v1265冻结配置后依原门执行，退出2拒绝26/32低于30/32，未创建final-panel、未分配新最终种子。保留最好仍是原e11c5a46的26/32，不以示范15/15替代稳定性验收。另v1239完整训练96/128、开发25/32；v1226训练92/128、开发23/32，均未采用。
+
+v1256把15条原6B/当前学生路径与42条经完整输入三构建核验的自然全流程教师路径合并：321381条所选教师当前状态、4087个实际偏离动作，加254288个实际96帧安全参考锚点，共575669行576输入。42条新部分保留每条所有作用范围内偏离动作及最多2048未改动作，实际重放原522及只读额外54，全部通过。它们是多控制器路径，存在相同种子，不能报作57个独立种子或单一学生57/57。
+
+v1258/v1259新动作体使用现有完整当前16及32帧几何、脚本计时和原网络分数，输入编码756、512/256层LayerNorm及SiLU、72动作有界居中残差。第一版16000步末拟合4084/4087，保留失败点；v1264从实际14000步完整拟合checkpoint及Adam继续4000步、低学习率至18000，CPU4087/4087、最小教师动作分差4.98735。v1261独立核对18000步Adam、全部冻结原网络、全部导出张量及8123个实际输入，退出0。没有真实未来查询用于学生推理。
+
+v1262逐条检查原123个完整胜局中的631565个6B可移动零Bomb状态，在原522上评估冻结1229动作体，找出全部97006个可能改变原动作的点并加近并列保护，合计97148行；这些状态全部从实际成功输入重放，原522及额外当前54相等、零推进。这里的标签是“保留已实际完整成功的原路线”，包含该胜局中允许的失误，不是“未来96帧无伤”。原始胜局文件和动作不改写。
+
+v1263加入原动作与候选动作的同时评分，输入828来自当前16/32几何、脚本计时、原网络相对分数及候选相对分数。终关版本直接复用原CenteredTerminalBody的冻结张量，实际输入上的候选分数与原动作体一致；全流程版本复用已审计的4087/4087动作体。v1267检查教师正例与完整胜局输入，发现5个在当前门控可见物理输入及两个冻结专家相对输出上完全相同的相反标签，明确按保留已验证胜局的策略偏好把这5个介入标签置0，原教师实际动作文件保持原样。raw教师正例2233、调整后2228、总463196行，修改理由及逐对证据写入label_resolution.json；不宣称隐藏游戏状态相同或伪造教师动作。
+
+v1260两个版本分别实际完成20000步门控优化，先12000步0.0001、再8000步0.00001，动作体与原网络全部冻结。全流程4087正例、终关2228正例均全部超过0.95，有效负例零误介入；各自独立审计8156/6307真实输入、全部导出和冻结张量与20000步计数，退出0。全流程候选初始16个自然冷启动训练根为14/16及15/16，继续128自然开局；终关候选两阈值均15/15示范，继续128个训练根的已验证前缀评测。它们尚无新的完整32开发成绩，不能称95%已达标。
+
+v1271用终关candidate0（83dbc10db9cb6df6fdd9f0ade515f29dc43033041a228ed93613e245c384a423）在全部97148个原胜局潜在改动点独立重算，动作与原实际胜局记录0差异、退出0；该离线行为检查不等于123次新原生通关。一个实际训练评测快照完成79局、64局通关，原参考在这79根中的52条胜局全部保住，救回12条旧失败（包括未用于该动作体成功示范的36547）。完整128及其后32自然冷启动开发仍以实际results为准。
+
+v1268开始36628—36691的64个额外训练侧种子，明确排除原192、开发32和最终区域，4个后台采集工作位。每局均自然第一关、自然资源，真实96帧前瞻反应教师；实际原生失败可在新路径用192帧再试一次，全部尝试保留。成功后必须完整实际输入在分支版/旧逻辑/同加载绘制参考三构建逐帧哈希通过才进入训练。当前首4/64已成功并核验，不能报告64/64。它是未来查询教师，不能算纯状态学生。
+
+新增learning_protocol按数字顺序固定梯度种子36628—36675、训练侧验证36676—36691，后16标签不进入梯度；它们不是最终验收种子。v1276等待固定首16根所有实际结局，仅合并有独立物理证明的真实成功并显式保留失败统计，再实际重放附加当前54；v1277随后从18000步动作体与Adam继续8000步至26000。等待、计划或已预建目录不算已采集/已训练。后续先看原生真实结果再决定是否继续扩展，不调用最终种子作训练。
+
+为持续工作，在核对旧自有Windows PID34944及其/bin/sleep21600身份后，以隐藏WSL保活43388替代，旧自有helper停止；新记录为keepalive_20261201_024647.json、宿主到期2026-12-01T14:46:46+08。没有停止其他游戏/训练或覆盖资产。所有新游戏、分支和证明进程继续私有60字节静音cfg、四音频字段0与dummy驱动；原生Ready/线程安全门保持。旧WP05保持暂停，第一期总目标active且未完成，最终门仍同一冻结策略全新两批32合计61/64且各30/32。
+
+
+133补记：划分文件写于宿主02:49:29，首4条新教师episode在02:43—02:45已结束；原“在新教师结果产生前”表述过宽，已修正为按种子数字顺序固定。原learning_protocol.json保留，准确时序见learning_protocol_chronology.json。后16个训练侧验证种子当时尚未完成，且其标签不进入梯度。
+## 134 完整胜局保留的实际边界、直接动作风险比较与增量数据
+
+本节为本机Codex/WSL实测与离线复核，不是DeepSeek训练端回执。v1260终关配对判定candidate0（83dbc10db9cb6df6fdd9f0ade515f29dc43033041a228ed93613e245c384a423）完成128训练根，100/128实际Normal通关；逐局复核原参考在该128根中的86个胜局全部保住，另救回14个旧失败。完整32自然冷启动开发却只有25/32，全部实际网络动作已独立重算，因此未采用，不以训练成绩替代新种子稳定性。
+
+v1287仅只读比较已曝光开发episode及SHA，不导出训练标签：原e11c5a46为26/32，失败35108、35111、35115、35118、35121、35122；上述25/32候选救回35121，却丢掉原胜局35100与35101。v1271对全部已知胜局潜在介入点的零差异只能保证已覆盖路线，不能外推到未覆盖的开发状态。v1279另固定同一权重的0.95阈值（7b82855e807ad5af04159d49ce74b40f6b5714698b9e1296c645d6e581d0365b），先跑完整冷启动开发再独立审计；当前24局21过，已有3个失败，不可能达到30/32。该阈值不增加梯度，也不能借用另一阈值的100/128训练分数。
+
+v1280/v1285在原828维判定上下文上增加32个显式比较量：原动作及候选动作各自的当前H16/H32风险、两者差值、移动方向、分数间隔及动作/Bomb标志，合计860。全部是现有当前观察与两个冻结专家输出的代数变换，没有新增信息或学生推理时的真实未来查询。新门控实际完成20000步，v1284独立审计6307个真实输入、全部冻结动作体/导出张量和Adam计数，退出0；末点仍有1个有效负例误介入，不能写成零错判。首阈值15条训练示范全部实际通过；另一阈值、128训练与完整开发仍待实际结果，不称已改善泛化。
+
+v1278对57条旧教师/当前学生路径的范围检查发现3个未被现有mask覆盖的早期PS3零Bomb纠错，均来自36538，另6个处在出生/死亡等非移动状态；没有晚期可移动正Bomb纠错。它只揭示范围差异，没有证实这3个动作对最终通关必不可少，本轮未据此扩大作用范围。新模型能拟合全部4087个实际教师动作，下一重点是未覆盖状态的泛化和长程策略，不转回视觉问题。
+
+v1268新增64训练侧根目前前16根36628—36643全部自然开局通关并完成三构建完整输入证明。v1276已开始这些固定首16根的真实当前576特征重放；v1277等待完整数据manifest后才从18000步Adam继续到26000步。后16训练侧验证根36676—36691的标签仍不进入梯度。划分时序以133补记和learning_protocol_chronology.json为准，不声称首4局结局前已固定全部协议。
+
+资产索引保留所有旧条目；v1286对明确的近期实验目录增量登记已完成的关键轨迹、checkpoint、数据manifest、完整输入证明、汇总查询和源码，排除仍变化的进度/私有游戏目录及新增逐查询调试文件，不宣称每个临时分支文件均已计算SHA。所有实际游戏及分支继续私有60字节静音cfg、四音频字段0、SDL_AUDIODRIVER=dummy和原生Ready/线程安全门；旧WP05暂停、旧证据和checkpoint不改动、不上传。未分配新最终面板，总目标仍active，冻结策略全新两批32合计61/64且每批至少30/32尚未达成。
+## 135 用户明确暂停与README进度快照
+
+用户明确要求暂停，随后仅要求更新README；本次文档工作不构成训练恢复。目标服务已设为paused。暂停处置逐项核对本轮自有控制进程的命令与工作目录，先冻结控制器和子进程，再请求中断清理；共停止6个仍在运行的控制器及其63个自有进程，最终剩余非僵尸自有工作进程0。原v1276数据进程已自然结束。隐藏Windows保活43388在核对完整命令后停止；没有删除或覆盖既有权重、轨迹、失败现场及旧WP05状态。原始停止检查与保活记录见.tmp_v1288_user_pause_20261201/pause_report.json、keepalive_stopped.json。
+
+停机后的readme_progress_snapshot.json逐项读取完成episode并保存SHA：保留模型冷启动开发26/32；83dbc10d完整训练100/128、开发25/32；统一4B/5/6B候选在128计划中已落盘112局、88局成功，尚未全数完成；同权重0.95阈值诊断已落盘27局、21局成功，尚余5局，不可能达30/32；显式风险比较的新门控20,000步已审计，首阈值15/15训练示范，第二阈值尚无完成episode。部分记录不能当作完整面板分数，已有阶段progress可能落后于已完成的单局文件。
+
+v1276已实际完成固定新增16根的当前576重放与数据合并，manifest为611319行、6969个实际纠错、357031所选教师行及254288原安全锚点，16个新成功来源、失败0。v1277暂停时仅有源码副本和anchor_indices.npy，尚无plan.json、initial.ts、新optimizer/checkpoint或update.json；按其源码先写plan再进入梯度循环，不能声称已完成从18000到26000的更新。旧18000步动作体及Adam仍保留用于明确恢复后的续训。
+
+根readme.md已改为当前无渲染真实逻辑Normal路线，列明暂停状态、完整与部分成绩、训练/开发/最终的不同口径及恢复后的目标。原README完整逐字节存档于Document/Update/Alpha/v9.0.0/README_LEGACY_V3_7.md，SHA与改写前原文件一致；历史内容保留历史身份，不再作为当前进度入口。下一步须用户明确恢复：先训练新增数据、核验真实更新与完整关卡泛化，再以30/32冷开发门决定是否分配新最终64。第一期61/64且每批30/32仍未达成，没有新最终面板分配。
+## 136 明确恢复目标、真实26000步续训及教师面板续行
+
+用户明确将目标恢复为active。本轮不写回原暂停现场，新增v1289启动器复核611319行/6969纠错的两个数据文件及manifest哈希，并在新目录.tmp_v1290_incremental_body_training_20261201复用18000步Adam实际继续8000步至26000。最终CPU6969/6969、最小动作分差3.029737，checkpoint SHA3198c6c34da4049baae4a825a5af4ea46dd2f0ee644a243a14d97b6b51d4725a。v1261独立检查26000步全部Adam计数、冻结原模型、导出张量及10989实际输入，退出0；这是训练及导出证据，尚无新整局胜率。原v1277未完成现场、旧18000步模型与所有数据均保留。
+
+v1293使用现有ExpertAwareCampaignPolicy及新动作体，在实际611319行数据上新建20000步介入判定训练，优化基底和动作体冻结；达初始门后才做128训练及32冷启动开发与网络动作独立审计。v1292另复用原统一策略的112个完整冷启动episode，逐项检查暂停快照SHA、轨迹哈希、原生状态、私有静音配置及checkpoint身份，在新路径补完剩余16个训练根，再进入32冷开发；不重复计算旧112局为新种子。
+
+v1291对原固定64教师面板继续采集，新目录.tmp_v1291_teacher_continuation_20261201复用16个已证明成功的原路径并逐项复核episode/trajectory/full-input证明SHA，48个未完成根在新路径运行。原中断的36644—36647现场保留不覆盖。仍4个工作位、96帧真实未来教师，原生失败可另试192帧，成功经三构建完整实际输入证明后才作为训练数据；最后16个训练侧验证根标签仍不进入梯度。原learning_protocol及chronology原样保留。
+
+新隐藏WSL保活Windows PID30360，启动宿主04:09:38、到期2026-12-01T16:09:38+08，元数据.tmp_v1289_resume_control_20261201/keepalive.json。所有启动继续私有60字节cfg四音频字段0、dummy驱动和静音核验，原生Ready/fork加载安全门未改。README已从暂停状态更新为恢复，并区分上次暂停统计、实际新训练与尚未完成的关卡验证。旧WP05仍暂停；无新最终面板分配，总目标active且未达成。
+## 137 完整训练102/128、20000步新门控与运行静音实测
+
+v1292已核对并复用原112个完整冷启动轨迹，在同一冻结8d314ef94a52aa15c5a50d0d189746ffdec8d846b4b0b61c95a266a4a720dc78上补完其余16根：完整128训练实际102次Normal成功，原参考86/128。它正在执行完整32自然冷开发及独立动作审计，尚不能以训练102/128声称稳定性达标。原112局仍引用原路径及SHA，未复制或重算为新种子。
+
+v1293新门控实际完成20000步，全部6969正例超过0.95，39825个有效负例在末点0误介入；raw SHA56d5959772bcc120b76c45f883e95c80417e6db3d90dbf83774fa0452384c057。v1261独立核对真实20000步、全部冻结动作体及原参考、全部导出张量和11016实际输入，退出0；当前进行真实初始16冷启动训练根两阈值比较，完整128及32开发尚无结果。离线训练零误介入不等于未见状态零误介入。
+
+v1291恢复后新增36644—36647四条完整教师路径及三构建实际输入证明，固定面板总计20/64（16旧+4新）。v1294按预先数字顺序等待36644—36659的全部16结局后再追加到原1276数据，随后同样处理36660—36675，逐项保留失败记录并实际重放当前576，原生观察零推进。36676—36691训练侧验证标签不进入数据合并。等待目录和计划不计为完成数据。
+
+两次调用旧v431.main的诊断因多层glob遍历大量私有目录过慢而主动SIGINT，均退出1 KeyboardInterrupt，未改训练进程或旧证据，不能称审计通过。改用原v431.decode，仅读取实际活跃自有进程明确data-dir的60字节cfg和其实际SDL环境，完成37个活跃模拟器、35个不同私有cfg的严格核验：四音频字段全0，dummy驱动全部成立，可出声0；真实报告.tmp_v1296_bounded_cfg_audit_20261201/verification.json，退出0。此路径没有递归整仓或旧资产。
+
+README已更新恢复状态、完整102/128、实际26000步动作体/20000步门控以及20/64教师口径。新旧资产、两次诊断现场和旧WP05暂停状态均保留；无新最终面板，总目标active、最终61/64及每批30/32仍未实现。
+## 138 新数据首16回归与完整胜局目标对齐实验
+
+v1293完成20000步且训练标签全部拟合后，两种阈值的真实冷启动首16训练根为0.5阈值10/16、0.95阈值13/16（原参考12/16），按预定训练侧选择0.95继续128评测；该结果显示局部标签拟合不能保证完整策略收益。v1292旧统一策略的首16冷开发为14/16，完整32及独立审计仍在执行，不能用训练102/128代替开发能力。v1291教师面板此快照22/64经物理证明，其中16旧+6恢复后新路径。
+
+针对完整胜局回归，新v1297固定已审计的3198c6c3动作体，盘点原123条真实Phi完整胜局的全部作用状态：4B/5 PS0及6B PS0/3、Bomb0，共1239394个状态。每条源episode/trajectory先验证SHA，明确排除开发与最终种子；随后4工作位实际逐段重放原522及只读额外54，全部当前576相等及零推进通过后，再筛选该冻结动作体相对原实际动作的全部偏离及1e-3近并列点。当前为进行中的全量重放，不报告完成或123次新通关。完整当前特征分片会保留，后续同接口动作体可离线重新筛选，避免重复物理重放。
+
+v1298等待上述全量重放manifest，再将潜在改动点标为“保留实际完整胜局动作”，合并到原611319行门控数据。对于全部门控可见输入以及两个冻结专家相对输出完全相同的相反标签，显式优先原完整胜局并保存逐对证据；原teacher_actions.npz逐字节复制保留，不改实际教师动作。数据完整后自动新建20000步配对门控训练，原动作体冻结，仍须原生首16/128/32冷开发和独立动作审计；未预留或查看新最终种子。
+
+这里保留的是能够完成整局的路线，包含合法失误，不能称为“全部未来96帧无伤”。新缓存与门控仅是训练/复核手段，目标仍是同一冻结网络在未见最终64上至少61胜且各批30/32。旧暂停现场、旧模型、WP05及已退役首面板不改。当前可复用的完整模型开发最好仍26/32；目标active且尚未达成。
+
+## 139 完整胜局缓存、34000步续训与整局奖励PPO的概率复核
+
+本机v1292统一策略完整128冷启动训练102胜，完整32冷开发25胜；全部32共2063646次实际网络动作、原生标志、资源与奖励独立重算退出0，未替换保留26/32，未分配新最终面板。
+
+v1297已完成原123条Phi完整胜局的1239394个作用状态当前576重放：原522逐项相等、额外54只读零推进，筛出3198c6c3动作体的68754个偏离/近并列点。完整特征缓存与每分片证明保留。v1298合并为680073行，原6969教师纠错经5个明确相反可见标签偏好调整为6964门控正例，原teacher_actions文件逐字节保留。20k末点仍有分类错误；v1305按训练标签在已保存千步checkpoint中选择17000步0.95阈值点，不增加SGD，独立审计11017实际输入退出0，全部68754个潜在改动点与原真实胜局动作0差异。当前该冻结633a46414201be5e74678cce5f2d7aacf84c5735a9f5484c3694d149db1cb073完成首32训练根30胜，尚非开发或新最终验收，完整128/32继续。
+
+v1291固定教师面板此快照37/64已自然通关并通过三构建实际输入证明，其中16旧+21恢复后新。固定前32训练根全部成功，v1294已实际重放并合并为646944行、9826个实际纠错；后16训练侧验证根标签未入梯度。v1303从实际26000步Adam继续8000至34000，CPU9826/9826、最小分差2.778520，SHA3b10120eed9b888cfc73794f2d1bf397e71d3b50d3139bd060048d1082caa2c2；独立审计13828真实输入、全部冻结基底及导出张量与34000计数，退出0。v1307复用1239394个不可变真实当前特征，无需再跑引擎，针对新动作体筛出71616潜在改动点；合并718560行，门控正例9821、原教师9826。新20000步门控及13868输入独立审计完成，原生两阈值/128/32评测继续。
+
+v1300/v1301新增可微分二专家概率门：冻结Phi与实际学会6969纠错的动作体，训练当前状态下选择哪个动作，另建独立概率价值头，目标直接为真实完整Normal成功1、其他0，gamma/lambda1。11065实际输入初始贪心动作与0.95教师门0差异，原硬阈值输出无策略梯度，新概率输出的所有门控梯度实际非零，冻结专家无梯度。实际16个额外训练根36700—36715自然完整采样12胜，1042060次决策、552428次随机抽样。v1304在每批完成后短暂停住精确自有采样父进程，核对实际CUDA概率后恢复，两批最大对数概率差均小于原1e-4，全部真实采样概率通过；未改变环境、权重或旧数据。
+
+原CPU1/512行批次审计出现0.000125527的对数概率差，v1301因此在更新前退出1，未产生optimizer或SGD。v1308/v1309尝试仅提高门控算术精度，冻结专家仍float32，原轨迹复制时明确保留original_behavior；同一CPU审计仍差0.000126839，亦在SGD前退出，派生数据不能当已通过的采样证据。v1306已等待失败来源的旧审计器由精确身份核对后SIGINT退出；v1310也未形成通过报告。所有失败现场保留，不修改1e-4门限。
+
+v1311对出错的36702第58671行定位：记录logp=-1.7078588009，CPU1/512行为-1.7079843283；同一权重单行重算误差0.000044107，原CPU2八实例实际推理组重算误差0。故v1312固定按原八实例组、原CPU2、原结束缩组顺序独立复算全部行为和每个原RNG抽样，不改变模型或记录；首批522389决策已完成，最大logp差0，第二批仍在复核。最终贪心模型开发/新最终审计继续沿用原v990的CPU1口径，没有改最终判据。
+
+v1313等待完整原批次概率/RNG审计后，在新目录加载完全相同的6742a01ac457d0e760214923e74d3b18f79168c9c2643097258f81ad824a92a0初始权重及原16真实轨迹，不重写episode或概率；再以实际PythonCUDA训练前向对全部采样logp核对原1e-4，全部通过才做真实整局成功回报PPO并保存Adam。v1314等待该真实更新做独立导出/计数/冻结专家审计。此快照新PPO尚未执行优化，不把采样、梯度可达或概率重放当成强化学习效果。旧WP05、原暂停现场和资产不改、不上传；总目标active，完整冷开发最好仍26/32，最终61/64且每批30/32仍未达成。
+
+## 140 概率原批次完整复核与PPO归一化分支反向修复
+
+v1312已完成两组原CPU2八实例推理的全量重构，包括结束后的实际缩组、自然原生状态、资源、掩码、奖励及所有RNG抽样：1042060次实际决策、552428次抽样，对数概率最大差0，原1e-4门限不变；原CPU1/512批次差异及失败文件保留。全部123条缓存胜局的元数据另逐项核对，均为原Phi自然冷启动、确定性student、无warm/forced/teacher历史，不把混合教师路径当作Phi胜局。
+
+v1313使用完全相同6742初始文件和原16真实轨迹，不重写episode或概率；实际PythonCUDA训练前向全部552428个logp核对最大差4.971027e-5，退出0通过。进入反向时发现旧BinaryPolicy对Sigmoid值函数输出逐行就地回填，破坏了autograd保存的输出，因而退出1且未形成可恢复PPO更新。未把失败运行中未保存的步数计入有效训练，也没有恢复任何未核验的中间权重。
+
+v1315保持所有参数与前向公式，改为在logits/value副本上回填规范化行。v1316首个回归夹具仅覆盖前期冻结状态，预期没有actor梯度，原夹具断言未通过；第二版混合真实规范化边界与真实介入状态，共512输入，在CUDA复现原就地写入错误，修复版输出逐位相同、门控与价值梯度均非零、冻结专家无梯度，回归退出0。证据.tmp_v1316_boundary_backward_regression_v2_20261201/verification.json。
+
+v1316从同一原始初始权重和新的零状态Adam重新执行整局成功1/其他0的PPO，复用原16真实数据与已通过的原批次/RNG审计；先再次通过实际CUDA概率门再进入优化。当前控制器与GPU运算均实测存活，完整优化checkpoint尚未保存，不能报告PPO已完成或效果已提升。v1317等待实际保存结果做冻结专家、Adam计数、导出张量和真实输入的独立审计。旧v1314等待已失败来源的审计器按精确自有PID停止；模型物理、最终贪心CPU1审计及61/64门不变。
+
+教师采集仍在固定面板内推进，旧WP05暂停不动。所有新旧源码、数值诊断、失败、回归、原生轨迹和权重均保留；当前总目标active，保留模型冷开发仍26/32，无新最终面板分配。
+
+
+## 141 整局成功回报PPO实际完成及当前评测边界（2026-12-01）
+
+本节为本机Codex/WSL读取实际产物的复核。v1316已保存真实6108次Adam更新、checkpoint与update.json；训练使用原16局1042060次原生决策，其中552428次随机行为，目标为完整Normal成功1、其他0，gamma/lambda1。新policy.ts SHA为4c1f90b1aabdc6fa5bcbe0033d85752dd7c7a7740a674371f4803458031241dd。16局采样12胜属于更新前行为，不能算更新后模型成绩；v1316正在对更新后冻结策略做自然冷启动首16门、128训练及32开发和原CPU1动作审计，没有新最终面板。
+
+v1317独立审计退出0：全部18个Adam参数状态计数均6108、冻结专家逐张量不变、导出权重逐张量相等；15161个实际训练输入的Python/导出贪心动作差异0，最大logit差0，273个动作相对初始策略改变，价值输出在概率范围内。原批次1042060次决策及552428次RNG重构、训练前全部实际CUDA概率复核仍为必要前置证据。该结果证明真实学习和导出一致，不证明通关率提升；v1301/v1309/v1313的失败现场不计入这些6108次更新。
+
+v1293新增16根数据后的冻结candidate1完整128训练96胜、完整32冷开发25胜；2052221次开发实际网络动作、原生标志、奖励独立审计通过，未超过原保留26/32。v1305已保存17000步门控的128训练评测当前前64局62胜，属于训练种子上的部分面板，不是32开发或新最终验收，后续继续。v1291教师面板此快照44/64三构建物理证明成功，其中16旧+28恢复后新增；训练侧验证36676—36691标签仍不入梯度。
+
+旧v1298的20000步门控评测子进程返回-9；内核日志明确记录2026-12-01 05:47:48因全局内存不足杀死python PID18925。模型、优化器及已完成episode保留，不能把被中断面板报告为完整成绩。当前v1305及v1316按每批8局推进；v1307旧控制器仍是32局批次，继续观察其资源和保存结果，不谎称已经全部限流。新旧WP05暂停状态、资产及最终面板不改，目标active且61/64验收尚未达成。
+
+## 142 固定48根真实续训、PPO退步实证及下一轮保留约束（2026-12-01）
+
+本机Codex/WSL继续实测。v1291固定前48个梯度根36628—36675全部自然Normal成功并通过三构建完整实际输入证明；v1294/panel-48完成全部16条额外当前576重放、原522相等和额外54零推进，形成682611行、428323所选教师行、254288旧安全锚点及12725个实际纠错，新增48根全成功。此快照整个教师面板52/64，最后16个训练侧验证根36676—36691仍不入梯度。
+
+v1319严格加载v1303的34000步Adam后继续8000至42000，原冻结Phi不变；CPU12725/12725、最小分差2.381132。动作体SHA6e822eace7d860a325b325101bdc82bd79ee5b4e0eb0120038ff0f3273894aca，独立v1261检查16682个真实输入、全部Adam计数、冻结基底和导出权重退出0。程序在完整数据及至少8GiB主机可用内存后才物化训练数据。所有旧16/32根数据、26000/34000模型、失败现场保留；不是覆盖式重新开始。
+
+v1324复用v1297全部1239394个已验证的当前576胜局缓存，针对新42k动作体筛出72274个潜在改动点，无新增引擎重放。按原显式5个可见相反标签优先已知胜局的规则，合并754885行、门控正例12720，原12725教师动作文件不改。新v1323完成20000步门控及16753实际输入的独立计数/导出审计；末点0.95负例误介入0，但正例漏40，不能报告全部门控拟合。其原生评测限制每批8，并在保存与独立更新审计后释放不再使用的训练CPU/GPU大数组。v1329从按训练误差选出的已保存18000步Adam继续，在实际0.95决策切点做有间隔的修正，仍需独立计数、全部已知胜局动作及真实整局验收，不把进行中的续训称为完成。
+
+v1316首轮整局成功1/其他0 PPO的真实6108次更新已独立通过，但更新后的固定冷启动首16训练根只10胜，原同组13胜，筛选未通过，未进入开发或最终。v1322独立按原CPU1重算全部1022680实际动作、原生标志、资源与奖励，退出0。新丢失36503、36505、36511三条原胜局，在首个动作改变之前当前输入逐位相同，CPU1初始/更新模型动作与两个实际记录分别一致；变化处位于5或6B、零Bomb。三个关键门控logit分别从3.58965到-4.63186、13.42222到1.36769、3.28547到0.30706，切点2.94444。它证明低平均KL仍可破坏稀有关键动作，不是本次已测轨迹的视觉或推理批次解释；完整终局的单动作反事实仍未证明。
+
+原v1322报告误把已截断的feature6乘24000称为绝对帧；原报告不覆盖，旁存divergence_frame_erratum.json和原报告SHA，正确绝对首分歧帧为86336、97002、98914，其他结论不变。
+
+v1320将GPU逐行边界检查改为先取得边界索引，再保持同序单行规范化，不改参数、公式或原阈值。首v1321夹具因错误要求单批至少64个有效选择而退出，保留失败目录；v2覆盖22618个真实输入（40个边界）、CPU/Python/JIT及CUDA输出逐位相同，65个真实混合输入的反向梯度最大差0，专家无梯度。CUDA512前向旧38.875ms、新13.226ms，实测2.94倍；仅是该批次前向，不宣称端到端加速或通关提升。
+
+下一轮v1325从已独立核验保留胜局的633a4641固定策略生成可微分概率门，使用单独16训练根36716—36731（不含训练侧验证、开发或最终），binary_temperature1、原CPU2八实例采样。实际8192输入初始贪心动作与633a一致，初始SHA2943c8dd8d520b0a6f6ff0eff74dc4b70599ae6e906cc508e914f1a2a1f2d58c。v1326等待完整16轨迹后按原精确CPU2组、缩组顺序及每个RNG抽样核对原1e-4概率门；采样不是SGD。v1327等待同一633a学生全部128训练结局，再显式保留失败及成功来源，从实际完整胜局补充稀有动作保留数据，并加入原6964纠错正例与108584有效负例；当前仍在等待，不报告数据或新PPO更新已完成。下一轮必须在完整真实行为审计后加入明确的动作保留约束，不能只依赖平均KL。
+
+v1305当前完整训练计划128中已落盘96局、94胜；该部分高分是训练侧数据，不是开发或最终验收。新42k门控与既有34k候选的整组评测仍继续。当前保留开发最好仍26/32，无新最终面板；旧WP05暂停、首面板全部退役种子及旧证据保持，所有游戏私有60字节静音配置四字段0和SDL_AUDIODRIVER=dummy。总目标active，最终冻结策略全新两批32合计61/64且各30/32未完成。
+
+## 143 决策间隔续训的真实停止点及可见输入复核
+
+v1329完成从已保存18000步Adam再加4000次实际更新，全部计数22000、冻结动作体不变；独立v1261在16753真实输入、导出权重和Adam状态上通过。最终0.95正例漏0、有效负例误介入1，正间隔0.272793、负间隔-0.335342，未达到预定双侧0.15保留门。incomplete_margin.json明确native_started=false，控制器已结束；没有开始该分支的原生评测，不能把22000步或审计通过当成保留通过。原20k候选的原生评测与其他路线继续，目标没有因此阻塞。
+
+v1330按CPU1对实际133556个有效判定输入（12720正例与其余有效负例）构造当前828维真实分类器可见量，并处理418个单行规范化边界。结果同样正例漏0、误介入1：负例为完整合并数据第693522行，属于新增已知胜局锚点；全部正例中没有与其表征逐位相同的样本。按均方距离最近正例第412879行，最大可见差0.138、MSE4.197738e-5，差异包括现有危险物/激光状态及专家相对输出；不是已证明的完全相同输入冲突。原标签、教师动作与证据均未改，不据此删除难例或宣称模拟器/视觉有问题。后续需通过学习或策略选择解决，完整Normal泛化与有明确胜局保留约束的下一轮PPO优先于反复报告局部拟合。
+
+## 144 下一轮真实行为审计完成与带保留约束PPO的启动门
+
+v1325已完成16个额外训练根36716—36731的自然完整采样，初始概率策略11/16成功；这是训练行为采样，不是冻结开发或新最终成绩。v1326按实际原CPU2八实例组及结束缩组顺序，完整复算1023714次原生决策、539109次随机抽样，每个抽样重现，最大logp差0；原1e-4概率门和最终CPU1动作审计不变。两个控制器均已实际退出0。
+
+v1331/v1332已写成并启动新的真实PPO及独立审计链。当前v1331仅在等待v1327的完整当前学生胜局保留manifest，没有报告新SGD。它从相同2943初始文件及这16条已审核行为起步，先再次核对实际PythonCUDA全部采样概率和行为值，再允许更新。整局成功1/其他0、gamma/lambda1；门控学习率1e-6、价值头3e-4，新建Adam，所有专家冻结。训练在PPO之外显式加入纠错与完整胜局的有间隔动作保留损失，并强制采样最难样本；保留来源仅训练侧，含原6964纠错、108584有效负例及同一学生完整128训练结局中的实际胜局，失败结局仍在清单中。
+
+计划在真实更新后独立逐张量核对Adam/专家/导出，且用原CPU1语义复算全部保留输入的实际动作；若仍有动作回归，该轮不开始原生评测。通过后仍须完整自然冷启动首16、128训练、32开发及全动作审计，不分配新最终种子。等待、程序已写或loss形式不是训练效果；必须以后续实际产物和通关结果为准。当前v1305保留门控已完成首120训练根116胜，完整128及开发继续；v1307另一个固定34k动作体门控已完成128训练114胜，开发仍待结果。总目标active且保留开发最好仍26/32。
+
+## 145 完整保留数据、一次冻结专家近并列差异与真实6000步约束PPO
+
+v1291教师计划已全部完成64/64自然Normal成功和三构建完整实际输入核验，16旧+48恢复后新增；它是特权教师采集，不是同一学生新最终64验收。只有固定48梯度根进入682611行/12725纠错的数据集，16训练侧验证根标签保持排除。
+
+v1305冻结633a完整128训练123胜，但完整32冷开发仅23胜；全部2046826实际网络动作/奖励/原生标志已按原CPU1独立核对退出0，未采用。v1307的0b61e7b5完整128训练114胜、32冷开发22胜，全部2052387次实际动作独立审计退出0，亦未采用。训练高分不能替代跨种子泛化，保留开发最好仍e11c5a46的26/32。
+
+v1327完成完整128来源结局盘点，123条当前学生胜局的1346178个作用状态全部核对当前CPU1网络动作；77756个真实潜在改动点与原6964纠错正例、108584有效负例合并为193304个保留输入，7579正例。原128失败同样留在source_outcomes，不把筛出的胜局当独立新验收；只缓存冻结NN在实际当前观测上的算术，不查询游戏未来。
+
+v1331在更新前对全部真实CUDA行为概率检查失败，最大差1e9，因而无优化器/SGD；失败现场保留。v1334进一步全量核对1023714决策/539109采样，只有一个支持差异：36720第49198行、绝对帧98396，原动作56且logp0，CPU1单行、CPU1/512及原CPU2推理组均重现56；GPU单行在冻结专家近并列上选36（间隔0，CPU间隔1.907349e-6），导致概率零。该处两个专家在各自执行设备上都同意同一动作，门控分数约-17；没有改记录或把1e-4放宽。
+
+v1335仅在CUDA训练中对冻结专家近并列使用原CPU专家标准结果，学习中的门控和值函数仍CUDA；CPU副本不登记为优化参数，始终冻结且留在CPU。v1337真实反例及64个真实正例的反向回归退出0：原CUDA动作logp-1e9，新执行器与原CPU同为0；门控/价值梯度非零，专家无梯度，参数不变，未计为SGD。最终仍导出原Sparse1320 CPU策略接口，没有改部署观察或原生逻辑。
+
+v1336从原始2943初始模型、新建Adam重新运行，原16条行为和标签不改。全部539109个CUDA实际采样概率先通过原1e-4门（最大4.458427e-5），才进行真实整局成功1/其他0、gamma/lambda1 PPO。实际完成6000次更新，门控lr1e-6、价值lr3e-4；在PPO外加入纠错及当前完整胜局的有间隔保留损失与最难样本。新checkpoint SHA4aaa4273a1eca993b694f2f479a2d1faa7a1814da4a31cbd17dba157df34002e，独立v1332检查全部18个Adam计数6000、冻结专家/导出张量相等；11528个真实输入Python/JIT差异0，全部193304个保留输入按原CPU1口径动作回归0。最终缓存正/负最小间隔1.113748/0.364133。该结果证明更新和已覆盖动作保留，不能报告新完整Normal胜率已提高。
+
+为优先检验最终要求的泛化门，v1338对固定42k动作体的0.95候选（首16训练16/16）开始原32局自然冷开发；v1339同样对4aaa新PPO开始32局冷开发，先严格等待6000步独立更新及全部保留动作0回归证明。每批8、同一冻结checkpoint、自然资源不续关，全部32完成后仍必须原v990 CPU1全动作审计且至少30胜，最终61/64且两批各30/32完全不变。原128训练对照在另一路继续；同一checkpoint的相同32种子重复运行不得合计为64或新最终面板。没有因为训练集通过、静态保留通过、教师64/64或新优先顺序而降低最终标准。
+
+## 146 两条候选冷开发均失败与真实多动作/持续控制数据
+
+v1338对42k动作体/20k门控的冻结17c231985327c869ad62d668d3a927f89c0d38639f00f2b7f26782627520889a完成32局自然冷开发，仅20胜；全部2026123次实际控制动作、资源、奖励和原生状态独立审计退出0。v1339对新6000步PPO的4aaa4273完成同一固定32冷开发，仅22胜，全部2044710次实际动作独立审计退出0。均不达30/32，未采用；当前保留开发最好仍26/32，没有新最终面板。
+
+在各自前24局已超过2次失败时，v1340按精确命令/cwd/启动时间/父子关系，仅终止315313与433122两个已完成更新的重复128训练基准控制器及其自有子进程；独立32冷开发及其审计继续直到完成。原生训练对照保留部分结果（42k候选72局64胜；新PPO首16局15胜），不称完整128成绩。保存的optimizer/update/export/audit文件在停止前后SHA全部一致，剩余自有工作子进程0；没有删除任何资产、改旧状态、关闭保活或把总目标暂停。
+
+v1341只读检查固定48梯度教师根36628—36675，不含16训练侧验证根：4288个实际查询状态，154368条实际替代动作（每状态36加一个动态Phi基准）。每个查询522观测的SHA、真实父轨迹帧及观测逐位相同均验证。v1342对当前零Bomb作用范围内的4265个状态重新加载原始实际输入，48源全部原522相等，附加当前H32危险物只读投影且零推进，形成153540条替代结果及4265条动态Phi基准。每个状态保留37个原生结果、死亡/致命时刻/Bomb消耗/代价等原六元组；2285个状态有多种安全移动方向，1602个状态无96帧安全替代，也全部保留。没有新增未来查询或把分支数据当完整Normal能力。
+
+v1343核对持续控制语义：有安全替代的状态分别为首8帧4027、首32帧3012、96帧2663。2507个状态中，当前Phi的首个2帧动作与某固定方案相同，但后续持续方式不同，产生不同的物理结果；其中90个首8帧、1536个首32帧、1004个96帧的结果可改善。v1344按原CPU1单查询布局重新计算全部4265个基准第一动作，缓存及候选射击位均一致、动作差异0。固定方案是在原查询中保持完整输入32帧再跟随Phi；真实教师每次只承诺8帧便重规划，所以96帧结果是代理目标，不能直接宣称新8帧控制策略已成功。
+
+下一轮改为学习共享的动作选项评分和持续控制，拟采用37选项（动态Phi加36个固定输入方案）、8帧执行计划，并保持原生2帧推进；同一冻结NN与确定性解码器构成待验收策略。该选项模型/解码器尚未实现或训练，当前已完成的是数据与语义核验。应先证明选项0的完整Phi轨迹等价及锁定动作的实例隔离/资源/结束语义，独立重算全部真实控制；再训练和检验完整Normal。原32冷开发至少30、最终全新两批32总61且各30、Ending/无续关/自然资源、静音、旧资产/WP05及退役种子保护均不变。总目标active且未完成。
+
+
+## 147 已恢复的37选项真实训练与完整基准控制器证明
+
+本机Codex/WSL实际执行，旧WP05仍暂停、旧资产不动。v1346实现37选项的共享几何网络，去掉全局时钟/分数/射击时钟和ECL脚本ID，保留当前几何及H16/H32、动作方向/聚焦、历史方向与冻结Phi偏好。选项0动态Phi，其他36选项为移动/聚焦与Bomb组合，使用选择时Phi射击位；执行8帧，以4次原生2帧推进，离开既有零Bomb作用范围即取消计划并跟随Phi。学生只读当前状态，不查询原生未来。
+
+v1347在实际4265状态的37种结果上完成6000次真实AdamW更新。40根36628—36667进入分支损失，8根36668—36675只选模型，原16内部验证根36676—36691与开发/最终标签均不入梯度。所有1602个无96帧安全替代状态保留。1228/1248真实安全锚点来自123个历史训练根36402—36627，与上述预留根不重叠；只监督动态Phi选项0的实际安全标签，不伪造其余36答案。首8帧安全标签是实际分支前缀，32/96帧及致命时刻/死亡数是明确辅助目标，不能当成8帧整局回报。
+
+按预留8根风险BCE选择5750步，policy.ts SHA53a766ad34b078df67723567d860cb43bb0e241edd2abd36f44d2ae49dae0c07。v1351独立重开选中5750/末点6000的所有实际Adam计数、冻结基底与导出张量，4265个真实输入及128个单行布局Python/JIT一致，退出0。预留8根678个查询中，选择动作的真实首8帧安全为628，动态Phi589，改善47/退步8；这只是在同批查询状态的短期比较，不是冻结Normal胜率。
+
+v1348首版基准在36402的所有公共动作/522观测与旧Phi逐位一致，但每步检测Ending导致比旧每32步检查早36帧收束，得到128220帧；现场保留于.tmp_v1350_option_baseline_parity_20261201。v1352新版本恢复原终局检查节奏，128256帧/64128决策完整通关。v1349独立核验全部实际72输入、586个选项边界及各实例计划记忆，原Phi全轨迹动作/掩码/522/重置/最终状态完全一致；另从自然开局重跑全部当前576输入与原生结局均一致，静音四字段全0，退出0。证明位于.tmp_v1353_option_baseline_complete_audit_20261201/verification.json。
+
+v1354正在固定16内部验证根上做新模型的完整自然Normal及独立全动作/计划/奖励审计，另一次完整当前576重放；v1355正在额外训练根36732—36739采样温度0.15的新策略真实行为，按每4局推进，尚不称已做PPO。它们不构成新开发或最终面板。开发最好仍26/32，资格30/32与全新两批32总61且各30、Ending/无续关/自然资源/全动作与两条绘制参考证明均不变。
+
+
+## 148 新选项模型完整内部验证与真实终局PPO
+
+v1354已完成36676—36691的16局自然冷启动内部验证：53a766ad监督选项模型12/16完整Normal，全部到达6B；未进入开发或最终面板。v1349独立核对全部1031546次实际72输入、38716个选项边界/计划记忆、资源/原生事件/整局奖励及一条完整当前576原生重放，均退出0。16根标签未入梯度，不能把这16局当新最终验收，也尚不能称优于同组Phi。
+
+v1355采集八个额外训练根36732—36739的温度0.15真实随机选项行为，2/8通关；这是更新前采样，不是更新后的冻结胜率。v1356先通过v1349对全部479723次物理控制、7161个选项RNG/概率、自然资源和原生Ending的独立审计，所有RNG重现、logp差0，失败结局同样保留。只有在CUDA重新计算全部实际概率通过原1e-4门（最大7.867813e-6）后，才开始创建优化器。
+
+新策略使用实际整局Normal成功1/其他0，gamma/lambda均1，只把解锁边界作为可学习决策；锁定期间控制步不伪造为额外采样。价值头单独预热500次，期间actor context冻结；之后Adam策略/共享几何学习率1e-5，价值头3e-4，8个epoch实际224次策略更新，并保留原40梯度根的真实多选项风险辅助损失。原基底始终冻结，无验证/开发/最终梯度。导出04bf02178c0970386560be38b582025a1d73e023db5b83303f6158da49e2cddd，末行为KL0.00096013。
+
+v1357独立重开224/500全部实际Adam计数、原始真实终局标签、冻结基底及全部导出张量，7161个真实输入Python/JIT相等；CPU复算原行为logp最大1.096725e-5，小于原1e-4；当前首选选项改变56个。上述只证明真实更新与行为一致，不能声称完整通关改善。v1358正在同组16内部根并行对照原Phi与新PPO，完毕后全部动作/计划/奖励仍需独立审计，另对新PPO完整576重放。开发最好26/32及最终61/64各30标准不变，没有新最终面板；目标active，旧WP05暂停、旧资产与失败现场保留，所有游戏私有cfg四字段0且dummy。
+
+
+## 149 同组完整对照、置信度负结果与连续8轮真实训练启动
+
+v1358已退出0：同组36676—36691，原Phi10/16、新04bf选项PPO12/16，监督53a同组亦12/16。新PPO救回36678/36682/36684/36691四个原失败，丢掉36677/36681两个原胜局。两者共2039182次实际控制、所有选项边界/计划记忆、资源、原生终局与奖励全部独立核验，另对PPO36676完整当前576原生重放一致。这是内部16比较，尚无新32开发成绩。PPO未超过监督模型的总成功数，且PPO累计死亡91、监督85。
+
+v1361只用原8个预留训练根678查询，声明五档置信度差0.05/0.10/0.20/0.30/0.40，以首8帧实际净改善最大且退步不超过1选择0.30，不读内部16或开发/最终标签。原基准589安全，选择后610，改善22/退步1，4265单行Python/JIT完全相等；无SGD。导出eaad022e9e9679eb6caa25967bb1fa16cbd58b4203f77ac9986c6437dee92248。v1362完整16自然内部验证仅10/16、死亡91，全部1013524次实际输入及计划/终局独立审计、一条完整576原生重放均通过；安全限制未带来整局改善，未采用，源与负结果均保留。
+
+v1363/v1364在新路径将已审核的终局选项PPO及独立审计推广为显式8根输入，保留原1e-4概率门、整局1/0/gamma/lambda1、全部真实行为/RNG及Adam/导出检查。v1365已实际启动连续8轮工作包，输出.tmp_v1365_temporal_option_longrun_20261201；每轮8个新训练根36740—36803，采样温度0.08，自然完整Normal，每批8，私有静音cfg四字段0+dummy及启动/退出审计。种子与开发32、内部验证16及共享注册表所有退役64均不重叠。
+
+工作包从内部12/16且死亡85的53a监督模型起步；每轮先采样、再全部行为/概率/RNG/原生终局审计，才允许真实PPO；独立检查Adam/冻结基底/导出后，再完整内部16及全动作/计划/奖励审计。只在内部通关更多或同胜数死亡更少时替换下一轮采样权重，所有候选与失败现场保留；若真实回报全同则明确0更新并采集下一新根组。至少15/16的实际内部改善候选优先跑正式32开发；只有30/32及全动作审计通过才留待原全新64和两条绘制参考最终门，控制器不自行宣告总目标完成。当前只启动首轮，不称8轮已完成。源码身份已冻结于plan.json，活跃进程应按真实句柄/进程验证；旧WP05、state/journal/budget、旧资产和退役最终种子均不动。
+
+
+## 150 连续工作包首轮真实更新与活跃进程核验
+
+v1365首轮36740—36747已完成8局真实随机行为（1/8通关，全部到6B）；v1363先独立核验497374次实际物理控制、11458次随机选项及其概率、计划记忆与原生终局，全部重现。更新前CUDA原行为最大logp差2.7179718e-5，小于不变1e-4。之后实际360次策略Adam更新与500次价值头预热，导出e128b355d5dc3554fe5877581af369aad6d4bffa15861e87c5b8a55fa641e537。v1364独立重开全部360/500计数、冻结基底/导出与11458真实输入均通过，当前首选选项改变26个。采样、训练、独立更新审计三个实际子命令均退出0；采样1/8不能记作更新后冻结成绩。
+
+2026-12-01T12:02:27+08:00核验/proc，v1365主控制器PID309仍存活，实际子进程PID619正在对该新候选做完整内部16（v1362），工具会话98208仍运行。根progress.json在一轮内可能保留native_sampling字样，应根据实际*_process.json/*_exit.json、命令及日志判断当前阶段，不以旧文件或观察超时重启。续行报告位于.tmp_v1366_option_continuation_20261201，后续以真实进程与新产物为准。当前没有新的32开发或最终面板，保留开发最好26/32。总目标active，工作包首轮验证与后续训练仍未完成。
+
+
+## 151 连续8轮完整结果与正式开发的真实失败
+
+v1365工作包实际退出0，64个训练根36740—36803均采样且行为/随机数/原生终局审计完成；第0/1/3/4/6轮分别实际360/240/192/384/224次策略更新（共1400，每批另500价值头预热），完整内部16分别14/13/11/11/13胜。第2/5/7轮实际回报全失败，无胜负差异，按计划明确0更新，旧行为保留；不能称做满8批SGD。只有首轮改善并作为后续采样基准。
+
+v1367已完整结束首轮e128b355的正式32开发：20/32，全部2039687次实际控制、74179个选项边界/计划记忆/原生事件和奖励独立核对，一条完整当前576原生重放一致，退出0。未达30/32且低于原26/32，不采用。14/16内部改善没有稳定迁移，工作包完成不等于总目标完成。
+
+v1368新增37选项最终程序，冻结63个明确源码与真实引擎/绘制参考/游戏资产/PyTorch和NumPy身份。原门不变：先实际32开发>=30及全动作审计，再共享不可覆写注册表分配全新两批32，>=61且各>=30；全部实际控制/计划/终局独立审计，并两条完整逐帧绘制参考核验。v1370分别用真实内部14/16和真实正式开发20/32输入测试，原生Python均退出2，不创建最终运行目录、不分配任何新种子，共享panel-000文件名和SHA前后完全相同。这只证明负门，不是新最终验收。
+
+## 152 对齐8帧控制的新原生数据、时序分支训练与负结果
+
+v1371先实际完成2状态74个选项结果，原选项4次2帧输入及576观测与父轨迹相等，每状态两次普通e941逻辑实例独立重放96帧均相等，父哈希不变；不是完整Normal验收。随后v1372完成4个梯度根36740—36743的32个实际决策状态，共1184个原生选项结果。所有方案初始按真正8帧计划及作用域退出取消，再跟随当前冻结e128学生到96帧；与旧held32/Phi96代理目标不同。每个状态原576与选项前缀核对、父哈希隔离、两个普通原生实例独立重放均通过，所有37方案均保留。
+
+v1374几何与加入当前native128脚本/激光时序分支的两臂各实际6000次新AdamW更新。从原53a几何模型起步，时序分支融合初始为恒等/零新输入，起点动作一致；原40根训练、8根只选点，新32状态仅梯度种子，内部16/开发/最终均不入梯度。旧held32数据只供首8帧损失，新数据供真实8/32/96及致命时刻/死亡标签，安全锚点只供Phi首8帧标签。按预留8根首8BCE选择几何500步（0.35204181）与时序4250步（0.27884939），两者末点均实际6000步。
+
+旧v1375独立审计在重建新增随机时序初始分支时没有恢复1374种子，几何检查通过而时序初始张量比较失败，现场保留。新v1380先恢复原初始化种子，重开所有选中/末点Adam计数、初始恒等融合、冻结基底和导出，4297个实际输入与128个单行布局Python/JIT一致，所有32源查询证明SHA与两次独立576重放逐项检查通过；未改任何训练权重或原结果。
+
+v1379对两臂同组完整内部16及全部实际控制/记忆/终局审计和各一次576重放均已结束，几何仅7/16、死亡100，时序仅6/16、死亡100（两局未到6B），均未采用、未进入正式开发。时序短期预测更准不构成完整通关改善；不能把BCE或额外12000更新当成最终能力。
+
+## 153 真实完整Ending选项标签与确定性失败的可复现修正
+
+v1377新增纯共享内存独立实例全后续教师，重放真实自然输入前缀，干预最初8帧选项，随后同一冻结学生一直打到原生Ending或失败，保留自然资源/无续关，所有私有cfg四字段0+dummy。它只产生训练反事实，不冒充学生独立通关。一个随机轨迹前缀36740先3方案试点2通关1失败，原输入/NN/计划/终局均通过独立v1378，方案0完整576重放通过；再实际完成全部37方案，有5个通关（0/11/12/17/18）。当前学生在该状态本就选择0，因此这不是发现一个新的确定性纠错，来源为随机行为前缀，不能说学生必败。
+
+v1384进一步采集同一冻结e128在训练根36740—36755的确定性自然全局16：10/16成功，所有原始轨迹保留。这与随机探索分别记账。v1385针对其中真实确定性失败36745的末次碰撞前选项边界，完整测试37种8帧初始方案，6种（1/2/19/20/31/32）实际最后通关，其余31失败。v1386完整审计37方案所有实际控制、计划和终局，两个方案做完整普通原生576重放；原学生所选方案及整个原失败后缀的576输入/动作/掩码/帧/事件/奖励逐位一致，原生结局相同，只有可报告的观测相对stage_generation允许单列。这证明存在实际完整结局可修正的策略选择，不是视觉问题或局部96帧安全的替代证据。
+
+下一步基于真实确定性轨迹的已选动作蒙特卡洛终局1/0，以及已实际测试的37选项完整后续1/0，训练完整结局价值头；对未测试动作不伪造成功/失败标签。现有短期几何/时序模型与八轮负结果均保留。正式最好仍26/32，原30/32开发及全新61/64各30/32和两条绘制参考最终要求不变；总目标active，旧WP05/state/journal/budget/资产不动，没有新最终分配。
+
+
+## 154 完整结局价值训练的两次闭环负结果
+
+本机Codex/WSL实际执行。v1394首轮数据包含32,110个实际选中动作完整结局1/0及两个状态74个实际替代方案标签；未测试动作不伪造结局。v1390实际4,000次新Adam更新，导出7495aa68aec879d5a8610901336883dd12301b40c4b02138afd87582c594fb85。v1391独立重开全部更新计数、冻结Phi/后续策略和导出张量，32,112个实际输入及128个单行布局相等。v1393完整内部16对照为初值9/16、训练后7/16，共2,022,527次实际控制/计划记忆/原生事件/终局奖励和各一条576原生重放均通过，未采用。
+
+随后v1395采集原Phi训练根36740—36755自然整局，11/16。v1397在前三个真实失败训练根36740/36747/36749，分别于末次碰撞前4/8/16个原生2帧决策处测试单次8帧选项，再沿原Phi运行到真实Ending；遇到有救方案后停止该根更早查询。共7个状态259个实际完整结局，仅36747的一个状态有成功替代，其余6个状态37方案全失败也保留。每状态全部实际后缀审计、两条完整576重放和原失败方案后缀逐位复现均通过。不同提前量的原生帧位置实际不同，不将无救结局归因于未经证实的时序错误。
+
+v1398改用与原Phi一致的完整后续标签，58,091个已观测动作终局标签含25,048个真实Phi胜局选项0锚点，另有259个密集反事实标签。锚点来自123条已验证训练胜局的真实当前状态和已观测成功后续，不伪造其他选项；16内部验证根、正式开发和最终种子不入梯度，36752—36755只供训练侧选点。v1399实际4,000次新更新、选中2,400步，导出8d86836b2717d769c58a2e9f140baae99bed4fb15b71c7f6bb369f5e2c5928b6。v1401独立核验所有计数/冻结基底/导出、58,098个实际输入及128个单行布局，并逐条检查全部25,048锚点。v1403完整内部16初值10/16、训练后9/16，共2,023,273次实际控制及计划/资源/原生终局奖励审计和原生重放通过，未采用。两轮各4,000次更新与教师标签拟合均未提高闭环通关，正式最好仍26/32；没有新最终种子分配。
+
+## 155 最后一命的32帧计划实验与完整基准等价
+
+v1405在新路径复用真实训练过的53a766ad风险预测器，所有张量保持不变，本次新增梯度更新明确为0。平时每2帧动态原Phi；仅6B最后一命、零Bomb、PS0/3，且原Phi预测96帧安全概率低于0.5、最好选项比Phi高超过0.1时介入。固定输入计划改为16次原生2帧步骤（最多32帧），离开既有作用域取消；射击位沿用选择时Phi。该调整针对旧教师固定32帧后Phi至96帧标签与旧8帧控制时长的差异，不声称已解决学习或完整通关。
+
+新冻结checkpoint7f6193a6c91c679833de8682f463247a34675530c41cafc62909fc547c3e23ff，禁用介入版本dc393eb50f0bc3813bd0a0233a7813b963f2e74f4caeedf7c4906c0a19353954。4,265个原真实输入Python/JIT相等。v1406禁用版本在36402自然完整通关；v1407独立审计64,128次实际动作、原522观测/掩码/帧/资源和终局与原Phi完整轨迹完全一致，另一次当前576完整原生重放相等，退出0，所有音频字段0+dummy。v1408已启动内部36676—36691自然整局，每批8并行；结束后必须全部实际控制/计划记忆/原生终局独立核验及一条576完整重放，尚不能给出完整候选成绩。不得将32帧候选交给旧8帧解码器/验收入口。
+
+下一步以真实整局结果决定是否继续匹配时长的数据采集与风险校准；只有完整32开发至少30胜及全动作审计通过，才冻结新时长解码器与源码并进入新的两批32最终面板。最终61/64且每批30/32、自然资源/无续关/原生Ending、两条绘制参考核验均不变。总目标active且未完成，旧WP05暂停，旧资产/状态/退役面板不动。
+
+2026-12-01T13:52+08:00补充本机实测：v1408全部16局自然整局已完成10/16、死亡91，全部到6B；主控制器PID290与两个独立审计子进程仍在运行，尚未产生最终verification.json。该结果目前没有超过同组原Phi10/16；必须等全动作/计划/终局及原生重放审计结束，不能称候选改善或已获开发资格。
+
+2026-12-01T13:54+08:00终态补充：v1408已实际退出0，完整内部16为10/16，全部1,013,332次实际控制、172,301个选项边界/计划记忆、原生事件/终局奖励独立核验和一条完整576原生重放均通过。只读轨迹统计显示11,182个6B最后一命作用状态里非0选项控制为0，即本方案没有真正介入，不能把基准等价当作改善。该工作包结束，待从训练根查验风险概率与触发条件并采集匹配时长校准数据；内部16、开发和最终标签不进梯度。前一条审计进行中的记录是当时观察，现以本次退出0与verification.json为终态。总目标仍active、最好正式开发26/32，尚无最终资格或新最终种子。
+
+
+## 156 旧风险头的最后一命覆盖缺口、真实补采与6,000步校准负结果
+
+v1411仅使用训练与训练侧留出轨迹，发现原4,265个held32/Phi96多动作状态没有6B最后一命、零Bomb、PS0/3状态。原Phi真实自然训练轨迹中，梯度侧5,580个此类状态有288个实际96帧内危险，原门一次未正确介入；另留出两根有420状态、96个危险，旧Phi风险头全部报接近100%安全，门亦0介入。这是数据覆盖/校准缺口的实测，不将它扩大为所有失败唯一根因；内部16/开发/最终标签没有用于该诊断或梯度。
+
+v1412先完成2状态74原生结果试点，v1413完成6个训练侧根、72个真实最后一命状态、2,664个实际分支。4根36740/36747/36748/36749进入梯度，2根36753/36755只选模型。每状态全部37结果保留，初始方案固定最多32帧并沿既有作用域退出取消，之后原Phi至96帧；原Phi方案整个96帧前缀与来源轨迹相等，每状态两个普通原生实例独立576重放，父哈希不变。72状态中原Phi有33个96帧危险，29个存在安全替代，4个全部37危险也保留。这是短期风险反事实，不是72个独立完整Normal成绩。
+
+v1415/1416从风险头上下文移除剩余生命/累计死亡（原始特征2/5），增加当前原生128脚本/激光上下文，冻结原Phi并保留其完整522输入；常态仍跟随Phi，仅最后一命危险时固定输入32帧。用真实37分支和6,000个Phi实际8/32/96未来标签进行6,000次新Adam更新，选中250步，导出cfc9f69b54082a9661f7af5907f3e7ba40a9289e7d707f8ccddc4ed6458b2e9d。留出96个危险中被预测安全由旧96变40；继续训练到6,000步反而94个漏判，未把末点当最佳。v1417独立重开选中/末点Adam、冻结Phi、导出、10,337实际输入及128单行布局；全部2,664分支的113,958次实际控制、致命/死亡标签及6,000观察未来重算通过。
+
+v1418/1419禁用版本再次证明原Phi完整64,128动作、522状态和终局相等，完整576原生重放相等，退出0。v1421完整内部16：新结构初值9/16、训练后10/16，全部2,026,195次实际对照控制/记忆/原生事件/奖励及各一条576重放通过，退出0。校准模型虽实际触发干预并恢复初值丢掉的36685，但仍未救回原Phi六个失败；与原Phi同组10/16持平，不采用、不进入正式开发。正式最好仍26/32，没有新最终面板。
+
+## 157 更广128根真实参考、全动作审计与最后一命扩展训练
+
+v1414在采集前冻结梯度37000—37111共112根、训练侧留出37112—37127共16根。128局均自然开局、无续关、资源自然继承、完整到6B；原Phi77/128，757次死亡、16,350,538原生帧。这是新训练参考群，不能与旧86/128混为同一组，也不能记作开发或最终成绩。v1422已逐局核验全部8,175,269实际动作/计划记忆/原生事件/奖励，并完整576重放37000失败与37002成功两条真实轨迹，退出0。
+
+v1424从这128条已全动作审计的轨迹实际提取112,050个最后一命作用状态，梯度93,132、训练侧留出18,918。所有8/32/96安全标签来自真实Phi后续，未测试其他选项不造标签；原Phi当前动作亦逐项相等。v1423在原始来源全动作审计通过后，才补采每个含最后一命的来源最多8个真实37方案，包含自然成功/失败与普通/碰撞前状态，所有方案及无安全方案状态保留；父实例隔离、原观测/原Phi96前缀和两次独立普通576重放仍逐查询执行。该扩展采集当前仍运行，完整状态数以manifest.json为准，不以部分进度冒充完成。
+
+v1425已启动并等待完整扩展分支清单，从已核验cfc9f69b权重出发，使用新112梯度根与16留出根，计划6,000次新Adam，降低学习率5e-5、按根与真实结局类别平衡采样，增加实际Phi/替代方案的已知安全差排序，按96帧平衡留出误差选点。v1426等待并独立重算每条实际分支和全部112,050观察未来、Adam/冻结基底/导出；v1427等待上述审计后完整内部16，旧cfc9的16局作为字节完全相同的初值证据复用，不冒充新运行。只有真实改善且内部至少15/16才优先开32开发，实际32开发至少30及全动作核验仍为最终资格门。最终全新两批32总61且每批30、两条绘制参考等原门不变；总目标active且未完成，旧WP05与旧资产/状态/退役面板不动。
+
+
+## 158 扩展风险训练终态、匹配96帧控制与采样性能边界
+
+本节为本机Codex/WSL实测，更新于2026-12-01T17:52:02.561665+08:00，补充§157的等待状态。v1423已完成568个真实最后一命状态、21,016条原生结果；v1425实际6,000次新Adam、选900步，模型385817c6b9bc290d1d2c6cc9a1a9eb367a1e8b87ea843759a0b9dc3aedf01d4a。v1426独立核验864,185次真实分支控制、112,050个真实Phi未来标签、所有Adam/冻结基底/导出与116,883实际输入。v1427完整内部仍10/16，与匹配初值10/16持平，未采用。
+
+v1435把非零方案对齐为固定最多32帧、随后原Phi至96帧，使用独立实例计划记忆，原生步骤仍2帧。v1437全部2,664条已有分支、113,958控制逐项匹配原生方案。v1438旧校准模型完整内部11/16，1,015,278实际控制/计划/原生终局和一条完整576重放通过；v1439扩展风险模型同组10/16，未改善，不进入开发。内部11/16不能计作32开发成绩。
+
+v1434在同一来源的3个已知查询上复用自然输入推进的父实例并并行普通重放，原82.652秒、优化40.284秒，实测2.0517倍；全部37方案逐字段相等、每查询两次普通576重放及父哈希隔离保留。仅为三个已有查询的有限性能核验，新增训练行0，不声称完整训练吞吐率翻倍。
+
+## 159 整局回报软介入策略、真实更新与十轮持续采样
+
+v1445冻结原Phi及扩展风险提议器，增加介入/方向actor和终局价值头；6B零Bomb、PS0/3的任意剩余生命状态可学习，风险头使用当前状态，不在学生推理时查询原生未来。非零执行最多32帧固定输入再Phi至96帧。v1453冻结温度0.2；确定性解码先比较Phi与其余36方案的总概率，再选择方向众数；随机采样仍使用37方案联合分布，PPO概率口径一致。
+
+第一批8个梯度根真实随机采样5/8，v1446实际832次actor更新，v1451在同一8局经验上续训2,496次，总3,328；续训继承真实Adam，不把重复经验记作新游戏。v1452独立检查Adam、全部冻结张量、真实终局、507,467次控制及53,114次随机抽样。新旧平坦argmax在该批行为输入上未改变，条件方向众数变化15,039行、分组确定性选项变化5行；这只说明决策变化，不说明通关改善。v1456匹配完整内部对照正在推进，初值已完成11/16、1,017,562次控制与完整原生重放核验；训练后面板尚未完整核验。
+
+第二批使用新的8个梯度根37006/37007/37008/37010/37025/37026/37027/37028，实际采样5/8。v1461实际640次actor更新＋500次价值头预热，新权重58de9ee35162afca39ebe6e0c5b4f584f54dcb9565a55690bc654ded701ec69a；v1462独立重开Adam计数、冻结张量、导出、全部506,304次实际控制和57,880次随机选项。源行为概率误差1.90735e-6，通过原1e-4门；未改门限。以上采样5/8不是同一冻结策略能力评测，也不能替代正式开发。
+
+v1464已运行十轮工作包，首轮复用上述真实已完成第二批证据，后续各批新的8个预先固定梯度根，采样后实际更新/独立核验。每批继续最新已核验权重，明确为新一批重建Adam；每两轮及末轮进行完整内部评测。零回报差批次明确0更新；所有留出/内部/开发/最终标签不进入梯度。观察时控制器进度为{"round": 1, "phase": "updated_and_audited", "completed_rounds": 2, "cumulative_actor_updates": 5000, "learner": ".tmp_v1464_soft_actor_longrun_20261201/round-01/training/policy.ts", "learner_sha256": "5bb6e44adafff9e831bd5c5bd526d040dc347f8e2d47bfcae42de68b77d79d68"}。实时进程身份、四音频字段与dummy读回、关键证明SHA见`.tmp_v1465_status_20261201_175202/status.json`；该文件记录观察时刻，后续不修改。
+
+总目标未完成，最好正式开发仍26/32；没有新最终分配。只有冻结模型完整32开发至少30胜、全部控制审计后，才分配全新的两批32验收61/64且每批30，并完成两条实际输入绘制参考核验。旧WP05仍暂停，旧资产和退役面板不动。本次状态核对没有启动新训练任务，既有十轮控制器继续执行。
+
+2026-12-01T17:52+08:00终态补充：十轮工作包第二轮（round-01）新的8局采样4/8，实际1,032次actor更新和500次价值头预热，训练与update-audit均退出0；所有Adam/冻结张量/导出/真实动作/RNG及70,801个真实输入独立核验通过。最新checkpoint5bb6e44adafff9e831bd5c5bd526d040dc347f8e2d47bfcae42de68b77d79d68，累计5,000次actor更新。控制器已完成两轮更新/核验，正在该权重的完整内部16评测；不能提前当作完整冻结成绩或正式开发进步。
+
+
+## 160 整局回报训练继续、实际信用分配诊断与受控价值基线对照
+
+本机Codex/WSL实测，观察于2026-12-01T18:10:20.934110+08:00。v1456完整对照已结束：初始AA与3,328更新后A6均11/16；分别1,017,562和1,017,981实际控制、计划记忆及各一条完整576重放通过，未提高。v1464前两轮更新后的5bb6e44a完整内部亦11/16，1,014,242实际控制及完整576原生重放通过，没有开发资格。十轮路线当前已完成4轮更新/核验、累计6688次actor更新，仍继续最新已核验权重；各轮实际原始结果保留，不按内部暂时退步回滚learner。
+
+v1466只用三批已实际采样的梯度根及独立行为/权重证明做零更新诊断。三批有效6B决策26,613/20,448/32,914，其中原终局减Phi终局优势为0的13,416/10,418/21,621；这是通关回报梯度为0，原熵项仍存在，不称完全没有梯度。其Phi选项概率中位数约0.99838/0.99886/0.99904，当前模型约0.99902；把随机训练温度由0.2改0.25时同批当前状态的Phi概率中位数约0.99208。诊断全部原行为概率通过原1e-4门，没有采新游戏或更新权重，不能当作通关改善证据。根常量Phi基线本身是合法基线，零优势比例不能单独证明算法错误，故做受控实验而非直接采用替代方案。
+
+v1467以round-01完全相同的8局真实轨迹、同初始58de9ee3、同seed1461/clip0.2/学习率3e-4/8epochs/batch256/500价值预热，只把actor优势从R−RPhi改为R−Vold；Vold为采样时实际记录的旧模型价值，不使用更新后的价值代替。实际新actor更新1,032次，权重91323a65244d9b69759a359bfb2ab1c72a70682f4dd7f9472beae2349081d7bd，新增游戏0。首独立审计因numpy.bool标量转换错误退出1，完整失败现场保留；仅修正审计标量转换后在新目录v1471重新核验，未重训或修改权重，退出0。所有70,801个旧价值逐标量与原模型完全相等、Adam/冻结参数/导出/500,553次实际控制按原数据审计通过；准确控制数以verification.json为准。对照与MC模型的critic全部张量相等，只有actor/risk_gain/phi_adjustment张量不同，证明为受控actor基线实验。v1473正在同16内部根完整评测，暂不认定改善；独立审计固定标量错误不是能力结果。
+
+## 161 训练探索对照与96帧分组策略最终入口
+
+v1472只将随机采样温度与确定性解码温度分离。确定性Phi-vs-sum36仍固定0.2，动作32帧固定输入＋64帧Phi后续、原生2帧、所有作用范围/资源/原生Ending口径不变。v1474先以禁用介入模型在36402真实自然开局采样0.25，完整64,128控制、2,333次RNG抽样与原Phi完整轨迹/522状态/终局相等，另一次完整576原生重放相等，全部通过。此后用原round-02相同冻结5bb6e44a、相同8个梯度根/自然reset/RNG/二进制/recipe进行0.25采样，对照0.2采样的已审计3/8。新采样完整结果及更新/冻结评测尚待完成；计划有真实胜负差异后按R−Vold更新，全部真实动作/RNG和一条576重放必须核验。随机采样输赢只记训练数据，不能记作冻结模型通关率。
+
+v1470补齐当前分组96帧策略的最终入口，仍要求完整已审计32开发30/32后才能分配共享注册表中的新64种子，全部实际网络动作/双计时器记忆/原生奖励及两条完整绘制参考通过后才计最终通过。真实未达资格的当前16内部面板被入口返回2拒绝，注册表SHA保持不变，未建最终运行/未分配新种子；额外16条真实自然起点元数据检查通过。这只是实际拒绝路径核验，尚未获得合格32开发来实测正向完整最终路径，也不是能力完成。旧WP05暂停、旧资产和退役面板保持不动，总目标active且未完成。
+
+
+## 162 新对照完整负结果、探索真实变化及继续运行快照
+
+本机Codex/WSL，2026-12-01T18:16:23.499855+08:00。v1473已完成退出0，MC-value单因素对照完整内部10/16、92次死亡、2,048,174帧；全部1,024,087实际控制与计划记忆/原生事件/终局奖励及一条完整576原生重放核验通过。原相同批次Phi基线更新后11/16，因此该MC对照不采用。零优势比例并不证明Phi常量基线错误，本次真实负结果保留，不能因新方法更复杂就认定改进。
+
+v1464第四轮更新后的d1145114完整内部10/16，全部1,013,110实际控制及完整576重放通过；此前第二轮5bb6e44a为11/16。主路线累计6688次actor更新，已完成4轮采样/更新/独立核验，最新已核验权重继续下一批，冻结候选与learner分别管理；总体正式最好仍26/32。
+
+v1474新的8局0.25随机采样2/8，对照相同5bb6e44a/根/RNG/recipe/自然reset的0.2为3/8。37016从失败变成功，37017和37045从成功变失败。全部498,433实际控制、57,818RNG及一条完整576重放通过；v1475对全部8对实际轨迹逐一检查首个不同物理输入之前及当步的576状态完全相等，消除起点/资产/前缀漂移解释。修正后的样本产生648次实际actor更新与500次价值头预热，新9f72c5adeb4b7431fe1ce657fda5d552bc3809a9125501adb5cafdcf7ade165d，所有Adam/冻结张量/导出及采样时旧价值逐项核验通过；该更新使用新采样8局，与之前同批MC消融分开记账。确定性解码仍0.2，完整内部冻结评测正在运行，不能把随机2/8当作冻结能力或改善。
+
+不可变续行快照`.tmp_v1476_training_continuation_20261201_181623/continuation.json`记录本次实际进程PID/start_ticks、活跃实例静音cfg/dummy读回、各轮更新证明SHA、已退役最终面板和下一步动作。当前仅旧panel-000，无新最终种子分配；v1470正向完整最终路径仍须真实32开发资格后才能实测。旧WP05暂停，总目标active且未完成。
+
+
+## 163 KL目标受控对照与增加探索的完整负结果
+
+本机Codex/WSL，2026-12-01T18:58:19.394457+08:00。v1474增加随机采样温度0.25、随后R−Vold更新648次的模型，完整冻结内部最终9/16，全部1,012,812实际控制和一条完整576重放通过，退出0，不采用。此前纯价值基线对照10/16亦低于匹配原11/16，不把零优势比例当作已证明算法缺陷。
+
+v1477只在真实已审计训练批次做零更新裁剪诊断：两批正优势纠错选项分别7/37和16/51达到裁剪区间，裁剪/未裁剪梯度不同，但不能单独证明裁剪是主要瓶颈。v1478用完全相同round-01八局、初始58de9ee3、seed1461、lr3e-4/8epochs/batch256/warm500、R−RPhi，只将clip.2换成固定beta1的KL惩罚，实际1,032次actor更新，导出33da4cb6caa190a590e260241087df09a6da1f8c1f579e275bcc8c9144c3a415。v1479独立重开所有计数/冻结张量/导出、70,801真实输入及全37分布，CPU重算KL7.3939156e-5，与训练记录一致；原行为概率1e-4门未变。beta本批固定，0.5只是下一批建议值，未声称已经自适应跨批训练。v1480完整内部10/16，低于匹配原11/16，全部实际控制/计划/原生结果及完整576重放通过，未采用。方法对应[PPO原论文§3—4](https://arxiv.org/abs/1707.06347)的惩罚对照；论文自身该基准未优于裁剪，本项目也不据论文推断能力提高。
+
+## 164 同游戏种子的32条独立动作随机流、留一回报基线与真实训练
+
+v1482/1483冻结5bb6e44a，在4个已声明梯度根37000/37001/37003/37016上各使用8个不同Torch动作RNG，游戏原生种子、自然资源、二进制、recipe、确定性解码温度0.2均相同；动作RNG基数为148200+i*65536。32条真实自然完整轨迹结果11/32，分组0/8、1/8、7/8、3/8；这是4个已知训练种子的随机轨迹，不能记成32个独立泛化种子。全部2,013,640实际控制、241,348动作RNG及一条完整576重放审计通过，数据保留全部失败。
+
+v1484以每条轨迹实际完整Normal0/1，减去同原生种子另7条独立轨迹的平均回报作为优势，保留原始数值不做归一化；无信息0/8组也保留。使用PPO clip.2、lr3e-4、8epochs、500价值头预热，实际3,104次actor更新，新模型36ff70014e92a59d58b6b698d960d91b592a5f9b365e03be8a9f3a76154f6f19。v1485独立逐轨迹从原文件重建全部训练输入/标签、另7条基线并排除自身，逐条重算原Phi先验和CPU1编码、241,348输入Python/JIT、Adam/冻结参数/导出、原1e-4概率门均通过。3,104只是该分支新增更新，与主路线不同权重链分开记账。该实现是“带留一基线的PPO”，借用[多样本基线思路](https://arxiv.org/html/2402.14740v2#S2.SS3)，不声称复现整套RLOO或把LLM实验结果迁移为本游戏成绩。
+
+v1486完整冻结内部11/16、88次死亡、2,033,390帧；全部1,016,695实际控制、计划记忆和一条完整576重放通过。与匹配初值11/16持平，尚未证明正式开发提高。新路径v1489已冻结该checkpoint并运行完整32开发，观察时进度{"summary": {"campaigns": 16, "normal_clears": 15, "furthest_stages": ["6B", "6B", "6B", "6B", "6B", "6B", "6B", "6B", "6B", "6B", "6B", "6B", "6B", "6B", "6B", "6B"], "deaths": 87.0, "frames": 2088174}}；必须跑满及独立核验后才得正式成绩，不用部分面板宣布资格。
+
+## 165 十轮路线收束后实际32开发与原最终门
+
+v1464当前进度{"round": 9, "phase": "updated_and_audited", "completed_rounds": 10, "cumulative_actor_updates": 11680, "learner": ".tmp_v1464_soft_actor_longrun_20261201/round-09/training/policy.ts", "learner_sha256": "6d5617fbdc3021df3ed64c6e62e98e173d92c5cb3816c368bcf89de9ac58c80b"}。已观测内部评测先后11/16、10/16、8/16，更多批次以各自完整verification.json为准。v1481已启动等待真实十轮结果：按采前固定的“内部胜数最多、死亡较少、完全同分保留首次”选择该路线最好冻结候选，随后实际完整32开发；若已存在同checkpoint完整32证明则明确复用，不重复记作新成绩。内部15/16只是过去的调度启发式，不替代用户的实际32开发30/32门。本次安排完整32就是直接验证最终目标所需能力，开发/最终标签仍不入梯度。
+
+只有真实开发32至少30、全部实际控制/计划/原生结果与完整576审计通过后，v1481才使用v1470冻结身份并从共享注册表分配全新64，验收总61且每批30及两条完整绘制参考；尚未分配新最终面板。总目标active且未完成，旧WP05暂停及既有资产保持。
+
+## 166 确定性自然前缀复用：严格观测锚点与两个真实后续的相等证明
+
+v1487/v1488从真实冷轨迹回放自然输入到首次6B零Bomb策略可学习状态，并推进相同Torch RNG的过去确定性抽样，后续576观测/选项/双计时器/实际输入/价值/logp均重现；但最终stage_generation不相等，原失败现场保留，未降低全状态校验。只读核对e941构建src/rlharness/rlharness.cpp：stage_generation为当前RNG调用计数减去本关首次观测原点（165—194行），sequence逐帧和原在线2帧在跨关首次观测时刻不同，结束时出现0与uint32(-8)差异；这是观测原点问题，不能不经验证就当作通过。
+
+v1490仅把快速输入序列停在原首次6B跨关前，再执行原2帧控制并核对原跨关25字段状态/原生标志，之后继续真实前缀。没有写游戏状态、资源或改引擎。两条真实来源37000失败及37003成功分别复用48,998/49,334个前缀输入、重现13,370/14,410个后续控制；Torch RNG状态、全部576观测/选项/计划记忆/物理输入/价值/logp，以及最终全部状态/原生标志/总帧数逐项一致，原严格断言保留，退出0。两次前缀恢复7.871/7.804秒，后续网络重现10.895/10.480秒；这些是两个已知轨迹的当前计时，不构成受控整体吞吐率加速结论。新增独立训练轨迹0、SGD0，尚未接入采样器。后续可据此实现更快的真实前缀重放训练，正式开发和最终验收继续完整冷启动。
+
+
+## 167 十轮与配对候选的正式32开发终态：23/32、24/32
+
+本机Codex/WSL，2026-12-01T19:19:47.009905+08:00。v1464十轮工作包已真实完成80条训练轨迹，其中首8条复用此前完成的真实第二批；主权重链累计11,680次actor更新含此前3,328次同经验初训/续训，新增批次共8,352次。内部最好仍第二轮5bb6e44a的11/16、89次死亡，最终末点6d5617fb未超过。工作包完成不等于总目标完成。
+
+v1481按预先固定内部排序冻结5bb6e44a并完整冷启动32开发，最终23/32、184次死亡、4,091,890帧；全部2,045,945实际控制/295,596选项边界/双计时器/原生事件与奖励，以及一条完整576重放审计通过。v1489对配对回报36ff7001完整32开发最终24/32、184次死亡、4,109,950帧；全部2,054,975实际控制/299,261选项边界及同类完整独立审计和576重放通过。15/16或8/8的部分进度均不是最终成绩。两者未到30，均未采用；v1491最终守卫实际拒绝分配，注册表仍只有旧panel-000。正式最好仍原Phi26/32，没有新最终面板。
+
+## 168 增加可训练原始状态分支：严格行为等价与3,104次真实更新
+
+现有actor只在冻结风险上下文66维和动作局部10维上训练共享76→64→1评分器，actor4,993参数（另有旧两个全局标量）。这不证明小网络必然学不会，但此前更换回报基线/探索/KL均未改善正式通关，故检验表示学习能力。v1492在冻结5bb6e44a上新增当前原始576状态与动作局部10维的586→128→64→1残差评分器，83,457可训练actor参数；价值头新增36,993参数残差，原行为基底及其critic全部冻结。新残差末层置零，24万实际训练输入逐一核验：全部241,348个logits与原行为及Python/JIT完全相等，初始value最大差0，新增SGD0。初始52159a9f…与行为5bb6e44a文件SHA不同，但其实际策略函数等价由原始输入完整证明，未放宽原1e-4门。
+
+v1493复用相同4梯度根的32条真实配对轨迹，原始576状态直接进入可训练actor，保持原R减另7条均值、clip.2、lr3e-4/8epochs、500价值预热，实际完成3,104次actor更新；新权重3d10ffc5112a6665e0932dcda7ff2a025f720228f50085cc85031ec61d6ca69f。v1494独立重建全部源输入/分组标签/排除自身的基线、原Phi先验和CPU1编码、全部241,348输入Python/JIT、全部Adam计数、冻结整个行为基底及导出张量；原始行为logp重算最大1.19209e-7，仍通过原1e-4门。该分支新增游戏0，与上一分支3,104更新分开记账，不能称累加到同一学生。
+
+v1495在新disabled模型上再次实际验证原Phi完整64,128动作及完整576原生重放，随后开始新原始状态模型的完整内部16。观察时实际运行进程和进度保存在`.tmp_v1496_training_continuation_20261201_191947/continuation.json`。仅内部严格超过匹配初值11/16时优先运行完整32开发；实际30/32后才进入原全新64与两条绘制参考门。原始状态网络是否改善完整通关尚未证实，不以参数量、更新次数或价值loss下降替代能力。旧WP05仍暂停，总目标active且未完成。
+
+
+## 169 原始状态分支负结果与独立介入门的首批真实更新
+
+截至2026-12-01 20:03+08，本机Codex/WSL记录复核：v1495原始576状态共享评分候选3d10ffc5…实际3,104次更新后，完整内部9/16，全部1,013,238次实际控制、计划记忆/原生奖励及一条完整576重放审计通过，未采用。十轮所选5bb6e44a…完整正式开发23/32、配对候选36ff7001…24/32均已完成真实32局和全动作审计；正式最好历史仍e11c5a46…的26/32，未达到30/32资格门。
+
+v1498新增直接使用原始576状态的独立介入门与36动作选择，冻结原风险提议和Phi。初始确定性策略与原Phi的64,128次完整动作、原522观测/终局及完整576原生重放相等。v1499首批8个fit根，每根4个独立动作随机流，共32条自然冷启动采样，17/32通关；与同根Phi16/32的比较仅是训练侧随机轨迹，不是冻结能力。v1500实际完成3,208次策略更新与500次价值头预热，checkpoint15780fcbf1c4b2341e53f77c8eb2e7197ece099234541d0440be915688e7f74a，last.pt为c355b3b617923c009370d3762efac3f5d0df982f25bddf54f3f03547d02fa7e4。
+
+v1502旧训练审计将禁用包装器文件SHA误比原Phi文件SHA而退出1，失败现场保留。v1503重新核验包装器enabled=False、reference全部张量等于原Phi、原8条参考500,814实际动作均option0且等于原Phi动作，已有独立NN/原生来源证明继续保留。修正后的v1501在v1504新目录完成独立审计，退出0：32条实际轨迹、2,019,950次实际源控制、208,557次随机抽样/输入及真实Phi基准全部重建；全部Adam计数、冻结基底/导出/CPU1编码与原1e-4概率门通过，未修改训练标签、权重或重跑更新。证明：`.tmp_v1504_factorized_state_resume_20261201/round-00/update-audit/verification.json`。
+
+## 170 用户暂停及当前实际现场
+
+本次用户请求目前情况，未授权恢复。检查发现v1504控制器及内部评测仍在运行，按用户此前明确暂停要求，2026-12-01 20:03:40+08先冻结调度，再按进程命令行、父子关系和start_ticks核对并停止10个自有进程；核验剩余自有采集/训练/评测/游戏进程为0。目标状态已设paused，不是complete；旧WP05仍暂停。证据：`.tmp_v1505_user_pause_20261201_200340/pause_report.json`、`processes_before_stop.json`和`progress_snapshot.json`。
+
+v1504首轮冻结候选内部36676—36683八局已落盘、5局通关；后八局运行已终止，完整16局及其全动作/原生审计尚未完成，不能称新结构已改善。预定四批128轨迹目前仅首批32完成，剩余三批没有开始。旧数据、模型、失败现场未删除、移动或覆盖，没有新最终种子分配，61/64且每批30/32目标未达成。
+
+若用户明确恢复：从已保留checkpoint在新输出目录补齐冷启动内部评测和独立审计，保留现有八局，不直接重跑控制器覆盖原目录；随后依据整局表现推进预定新fit数据与学习。自然前缀复用仍只有两个严格相等案例，待保持阶段观测锚点/RNG/轮询偏移后接入并实测吞吐率；正式开发和最终验收仍完整自然冷启动。先通过32开发30/32，再冻结并分配全新64，原验收标准不变。
+
+
+## 171 2026-12-01项目进度存档
+
+用户要求为当前项目存档并说明进度；本次仅整理文档及只读核验，不恢复目标。存档时间2026-12-01T23:59:25.379438+08:00（Asia/Shanghai）。新增`Document/Update/Alpha/v9.0.0/PROJECT_ARCHIVE_2026_12_01.md`、同名`.json`与`.sha256`，记录目标/正式26/32/近期23与24开发负结果/原始状态内部9/16/最新3,208次更新与部分5/8、关键资产身份、暂停证明、种子保护和恢复步骤；README已增加入口。
+
+再次核对上一暂停快照的16份证据/episode与当前训练计划11份源码，0不匹配，当前自有任务进程0，8份已完成实例配置静音。状态仍paused，旧WP05仍暂停，无新最终面板。本档没有复制/移动/覆盖引擎、数据集或checkpoint，没有创建Git提交或上传；工作区有未提交修改，Git HEAD `e59a72e7a2f89b0afc4da5ba84b2cbf7a2cdc2f5`不能单独还原现场。档案是进度与身份存档，不是完整资产备份。下一步必须等用户明确恢复，再在新目录补齐冻结内部评测及独立审计。
+
+
+## 172 2026-12-02复盘路线实际执行与首次局部训练
+
+用户已明确按`Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/README.md`继续，执行记录为同目录`EXECUTION_01.md`，不恢复旧WP05，不改暂停档案或旧数据。
+
+v1506补齐v1500候选15780fcb…后八局，v1507完整内部11/16对Phi10/16，救回36691、回退0，1,020,993次控制和一条完整576原生重放通过。v1508/v1509完成4B/5的8状态48分支；全1,061,990次后缀控制、16原生重放通过，10个状态—动作救回、5个回退（不是独立种子成绩）。v1510/v1511固定8训练根、4B West8提前4/8/16决策的24对，40条新分支+8条复用，1,313,675次后缀控制与16原生重放通过；标签4有益、2有害、18中性。
+
+v1513原83摘要门控实际2,000监督步、db2d9f44…，16保留10/16对Phi9/16，救回37116无回退，1,023,482次控制及完整重放审计通过。v1512在梯度前因缓存不宜反向而主动停止、0更新；v1513用no_grad修正，旧现场保留。输入复算发现24行的83摘要只有10个唯一输入、5组冲突；原始394/522/576均24唯一，不将结论外推全部观测。v1515同规模211两臂同初始化/数据/2,000预算：填零训练14/18、保留3/6；启用phase训练18/18、保留5/6。实际16自然保留填零11/16、回退0、11介入；phase9/16、0介入。全部动作/原生重放独立通过。额外v1518对象几何211训练2,000，16保留9/16、0介入，审计通过，未进正式开发。
+
+按预声明规则选填零30a5b517b067e825b8064f3ba0e3456034507e7b5dc737c46e29ff0d5907a6ad进v1517完整正式开发：26/32对原26/32，救回35111/35115/35121/35122、回退35006/35007/35105/35106，共22介入、2,067,191次实际控制及完整原生重放全部通过。未达资格，未替换保留模型，未分配新最终面板。开发回退只作首次介入诊断，不进入梯度。
+
+## 173 学生真实首次介入数据与固定预算修正
+
+v1520在同8个训练侧根自然完整运行已冻结30a5b517…，6/8对Phi4/8，救回37001/37009无回退；502,708次实际控制及完整重放核验。v1521抽7个实际首次介入点，2有益/5中性/0有害，37005无介入不造点，6梯度/1选择；不是新增独立世界。37009原三处预选点皆未救回，实际57308帧单次West8却通关，提供了学生自己发现的另一点位。
+
+v1522合并真实旧24+新7，31行（24梯度/7选择），6梯度根37000/37001/37002/37003/37004/37009，37005/37023仅选择，原内部、保留37112—37127、正式开发与最终均不入梯度。v1523同211填零/初始种子/固定门槛/2,000监督预算实际完成，10474b32cfd1fbcdd722687e0b5ec7b06476f8aebac9dfec876dff0807651dfa，last.pt489a89d7e9fb703fc58e807e39c1af90f98337c4879e07f2221dcc22ea98fcf1。训练20/24、选择3/7，全优化器/冻结基底/导出/31输入独立核验。v1524自然保留16及全动作审计运行中，v1525只在预声明比较门通过时才开新正式32，不分配最终种子。
+
+本轮新增监督10,000（5候选各2,000），新增PPO0；旧3,208更新不重复记入。资产为新`.tmp_v1506`—`.tmp_v1525`路径，详细目录和哈希见执行记录与SHA索引；保留所有旧资产与失败现场。可用代理工具没有DeepSeek，使用本机现有入口和独立审计，不代表DeepSeek端回执。游戏始终私有静音配置+dummy，原61/64且每批30门不变。
+
+
+## 174 复盘路线扩样与约束训练终态：开发资格未通过
+
+执行记录`Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_01.md`已汇总本轮实际采集、训练、筛选和未达标结论。v1524修正头13/16对Phi9/16，4救回0回退、1,045,798次控制全审；v1525正式开发23/32对26/32，救回35115/35118/35122，回退35007/35103/35104/35105/35116/35123，26介入、2,060,056次控制与原生重放通过，未采用。
+
+v1529在预先固定24新训练根（原胜/败各12）执行10474b32，14/24对Phi12/24，3救回1回退，1,532,313次实际控制及原生重放审计。v1531收17真实介入点（3有益/1有害/13中性），15梯度2选择，无介入的7根不造点。v1532合并48真实状态，39梯度状态来自21独立世界，9选择状态；新增真实入6B资源差值另存，未加入当前loss，未观察项以mask和NaN标记，不虚构资源。选择根37005/37017/37018/37023/37045/37047不入梯度，原内部、37112—37127、正式开发和最终亦不入梯度。
+
+v1533同网络/种子/2,000步匹配：填零35/39、标签选择6/9；时序39/39、选择5/9；实际自然6局两臂均3/6对Phi3/6，均救回37045、回退37005，分别373,837/374,453次控制及原生重放审计通过。新验证37200—37231未运行。最初生成脚本语法失败导致两臂缺文件启动，均0更新；原日志保留，attempt-02修正并实际执行，未覆盖失败现场。
+
+v1536对13条真实梯度Phi胜局观察重新编码，填零/时序潜在触发354/47（不当作实际干预或失败），缓存936个时序支持上下文；无正例/胜局编码精确重叠。v1537新增500次胜局部分上界约束训练：Phi回报1+总回报上限1推得替代差值非正，不假设替代最终0或1。所有非head张量冻结，Adam累计2,500，导出与48输入独立复核；训练胜局最高P_rescue0.066，6个正例世界保留触发。v1538实际6局仍3/6对Phi3/6，1救回1回退，378,623控制与完整重放审计，未进新验证。训练约束成立不等于未见种子胜局保留。
+
+本轮新增监督总14,500（7候选各2,000+约束新增500），新增PPO0，旧3,208不重复统计。v1526只完成211填零头的最终验收适配，v1527用真实26开发负向检查退出2，无最终目录/种子分配，另两条真实完整输入格式核验；正向64未实跑，其他编码需另核冻结契约。最终注册表只有panel-000，SHA c44f2511bb92f410a541f6b1e873cf5f511e5989370d3c074a9313abef3d5d91不变。
+
+截至收尾本轮无存活作业；项目第一期未完成，最好正式开发仍原26/32。不是人工暂停目标，也不是完成稳定通关。旧WP05和旧暂停档案保持原状；新资产在.tmp_v1506—1539对应路径（未触发的1535/1539目录不存在），全部保留并索引，不上传引擎/数据/checkpoint。
+
+## 175 持续目标与首次介入扩样
+
+用户已明确建立持续目标，状态为 `active`，验收沿用完整开发 30/32、两批全新种子合计 61/64 且每批 30/32，以及原生控制和两条绘制参考核验。持续目标执行记录为 `Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_02.md`。本轮由 Codex 在本机 WSL 实测，旧 WP05 保持暂停。
+
+`.tmp_v1540_west8_trigger_survey_20261202` 保存 106 个原策略训练轨迹的首次介入扫描。`.tmp_v1541_west8_trigger_endings_20261202` 保存 24 个实测同起点第 4B 关 West8 后缀及审计，救回 7、回退 5、持平 12。实际 757,763 次控制和 14 条原生后缀重放通过。`resource_attribution.json` 记录实际第 5、6B 关入场资源差值。5 个回退局在 6B 均减少生命。
+
+`.tmp_v1542_west8_expanded_fit_20261202` 保存两组匹配训练及 14 种子筛选。同一组种子上，纯实测标签 `ceaff905431d4eaf5337ef13595e00ea8ed303fbda1cc532e44a5788f02d3797` 通关 7/14，救回 2、回退 2。加胜局约束 `551abf8739329d31da9b03dd3a21ac8fbe852578d1367b0643f45903b0148f02` 通关 6/14，救回 0、回退 1。Phi 为 7/14。各完成 2,500 步监督训练。v1544 用真实选择结果核验退出码 2，未创建新验证目录或种子声明。最终注册表仍为历史 panel-000。
+
+`.tmp_v1545_west8_resource_targets_20261202` 保存 72 条实测对照及资源观测掩码，其中 62 条带资源的对照入梯度。`.tmp_v1546_west8_resource_aux_20261202` 新增 2,500 步资源辅助监督，导出 `8a1ad58105e87c1570bcf755cef0e6c702ed92a3267978a7ff7f9165e0cb0777`。`.tmp_v1547_west8_resource_selection_20261202` 实际 7/14 对 Phi 7/14，无救回、无回退。`.tmp_v1548_stage5_paired_pilot_20261202` 的 4 个同起点共 24 条原生终局后缀通过 386,763 次控制和 12 条原生重放，所有短动作保住两个原胜，保持首动作、东、南救回 37029，西救回 37073。本轮共 7,500 监督步和 48 条新原生终局后缀。所有新实例使用私有静音配置和显式 dummy 驱动，静音抽检保存在 v1542 的 `audio_snapshot.json`。
+
+## 176 第 5 关方向选择模型与新验证
+
+`.tmp_v1550_stage5_direction_contrasts_20261202` 为 16 个新训练种子的向北、向西动作对照。32 条新增分支共审计 610,915 次实际控制和 16 条完整后缀原生重放。向北救回 3 局、回退 1 局。向西救回 6 局、回退 1 局。全部胜负改变分支均重放。
+
+`.tmp_v1551_stage5_direction_learning_20261202` 合并 24 个起点的 48 条方向结局，两组各完成 2,500 步。纯终局模型 `e6847a546dd931d38408da414c33d7f406dd150df85ee3a75f9c46438b76b6a2` 在 14 局自然筛选上 12/14 对 Phi 7/14，救回 5、回退 0，899,616 次控制及 6 条冷启动原生重放全部通过。约束模型 `c07a0314547a0bea7826f3ae8915d6e6279c51a74577633d4e6ad21065c7c715` 为 7/14，控制审计及 1 条冷启动重放通过。`selected_candidate.json` 冻结纯终局候选；详细介入与资源差见 `terminal_selection_intervention_diagnosis.json`。
+
+`.tmp_v1553_stage5_timing_evidence_20261202` 从 98 个训练种子的实际轨迹提取 16,194 个观测和 455 个已观测受击前标签。`.tmp_v1554_stage5_timing_fit_20261202` 完成 3,000 步时机模型监督，16 个不入该模型梯度的种子全第 5 关复算，四个固定阈值均只有 1 个种子的首次提议命中正确窗口。训练总计新增 8,000 步监督，其中方向策略 5,000，时机诊断 3,000。
+
+`.tmp_v1555_stage5_fresh_validation_20261202` 使用双臂共 64 局的冷启动验证。`plan.json` 和 `.tmp_v1530_diverse_refinement_protocol_20261202/new_validation_claim.json` 冻结首次开启的 37200–37231，全部种子自启动起保留为验证，不进入梯度。验证进行中。最终验收注册表仍只有历史 panel-000。执行记录为 `Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_03.md`。
+
+首 8 对新验证经独立审计为 3/8 对 Phi 4/8，救回 0、回退 37204。`.tmp_v1556_stage5_first_trigger_survey_20261202` 仅在允许的 82 个训练种子上离线复算 642,579 个观测的首提议，固定 16 个实测分支起点，`proposed_branches.json` 为已冻结采样表，原生分支终局待采集。14 个选择种子、32 个验证种子、16 个时机保留种子均排除于本次扫描。
+
+## 177 第 5 关真实首次介入补采与正式开发
+
+v1555 全部 32 对新种子验证退出 0，候选 18/32、Phi 20/32，救回 37231、回退 37204/37209/37210。64 个自然完整局的 4,070,338 次控制及所有变局的完整原生重放均通过。该候选退出晋级，新验证组继续隔离。
+
+`.tmp_v1557_stage5_first_trigger_endings_20261202` 实测 16 个首次提议位置的 32 个方向结局。595,132 次实际控制及 12 条原生重放审计。原方向救回 2、回退 2，两个回退种子上换方向也不能保住。`delayed_outcome_evidence.json` 记录资源变化与终局差异；`plan.json` 和该目录的源码快照保留此次执行的版本。
+
+`.tmp_v1558_stage5_onpolicy_fit_20261202` 合并至 40 个真实梯度起点，共享训练 2,500 步并导出 `345cd8f94b65898e40a6854ed0c74d9bff73e7c5343391806eb8ccb75ac38df4` 和近回退拒绝变体 `fe9ed6cf11136adc53a826720ebb3984e451e2785ce591e1b263c0b1356bcdf9`。两者全部张量相同。各自的完整 14 局选择对照均 9/14 对 Phi 7/14，救回 2、回退 0，实际轨迹完全相同。`.tmp_v1562_stage5_formal_development_20261202` 冻结无附加规则模型执行正式 32 局，活跃时的身份及已审计批次在同目录快照。历史 522 维比较使用候选观测的精确前缀投影，候选原生重放仍为完整 576 维。正式开发通过线仍为 30/32。
+
+`.tmp_v1560_stage5_bomb_opportunities_20261202` 固定只改变 Bomb 按键的两批共 16 个训练位置。`.tmp_v1561_stage5_bomb_contrasts_20261202` 和同名 `_panel1` 保存两批共 32 条实际分支，548,494 次实际控制和 20 条原生重放。合并加 Bomb 9/16、相同保持 9/16、动态 Phi 8/16。相比保持，加 Bomb 救回和回退各 3，所有 16 组均实际额外消耗 Bomb。`.tmp_v1563_stage5_mixed_action_targets_20261202` 汇总 56 个起点、47 个训练种子、112 条实测动作结局，未测动作保留独立掩码。最新实测见 `Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_04.md`。最终面板注册表仍仅历史 panel-000。
+
+## 178 四动作训练、未介入败局补查与新训练组
+
+v1562 正式开发退出 0，候选 25/32、Phi 26/32，35103 回退、无救回。审计 2,057,956 次实际控制、2 条完整原生重放。六局原败无一次介入，候选不晋级。
+
+`.tmp_v1564_stage5_mixed_action_learning_20261202` 保存 2,500 步优化器和首次导出失败。`_attempt02` 从同一 SHA 的 `last.pt` 修正布尔掩码再导出，新增优化步数为 0。两个相同权重版本候选 `79cd09ec…` 与移动版 `fa3b2166…` 的自然筛选各为 9/14 和 8/14，Phi 7/14，无回退；额外救回发生在 37111 的保持动作。v1565 更新时保留了前述运行目录中的原源码快照。
+
+v1566 只读 82 个训练种子的轨迹，选择 8 个未介入败局与 4 个原胜对照。v1567 的 34 条新增原生终局后缀、636,850 次控制、21 条完整原生重放通过，实际救回 4 个原败局的某个动作并发现 1 个原胜根的有害分支。v1568 汇总 68 个起点和 146 条实测动作结果，126 条未知掩码保留。v1569 从旧优化器追加 1,000 步，导出 `cdb7432f1d3662974cfffe6ef49e1b39def344b3ec6d9647365f5b02e4230285`，重新筛选 8/14、Phi 7/14，2 救回、1 回退，879,005 控制及 4 条重放通过，未晋级。v1570 额外测定该模型产生的 3 个未标注首提议，共 8 条全原生重放后缀，所提动作 1 救回、2 持平。
+
+`.tmp_v1571_expand_stage5_training_cohort_20261202` 独立分配 `37400–37431` 为新增训练种子，计划、引擎、Phi 和排除种子已冻结，当前采集与全控制审计进行中。最终验收注册表没有新增面板。 [本轮实测](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_05.md)
+
+## 179 时机对照、完整终局回报和冷启动开发
+
+`.tmp_v1571_expand_stage5_training_cohort_20261202` 已结束并审计全部 32 个训练种子，Phi 通关 23 局，九败均到达 6B。2,052,115 次实际控制、2 条完整原生重放，退出 0。v1572 比较同一受击前 32 帧和 8 帧，32 条真实终局后缀、539,983 次动作、20 条原生后缀重放。几何替代救回三个原败根，37059 仅早档、37062 仅晚档、37105 两档均可。v1573 的旧数据几何诊断和 v1578 的进 6B 资源统计均为训练侧分析。
+
+`.tmp_v1574_stage5_loss_resource_branches_20261202` 测定新组九败和三胜的末次受击附近动作，26 条原生后缀、362,508 次控制、17 条原生重放，四个原败根可救回，原胜 37420 回退。救回分支在进入 6B 时的生命数无变化。v1575 汇总 76 个训练根的 96 个起点、204 个已测动作，276 个未知继续掩码。离线终局回报执行 1,800 次 Adam 更新，策略为 `fbaa9ed64a55519f2758d5cbfe95744d9cf3e18fe1f75caa75820c381528497f`。v1576 对 14 个旧选择种子复算真实首介入，统计 11/14 对 Phi 7/14、救回 5、回退 1，13 条新原生后缀和重放共 247,839 次实际控制。训练、筛选命令与退出 0 回执由 v1577 保留。
+
+v1580 的 32 个训练种子首提议复算覆盖 217,753 次决策，30 局触发、29 个首动作此前未实测。v1581 冻结同一策略完成 32 局冷启动开发，21/32 对 Phi 26/32，救回 35121、回退 6 个原胜。2,049,631 次实际控制、8 条冷启动原生重放通过，退出 0，资格未过。旧 v1565 源码在 `.tmp_v1579_stage5_continuation_audit_20261202/v1565_pre_adapter.py`，SHA `f816668c975c06e497ce1ff555fab1a2461f6badf10ac021a9b5401d1ee54ee1`。该目录同时保存旧调用路径的 66,752 次动作复核、静音、源文件及最终注册表核验。
+
+v1582 在 8 个原败和 4 个原胜对照上完成 24 条候选实际首提议原生分支，413,474 次实际控制及 16 条重放通过。实际提议救回 3、回退 1。v1584 合入 24 个新实测动作后，77 个训练根、108 个起点共 228 个实测标签、312 个未知，NPZ SHA `5460abd2237cb1b637d974c56959028861048cc503e6aa61728389a589cb1a8c`。v1585 只用训练根追加 600 步离线优化，四项 Adam 计数均为 2,400，模型 `6b5ac7c6411f8afe92724346c7ab484885b3bb53a422bb9fe8256c3ed9862358`。v1586 同组 11/14、对 Phi 7/14、救回 4、回退 0，独立审计 253,307 次控制与 13 条原生后缀重放。v1587 在任何新结果之前锁定 `37500–37531` 为一次性独立验证根，永久排除于梯度与候选选择。新运行根 `.tmp_v1587_stage5_return_refit_fresh_validation_20261202` 保存冻结计划；最终注册表保持原历史面板。 [本轮证据](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_06.md)
+
+## 180 独立验证、动作时机和阶段风险
+
+`.tmp_v1587_stage5_return_refit_fresh_validation_20261202` 退出 0。冻结补训版 24/32 对 Phi 22/32，救回四局、回退两局。64 局的 4,100,919 次实际控制审计通过，7 对完整冷启动 576 维原生重放通过，覆盖每个变局。独立种子 `37500–37531` 永久保持隔离。补训版在 `.tmp_v1596_stage5_return_refit_formal_20261202` 启动完整正式开发，目前最好已审计正式成绩为 26/32。
+
+v1588 从已审计训练源生成 329,482 项第 5 关可行动观测、63 个原生受击。首目录在序列化计划时退出，尚无梯度。修正后同 SHA 数据在 `_attempt02` 复用，完成 1,200 步 AdamW，预测器 `34a8d438e5810c7a57fba0c572f4111cca90fa4141086d295afb0cb68d296845`。v1590 匹配告警容量的 8 个训练侧风险头留出根上，16 帧预算 843 条时，模型和原几何分别命中 82/54 条观测，覆盖 11/12 次受击。
+
+v1589 退出 0，四个训练种子的同一动作提前或推迟 8 帧，共 16 个原生结束、280,785 次实际控制、16 条原生重放。37414 与 37425 提前档失去已知救回。v1591 的私有分支引擎 SHA 为 `d4442316daa99e8fb67e5eb530d906ca864300bc092849100a55512b6d87c14f`，12 个训练根的 24 个原生起点共 134 条短分支，71 条普通引擎重放；12 个起点存在可避免的 Phi 受击，2 个起点出现由替代动作引发的受击。这里保留所有动作及静音、父状态和逐项重放证据。
+
+v1592 用 92 个训练侧种子的实际整局原生结局训练两个风险头，各 800 步。v1593 检查风险作为固定筛选条件的实测救回损失。v1594 的 `f5c91ba069c3fb9e829df74d6a2fad3ca8d74956ce902dfb758fbeb4b9feeff7` 冻结原动作网络和风险头，只采用随风险调节的介入门槛。v1595 筛选 10/14 对补训版 11/14、Phi 7/14，三救回、零回退，241,843 次实际控制与 13 条原生后缀重放通过。v1598 核验简单几何拒绝会同时去除两条受击诱发和六条受击避免，保留为训练侧诊断。v1596 前 16 局审计 12/16 对 Phi 16/16，1,030,638 次实际控制，本轮资格上界 28/32。最终注册表仍仅历史 `panel-000.json`。 [本轮证据](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_07.md)
+
+## 181 正式开发收尾与逐动作原生标签
+
+v1596 退出 0，补训版完整开发 22/32 对 Phi 26/32，四回退、零救回。2,050,068 次实际控制和五条完整 576 维原生冷启动重放通过。v1605 复核各回退首次介入时点与上一版相同，正式开发种子不进入学习。最终注册表未分配新面板。
+
+v1599 在原训练种子 `37400–37431` 扩采 85 个新原生起点，492 条实际短分支、118 条普通构建独立重放、8 条替代动作导致的额外受击。v1600 先合并旧完整后缀与短分支，退出 0，数据含 91 个起点和 335 个去重动作。v1602 加入扩采，退出 0，175 个起点、795 个去重动作，其中 170 个替代动作有完整终局、450 项终局未知。数据 SHA `5016161c14305b85823cc1cfdbd997e556ee3aa80d010fd2f9dc6cc9b08a1ade`。
+
+v1601 和 v1603 各完成 1,000 次 AdamW 更新。扩采版 SHA `90fc66166545b1223b1e923c91ae14ba49b1f5f5600f0fab178c20853ea45600`。在相同 52 个留出动作上的绝对受击 AUC 0.829→0.850，额外受击 AUC 0.690→0.680。v1604 冻结 15 对已知短期风险相反、完整结局待测的原生对照，首批两对已独立审计。运行根 `.tmp_v1604_stage5_short_safety_terminal_contrasts_20261202`。 [本轮证据](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_08.md)
+
+v1604 退出 0，完整 15 对、30 条独立原生后缀重放以及 485,880 次实际控制。短期未受击动作独胜 2，短期受击动作独胜 3，同结局 10。v1607 合并新增终局，795 条动作状态未变，替代动作已测终局 200、未知 420，SHA `2e0111b71758587500cacdacaa0081143f7801c8b6aa2e7dd927ac58911c168d`。v1608 两种上下文的终局头各实际 700 步，20 个留出起点中的实测动作离线选择净收益各一局。v1609 导出重排策略 `09e6eafba0c0f1cf07231bd7933a3283b9e04103c114fda1e037488f254d2b7e`，v1610 对其首次实际介入执行原生筛选。
+
+v1610 退出 0，重排版 11/14 对 Phi 7/14，四救回、零回退。236,657 次实际控制和 13 条原生后缀重放通过。v1611 预先锁定 `37600–37631` 为该冻结版一次性新验证组，永久排除于梯度与候选选择。v1587 原独立验证启动源码继续保存在 `.tmp_v1587_stage5_return_refit_fresh_validation_20261202/v1587_stage5_return_refit_fresh_validation.py`，SHA `9db9a8a27d74d05a7f0098d02ceea0ac3ebdc0a73a22fabcf4febd8486ecc3e0`。
+
+## 182 首次介入、终关分支与连续纠错
+
+- `.tmp_v1612_stage5_deployed_first_choice_pairs_20261202` 退出 0，32 个实测训练根，36 条新原生终局与 644,352 次控制完整审计。补训 24、重排 25、Phi 23，五救回重合，四败局均未覆盖，逐局事后择优上限 28。
+- `.tmp_v1613_last_stage_training_fate_survey_20261202` 和 `.tmp_v1615_last_stage_resource_windows_20261202` 保留基于 32 个已审计训练轨迹的受击和资源调查，9 个原生败局的 46 个受击事件可由原轨迹复算。
+- `.tmp_v1614_last_stage_native_endings_20261202` 和 `.tmp_v1616_stage6b_earlier_loss_endings_20261202` 均退出 0，两个训练根的六个起点合计 96 个原生终局，161,063 次受控动作和 12 条独立 576 维重放，通关数 0。
+- `.tmp_v1617_stage6b_reactive_teacher_pairs_20261202` 两条训练侧连续纠错运行均真实通关，全部 274,584 帧在三构建逐帧一致，退出 0。训练教师重用已验证私有分支引擎 `d4442316daa99e8fb67e5eb530d906ca864300bc092849100a55512b6d87c14f`。
+- `.tmp_v1618_behavior_and_audio_audit_20261202` 冻结首 24 对审核进度和最终注册表，6,543 份私有配置四项音频字节均为 0，当时 30 个核验中的实际进程均为 `SDL_AUDIODRIVER=dummy`。v1611 最终 32 对全部通过动作审计，重排版 24/32 对 Phi 22/32。
+- `.tmp_v1619_stage5_measured_terminal_development_20261202` 保存同一冻结重排版固定开发计划及已审计的 16 局，重排 11、Phi 16，1,023,095 次控制，资格上界 27/32。`.tmp_v1620_reactive_teacher_action_data_20261202/local_actions.npz` 实测 189 个起点和 6,993 个原生短期结果，SHA `bd5a4010fd447c9413b737ee5032c875d4e93c112fb049f27297ee8de40b4da4`。
+- `.tmp_v1621_teacher_prefix_phi_6b_20261202` 在终关入口切换至冻结 Phi，覆盖 31,800 次实际控制，原生完整重放确认两局仍通关，退出 0。`.tmp_v1622_uncovered_training_teacher_expansion_20261202` 锁定 37419、37428、37430 三个未覆盖训练败局，延续先前教师及核验。[本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_09.md)
+
+## 183 前段风险训练、复播和标签时长
+
+- v1619 固定开发完整收尾 20/32 对 26/32。零救回、六回退。相同 576 维执行身份，2,039,318 次完整输入审计和七条独立原生重放通过。
+- `.tmp_v1622_uncovered_training_teacher_expansion_20261202` 三条教师均通关且三构建逐帧一致。`.tmp_v1625_expanded_early_teacher_proof_20261202` 两条前段教师并交回 Phi 均通关，导出 195 起点及 7,215 个短期结果，数据 SHA `471f5915061e6380c8349f94a76e56780ab4c419e30a35fd05f3b8436dfbf8f2`。`.tmp_v1628_early_teacher_37430_20261202` 交回 Phi 后失败，导出教师短期标签 3,219 个，数据 SHA `d35d23dd3818e43f0a5a5d849696c6e081f9567be1f34880d58e0981527e023a`。
+- `.tmp_v1623_early_resource_forecast_ablation_20261202` 三个拟合各 600 步，初始化、种子及权重 SHA 保存在计划和验证文件。
+- `.tmp_v1624_early_eight_frame_action_contrast_20261202` 444 个原生分支，28 条独立短重放，94 项替代动作的近端致死标签反转。`.tmp_v1629_early_eight_frame_label_expansion_20261202` 追加 24 个实测起点、888 条原生分支、67 条普通重放和 264 个标签反转。`.tmp_v1630_hold_duration_supervision_ablation_20261202` 固定留出执行口径并训练八臂共 2,400 步，所有权重及输入身份独立登记。
+- `.tmp_v1626_early_forecast_natural_audit_20261202` 保存 41,511 个实测输入简表及首次物理提议。`.tmp_v1627_early_forecast_first_proposal_endings_20261202` 退出 0，八个训练诊断种子共 20 条完整后缀重放、575,771 次控制。历史、增补 37408、增补 37409 分别 6/8、7/8、4/8，对 Phi 4/8。
+- `.tmp_v1631_early_resource_evidence_index_20261202` 独立记录 215 份私有静音配置核验、当时在线引擎的 `SDL_AUDIODRIVER=dummy`、原生摘要和最终注册表 SHA。`.tmp_v1632_early_forecast_broader_training_screen_20261202` 冻结首介入 7/8 版，在另 19 个训练侧原胜局继续测到整局终局。
+- `.tmp_v1633_new_natural_training_cohort_20261202` 锁定 `37700–37731` 为新训练组，未分配最终种子。运行显式设置静音、调用冻结 Phi 与无渲染原生模拟器。
+- v1632 完整收尾，19 条普通原生后缀重放及 530,988 次控制通过，保住 13 个原胜局。`.tmp_v1634_early_winner_regression_audit_20261202` 复算六条回退的首次介入位置及 6B 入场资源。[本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_10.md)
+
+## 184 新自然采集和整局输赢监督
+
+- `.tmp_v1633_new_natural_training_cohort_20261202` 完整 32 局退出 0，Phi 19 胜。2,032,493 次实际控制、两条 576 维完整重放通过。`.tmp_v1640_training_6b_entry_resource_audit_20261202` 对两个独立训练组共 64 条 Phi 轨迹复算资源。
+- `.tmp_v1635_new_training_terminal_proposals_20261202` 退出 0，首八个训练种子的 15 个去重终局和 432,403 次实际控制均通过独立复播；`.tmp_v1639_new_training_terminal_proposals_tail_20261202` 延伸到最后八个独立训练种子。
+- `.tmp_v1636_early_terminal_credit_fit_20261202` 完成 6,000 次更新，103 条终局标签的数据 SHA `fa45dc0e1be0d223583ec89e56dc106bfc868aaa30932aa1277c32ce5bd52c6c`。`.tmp_v1638_early_terminal_credit_new_root_audit_20261202` 记录两个冻结模型在首批 15 条新终局的配对效果。
+- `.tmp_v1637_natural_early_loss_terminal_pairs_20261202` 记录八个训练起点的两动作对照。`.tmp_v1641_new_cohort_reactive_teachers_20261202` 保存两条新连续纠错教师计划，锁定 37706、37720、两份模拟器 SHA、Phi 和输入数据身份。[本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_11.md)
+- v1637、v1639 均完整退出 0，分别为 16、14 条完整 576 原生后缀重放，通过 362,930、391,204 次控制核验。v1643 和 v1644 补录固定整局回报头的配对应用。v1641 两条新教师均通关并完整三构建重放。
+- `.tmp_v1642_early_fatal_lead_forecast_20261202` 在 281,616 个真实输入中整组留出并完成实际 1,600 步。`.tmp_v1645_early_lead_native_endings_20261202`、`.tmp_v1646_early_geometry_timing_sensitivity_20261202`、`.tmp_v1647_new_teacher_transfer_and_labels_20261202` 记录因果首次预警、同一物理动作时点平移、两条新增教师接管及标签导出。v1620、v1621 的旧入口源码保留于原运行目录，本次只扩展函数参数支持已核实的新训练种子范围。
+- v1645、v1646 完整收尾。15 次因果介入得到 8/16 对 Phi 10/16，15 次时点变化均完整原生重放。v1647 再核对两条完整通关，动作数据 SHA `d374faa2131c95495b97208114cccdc8f74da9bfdc41a4aba589ee230c2d2918`。v1648 独立音频核验 196 份私有配置四项为零，两处在线实例使用 dummy，无最终面板新分配。
+- `.tmp_v1649_joint_early_outcome_refit_20261202` 合并 178 条实际终局，包含 71 条改变原策略输赢的真实补救或回退结果，追加 6,000 次更新。保留两份冻结头及数据校验。共 32 个训练侧种子的因果提议留出结果最好为 20/32，对 Phi 19/32，不作为正式开发。本次提取公共测量读取函数前的 v1638 源码保留在三个对应原运行目录。
+
+## 185 连续八帧纠错与学生自身整局分支
+
+- `.tmp_v1650_balanced_reactive_teacher_20261202` 记录四条训练教师，原胜两局均保住，原败两局均救回。549,360 帧三构建完整重放。`.tmp_v1658_balanced_teacher_labels_20261202/local_actions.npz` 保存 370 个真实教师起点和 13,690 次原生短查询，数据 SHA `00b5fab1fdcfc55ccaa7cddaa89b717cb9c6643d9f85706b95e6c7d4cf6d0ab2`。更新前的 v1617 共享源保留在其原运行目录。
+- `.tmp_v1651_repeated_early_option_fit_20261202` 保存 3,600 次实际训练的两个冻结 checkpoint，`imitation.ts` SHA `455a211a4c7dc0916c653f0bf7c20651fa218dd74596e614dde85fe4f315a2d6` 与 `terminal.ts` SHA `e59f7c5047bed075b07ce4d680c5aa6c3a292b55a2bcaa4831a890ca7ade5d4b`。`.tmp_v1652_repeated_early_option_cold_audit_20261202` 记录永久隔离的 `37800–37807` 三方整局对照，分别 5/8、4/8 和 Phi 4/8，24 局全部控制复核，八条完整原生重放。
+- `.tmp_v1653_repeated_policy_training_paths_20261202` 保存四条完整学生训练轨迹，3/4 对 Phi 2/4。`.tmp_v1654_repeated_policy_onpolicy_branches_20261202` 保存八处训练起点的 152 条短分支；v1655 和 v1659 合计保存 18 条完整独立重放后缀和 422,352 次实际控制，测得三个点改变最终输赢。v1656 复算学生及教师的资源。`.tmp_v1655_compatibility_source_archive_20261202` 保存扩展到 4B 和第 5 关之前的 v1377、v1378，v1657 核对默认 6B 的 47 个旧决策张量仍完全相同。
+- `.tmp_v1661_repeat_onpolicy_refit_20261202` 保存仅训练两个动作末层的 1,600 次更新、四对实际整局偏好与冻结的 `balanced.ts` 和 `onpolicy_return.ts`。对应 SHA 为 `254ed83bbbf00dae3cc09d9764258be8b8a4e86ef5a2af9476eb831849a313db` 和 `d4ed7631dae58763ec0e3d5e7ade095aef69e19a7b23924737b661c1d895937c`。[本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_12.md)
+- `.tmp_v1660_repeat_audio_registry_audit_retry_20261202` 独立复核 24,672 份私有配置四项全零，唯一已退休的最终面板哈希匹配旧记录。初次审计目录保留，修正源以父引擎目录的 `fork-private-*` 枚举原生分支。
+- `.tmp_v1662_repeat_refit_training_gate_20261202` 锁定 `37900–37907` 为不入梯度的训练侧选择种子。32 局均完整重放，1,991,170 次控制。Phi 5/8、原学生 3/8、教师增补版 1/8、学生终局增训版 4/8。两份增训版均未达到筛选要求。`audio_live.json` 留存 12 个在线引擎的 dummy 核验。
+- `.tmp_v1663_repeat_training_path_expansion_20261202` 预选 377 训练组四胜四败，学生 5/8 对 Phi 4/8。503,618 次控制及八条完整重放，三救回、两回退。v1662 和 v1663 的 `resource_audio_audit.json` 核查 80 份私有配置四项全零。`.tmp_v1664_repeat_veto_sample_20261202/plan.json` 锁定其中 16 个学生实际访问起点。
+- `.tmp_v1664_repeat_veto_sample_20261202` 结束，304 条原生短分支、38 条短重放和 21 条完整终局重放。八个完整分支起点的替代动作均维持原局输赢。`.tmp_v1665_repeat_ending_resource_targets_20261202/ending_targets.npz` 合并 39 条整局分支、12 个训练种子，在 16 个起点中有 11 个入场资源变化和 3 个输赢变化。数据 SHA `46bccf5351edf219112dba181e5737794f097ed697f4332ed81a4577e83b7bfa`，另核验 v1664 的 400 份静音配置四项为零。
+
+## 186 入场资源与终关动作的分开训练
+
+- `.tmp_v1666_repeat_resource_gate_fit_retry_20261202` 保存两版 9,000 次实际更新和 21 条合法替代动作的训练配对。初次运行的获胜样本提议数断言与实际不符，原计划和失败记录保留。`.tmp_v1667_resource_gate_screen_20261202` 保存 `38200–38207` 32 局、2,072,977 次控制、20 条完整重放。Phi 5/8、原学生 6/8、纯终局门控 6/8、资源版 4/8。
+- `.tmp_v1668_matched_6b_teacher_20261202` 保存原败局 37701 与 37726 的完整输入，原生前五关 98,828 次控制一致，仅 6B 纠错后 2/2。267,960 帧通过三构建独立重放、5,201 份私有音频配置四项为零。变更前的 v1194 源码位于 `.tmp_v1668_late_teacher_source_archive_20261202`，SHA `ae74ea6b340fbef5fdbadd9fc1394282b9a9f5983664c0c2ecd76c62c189c0a8`。`.tmp_v1671_matched_6b_teacher_labels_20261202/local_actions.npz` 保存 81 个真实起点和 2,997 条原生短分支，SHA `cf60c4f416acdde57a79e1179c10bf44e18a50bf1b7b0b473281e922d06538fc`。
+- `.tmp_v1669_phi_ending_resource_labels_20261202/phi_ending_targets.npz` 从实际完整重放补齐 74 条历史资源分支，SHA `131b26234fc28ee3bbd45e1307ee3cac30d12326a5ec3abcce16877cf93c37e1`。v1670 两种原生后续共享状态编码、独立输出，6,000 次实际更新。v1672 的 `38300–38307` 保存 32 局、2,072,265 次控制和 20 条完整重放，Phi 8/8、原学生 5/8、仅终局 7/8、资源版 5/8。两组选种均永久不入梯度。
+- `.tmp_v1673_late_teacher_fit_retry_20261202` 保存两份 6B 学生共 4,200 次实际更新，`imitation.ts` SHA `390e6582588baeac850d5ec00e6288fd0c37b5b4186ffc6abef555d6c7aed1f8`，`local_risk.ts` SHA `40372d2b5813517aeb2865dae8fe2a682c5d81bcccae4cf7e24bc5d7ae94ac3a`。[本轮详细记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_13.md)
+- `.tmp_v1674_late_teacher_screen_20261202` 的 `38400–38407` 永久排除于梯度。24 局评测中，两版均为 6/8，Phi 7/8。1,197,012 次前五关控制及对应 6B 首个观察一致，1,549,530 次实际动作审计、六条完整重放。`.tmp_v1675_late_matched_student_endings_20261202` 重放相同训练前缀的四个完整学生后缀，40,732 次实际控制、两版各 1/2。v1676 核对首个不同输入和最终注册表，八份新增私有音频配置四项为零。
+- `.tmp_v1677_late_first_action_contrast_20261202` 保存 37726 取消首个八帧介入及延至教师首次纠错附近的四条原生完整后缀。局部风险监督版 2/2、纯模仿 0/2，30,262 次控制及独立重放通过。阶段共核验 5,353 份静音配置，最终验收注册表未新增文件。
+
+## 187 6B 学生自身状态的完整终局
+
+- `.tmp_v1678_late_onpolicy_training_paths_20261202` 保存 8 条平衡训练轨迹，Phi 4/8、学生 3/8，500,780 次实际控制和八条完整自然重放。`.tmp_v1679_late_onpolicy_ending_pairs_20261202` 保存 16 个起点的 304 条短分支及 37 条完整终局，6 条救回、2 条回退。扩大共享工具适用范围前的 v1654 与 v1655 原源文件保存在 `.tmp_v1679_branch_source_archive_20261202`。
+- `.tmp_v1680_late_terminal_veto_fit_20261202` 保存 3,200 步实际训练和三份冻结模型，22 条实际对照里有害 4、有利 3。`.tmp_v1681_late_terminal_veto_screen_20261202` 锁定 `38500–38507` 为不入梯度的选择组，40 局与 2,585,663 次控制通过审计，15 条完整重放。Phi 6/8、原学生和只拦有害版均 4/8、严格放行和候选重排均 6/8。共享筛选代码更改前的源码保留在 v1674 原运行目录。
+- `.tmp_v1682_fresh_late_training_cohort_20261202` 预分配 `38600–38615` 为训练专用，Phi 11/16，1,023,229 次实际控制。v1683 16 个首介入配对 32 条完整原生重放，314,279 次控制，接受首介入 13/16、略过 11/16。`v1684` 复算多个实际后续窗口的资源变化，`v1685` 核对已拟合的 17 个起点上的模型实际动作。
+- `.tmp_v1686_seed_boundary_audit_20261202` 确认旧候选面板编号 2 与已曝光训练种子 38612–38615 冲突。分配器在并发独占创建面板之前跳过重叠候选。真实退休面板内容及文件集合保持原状。[本轮详细记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_14.md)
+
+## 188 自然学生重放、后续介入与短时资源监督
+
+- `.tmp_v1687_replayed_late_training_paths_cold_20261202` 保存 `38600–38615` 冻结学生完整自然重跑和 16 条独立 576 维重放，1,034,445 次实际控制。学生 13/16、Phi 11/16，救回 38609、38612，原胜无回退。此前组装轨迹的严格审计失败也保留，原生终局相同、最终状态差异仅在 `stage_generation`。
+- `.tmp_v1688_late_after_first_ending_pairs_20261202` 保存首介入后 16 个实际起点、304 条短分支、36 条短期原生重放，及 37 条完整终局重放、306,868 次控制。三次原有胜局转败，没有救回。`.tmp_v1692_low_resource_full_choice_sweep_20261202` 保存 38605 某后续状态的全部 18 个选项终局，其中 16 条新重放均为原生败局。
+- `.tmp_v1689_late_horizon_auxiliary_fit_20261202` 保存 75 个实测终局对照、8,000 次真实训练更新、两份冻结模型和整种子留出结果。数据 SHA `9c6632fe0abd92f928d746aa2cc65256f79a81c02fbd13f980ba5e9bc043f8f5`，终局版 `c1aec5670df5698d5b4092a14e800ca84fc2b1813c6d9389ccc0b594fed75f6f`，短时资源版 `15c2cb94734584ead34ad4d70e7b09f3883336e10ba0d3dec9943ee3e368ef0f`。两版均判对 5/12 个真实输赢变化。[本轮详细记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_15.md)
+- `.tmp_v1690_late_horizon_auxiliary_screen_20261202` 保存 `38700–38707` 的 32 局、2,076,756 次实际控制、八条完全原生重放及 40 份静音配置检查。Phi、原学生、终局版各 7/8，资源版 6/8，两版均无救回。该组永久不入梯度，最终验收注册表未变。
+- `.tmp_v1693_low_stock_teacher_takeover_20261202` 中 38605 的两种接手方案均通关，共 272,280 帧三构建逐帧重放。`.tmp_v1694_teacher_bomb_ablation_20261202` 保存移除纠错 Bomb 候选后同样通关的 134,940 帧。`.tmp_v1695_reactive_low_stock_training_losses_20261202` 保存 38603、38607 的两条完整训练通关及 268,152 帧三构建重放。v1693–v1695 分别复核 7,498、1,927、6,058 个私有静音配置。
+- `.tmp_v1696_low_stock_repair_labels_retry_20261202/local_actions.npz` 保存三个独立种子的 149 个零 Bomb 决策、5,513 条原生短分支，数据 SHA `cf418604546eefb888cb0295fed7bd2e0354386b011bb2731ae6edb513e94843`。三个独立 576 维观测重放均通过，导出目录只保存训练输入。旧的提取源码分别归档在 `.tmp_v1693_teacher_source_archive_20261202` 和 `.tmp_v1696_teacher_label_source_archive_20261202`。所有资产留在本机。
+
+## 189 追加教师增训、完整筛选与 6B 决策时机
+
+- `.tmp_v1697_expanded_final_stage_teacher_fit_20261202` 保存 5,600 次真实更新、449 个教师样本（109 个新增）和 2,688 个胜局锚点。新增模仿版 SHA `49194891dfe40c4e0690c3dbe9cc2cfc808ae4293dd9e5af3ef86765c802aae3`，风险版 `195ce36f5e59b0f5c7a429930eb581e442b4f8b5236e9c933464a658b3d6446c`。`.tmp_v1698_expanded_6b_teacher_screen_20261202` 保存 32 局、2,008,165 次控制及 16 条原生完整重放。风险版 3/8、Phi 2/8，救回 38807 且零回退。38800–38807 永久不入梯度。
+- `.tmp_v1699_additional_6b_training_roots_20261202` 预分配 38900–38915 训练专用，Phi 10/16，1,012,752 次控制，两条完整重放。`.tmp_v1700_teacher_decision_timing_revised_20261202` 逐项复核三条 Phi 的全部决策位置及教师动作提交时间。`.tmp_v1701_paired_late_defer_timing_20261202` 保存 12 局、12 条原生完整重放及 729,178 次控制，两种决策间隔均为 1/6。
+- `.tmp_v1704_first_teacher_action_reachability_20261202` 核对真实学生轨迹与教师提交状态；`.tmp_v1705_hold_baseline_action_counterfactual_20261202` 保存四条完整原生后缀及 17,287 次控制。固定 Phi 当下动作和逐步重算产生不同控制，两个冻结后续下四条均败。修改前的控制时钟、分支和审计源码分别保存在两个对应的 v1701 和 v1705 源码归档。[本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_16.md)
+- `.tmp_v1703_diverse_6b_resource_teacher_20261202` 保存四条 6B 连续教师救回，535,920 个实际帧三构建重放，10,288 份私有静音配置。`.tmp_v1706_expanded_6b_repair_examples_20261202/local_actions.npz` 保存七个训练种子、308 个决策和 11,396 条真实短分支，SHA `4b9f69fabe13d489cc80558db727a06617a0615bce0ced07c205c21f809b6fee`。81 个固定当前 Phi 的教师选择横跨全部七个训练种子，74 个在短分支中避免前 32 帧致命状态。
+- `.tmp_v1702_late_teacher_formal_development_20261202` 完成正式 32 局，候选 22/32、Phi 26/32、救回 0、回退 4。2,054,899 次实际控制、32 条独立完整重放以及 64 份私有静音配置审核完毕。最终验收注册表未新增面板。
+
+## 190 固定当前动作的训练与真实时长配对
+
+- `.tmp_v1707_fixed_current_action_fit_20261202` 保存三版冻结模型及 16,800 次真实更新。权重 SHA 依次为 `d165ed59dd5e6dbd418167270c178c4cec6a516972087de4db864d5df8063462`、`6c93084c50165c6d4fc049ec72e62662f56e24d86c574ee83979b28a4d416045`、`8a035f6c1f63ae77dfe48e53cc1fec16c7cbd7ca94de6349ffe47c69ccd1554b`。`.tmp_v1708_fixed_current_action_screen_20261202` 保存 32 局、八条独立完整重放、2,078,351 次控制。Phi 与过滤固定动作版 7/8，其余两版 6/8。39000–39007 永久不入梯度。
+- `.tmp_v1709_native_hold_duration_audit_20261202` 保存 81 个状态、243 条真实原生分支，包含 21 条由普通构建逐步复验的路径。固定 8 帧和 32 帧各避免 15、74 个前 32 帧致命状态。`.tmp_v1711_measured_hold_training_labels_20261202/hold_safety_targets.npz` 保存按实际 8 帧复测的标签，SHA `9b5264f616c9aa5796a9843b1487a48e3582aafe34575cab99596d1c51acd9aa`。
+- `.tmp_v1710_fixed_action_training_paths_20261202` 和 `.tmp_v1712_paired_fixed32_training_paths_20261202` 保存同一冻结学生的 8 帧与 32 帧配对，3/8 与 2/8，Phi 4/8。两臂共 16 条独立完整原生重放和 995,129 次控制。`.tmp_v1712_fixed_duration_source_archive_20261202` 保存延长执行时长之前的源码。v1713、v1714 实测首次固定动作和两处真实回退窗口，共 18 条独立原生完整后缀及 91,594 次控制，单独替换的原生终局均保持。最终注册表未新增面板。 [本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_17.md)
+
+## 191 实际终局监督与第 5 关接力
+
+- `.tmp_v1715_fixed_student_branched_endings_20261202` 保存八个真实起点的 152 条短分支、15 条短重放和 69 条完整原生重放，485,329 次控制。五个救回、两个回退。`.tmp_v1718_fixed_student_regression_onset_20261202` 补两条原生完整重放，取消 38908 首次物理改变仍失败。
+- `.tmp_v1716_fixed_student_outcome_fit_20261202` 保存 8,000 次真实更新及 71 个终局动作标签。权重 SHA 分别为 `96a1a06be8dcca864a8aed46c92d3a728dbb96aed6470c59222d9581e7acf454` 和 `1d3f45ee2158cdabb859e053e8cd29bc12801e64586dde146b1fb982fb61e39a`。`.tmp_v1717_fixed_student_outcome_screen_20261202` 保存 32 局、12 条完整原生重放、1,981,446 次控制。Phi 2/8、原学生 1/8、终局 0/8、实测辅助 1/8。实测辅助救回 39106、丢掉两个原胜局。39100–39107 永久不入梯度，最终注册表未新增。
+- `.tmp_v1720_fixed_outcome_selected_option_audit_20261202` 补四个此前未测的初始动作结果，21,681 次控制和四条原生回放。相同训练起点、初选后沿用原学生的两版均有 5/8 个可通关首动作。
+- `.tmp_v1719_stage5_only_native_handoff_20261202` 保存三条第 5 关限制教师通关，共 391,956 帧三构建一致，45,244 次 6B 实际控制逐项重算为原 Phi。`.tmp_v1719_early_handoff_source_archive_20261202` 保存修改前源码。`.tmp_v1721_verified_stage5_handoff_labels_20261202/local_actions.npz` 保存 31 个零 Bomb 起点及 1,147 条真实短分支，SHA `d4312cd9714f3eff6880cd0e62893afd4e0ac95e35c0f73f3a5bc7f70b85d11d`。 [本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_18.md)
+
+## 192 第 5 关接力学生与训练补采
+
+- `.tmp_v1722_stage5_native_action_duration_20261202` 保存 31 个起点、93 条真实原生分支及九条短重放。固定 8 帧和 32 帧分别规避 17、26 个前 32 帧致命状态。`.tmp_v1723_stage5_handoff_fit_20261202` 保存 7,200 次实际更新及两版冻结模型，模仿版 SHA `201959479c414c4d41e98e66e05bf5d7e879871781d42bd12f9fdb98a3d0d2f1`，接力监督版 SHA `9f29e3e67917af5fbcea474b8351d0d335438a76c2dbb740b925c90c25891fce`。
+- `.tmp_v1724_stage5_handoff_screen_20261202` 保留首批 12 条原始轨迹和审计故障，`.tmp_v1726_stage5_handoff_screen_recovered_20261202` 保存完整 24 局筛选、1,496,973 次控制和九条独立完整重放。接力监督版 4/8、Phi 3/8，救回 39207，零回退。模仿版 4/8，救回两局、回退一局。39200–39207 永久排除于梯度与最终种子分配。
+- `.tmp_v1725_expanded_stage5_teacher_handoff_20261202` 保存四个额外训练开局，限定教师 3/4、Phi 0/4。原生对照 503,452 帧，6B 53,158 个实际动作逐项重算为原 Phi。`.tmp_v1727_expanded_stage5_verified_labels_20261202/local_actions.npz` 保存三个成功种子的 60 个零 Bomb 决策和 2,220 条短分支，SHA `73c2f96be7cb25a81f07994ca7982a09b61bd110a0c1fc972ba9191ceff234ba`。`.tmp_v1728_expanded_stage5_native_duration_20261202` 保存上述新增数据的 55 个提交点、165 个真实分支，固定 8 帧、32 帧的短期收益分别为 20、45。 [本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_19.md)
+- `.tmp_v1729_stage5_handoff_formal_20261202` 保存候选 **24/32**、Phi **26/32** 的完整正式开发。32 条完整原生重放，2,057,215 次实际控制，64 份静音配置。候选未通过资格门，最终注册表未变化。
+- `.tmp_v1730_stage5_student_training_paths_20261202` 保存七个训练专用学生轨迹及七条完整重放。学生 2/7、Phi 1/7、限定教师 6/7。`.tmp_v1731_stage5_student_actual_branches_20261202` 保存 76 条短分支和 12 条完整原生后缀重放，187,108 次控制，两个救回、两个回退。
+
+## 193 匹配终局训练及第 5 关状态 3
+
+- `.tmp_v1732_stage5_timed_endings_20261202` 保存七个学生决策点、133 条原生短分支、36 条完整后缀、576,592 次实际控制，五条救回原败局、八条丢掉原胜局。其 `state3` 子目录另存 38906 两条通过原生独立重放的完整后缀，31,122 次控制。
+- `.tmp_v1733_stage5_matched_terminal_fit_20261202` 保存 48 条终局标签、34 对同点胜负选择、8,000 次实际更新。终局排序 SHA `a1381b8efcc4153288bdd991058b691ca3894a1a0e39a1e7803c585e7506afc9`，胜局保留约束 SHA `57a7a122f8fdcbee90114e43a875c921e7b80663be2d2e3c1b83334e60ff60a6`。
+- `.tmp_v1734_stage5_phi_screen_reference_20261202` 保存预分配的 12 局 Phi 基准。`.tmp_v1735_stage5_matched_terminal_screen_20261202` 保留种子类型检查的启动故障。`.tmp_v1737_stage5_matched_terminal_screen_20261202` 保存修正后的 36 局，Phi 7/12、终局排序 4/12、胜局保留约束 6/12。2,290,604 次实际控制，10 条完整重放，两个候选均未晋级。39300–39311 永久排除于梯度及最终分配。
+- `.tmp_v1736_stage5_state3_endings_20261202` 保存八个起点的 32 条独立重放，648,095 次实际控制。`.tmp_v1738_stage5_state3_targets_20261202/terminal_targets.npz` 保存九个起点的 34 条标签，SHA `74d7a032915180685672c64d57d979ee9c2bc27bdb8071c3b3342dd3adee0ed7`。`.tmp_v1739_stage5_causal_age_endings_20261202` 保存五个时钟对齐起点的 20 条完整后缀，475,163 次实际控制。 [本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_20.md)
+- `.tmp_v1740_stage5_state3_aligned_targets_20261202/terminal_targets.npz` 合并九颗训练种子的 14 个真实起点和 54 条终局标签，SHA `bb267db1e73d5d320173c05110579228c602146930b4d39e4b4de47f7078258d`。
+
+## 194 第 5 关状态 3 实时计时
+
+- `.tmp_v1741_stage5_state3_capture_20261202` 与 `.tmp_v1745_stage5_state3_anchor_clocks_20261202` 共 37 个新增时机、146 条独立原生完整后缀、2,792,545 次实际控制。
+- `.tmp_v1743_stage5_state3_initial_fit_20261202` 保存 5,600 次真实更新。`.tmp_v1744_stage5_state3_runtime_audit_20261202` 保存四条新策略完整原生重放，初版 2/4、原 Phi 1/4。四局各在时钟 85 执行一次。
+- `.tmp_v1747_stage5_state3_full_fit_20261202` 保存 25 颗训练种子、200 条原生终局标签及 5,600 次真实更新。观测版 SHA `33f886d0c26e8960e3345667ac0385e61fe97e25e65f9bfabf37691af6f5a0a7`，时长版 SHA `4833b699765ea769d19bd21e80e425ed7abdafc1b290a53e8c802d5da1ee1a7b`。
+- `.tmp_v1742_stage5_state3_phi_reference_20261202` 与 `.tmp_v1748_stage5_state3_screen_20261202` 保存三版完整筛选。三版均 9/12，两候选 72 次时钟查询均决定沿用 Phi。39400–39411 永久排除于梯度与新最终分配。
+- `.tmp_v1750_stage5_state3_wait_fit_20261202` 保存等待终局 2,800 次真实更新，`.tmp_v1751_stage5_state3_wait_runtime_20261202` 保存四条原生重放。等待版 1/4，四局均选择沿用 Phi。`.tmp_v1752_state3_measured_clock_support_20261202` 确认 25 个训练种子的原 Phi 败局中有七个存在实测救回动作。 [本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_21.md)
+- `.tmp_v1753_state3_full_pair_audit_20261202` 保存两个候选与 Phi 的 24 条完整轨迹对照，1,543,808 次实际控制及终局完全一致。
+
+## 195 第 5 关移动覆盖及相对资源
+
+- `.tmp_v1754_state3_movement_sweep_20261202` 保存四个训练起点的 76 条独立完整后缀、1,344,318 次实际控制和 152 份静音配置。全动作覆盖找到八个救回和五个回退动作。
+- `.tmp_v1755_state3_context_initial_fit_20261202` 与 `.tmp_v1758_state3_context_expanded_fit_20261202` 各完成 6,400 次实际训练更新，分别保存 200 和 260 条终局及资源标签。`.tmp_v1757_state3_context_runtime_20261202` 保存四局实际运行、四条完整原生重放和 243,452 次实际控制。
+- `.tmp_v1756_state3_initial_oof_probes_20261202`、`.tmp_v1759_state3_deployed_margin_probes_20261202` 合计 14 个原未测动作及 28 条独立原生重放。`.tmp_v1760_state3_measured_first_choices_20261202` 保存扩展两版各一次救回、一次回退的首次选择复算。
+- `.tmp_v1761_state3_relative_resource_fit_20261202` 与 `.tmp_v1762_state3_relative_supported_fit_20261202` 共 6,400 次优化更新，55 个起点、278 条终局及资源标签。后者数据 SHA `33376db2902fda5b8e62c04f91eb74e6e75a8512279ddb4fb7a296e5bc0d758d`，冻结策略 SHA `d3e6eb66df532fec2a843b8782dc3afea8e8825ffb881e045a220fe1464fdab6`、`5ad53bbbb87c951ccf893a66cfc41509f5f57abf0a841e0eda8fd62e3487b5cc`。
+- `.tmp_v1763_state3_supported_choice_probes_20261202` 与 `.tmp_v1767_state3_last_supported_choice_20261202` 保存八个追加选择、16 条独立原生完整后缀和 278,565 次实际控制。`.tmp_v1768_state3_supported_choices_complete_20261202` 保存两版动作覆盖惩罚策略各救回两局、回退一局、首次选择全部实测。39500–39511 留给之后的独立筛选并排除于梯度及最终分配。
+- `.tmp_v1764_stage5_additional_training_roots_20261202` 保存训练专用 39600–39615 的 16 局完整轨迹和 1,016,148 次实际控制，原 Phi 通关 11/16，两条完整原生重放及 18 份静音配置。最终注册表未变化。 [本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_22.md)
+- `.tmp_v1766_state3_new_training_capture_20261202` 保存 32 个起点、128 条独立原生完整后缀、2,367,388 次控制。五个原败局各有实测救回，动作级共 17 个救回、10 个回退。
+- `.tmp_v1769_state3_expanded_relative_fit_20261202` 完成 3,200 次实际更新，41 颗训练种子、89 个起点、416 条真实终局及资源标签。两个冻结模型 SHA `bc806ca9d40943dbff312b2e82a19e8ed8623ea6a3a9065f9a8fde4abe55b257`、`02cbf519dcb43a19d53fba48990ade8149c72cc34228961c5d8fcbfcb05f6abc`。
+- `.tmp_v1770_state3_expanded_first_choice_probes_20261202` 保存七个追加选择、14 条独立原生后缀、258,480 次控制。`.tmp_v1772_state3_expanded_choices_complete_20261202` 核得两版各救回两局、丢掉三局，冻结阈值的 16 个首选全部实测。`.tmp_v1771_state3_expanded_runtime_audit_20261202` 保存冻结资源版四局完整原生重放、244,750 次控制，12 次查询均沿用 Phi。最终注册表未变化。
+
+## 196 第 5 关全动作覆盖及二次纠错
+
+- `.tmp_v1773_state3_balanced_movement_sweep_20261202` 保存九个起点、171 条独立原生后缀、3,415,567 次控制，52 个救回、25 个回退动作。`.tmp_v1774_state3_neighbor_evidence_20261202` 保存近邻动作支持复算。`.tmp_v1775_state3_retained_outcome_pilot_20261202`、`.tmp_v1777_state3_reference_loss_veto_20261202` 共 4,400 次实际更新。
+- `.tmp_v1778_state3_balanced_movement_fit_20261202` 与 `.tmp_v1779_state3_balanced_retained_fit_20261202` 共 6,400 次实际更新，同一训练表 SHA `6a60fa411504e41ffaee341494bc10fc241c4605e527c25032b09903fba67d51`。558 条真实标签，41 颗训练种子、91 个决策点。
+- `.tmp_v1782_state3_balanced_first_choice_probes_20261202` 与 `.tmp_v1783_state3_balanced_retained_first_choice_probes_20261202` 保存 26 条原生复测、529,759 次控制。`.tmp_v1785_state3_balanced_measured_choices_20261202` 核得四版分别救回一局、丢掉 3 至 4 局，冻结阈值下所有首选有实际结果。
+- `.tmp_v1784_state3_second_movement_endings_20261202` 保存三条已变化的训练路径、57 条二次决策后完整重放、966,750 次实际控制，14 个救回动作。`.tmp_v1788_state3_two_clock_runtime_20261202` 保存四条自然开局完整重放，245,188 次控制，两次固定移动条件下 1/4。`.tmp_v1791_state3_second_path_equivalence_20261202` 保存 39602 的配对分支与整局相同证据。 [本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_23.md)
+
+## 197 第 5 关二次决策训练及首次介入对照
+
+- `.tmp_v1789_state3_expanded_second_movement_endings_20261202` 保存八条已变化路径、47 条独立原生重放，13 个救回、8 个回退动作。`.tmp_v1790_state3_followup_initial_fit_20261202`、`.tmp_v1793_state3_followup_expanded_fit_20261202`、`.tmp_v1794_state3_followup_wide_fit_20261202` 共 9,600 次实际更新。`.tmp_v1792_state3_followup_initial_runtime_20261202` 与 `.tmp_v1795_state3_training_input_rank_audit_20261202` 保存初版实际运行与 39602 排序错误证据。
+- `.tmp_v1796_state3_followup_expanded_runtime_20261202`、`.tmp_v1799_state3_followup_expanded_twelve_20261202` 保存配对目标版 11/16。`.tmp_v1797_state3_followup_wide_runtime_20261202`、`.tmp_v1800_state3_followup_wide_twelve_20261202` 保存完整观测版 12/16。32 局共独立复核 2,050,209 次实际控制。
+- `.tmp_v1798_state3_first_fixed_winning_paths_20261202` 保存两条保胜路径、38 条独立重放、743,640 次控制与 17 个回退动作。合并训练表含 13 条路径、142 条终局标签，`.tmp_v1805_state3_followup_aligned_relative_20261202` 与 `.tmp_v1806_state3_followup_aligned_outcomes_20261202` 共 6,400 次实际更新。
+- `.tmp_v1802_state3_first_move_control_20261202` 保存首次固定介入对照策略，SHA `57f2e563b725840fdb59833c2a5bcd4f99d042ac264f04a9c9091580ff713bdb`。`.tmp_v1803_state3_first_move_sixteen_20261202` 保存 16 局原生重放、1,029,959 次控制，11/16。`.tmp_v1804_state3_followup_comparison_20261202` 保存第二次介入前的逐项相等与配对收益，完整观测版救回两局、回退一局。 [本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_24.md)
+- `.tmp_v1808_state3_aligned_outcomes_sixteen_20261202` 保存扩充完整观测版的 14/16 及 1,030,790 次独立核对控制。`.tmp_v1815_state3_aligned_followup_comparison_20261202` 核对相对只执行第一次介入救回三局、无回退。`.tmp_v1809_state3_followup_paired_effects_20261202` 与 `.tmp_v1811_state3_first_decision_20261202` 分别完成 3,200、2,250 次实际更新。首次门控在整颗种子留出中选择零次介入。 [完整执行记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_24.md)
+
+## 198 真实轨迹补采与预留筛选
+
+- `.tmp_v1807_state3_on_policy_followup_20261202` 保存 13 条实际已介入路径、80 条二次决策后完整重放、1,460,694 次实际控制。另有七个救回和六个回退动作。`.tmp_v1816_state3_on_policy_outcomes_fit_20261202`、`.tmp_v1817_state3_on_policy_effects_fit_20261202` 共 6,400 次实际更新，合并去重后 25 条路径、17 个种子、216 条标签，数据 SHA `6f3c4ece81c4606ef2b095ad32c7e7cda45b764a96d146f3cf1ea90877ad4f2c`。
+- `.tmp_v1812_state3_first_decision_coverage_20261202` 保存三个起点、57 条原生重放、950,148 次实际控制。`.tmp_v1818_state3_first_decision_alternatives_fit_20261202` 完成 3,200 次实际更新，95 个训练起点、629 条终局与资源标签。
+- `.tmp_v1813_state3_followup_locked_Phi_20261202` 保存 39500–39511 的 12 局冻结 Phi 自然开局。`.tmp_v1814_state3_followup_locked_screen_20261202/comparison_plan.json` 锁定候选 SHA `f1eec66e0af223b7cd786f9235e7ba41ea8526bd83f08e6f9d62f7a66982f5a7`、参考及实际训练诊断身份。 [本轮记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_25.md)
+- `.tmp_v1814_state3_followup_locked_screen_20261202/verification.json` 保存 24 局完整独立原生重放、1,542,731 次控制以及对照 9/12 对 8/12，候选救回一局、无回退。`.tmp_v1820_state3_followup_formal_development_20261202/plan.json` 为同一冻结候选在 32 个正式开发种子的封存计划。
+- `.tmp_v1819_state3_first_move_external_training_20261202` 保存训练种子 38900–38915 的首次动作对照 12/16、Phi 10/16、1,032,263 次实际控制的独立复核。`.tmp_v1822_state3_followup_draw_preflight_20261202` 保存两条训练侧真实候选输入的 261,888 帧绘制链预检，全部跟踪哈希相同。
+- `.tmp_v1820_state3_followup_formal_development_20261202/verification.json` 保存正式 26/32 对 26/32，救回 35111、35115，回退 35103、35116。独立充分复核 32 局、2,067,208 次实际控制和 64 份私有静音配置。最终种子未新增分配。
+- `.tmp_v1823_state3_followup_warm_fit_20261202` 与 `.tmp_v1827_state3_followup_shared_movement_pilot_20261202` 保存实测 6,400、3,200 次更新，冻结 SHA 分别为 `7396c5fbd6dc75414a4960e4bff6a25a23018bbc2fa780ac44ba89adcea5b6a0`、`3a302e7768c22f2bfd29f73809980d89cce1021e9638617b604744326fa939a9`。整颗种子留出分别救回两次和一次，回退一次和零次。
+- `.tmp_v1821_state3_external_on_policy_followup_20261202` 保存 14 条已介入路径、83 条独立重放、1,716,861 次控制和 166 份静音配置。新增七个救回动作、17 个回退动作。v1825、v1826、v1829 使用 39 条路径、31 颗训练种子和 299 条真实终局标签，共实际更新 12,800 次，训练表 SHA `2472f86ac120dbcb7ae7997ca4060279e884bede6a7142287cdc60370f607f5c`。
+- `.tmp_v1831_state3_external_shared_held_choice_audit_20261202` 验完共享评分的四个未测留出动作，8 条独立原生重放、142,210 次控制、16 份静音配置。原生补测后的冻结留出首选一次救回、一次回退，四个原未知动作均补齐。
+- `.tmp_v1824_state3_followup_external_training_20261202` 保存原正式候选在 38900–38915 的 8/16、Phi 10/16、1,014,628 次实际控制。`.tmp_v1835_state3_external_training_causality_20261202` 保存相对首次动作对照的精确前缀，第二动作救回一局、丢掉五局。`.tmp_v1832_state3_first_gate_thirtytwo_20261202` 保存两批合计 32 个训练开局的首次门控、2,250 次实际更新。`.tmp_v1828_state3_first_move_third_training_20261202` 保存 38602–38610 的完整首次介入对照 6/9、Phi 5/9。
+- `.tmp_v1830_state3_shared_followup_third_training_20261202` 保存早期共享评分版第三批整局 7/9、Phi 5/9、577,351 次独立核验控制，救回两局、零回退。`.tmp_v1838_state3_shared_fresh_Phi_20261202/plan.json` 登记独立筛选 39700–39711，种子排除于梯度、正式开发和最终分配。
+- `.tmp_v1833_state3_external_shared_sixteen_20261202` 保存扩充共享版 15/16、Phi 11/16，完整原生重放 16 局、1,048,390 次实际控制。`.tmp_v1844_state3_expanded_shared_causality_20261202` 保存与仅执行首次动作的精确轨迹对照，第二动作救回四局、零回退。
+- `.tmp_v1834_state3_third_on_policy_followup_20261202` 和 `.tmp_v1836_state3_later_on_policy_followup_20261202` 保存 50 和 80 条独立原生重放，分别在第三批较早和第二批较晚时机采样。`.tmp_v1842_state3_followup_timing_audit_20261202` 核对同 14 条路径 57 对相同物理输入，推迟后十对从败变胜、五对从胜变败。
+- `.tmp_v1840_state3_shared_conservative_fit_20261202` 和 `.tmp_v1841_state3_shared_late_fit_20261202` 各保存 3,200 次实际更新及 348、428 条原生标签。双时机数据 SHA 为 `7993402f8500fbfbbe6406b0926c1f1dbcb08079a1e46154f88381571dcd7c99`。两版校准后均未选择执行第二动作。
+- `.tmp_v1846_state3_late_only_control_20261202` 保存仅在时钟 115 执行第二动作的冻结控制，沿用既有 6,400 次更新，这次无新更新。14 条实际后续配对路线上救回 38908、38912，零回退。冻结 SHA 为 `df9bc519957cf707a429d7bdecc70102a77bc3c6f8afaa4ab18337568d3ee5b1`。
+- `.tmp_v1839_state3_shared_fresh_screen_20261202` 保存早期共享评分版 10/12、Phi 7/12，24 局独立完整重放、1,549,718 次实际控制、48 份静音配置。该 SHA 的正式开发在 `.tmp_v1849_state3_shared_formal_development_20261202/plan.json` 锁定。
+- `.tmp_v1843_state3_expanded_shared_third_training_20261202` 保存扩充共享评分版 8/9、Phi 5/9 和 588,789 次实际控制的独立复核。`.tmp_v1845_state3_later_core_training_20261202` 保存较晚时机 101 条独立原生重放、1,829,992 次实际控制。`.tmp_v1848_state3_wait_value_fit_20261202` 用 14 个真实配对训练 3,200 次，留出选择保留等待。
+- `.tmp_v1850_state3_wait_value_two_cohorts_20261202` 保存 27 条真实配对、3,200 次实际更新和四次实测等待救回，无回退。早期门控留出仍保留等待。
+- `.tmp_v1851_state3_acceptance_preflight_20261202` 保存真实 26/32 无法分配最终面板的退出码 2 及一条训练轨迹 64,128 次的独立验收入口复核。注册表仍仅有原退役面板。
+- `.tmp_v1847_state3_late_only_external_20261202` 保存仅在较晚时机执行第二动作的整局 14/16、Phi 10/16、1,044,756 次实际控制。`.tmp_v1854_state3_late_only_causality_20261202` 完成与首次介入对照的前缀核对，第二动作救回 38908、38912，零回退。
+- `.tmp_v1856_state3_late_specialized_shared_fit_20261202` 与 `.tmp_v1857_state3_late_specialized_effects_fit_20261202` 保存较晚时机 30 条路径、181 条终局标签，同一表 SHA `0d1b436c888278105dbcf573463941edb5e4503ba5ddff6bda81b2f02a65405e`，各 3,200 次实际更新。
+- `.tmp_v1849_state3_shared_formal_development_20261202/verification.json` 保存早期共享评分版正式开发 20/32、Phi 26/32，救回两局、回退八局，32 局独立原生重放与 2,054,435 次控制通过。无最终种子分配。
+- `.tmp_v1852_state3_late_only_third_training_20261202` 保存等待策略第三批 4/9、Phi 5/9。`.tmp_v1858_state3_expanded_fresh_Phi_20261202/locked_candidate.json` 预先锁定扩充版 SHA `dcf9b9a8bad4e2081f834398b0e3ebbd9463aff7aaf21fc1ba36893218535226` 及 39840–39855 的独立筛选分配。
+- `.tmp_v1853_state3_expanded_shared_second_training_20261202` 保存扩充共享评分版第二批 15/16、Phi 10/16，16 局独立原生重放核验 1,045,280 次控制。该冻结版在三批训练侧共 38/41、Phi 26/41。
+- `.tmp_v1855_state3_shared_formal_causality_20261202` 保存十条开发诊断、638,780 次独立重放控制。八个回退在首次和第二动作各归因四个，开发轨迹不入梯度。`.tmp_v1859_state3_first_gate_fortyone_20261202` 保存 41 条训练配对和 2,250 次实际更新。
+- `.tmp_v1862_state3_wide_training_cohort_20261202/plan.json` 预登记 40080–40111 的 32 个新增训练专用根，与开发、筛选和最终注册表隔离。
+- `.tmp_v1862_state3_wide_training_cohort_20261202/verification.json` 保存 Phi 完整自然基线 23/32、2,059,389 次控制、两条独立原生重放和 34 份静音配置。
+- `.tmp_v1865_state3_equal_data_history8_fit_20261202` 和 `.tmp_v1866_state3_equal_data_history32_fit_20261202` 每版实际更新 3,200 次，共用 77 条路径、529 条终局标签。`.tmp_v1867_state3_history8_held_audit_20261202` 与 `.tmp_v1868_state3_history32_held_audit_20261202` 补齐六条独立重放，短、长历史版分别三次、一次救回，零回退。
+- `.tmp_v1861_state3_expanded_fresh_screen_20261202` 保存冻结扩充版 12/16、Phi 12/16，救回及回退各一局，32 条独立原生完整重放、2,064,139 次实际控制、64 份静音配置。两条变化均发生在只执行首次介入的局。
+- `.tmp_v1871_state3_wide_first_action_pair_sweep_20261202` 保存 40080、40082 的 38 条独立原生重放、807,210 次控制以及 76 份静音配置。`.tmp_v1872_state3_wide_first_action_fit_20261202` 保存首动作模型更新 3,200 次、97 个起点及 667 条终局和资源标签。全部 38 条该批标签符合实测动作窗口。
+- `.tmp_v1873_state3_wide_first_action_second_pair_20261202` 保存 40088、40093 的 38 条独立原生重放及 729,533 次控制。`.tmp_v1874_state3_wide_first_choice_audit_20261202` 保存七个未知动作的 14 条原生重放和一次实测回退。`.tmp_v1875_state3_wide_first_refit_20261202` 保存 3,200 次实际更新、100 个起点和 713 条终局与资源标签。`.tmp_v1876_state3_wide_40088_causal_preflight_20261202` 保存第二动作前 37,637 次控制完全相同及短历史保胜证据。
+- `.tmp_v1863_state3_wide_first_only_20261202`、`.tmp_v1864_state3_wide_expanded_shared_20261202`、`.tmp_v1869_state3_wide_history8_20261202` 保存三个冻结对照均为 20/32、Phi 23/32。独立完整原生重放 96 条，核对 6,107,830 次实际控制。
+- `.tmp_v1877_state3_wide_first_refit_held_audit_20261202` 保存资源约束首动作补验六条独立原生重放、144,463 次控制。留出最终为两次救回、零回退、零未知。新整局复核和第二动作采样设置分别位于 `.tmp_v1880_state3_wide_resource_guard_runtime_20261202/plan.json` 和 `.tmp_v1878_state3_wide_live_second_capture_20261202/plan.json`。
+- `.tmp_v1881_state3_wide_full_causality_20261202` 保存三种动作路径逐项对照。扩充版第二动作救回三局、回退三局，短历史版没有改变首次对照的输赢。`.tmp_v1879_state3_first_gate_seventythree_20261202` 保存首动作门控 73 个真实样本与 2,250 次新增优化，留出仍选择始终介入。
+- `.tmp_v1882_state3_wide_common_loss_first_sweep_20261202` 保存两条原胜局的 38 条独立原生重放、890,118 次控制和 13 次回退。`.tmp_v1883_state3_wide_common_loss_first_fit_20261202` 保存 3,200 次真实更新、102 个起点和 754 条终局与资源标签，表 SHA `f7c370dcac42c0d70db9440fa8795eef24ae45d6b46c58d0230b84b413cecf5a`。`.tmp_v1884_state3_first_temporal_gate_20261202` 保存同 73 组的时序首动作门控与 2,250 次实际更新，仍未学到保守首次介入。
+- `.tmp_v1885_state3_wide_stronger_first_risk_fit_20261202` 保存同表回退权重 4、3,200 次实际更新。`.tmp_v1886_state3_stronger_risk_choice_inventory_20261202` 和 `.tmp_v1887_state3_first_risk_score_transfer_20261202` 保存留出与冻结权重的分数差异。`.tmp_v1888_state3_calibrated_first_control_20261202` 保存阈值校准后的权重恒等证明，冻结 SHA 为 `1cf9fafb485588e9b2439fe6b93f2b043c7d747c5365adbf0093055e211ec76b`。
+- `.tmp_v1878_state3_wide_live_second_capture_20261202` 保存 30 条实际变化路径的 155 条独立原生重放、3,085,946 次控制和 310 份静音配置。第二动作救回 18 次、回退 17 次。
+- `.tmp_v1890_state3_calibrated_known_third_20261202`、`.tmp_v1891_state3_calibrated_known_second_20261202`、`.tmp_v1892_state3_calibrated_known_core_20261202` 保存已测七个训练开局的在线复现。`.tmp_v1896_state3_calibrated_known_pair_verification_20261202` 核验七局的动作、时钟、终局完全一致，候选 5/7、Phi 1/7，440,063 次实际控制。
+- `.tmp_v1893_state3_wide_second_shared_fit_20261202` 和 `.tmp_v1894_state3_wide_second_effects_fit_20261202` 各保存 3,200 次实际更新，107 条路径、69 颗训练种子、686 条终局标签，表 SHA `8df9ce9c946709910daa4a03c5707fffd7504527c09c19ecf30b6dbbadf97c6e`。配对结果留出已测八次救回、一次回退，未知两次。
+
+## 199 配对效果模型复核及新独立筛选设置
+
+- `.tmp_v1880_state3_wide_resource_guard_runtime_20261202` 保存资源约束首动作真实 23/32、Phi 23/32，32 条完整原生重放、2,059,389 次实际控制，零介入。
+- `.tmp_v1889_state3_calibrated_wide_runtime_20261202` 保存低阈值版 21/32、Phi 23/32，32 条原生重放、2,052,391 次控制、64 份静音配置。三次提交中有两次回退。
+- `.tmp_v1895_state3_wide_second_balanced_fit_20261202` 与 `.tmp_v1899_state3_wide_shared_effects_fit_20261202` 各保存 3,200 次实际更新，训练表同 v1894。`.tmp_v1897_state3_wide_second_effects_held_audit_20261202` 核验四条原生重放、60,334 次控制和八份静音配置。v1894 和 v1895 在整颗训练种子留出均为八次救回、两次回退、零未知，v1899 留出选择零介入。
+- `.tmp_v1903_state3_followup_score_transfer_20261202` 保存两套冻结分数的阈值复算和输入校验。`.tmp_v1908_state3_transfer_gate_preflight_20261202` 保存真实 20/32 结果被资格门拒绝的退出码 1 和未创建独立参考臂目录的检查。
+- `.tmp_v1906_state3_wide_delayed_followup_20261202/plan.json` 和 `.tmp_v1907_state3_wide_remaining_failure_first_sweep_20261202/plan.json` 记录延迟第二动作补采与共同败局首次动作的遍历设置。39940–39955 已预留给独立筛选，永久排除梯度和最终面板分配。
+- `.tmp_v1898_state3_wide_second_effects_full_runtime_20261202` 保存冻结第二动作配对版完整训练侧 28/32、Phi 23/32，32 条独立原生重放核验 2,079,195 次实际控制与 64 份静音配置，救回六局、回退一局。`.tmp_v1904_state3_wide_effects_unfitted_20261202` 保存未参与该模型拟合的既有七局 5/7、Phi 6/7，独立重放 452,272 次控制。
+- `.tmp_v1900_state3_effects_transfer_locked_Phi_20261202/locked_candidate.json` 在参考臂开始前锁定候选 `ba70f3ac27dbef6f0e75a527d91c8180bbd8e0ca45a5fd4f0ee3112f40517134` 和 16 个新种子。`.tmp_v1907_state3_wide_remaining_failure_first_sweep_20261202/verification.json` 保存共同败局的 38 条独立原生重放、803,497 次控制、76 份静音配置以及八个救回动作。
+- `.tmp_v1901_state3_wide_effects_core_training_20261202`、`.tmp_v1902_state3_wide_effects_external_training_20261202` 和 `.tmp_v1905_state3_wide_effects_third_training_20261202` 分别保存冻结配对版整局 15/16、15/16、7/9，相应 Phi 为 11/16、10/16、5/9。连同 v1898 的四组训练侧共 65/73、Phi 49/73。
+- `.tmp_v1911_state3_wide_effects_full_causality_20261202` 保存 32 局的精确相同前缀及实际第二动作归因，第二动作相对固定首动作救回八局、零回退。`.tmp_v1910_state3_first_only_unfitted_change_20261202` 与 `.tmp_v1915_state3_unfitted_two_action_causality_20261202` 保存两条既有未拟合种子的首次动作对照，38614 在 47,266 次相同前缀控制后的第二动作导致回退。
+- `.tmp_v1909_state3_wide_effect_ensemble_fit_20261202` 保存三初始化效果评分模型共 9,600 次真实更新及同表留出六次救回、一次回退、零未知。`.tmp_v1912_state3_wide_shared_failures_first_fit_20261202` 保存纳入两条共同败局的 38 个有效标签，累计 104 个起点、792 条终局及资源标签，3,200 次真实更新。
+- `.tmp_v1913_state3_joint_effect_first_gate_20261202` 与 `.tmp_v1914_state3_joint_effect_temporal_gate_20261202` 保存同 73 条真实配对局的首动作门控，各 2,250 次实际更新，留出仍对所有路径介入。`.tmp_v1916_state3_effect_ensemble_unfitted_20261202` 保存集成版七局整局 5/7、Phi 6/7，全部原生重放核对 454,803 次控制。
+- `.tmp_v1917_state3_effects_transfer_screen_20261202/comparison_plan.json` 保存已启动的 16 个独立种子的比较设置。`.tmp_v1920_state3_replication_training_cohort_20261202/plan.json` 记录 40200–40231 专用于补充训练，与独立筛选、正式开发和最终种子隔离。
+- `.tmp_v1906_state3_wide_delayed_followup_20261202` 保存较晚第二动作的 165 条独立原生重放、3,343,436 次实际控制、330 份静音配置、21 个救回动作和 17 个回退动作。`.tmp_v1919_state3_wide_late_timing_causality_20261202` 保存 101 对相同物理动作的时机对照，推迟后 18 对败转胜、11 对胜转败。`.tmp_v1918_state3_held_failure_late_capture_20261202` 另保存 11 条独立重放、189,136 次控制和三次回退。
+- `.tmp_v1917_state3_effects_transfer_screen_20261202/verification.json` 保存独立筛选 8/16、Phi 7/16，救回四局、回退三局，32 条独立原生重放、2,000,046 次实际控制和 64 份静音配置。该候选未晋级。`.tmp_v1920_state3_replication_training_cohort_20261202` 保存新训练组自然基线 21/32、2,049,031 次控制、两条独立原生重放及 34 份静音配置。
+- `.tmp_v1921_state3_wide_late_effects_fit_20261202` 与 `.tmp_v1922_state3_wide_late_balanced_fit_20261202` 各 3,200 次更新，共用 139 条变化路径及 864 条标签。`.tmp_v1926_state3_chronological_calibration_20261202` 保存 30 条两时机路径按线上选择顺序的复算。`.tmp_v1930_state3_chronological_frozen_followup_20261202` 保存阈值 0.999999 冻结产物、相同权重证明及逐状态动作校验。冻结 SHA 为 `4b672c0320c36e37c1e99eaea4567744bd59536ae59522376a213915a53a362a`。
+- `.tmp_v1935_state3_effects_transfer_causality_20261202` 保存两个独立种子的首次单独介入重放及 120,672 次实际控制。筛选的三个回退都在首次介入后已经发生，39950 的第二动作救回原败局。
+- `.tmp_v1925_state3_wide_late_opportunity_fit_20261202` 保存 3,200 次真实更新与 395 条标签，`.tmp_v1927_state3_late_specialized_choice_audit_20261202` 补验六条原生重放及 102,030 次控制，留出两次救回、零回退及零未知。
+- `.tmp_v1934_state3_late_boss_choice_sweep_20261202` 保存 6B 最后受击前 57 条独立原生重放、15,385 次实际控制及 114 份静音配置，全部保留原终局。`.tmp_v1938_state3_replication_first_action_sweep_20261202/plan.json` 锁定 40202 与 40210 的首次动作对照，均为新增训练种子。
+- `.tmp_v1937_state3_earlier_6b_choice_sweep_20261202/seed-40203-index-51733/audit-move-15/verification.json` 保存 40203 首次受击前的短动作救回、13,867 次实际原生复核。`.tmp_v1939_state3_first_paired_effect_fit_20261202` 保存首次介入配对效果模型的 3,200 次实际更新及 792 条终局标签，整颗种子留出选零介入。
+- `.tmp_v1928_state3_effects_replication_training_20261202` 和 `.tmp_v1929_state3_first_only_replication_training_20261202` 保存未参与拟合的新训练开局 19/32 和 20/32，Phi 21/32，共 64 条完整原生重放与 4,080,831 次实际控制。`.tmp_v1938_state3_replication_first_action_sweep_20261202` 保存 38 条重放、908,852 次控制、十个救回和四个回退动作。复训 `.tmp_v1940_state3_replication_first_action_fit_20261202` 使用 106 起点、830 标签和 3,200 次真实更新。
+- `.tmp_v1937_state3_earlier_6b_choice_sweep_20261202` 保存较早 6B 时机的 57 条原生重放、588,692 次控制和 114 份静音配置。`.tmp_v1942_state3_6b_choice_timing_audit_20261202` 比较同 3 颗种子上 54 对相同物理动作，早时机七次败转胜、十五次胜转败。
+- `.tmp_v1943_state3_replication_action_causality_20261202` 确证 40228 是新增 32 局第二动作的唯一输赢翻转，第二动作前共同 41,943 次控制。`.tmp_v1931_state3_chronological_wide_runtime_20261202` 保存保守阈值版训练侧 25/32、Phi 23/32及2,062,873 次独立原生重放控制。`.tmp_v1947_state3_replication_balanced_first_effect_fit_20261202` 保存 3,200 次实际更新，留出零介入。
+- `.tmp_v1933_state3_late_opportunity_wide_runtime_20261202` 保存较晚第二动作版 27/32、2,075,932 次独立原生重放控制。`.tmp_v1952_state3_conservative_second_causality_20261202` 在同一首次动作对照下确证保守与较晚专门版各救回五局和七局，零回退。
+- `.tmp_v1946_state3_replication_joint_first_gate_20261202` 和 `.tmp_v1953_state3_replication_nonlinear_first_gate_20261202` 保存同 105 个真实配对的 2,250 及 3,250 次更新，两个门控在留出仍全部介入。
+- `.tmp_v1948_6b_first_hit_forecast_20261202` 保存 113,622 次实际观察及 4,000 次更新，留出命中三次、提前一次。`.tmp_v1949_6b_forecast_score_transfer_20261202` 保存整表拟合分数核验，`.tmp_v1950_6b_forecast_sampling_thresholds_20261202` 保存预测时机的训练采样阈值，`.tmp_v1954_6b_forecast_triggered_choice_sweep_20261202/plan.json` 锁定三条实时预测触发状态的原生遍历。
+
+
+## 200 静音 Normal 通关演示与本地回放
+
+研究端本机于 2026-12-02 使用 `.tmp_v1925_state3_wide_late_opportunity_fit_20261202/followup.ts`（SHA `ec790bae74f7a552d29899b1981a66b5bf25d71ccbdb1aafff361f3d241a6f08`）复跑已知训练侧种子 40226。自然开局经过 1→2→3→4B→5→6B，共 127,552 逻辑帧，原生 `gameCleared=1`、Ending 9、练习标志 0、续关数 0。独立无渲染复核 63,776 次控制、576 维观测、介入记忆及终局。该种子用于演示。
+
+- `.tmp_normal_model_demo_20261202/full-normal-40226.mp4` 为原速完整录像，640×480，每六个逻辑帧取一画面，无音轨。`video-verification.json` 保存完整解码结果、播放时长和视频 SHA。
+- `.tmp_normal_model_demo_20261202/index.html` 为同轨迹的离线播放页，支持倍速、六关跳转、策略介入与资源读数。绘制副本只启用了已有的协作加载调度，`draw-build/verification.json` 记录构建身份。`capture-verification.json` 保存绘制核验、静音配置与输入身份。
+- 同一冻结权重在新训练组完整实测 19/32，同组 Phi 21/32。历史正式开发最好 26/32，稳定通关最终门未通过。演示过程未安排新训练或最终种子。
+
+
+## 201 有声 60 fps 后台通关录像
+
+2026-12-02 从 §200 种子 40226 的冻结输入原样重放。私有 Xvfb 使用原生绘制与协作加载调度，直接把游戏帧送入编码器，录像采集 382.4 秒。原始录制只在进入结局时多出引擎的两次清屏提交，已识别并移除。剩余 127,552 帧按固定 60 Hz 时间戳播放。独立逻辑重放重新核对了通关、Ending 9、练习标志 0 和续关数 0。
+
+- `.tmp_normal_demo60_20261202/touhou-normal-40226-60fps.mp4` 为独立原速录像。对照同一游戏归档的原始 PCM，根据重放时记录的配乐、淡出及音效事件离线混音。录制与独立复查过程仍使用私有静音配置及 `SDL_AUDIODRIVER=dummy`。
+- 同名 `.json` 保存成片完整解码、帧数、音轨和 SHA。`full/capture-proof.json` 保存原始画面身份、结局额外刷新定位及终局复查，`build.json` 保存私有录制构建的源码和二进制身份。原始资产和录像均留在本机。
+
+
+## 202 R28 本机原生采集与路线模型（2026-12-04）
+
+按用户当次授权直接在本机 WSL 执行。冻结 6B 逻辑引擎 e941a003 与 Phi e11c5a46。40209 原生前缀核验、三批完整后缀、四组资源对照和模型留出结果见 [本机执行记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/WORK_ORDER_NORM_R28.md#本机执行结果)。
+
+- `.tmp_norm_r28_61_20261204`、`.tmp_norm_r28_67_71_20261204`、`.tmp_norm_r28_61_win_20261204` 共 181 条独立完整原生重放。`.tmp_norm_r28_resources_20261204` 为 Power 和 Boss 输出的 8 条独立窗口重放。
+- `.tmp_norm_r28_route_pilot_20261204` 为阶段性试训。`.tmp_norm_r28_route_fit_20261204` 保存 5,850 次实际梯度更新、训练标签、留出选择及冻结模型。正式开发最好仍为 26/32。所有新资产留在本机，旧 WP05 暂停状态继续独立保留。
+
+
+## 203 NORM-L01-A 第 5 关首动作配对（2026-12-06）
+
+按用户授权在本机 WSL 项目检出直接运行。无渲染 CampaignLogicEnv、两帧决策、e11c5a46 Phi 和 e941a003 引擎。两个历史锚点各用两臂重查起点与 8 帧输入，完整终局引用已有同身份独立审计。用 8 个历史训练根、16 条已审计标签完成 200 次 CPU 更新。冻结门控与两个控制臂的身份见 [计划](.tmp_norm_l01a_20261206/plan.json) 和 [拟合回执](.tmp_norm_l01a_20261206/gate_fit_verification.json)。
+
+- 训练用途留出 32100–32103 共 12 次完整自然开局和 12 次独立原生重放，无截断。Phi 2/4，固定改向 3/4，学生 2/4。固定臂四根实际改键，救回 32102、原胜零回退。学生四根均沿用 Phi，漏掉 32102，停止复验该学生。32200–32203 未运行。
+- 32102 在第 5 关第 98451 帧首次实际改键。进入 6B 的生命库存仍为 3，Bomb 从 0 变为 2，P 从 128 变为 122。只记录自然资源差异和整局胜负。12 局独立重放和 4 处预检共核对 28 份私有静音配置。正式开发和最终注册表均未变更。 [完整回执](.tmp_norm_l01a_20261206/verification.json)
+
+## 204 NORM-L02 阶段 61 提前介入切片（2026-12-06）
+
+已知训练根 40209 原败和 40218 原胜，同在阶段 61 计时 450、可移动、零 Bomb。比较同向 8/32 帧及 32 帧内第 8/16/24 帧换向，后续交还同一冻结 Phi。共 2 个原生起点、12 条去重完整后缀、14 次独立原生重放（重复 Phi 单计）。40209 五个候选全败、无一到 67，首次受击最多比 Phi 推迟 362 帧。40218 的右移 8 帧和第 24 帧换向均造成原胜回退。该窗两根的结果已结算，未训练新模型、未分配最终根。 [原生分支计划](.tmp_norm_l02_early61_20261206/plan.json) · [独立原生回执](.tmp_norm_l02_early61_20261206/verification.json)
+
+## 205 NORM-L02 阶段 67 接力起点原生复现（2026-12-06）
+
+从自然开局重放既有训练根 36440 的真实输入前缀和历史阶段 61 首次改向后缀。当前 CampaignLogicEnv 逐项对齐旧 522 维记录的 1,382 次观测，首个干预结束后的 1,366 次动作与 Phi 相同。原生失败终局重现。阶段 67 计时 267、帧 119968 的真实 576 维观测及合并物理输入前缀已保存。本次未改变历史动作。 [原生复现回执](.tmp_norm_l02_relay_preflight_20261206/verification.json)
+
+## 206 NORM-L02 阶段 67 接力原胜保护对照（2026-12-06）
+
+在 36440 已通过阶段 61 的冻结输入前缀和 40225 同阶段 67、计时 267 的原胜前缀上，比较继续 Phi、聚焦左移 8 帧、聚焦右移 8 帧，随后逐两帧返回同一 Phi。两起点均零 Bomb，生命库存分别为 0 和 2。2 个独立起点、6 条完整后缀及独立原生重放，合计 13,298 次控制。36440 三臂全败，右移较 Phi 推迟首次死亡 140 帧。40225 三臂均胜。新增训练更新与最终种子分配均为零。 [配对回执](.tmp_norm_l02_relay_pair_20261206/verification.json)

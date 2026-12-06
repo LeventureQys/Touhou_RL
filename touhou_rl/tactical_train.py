@@ -7,15 +7,30 @@ import time
 import torch
 
 
+F2_SCHEMA = 'v376-f2-bc-events/1'
+
+
 def validate_training_gate(manifest):
-    """Fail closed before touching weights; v3.7.3 real data requires explicit gates."""
-    obj = json.loads(Path(manifest).read_text(encoding='utf-8'))
-    required = {'schema': 'v373-paired-events/1', 'teacher_gate': 'passed',
-                'pixel_alignment_gate': 'passed', 'data_audit_gate': 'passed',
-                'input_kind': 'real_pixels'}
-    for key, expected in required.items():
-        if obj.get(key) != expected:
-            raise ValueError(f'training gate rejected: {key} must be {expected!r}')
+    """Audit F2 content; legacy API checks structure only, not readiness."""
+    path = Path(manifest)
+    obj = json.loads(path.read_text(encoding='utf-8'))
+    if obj.get('schema') == F2_SCHEMA:
+        from .f2_dataset import audit_dataset, legacy_training_view
+        from .tactical_data import file_sha
+        audit = audit_dataset(path)
+        if (audit.get('passed') is not True or audit.get('errors') != []
+                or audit.get('manifest_sha256') != file_sha(path)):
+            raise ValueError(f'training gate rejected: F2 content audit failed: {audit.get("errors")}')
+        obj = legacy_training_view(path)
+        if obj.get('schema') != F2_SCHEMA or not obj.get('events'):
+            raise ValueError('training gate rejected: invalid F2 training view')
+    else:
+        required = {'schema': 'v373-paired-events/1', 'teacher_gate': 'passed',
+                    'pixel_alignment_gate': 'passed', 'data_audit_gate': 'passed',
+                    'input_kind': 'real_pixels'}
+        for key, expected in required.items():
+            if obj.get(key) != expected:
+                raise ValueError(f'training gate rejected: {key} must be {expected!r}')
     groups = obj.get('split_groups', {})
     if set(groups) != {'train', 'validation', 'test'} or any(not groups[s] for s in groups):
         raise ValueError('nonempty independent train/validation/test groups required')
@@ -111,8 +126,10 @@ def main(argv=None):
     if args.command=='engineering-smoke':
         engineering_smoke(args.baseline,args.out,steps=args.steps,device=args.device,seed=args.seed)
     else:
-        validate_training_gate(args.manifest)
-        print('Data prerequisites validated; full event trainer must also validate content hashes.')
+        obj = validate_training_gate(args.manifest)
+        if obj.get('schema') != F2_SCHEMA:
+            parser.error('legacy schema is structural research only; not real-training ready')
+        print('F2 behavior-cloning content audited; research training eligible, NOT deployment or original G4.')
 
 
 if __name__=='__main__':

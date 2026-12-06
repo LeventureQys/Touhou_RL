@@ -1,0 +1,2770 @@
+{
+ "P1": {
+  "cell_level": {
+   "cells": 12,
+   "cells_k48_better": 5,
+   "cells_k48_worse": 7,
+   "cells_tied": 0,
+   "exact_sign_flip_p_greater": 0.6899414062,
+   "exact_sign_flip_p_less": 0.3159179688,
+   "exact_sign_flip_p_two_sided": 0.6318359375,
+   "mean_cell_diff_pp": -1.611111111,
+   "min_attainable_one_sided_p": 0.000244140625,
+   "paired_t_one_sided_p_greater": 0.7018787065,
+   "paired_t_one_sided_p_less": 0.2981212935,
+   "paired_t_two_sided_ci95_pp": [
+    -8.110638601,
+    4.888416378
+   ],
+   "sd_cell_diff_pp": 10.22952089,
+   "sign_flip_counts": {
+    "greater": [
+     2826,
+     4096
+    ],
+    "less": [
+     1294,
+     4096
+    ],
+    "two_sided": [
+     2588,
+     4096
+    ]
+   },
+   "sign_test_on_non_tied_cells": {
+    "one_sided_p": 0.8061523438,
+    "units": 12,
+    "wins": 5
+   }
+  },
+  "cluster_bootstrap": {
+   "diff_pp_ci95": [
+    -7.5,
+    3.527777778
+   ],
+   "fraction_of_resamples_with_positive_diff": 0.2945,
+   "ratio_ci95": [
+    0.5650380108,
+    1.412503485
+   ],
+   "ratio_undefined_reps": 0,
+   "reps": 20000,
+   "resampling_unit": "12 (seed, window) cells, paired (300 episodes travel together)",
+   "seed": 20261122
+  },
+  "cp95_two_sided": {
+   "k12": [
+    0.1234623635,
+    0.1460237354
+   ],
+   "k48": [
+    0.1079562768,
+    0.1293344815
+   ]
+  },
+  "cp_one_sided_k48": [
+   0.109571122,
+   0.1275574885
+  ],
+  "criterion_prereg_verbatim": "K=48 stochastic pooled success rate > the same-pipeline K=12 control (paired, same data, directional); also report against 13.4444%",
+  "design_discount_for_the_contrast": {
+   "ci_inflation_factor": 3.771508215,
+   "design_effect_vs_naive": 14.22427422,
+   "fisher_with_n_eff_rounded": {
+    "k12": 34,
+    "k48": 30,
+    "n": 253,
+    "one_sided_p_greater": 0.7480394863,
+    "one_sided_p_less": 0.3442522183
+   },
+   "n_eff": 253.0884842,
+   "se_cluster_12_cells": 0.0295300832,
+   "se_naive_unpaired_binomial": 0.007829780956,
+   "se_paired_mcnemar_row_level": 0.007561810909
+  },
+  "difference_absolute": -0.01611111111,
+  "difference_pp": -1.611111111,
+  "extra_successes_k48_minus_k12": -58,
+  "fisher": {
+   "one_sided_p_greater_prereg_direction": 0.9818267083,
+   "one_sided_p_less_observed_direction": 0.02158625415,
+   "table_k48_vs_k12": [
+    [
+     426,
+     3174
+    ],
+    [
+     484,
+     3116
+    ]
+   ],
+   "two_sided_p": 0.0431725083,
+   "unit": "row (episode), the pre-registered unit; it pseudo-replicates the 12 cells"
+  },
+  "holds": false,
+  "k12_same_pipeline_control": {
+   "k": 484,
+   "n": 3600,
+   "rate": 0.1344444444
+  },
+  "k48": {
+   "k": 426,
+   "n": 3600,
+   "rate": 0.1183333333
+  },
+  "matched_pairs": {
+   "b_k12_fail_k48_success": 342,
+   "c_k12_success_k48_fail": 400,
+   "concordant_both_fail": 2774,
+   "concordant_both_success": 84,
+   "discordant": 742,
+   "matching_key": "(policy_seed, window, episode): same anchored start-state family (frame 8663), a fresh engine spawn per episode and independently drawn actions -- matched initial condition, not common random numbers",
+   "mcnemar_exact_p_greater_k48": 0.9848771528,
+   "mcnemar_exact_p_less_k48": 0.01815979672,
+   "mcnemar_exact_p_two_sided": 0.03631959343,
+   "pairs": 3600
+  },
+  "mover_cp95_difference_pp": [
+   -3.165985003,
+   -0.05666148809
+  ],
+  "observed_direction": "negative",
+  "one_sample_binomial_vs_13_4444pct": {
+   "k": 426,
+   "n": 3600,
+   "note": "K=12 is row-for-row identical to v4.5.0 S, so this is arithmetically the same contrast as K48 vs K12",
+   "one_sided_p_less": 0.002166745438,
+   "p0": 0.1344444444,
+   "two_sided_p": 0.004251351468
+  },
+  "ratio_k48_over_k12": 0.8801652893,
+  "reference_13_4444pct": {
+   "fisher_one_sided_p_greater": 0.9818267083,
+   "fisher_one_sided_p_less": 0.02158625415,
+   "k": 484,
+   "k12_equals_reference_row_for_row": true,
+   "k48_minus_reference_pp": -1.611111111,
+   "n": 3600,
+   "rate": 0.1344444444,
+   "recomputed_from": "v4.5.0/evidence/CF/eval_stochastic.jsonl",
+   "reference_inside_k48_cp95": false
+  },
+  "relative_change": -0.1198347107,
+  "verdict": "does not hold: the point estimate is -1.6111 pp, the one-sided Fisher p in the pre-registered direction is 0.9818, and 13.4444% lies above K=48's CP95. At the row level the reverse direction is nominally significant (p_less=0.021586), but that unit pseudo-replicates the 12 cells (deff=14.22, n_eff=253.1) and the cell-level exact test is p_less=0.3159 (4-window sign-flip p_less=0.3125), so neither direction is a resolvable effect at the unit of independence."
+ },
+ "P2": {
+  "cell_level_fisher": {
+   "one_sided_p_greater": 0.6797973194,
+   "one_sided_p_less": 0.6797973194,
+   "table_k48_vs_k12": [
+    [
+     3,
+     9
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "two_sided_p": 1.0,
+   "unit": "the 12 (seed, window) cells"
+  },
+  "cell_level_mcnemar": {
+   "b_k12_fail_k48_success": 1,
+   "c_k12_success_k48_fail": 1,
+   "discordant": 2,
+   "exact_two_sided_p": 1.0,
+   "k12_only_success_cells": [
+    "s0_w17"
+   ],
+   "k48_only_success_cells": [
+    "s2_w18"
+   ],
+   "shared_success_cells": [
+    "s0_w12",
+    "s1_w17"
+   ]
+  },
+  "cell_return_differences": {
+   "cells_k48_better": 4,
+   "cells_k48_worse": 6,
+   "cells_tied": 2,
+   "exact_sign_flip_p_greater": 0.9208984375,
+   "exact_sign_flip_p_less": 0.08203125,
+   "exact_sign_flip_p_two_sided": 0.1640625,
+   "mean": -28.0,
+   "min_attainable_one_sided_p": 0.000244140625,
+   "per_cell": [
+    {
+     "cell": "s0_w11",
+     "diff": -45.0,
+     "k12": 102.0,
+     "k48": 57.0
+    },
+    {
+     "cell": "s0_w12",
+     "diff": 0.0,
+     "k12": 300.0,
+     "k48": 300.0
+    },
+    {
+     "cell": "s0_w17",
+     "diff": -152.0,
+     "k12": 300.0,
+     "k48": 148.0
+    },
+    {
+     "cell": "s0_w18",
+     "diff": 25.0,
+     "k12": 32.0,
+     "k48": 57.0
+    },
+    {
+     "cell": "s1_w11",
+     "diff": -28.0,
+     "k12": 60.0,
+     "k48": 32.0
+    },
+    {
+     "cell": "s1_w12",
+     "diff": -97.0,
+     "k12": 279.0,
+     "k48": 182.0
+    },
+    {
+     "cell": "s1_w17",
+     "diff": 0.0,
+     "k12": 300.0,
+     "k48": 300.0
+    },
+    {
+     "cell": "s1_w18",
+     "diff": -7.0,
+     "k12": 38.0,
+     "k48": 31.0
+    },
+    {
+     "cell": "s2_w11",
+     "diff": 1.0,
+     "k12": 31.0,
+     "k48": 32.0
+    },
+    {
+     "cell": "s2_w12",
+     "diff": -117.0,
+     "k12": 236.0,
+     "k48": 119.0
+    },
+    {
+     "cell": "s2_w17",
+     "diff": 6.0,
+     "k12": 59.0,
+     "k48": 65.0
+    },
+    {
+     "cell": "s2_w18",
+     "diff": 78.0,
+     "k12": 222.0,
+     "k48": 300.0
+    }
+   ],
+   "sum": -336.0,
+   "unit": "return_decisions (decisions) per (seed, window) cell, K48 - K12"
+  },
+  "cell_success_differences": {
+   "exact_sign_flip_p_greater": 0.75,
+   "exact_sign_flip_p_less": 0.75,
+   "exact_sign_flip_p_two_sided": 1.0,
+   "negative": 1,
+   "positive": 1,
+   "unit": "binary success per cell, K48 - K12",
+   "zero": 10
+  },
+  "criterion_prereg_verbatim": "K=48 greedy success cells out of 12 > the same-pipeline K=12 greedy cell count",
+  "decidable_this_round": true,
+  "holds": false,
+  "k12_greedy": {
+   "cell_return_values": {
+    "s0_w11": 102.0,
+    "s0_w12": 300.0,
+    "s0_w17": 300.0,
+    "s0_w18": 32.0,
+    "s1_w11": 60.0,
+    "s1_w12": 279.0,
+    "s1_w17": 300.0,
+    "s1_w18": 38.0,
+    "s2_w11": 31.0,
+    "s2_w12": 236.0,
+    "s2_w17": 59.0,
+    "s2_w18": 222.0
+   },
+   "cells": 12,
+   "distinct_values": 10,
+   "pooled_mean": 163.25,
+   "pooled_median": 162.0,
+   "pooled_rate": 0.25,
+   "pooled_rows": 3600,
+   "pooled_successes": 900,
+   "rate_over_cells": 0.25,
+   "success_cell_ids": [
+    "s0_w12",
+    "s0_w17",
+    "s1_w17"
+   ],
+   "success_cells": 3
+  },
+  "k48_greedy": {
+   "cell_return_values": {
+    "s0_w11": 57.0,
+    "s0_w12": 300.0,
+    "s0_w17": 148.0,
+    "s0_w18": 57.0,
+    "s1_w11": 32.0,
+    "s1_w12": 182.0,
+    "s1_w17": 300.0,
+    "s1_w18": 31.0,
+    "s2_w11": 32.0,
+    "s2_w12": 119.0,
+    "s2_w17": 65.0,
+    "s2_w18": 300.0
+   },
+   "cells": 12,
+   "distinct_values": 8,
+   "pooled_mean": 135.25,
+   "pooled_median": 92.0,
+   "pooled_rate": 0.25,
+   "pooled_rows": 3600,
+   "pooled_successes": 900,
+   "rate_over_cells": 0.25,
+   "success_cell_ids": [
+    "s0_w12",
+    "s1_w17",
+    "s2_w18"
+   ],
+   "success_cells": 3
+  },
+  "pooled_differences": {
+   "mean_diff": -28.0,
+   "median_diff": -70.0,
+   "success_rate_diff_pp": 0.0
+  },
+  "structural_note": "greedy is argmax: each of the 24 (arm, seed, window) cells has exactly one distinct return repeated 300x, so the pooled 25.0000% IS the cell fraction 3/12 and the unit of independence is the cell"
+ },
+ "P3": {
+  "criterion_prereg_verbatim": "does the same-pipeline K=12 control reproduce >= 13.4444% (pipeline fidelity)?",
+  "form": "exact reproduction (equality), i.e. stronger than the pre-registered '>=' threshold",
+  "holds": true,
+  "k12_stochastic": {
+   "distinct_values": 241,
+   "k": 484,
+   "max": 300.0,
+   "mean": 108.2825,
+   "median": 53.0,
+   "min": 29.0,
+   "n": 3600,
+   "rate": 0.1344444444
+  },
+  "level_1_row_level_eval": {
+   "greedy": {
+    "canonical_row_hashes_equal": 3600,
+    "canonical_row_hashes_total": 3600,
+    "common_rows": 3600,
+    "field_mismatches": {
+     "baseline": 0,
+     "ckpt_sha256": 0,
+     "decision_frames": 0,
+     "decisions_cap": 0,
+     "decisions_executed": 0,
+     "episode": 0,
+     "error": 0,
+     "first_death_frame": 0,
+     "first_death_offset": 0,
+     "frames": 0,
+     "invalid": 0,
+     "mode_kind": 0,
+     "parent_alive": 0,
+     "policy_seed": 0,
+     "return_decisions": 0,
+     "seed": 0,
+     "survived": 0,
+     "terminal": 0,
+     "window": 0
+    },
+    "fields_compared": [
+     "return_decisions",
+     "survived",
+     "decisions_executed",
+     "frames",
+     "first_death_offset",
+     "first_death_frame",
+     "terminal",
+     "invalid",
+     "error",
+     "ckpt_sha256",
+     "baseline",
+     "decisions_cap",
+     "decision_frames",
+     "parent_alive",
+     "mode_kind",
+     "policy_seed",
+     "window",
+     "seed",
+     "episode"
+    ],
+    "keys_equal": true,
+    "rows_a": 3600,
+    "rows_b": 3600,
+    "same_order": true
+   },
+   "reading": "3600/3600 rows identical on every compared field and in the same order; only the schema label and the added k/feature_dim fields differ",
+   "stochastic": {
+    "canonical_row_hashes_equal": 3600,
+    "canonical_row_hashes_total": 3600,
+    "common_rows": 3600,
+    "field_mismatches": {
+     "baseline": 0,
+     "ckpt_sha256": 0,
+     "decision_frames": 0,
+     "decisions_cap": 0,
+     "decisions_executed": 0,
+     "episode": 0,
+     "error": 0,
+     "first_death_frame": 0,
+     "first_death_offset": 0,
+     "frames": 0,
+     "invalid": 0,
+     "mode_kind": 0,
+     "parent_alive": 0,
+     "policy_seed": 0,
+     "return_decisions": 0,
+     "seed": 0,
+     "survived": 0,
+     "terminal": 0,
+     "window": 0
+    },
+    "fields_compared": [
+     "return_decisions",
+     "survived",
+     "decisions_executed",
+     "frames",
+     "first_death_offset",
+     "first_death_frame",
+     "terminal",
+     "invalid",
+     "error",
+     "ckpt_sha256",
+     "baseline",
+     "decisions_cap",
+     "decision_frames",
+     "parent_alive",
+     "mode_kind",
+     "policy_seed",
+     "window",
+     "seed",
+     "episode"
+    ],
+    "keys_equal": true,
+    "rows_a": 3600,
+    "rows_b": 3600,
+    "same_order": true
+   }
+  },
+  "level_2_aggregates": {
+   "per_cell": [
+    {
+     "cell": "s0_w11",
+     "k12_mean": 63.48333333,
+     "k12_median": 43.0,
+     "k12_successes": 8,
+     "n": 300,
+     "v450_mean": 63.48333333,
+     "v450_median": 43.0,
+     "v450_successes": 8
+    },
+    {
+     "cell": "s0_w12",
+     "k12_mean": 196.9466667,
+     "k12_median": 170.0,
+     "k12_successes": 101,
+     "n": 300,
+     "v450_mean": 196.9466667,
+     "v450_median": 170.0,
+     "v450_successes": 101
+    },
+    {
+     "cell": "s0_w17",
+     "k12_mean": 169.3166667,
+     "k12_median": 170.0,
+     "k12_successes": 106,
+     "n": 300,
+     "v450_mean": 169.3166667,
+     "v450_median": 170.0,
+     "v450_successes": 106
+    },
+    {
+     "cell": "s0_w18",
+     "k12_mean": 45.53,
+     "k12_median": 34.0,
+     "k12_successes": 5,
+     "n": 300,
+     "v450_mean": 45.53,
+     "v450_median": 34.0,
+     "v450_successes": 5
+    },
+    {
+     "cell": "s1_w11",
+     "k12_mean": 61.94333333,
+     "k12_median": 48.0,
+     "k12_successes": 4,
+     "n": 300,
+     "v450_mean": 61.94333333,
+     "v450_median": 48.0,
+     "v450_successes": 4
+    },
+    {
+     "cell": "s1_w12",
+     "k12_mean": 116.3666667,
+     "k12_median": 106.0,
+     "k12_successes": 33,
+     "n": 300,
+     "v450_mean": 116.3666667,
+     "v450_median": 106.0,
+     "v450_successes": 33
+    },
+    {
+     "cell": "s1_w17",
+     "k12_mean": 160.3733333,
+     "k12_median": 112.0,
+     "k12_successes": 96,
+     "n": 300,
+     "v450_mean": 160.3733333,
+     "v450_median": 112.0,
+     "v450_successes": 96
+    },
+    {
+     "cell": "s1_w18",
+     "k12_mean": 49.03333333,
+     "k12_median": 34.0,
+     "k12_successes": 10,
+     "n": 300,
+     "v450_mean": 49.03333333,
+     "v450_median": 34.0,
+     "v450_successes": 10
+    },
+    {
+     "cell": "s2_w11",
+     "k12_mean": 59.82333333,
+     "k12_median": 37.0,
+     "k12_successes": 11,
+     "n": 300,
+     "v450_mean": 59.82333333,
+     "v450_median": 37.0,
+     "v450_successes": 11
+    },
+    {
+     "cell": "s2_w12",
+     "k12_mean": 167.5366667,
+     "k12_median": 144.0,
+     "k12_successes": 25,
+     "n": 300,
+     "v450_mean": 167.5366667,
+     "v450_median": 144.0,
+     "v450_successes": 25
+    },
+    {
+     "cell": "s2_w17",
+     "k12_mean": 142.4533333,
+     "k12_median": 68.5,
+     "k12_successes": 69,
+     "n": 300,
+     "v450_mean": 142.4533333,
+     "v450_median": 68.5,
+     "v450_successes": 69
+    },
+    {
+     "cell": "s2_w18",
+     "k12_mean": 66.58333333,
+     "k12_median": 35.0,
+     "k12_successes": 16,
+     "n": 300,
+     "v450_mean": 66.58333333,
+     "v450_median": 35.0,
+     "v450_successes": 16
+    }
+   ],
+   "per_seed": [
+    {
+     "k12": {
+      "mean": 118.8191667,
+      "successes": 220
+     },
+     "n_k12": 1200,
+     "n_v450": 1200,
+     "seed": 0,
+     "v450": {
+      "mean": 118.8191667,
+      "successes": 220
+     }
+    },
+    {
+     "k12": {
+      "mean": 96.92916667,
+      "successes": 143
+     },
+     "n_k12": 1200,
+     "n_v450": 1200,
+     "seed": 1,
+     "v450": {
+      "mean": 96.92916667,
+      "successes": 143
+     }
+    },
+    {
+     "k12": {
+      "mean": 109.0991667,
+      "successes": 121
+     },
+     "n_k12": 1200,
+     "n_v450": 1200,
+     "seed": 2,
+     "v450": {
+      "mean": 109.0991667,
+      "successes": 121
+     }
+    }
+   ],
+   "pooled_identical": true
+  },
+  "level_3_labels": {
+   "fields": {
+    "H == H": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "alive_frames == alive_frames": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "behavior_action == behavior_action": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "behavior_mask == behavior_mask": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "child_reply_lines == child_reply_lines": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "child_slots_used == child_slots_used": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "children.frames_executed == children.frames_executed": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "children.masks == children.masks": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "children.terminals == children.terminals": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "decision == decision": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "features_sha256 == features_sha256_k12_ref": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "frame == frame": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "max_concurrent_children == max_concurrent_children": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "obs.hazards.bullet_count == obs.hazards.bullet_count": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "obs.hazards.frame == obs.hazards.frame": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "obs.state == obs.state": {
+     "mismatches": 0,
+     "rows": 5166
+    },
+    "safe == safe": {
+     "mismatches": 0,
+     "rows": 5166
+    }
+   },
+   "fields_differing_by_design": {
+    "behavior": {
+     "reason": "naming only (random -> uniform_random, policy -> policy_greedy)",
+     "v450_to_v6_counts": {
+      "policy -> policy_greedy": 3964,
+      "random -> uniform_random": 1202
+     }
+    },
+    "child_replies_digest": {
+     "reason": "digest covers child reply lines that embed pids, so it differs per process"
+    },
+    "park_reply": {
+     "reason": "contains the parent pid"
+    }
+   },
+   "fields_equal": 17,
+   "fields_total": 17,
+   "rows_v450": 5166,
+   "rows_v6": 5166,
+   "same_keys": true
+  },
+  "level_4_checkpoints": {
+   "bytes": {
+    "k12": 34387,
+    "k48": 89683
+   },
+   "claimed_9_of_9_verified": true,
+   "eval_row_ckpt_all_agree": true,
+   "eval_row_ckpt_consistency": [
+    {
+     "agrees": true,
+     "arm": "k12_stochastic",
+     "cited": [
+      "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+     ],
+     "round2_file_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+     "seed": 0
+    },
+    {
+     "agrees": true,
+     "arm": "k12_stochastic",
+     "cited": [
+      "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+     ],
+     "round2_file_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+     "seed": 1
+    },
+    {
+     "agrees": true,
+     "arm": "k12_stochastic",
+     "cited": [
+      "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+     ],
+     "round2_file_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+     "seed": 2
+    },
+    {
+     "agrees": true,
+     "arm": "k48_stochastic",
+     "cited": [
+      "0115160bc259ea063481e7171cf665f4cf294f65ee2e022ad2507c417cce9066"
+     ],
+     "round2_file_sha256": "0115160bc259ea063481e7171cf665f4cf294f65ee2e022ad2507c417cce9066",
+     "seed": 0
+    },
+    {
+     "agrees": true,
+     "arm": "k48_stochastic",
+     "cited": [
+      "96725704797c43b901167847c52bd2da22d357f664ed68986616427bdc280f5c"
+     ],
+     "round2_file_sha256": "96725704797c43b901167847c52bd2da22d357f664ed68986616427bdc280f5c",
+     "seed": 1
+    },
+    {
+     "agrees": true,
+     "arm": "k48_stochastic",
+     "cited": [
+      "f7cf927cfa8af83162ca6314513f9721f051b848d2253d6b7d8cf94f63b9e85c"
+     ],
+     "round2_file_sha256": "f7cf927cfa8af83162ca6314513f9721f051b848d2253d6b7d8cf94f63b9e85c",
+     "seed": 2
+    },
+    {
+     "agrees": true,
+     "arm": "k12_greedy",
+     "cited": [
+      "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+     ],
+     "round2_file_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+     "seed": 0
+    },
+    {
+     "agrees": true,
+     "arm": "k12_greedy",
+     "cited": [
+      "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+     ],
+     "round2_file_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+     "seed": 1
+    },
+    {
+     "agrees": true,
+     "arm": "k12_greedy",
+     "cited": [
+      "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+     ],
+     "round2_file_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+     "seed": 2
+    },
+    {
+     "agrees": true,
+     "arm": "k48_greedy",
+     "cited": [
+      "0115160bc259ea063481e7171cf665f4cf294f65ee2e022ad2507c417cce9066"
+     ],
+     "round2_file_sha256": "0115160bc259ea063481e7171cf665f4cf294f65ee2e022ad2507c417cce9066",
+     "seed": 0
+    },
+    {
+     "agrees": true,
+     "arm": "k48_greedy",
+     "cited": [
+      "96725704797c43b901167847c52bd2da22d357f664ed68986616427bdc280f5c"
+     ],
+     "round2_file_sha256": "96725704797c43b901167847c52bd2da22d357f664ed68986616427bdc280f5c",
+     "seed": 1
+    },
+    {
+     "agrees": true,
+     "arm": "k48_greedy",
+     "cited": [
+      "f7cf927cfa8af83162ca6314513f9721f051b848d2253d6b7d8cf94f63b9e85c"
+     ],
+     "round2_file_sha256": "f7cf927cfa8af83162ca6314513f9721f051b848d2253d6b7d8cf94f63b9e85c",
+     "seed": 2
+    }
+   ],
+   "k12_vs_v450_identical_pairs": 9,
+   "k48_pairs": 9,
+   "k48_vs_v450_identical_pairs": 0,
+   "manifest_checkpoints": {
+    "entries": 18,
+    "mismatched": []
+   },
+   "pairs": 9
+  },
+  "v450_S_stochastic_recomputed": {
+   "distinct_values": 241,
+   "k": 484,
+   "mean": 108.2825,
+   "median": 53.0,
+   "n": 3600,
+   "rate": 0.1344444444
+  }
+ },
+ "ckpt_bit_equivalence": {
+  "k48_listing": [
+   {
+    "identical_to_v450": false,
+    "name": "seed0_round0",
+    "v450_sha256": "784a5f7ba2964f53515a22a34a907c74440da06b37be2935b192d4bd2f012347",
+    "v600_bytes": 89683,
+    "v600_path": ".tmp_v600_obsp/ckpt/k48/seed0/round0.pt",
+    "v600_sha256": "1440b2b9000e5f5d19e74843d28636e473c5960c05e837e737ab292f57973ce2"
+   },
+   {
+    "identical_to_v450": false,
+    "name": "seed0_round1",
+    "v450_sha256": "c0bd324acec210502ce39d8eb8c5b355745c2b99a7ffbe9c4626ffca87214da9",
+    "v600_bytes": 89683,
+    "v600_path": ".tmp_v600_obsp/ckpt/k48/seed0/round1.pt",
+    "v600_sha256": "6a3b9270f6fb260db68a0006628cf044bed19425aeca5a7c5fcda9c855a466ab"
+   },
+   {
+    "identical_to_v450": false,
+    "name": "seed0_round2",
+    "v450_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "v600_bytes": 89683,
+    "v600_path": ".tmp_v600_obsp/ckpt/k48/seed0/round2.pt",
+    "v600_sha256": "0115160bc259ea063481e7171cf665f4cf294f65ee2e022ad2507c417cce9066"
+   },
+   {
+    "identical_to_v450": false,
+    "name": "seed1_round0",
+    "v450_sha256": "aef780ca89c98d170bd7adbac1dacd2ba77ae9554d7c4efe9f499ae97370c814",
+    "v600_bytes": 89683,
+    "v600_path": ".tmp_v600_obsp/ckpt/k48/seed1/round0.pt",
+    "v600_sha256": "b8f9b47993e27d93e3971cee9aad22dd2ebdae99b7e7ef942c9f3a229343c3e2"
+   },
+   {
+    "identical_to_v450": false,
+    "name": "seed1_round1",
+    "v450_sha256": "9f7a7bc820445229848a190f7e7c173018d4a868395b39df79cad623119e4e4d",
+    "v600_bytes": 89683,
+    "v600_path": ".tmp_v600_obsp/ckpt/k48/seed1/round1.pt",
+    "v600_sha256": "197d2f909fc3c731db89928f12677a5e1fdfc826b7b44671d8ba6db848055ccc"
+   },
+   {
+    "identical_to_v450": false,
+    "name": "seed1_round2",
+    "v450_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "v600_bytes": 89683,
+    "v600_path": ".tmp_v600_obsp/ckpt/k48/seed1/round2.pt",
+    "v600_sha256": "96725704797c43b901167847c52bd2da22d357f664ed68986616427bdc280f5c"
+   },
+   {
+    "identical_to_v450": false,
+    "name": "seed2_round0",
+    "v450_sha256": "4f380beb43806045568023b251344e0faf27cab6b7771c06650ef7515296cb70",
+    "v600_bytes": 89683,
+    "v600_path": ".tmp_v600_obsp/ckpt/k48/seed2/round0.pt",
+    "v600_sha256": "74130bbec74bce67bbf016a1756cecb7a4689e4711962346e4a6354d750629c5"
+   },
+   {
+    "identical_to_v450": false,
+    "name": "seed2_round1",
+    "v450_sha256": "2f37152251b27c7582cdc29d74a2919062fd34f5fd7314eea41d4757df3d80c5",
+    "v600_bytes": 89683,
+    "v600_path": ".tmp_v600_obsp/ckpt/k48/seed2/round1.pt",
+    "v600_sha256": "b018d8e332a484682e97ba46a0898b1d3d62bc00737bdf220bbb5ec452c81f2c"
+   },
+   {
+    "identical_to_v450": false,
+    "name": "seed2_round2",
+    "v450_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "v600_bytes": 89683,
+    "v600_path": ".tmp_v600_obsp/ckpt/k48/seed2/round2.pt",
+    "v600_sha256": "f7cf927cfa8af83162ca6314513f9721f051b848d2253d6b7d8cf94f63b9e85c"
+   }
+  ],
+  "pairs_k12_vs_v450": [
+   {
+    "identical": true,
+    "name": "seed0_round0",
+    "v450_bytes": 34387,
+    "v450_path": ".tmp_v450_cf/ckpt/seed0/round0.pt",
+    "v450_sha256": "784a5f7ba2964f53515a22a34a907c74440da06b37be2935b192d4bd2f012347",
+    "v600_bytes": 34387,
+    "v600_path": ".tmp_v600_obsp/ckpt/k12/seed0/round0.pt",
+    "v600_sha256": "784a5f7ba2964f53515a22a34a907c74440da06b37be2935b192d4bd2f012347"
+   },
+   {
+    "identical": true,
+    "name": "seed0_round1",
+    "v450_bytes": 34387,
+    "v450_path": ".tmp_v450_cf/ckpt/seed0/round1.pt",
+    "v450_sha256": "c0bd324acec210502ce39d8eb8c5b355745c2b99a7ffbe9c4626ffca87214da9",
+    "v600_bytes": 34387,
+    "v600_path": ".tmp_v600_obsp/ckpt/k12/seed0/round1.pt",
+    "v600_sha256": "c0bd324acec210502ce39d8eb8c5b355745c2b99a7ffbe9c4626ffca87214da9"
+   },
+   {
+    "identical": true,
+    "name": "seed0_round2",
+    "v450_bytes": 34387,
+    "v450_path": ".tmp_v450_cf/ckpt/seed0/round2.pt",
+    "v450_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "v600_bytes": 34387,
+    "v600_path": ".tmp_v600_obsp/ckpt/k12/seed0/round2.pt",
+    "v600_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+   },
+   {
+    "identical": true,
+    "name": "seed1_round0",
+    "v450_bytes": 34387,
+    "v450_path": ".tmp_v450_cf/ckpt/seed1/round0.pt",
+    "v450_sha256": "aef780ca89c98d170bd7adbac1dacd2ba77ae9554d7c4efe9f499ae97370c814",
+    "v600_bytes": 34387,
+    "v600_path": ".tmp_v600_obsp/ckpt/k12/seed1/round0.pt",
+    "v600_sha256": "aef780ca89c98d170bd7adbac1dacd2ba77ae9554d7c4efe9f499ae97370c814"
+   },
+   {
+    "identical": true,
+    "name": "seed1_round1",
+    "v450_bytes": 34387,
+    "v450_path": ".tmp_v450_cf/ckpt/seed1/round1.pt",
+    "v450_sha256": "9f7a7bc820445229848a190f7e7c173018d4a868395b39df79cad623119e4e4d",
+    "v600_bytes": 34387,
+    "v600_path": ".tmp_v600_obsp/ckpt/k12/seed1/round1.pt",
+    "v600_sha256": "9f7a7bc820445229848a190f7e7c173018d4a868395b39df79cad623119e4e4d"
+   },
+   {
+    "identical": true,
+    "name": "seed1_round2",
+    "v450_bytes": 34387,
+    "v450_path": ".tmp_v450_cf/ckpt/seed1/round2.pt",
+    "v450_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "v600_bytes": 34387,
+    "v600_path": ".tmp_v600_obsp/ckpt/k12/seed1/round2.pt",
+    "v600_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+   },
+   {
+    "identical": true,
+    "name": "seed2_round0",
+    "v450_bytes": 34387,
+    "v450_path": ".tmp_v450_cf/ckpt/seed2/round0.pt",
+    "v450_sha256": "4f380beb43806045568023b251344e0faf27cab6b7771c06650ef7515296cb70",
+    "v600_bytes": 34387,
+    "v600_path": ".tmp_v600_obsp/ckpt/k12/seed2/round0.pt",
+    "v600_sha256": "4f380beb43806045568023b251344e0faf27cab6b7771c06650ef7515296cb70"
+   },
+   {
+    "identical": true,
+    "name": "seed2_round1",
+    "v450_bytes": 34387,
+    "v450_path": ".tmp_v450_cf/ckpt/seed2/round1.pt",
+    "v450_sha256": "2f37152251b27c7582cdc29d74a2919062fd34f5fd7314eea41d4757df3d80c5",
+    "v600_bytes": 34387,
+    "v600_path": ".tmp_v600_obsp/ckpt/k12/seed2/round1.pt",
+    "v600_sha256": "2f37152251b27c7582cdc29d74a2919062fd34f5fd7314eea41d4757df3d80c5"
+   },
+   {
+    "identical": true,
+    "name": "seed2_round2",
+    "v450_bytes": 34387,
+    "v450_path": ".tmp_v450_cf/ckpt/seed2/round2.pt",
+    "v450_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "v600_bytes": 34387,
+    "v600_path": ".tmp_v600_obsp/ckpt/k12/seed2/round2.pt",
+    "v600_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   }
+  ],
+  "summary": {
+   "bytes": {
+    "k12": 34387,
+    "k48": 89683
+   },
+   "claimed_9_of_9_verified": true,
+   "eval_row_ckpt_all_agree": true,
+   "eval_row_ckpt_consistency": [
+    {
+     "agrees": true,
+     "arm": "k12_stochastic",
+     "cited": [
+      "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+     ],
+     "round2_file_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+     "seed": 0
+    },
+    {
+     "agrees": true,
+     "arm": "k12_stochastic",
+     "cited": [
+      "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+     ],
+     "round2_file_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+     "seed": 1
+    },
+    {
+     "agrees": true,
+     "arm": "k12_stochastic",
+     "cited": [
+      "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+     ],
+     "round2_file_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+     "seed": 2
+    },
+    {
+     "agrees": true,
+     "arm": "k48_stochastic",
+     "cited": [
+      "0115160bc259ea063481e7171cf665f4cf294f65ee2e022ad2507c417cce9066"
+     ],
+     "round2_file_sha256": "0115160bc259ea063481e7171cf665f4cf294f65ee2e022ad2507c417cce9066",
+     "seed": 0
+    },
+    {
+     "agrees": true,
+     "arm": "k48_stochastic",
+     "cited": [
+      "96725704797c43b901167847c52bd2da22d357f664ed68986616427bdc280f5c"
+     ],
+     "round2_file_sha256": "96725704797c43b901167847c52bd2da22d357f664ed68986616427bdc280f5c",
+     "seed": 1
+    },
+    {
+     "agrees": true,
+     "arm": "k48_stochastic",
+     "cited": [
+      "f7cf927cfa8af83162ca6314513f9721f051b848d2253d6b7d8cf94f63b9e85c"
+     ],
+     "round2_file_sha256": "f7cf927cfa8af83162ca6314513f9721f051b848d2253d6b7d8cf94f63b9e85c",
+     "seed": 2
+    },
+    {
+     "agrees": true,
+     "arm": "k12_greedy",
+     "cited": [
+      "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+     ],
+     "round2_file_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+     "seed": 0
+    },
+    {
+     "agrees": true,
+     "arm": "k12_greedy",
+     "cited": [
+      "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+     ],
+     "round2_file_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+     "seed": 1
+    },
+    {
+     "agrees": true,
+     "arm": "k12_greedy",
+     "cited": [
+      "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+     ],
+     "round2_file_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+     "seed": 2
+    },
+    {
+     "agrees": true,
+     "arm": "k48_greedy",
+     "cited": [
+      "0115160bc259ea063481e7171cf665f4cf294f65ee2e022ad2507c417cce9066"
+     ],
+     "round2_file_sha256": "0115160bc259ea063481e7171cf665f4cf294f65ee2e022ad2507c417cce9066",
+     "seed": 0
+    },
+    {
+     "agrees": true,
+     "arm": "k48_greedy",
+     "cited": [
+      "96725704797c43b901167847c52bd2da22d357f664ed68986616427bdc280f5c"
+     ],
+     "round2_file_sha256": "96725704797c43b901167847c52bd2da22d357f664ed68986616427bdc280f5c",
+     "seed": 1
+    },
+    {
+     "agrees": true,
+     "arm": "k48_greedy",
+     "cited": [
+      "f7cf927cfa8af83162ca6314513f9721f051b848d2253d6b7d8cf94f63b9e85c"
+     ],
+     "round2_file_sha256": "f7cf927cfa8af83162ca6314513f9721f051b848d2253d6b7d8cf94f63b9e85c",
+     "seed": 2
+    }
+   ],
+   "k12_vs_v450_identical_pairs": 9,
+   "k48_pairs": 9,
+   "k48_vs_v450_identical_pairs": 0,
+   "manifest_checkpoints": {
+    "entries": 18,
+    "mismatched": []
+   },
+   "pairs": 9
+  }
+ },
+ "claims": {
+  "can_claim": [
+   {
+    "id": "C1",
+    "text": "在完整 v4.5.0 数据管线上，K=12 对照精确复现 v4.5.0 `S`：484/3600 = 13.4444%、均值 108.2825 决策、中位数 53.0 决策、241 个不同取值；且 3,600 条 eval 行与 v4.5.0 的 `eval_stochastic.jsonl` 逐字段相同（19 个字段、0 处不符；3600/3600 条规范化行哈希相同）。"
+   },
+   {
+    "id": "C2",
+    "text": "K=48 stochastic 为 426/3600 = 11.8333%，相对同管线 K=12 对照（因对照与 v4.5.0 相同，也即相对 13.4444%）为 -58 条 / -1.6111 pp，比值 0.8802×（相对变化 -11.98%）。"
+   },
+   {
+    "id": "C3",
+    "text": "P1 不成立：预注册方向（K48 > K12）的单侧 Fisher p = 0.9818；K=48 的 CP95 为 [10.7956%, 12.9334%]，不含 13.4444%；差值的 Clopper-Pearson/MOVER 95% 区间为 [-3.1660, -0.0567] pp。"
+   },
+   {
+    "id": "C4",
+    "text": "行级（预注册单位）上反向是名义显著的：单侧 Fisher p = 0.021586、精确 McNemar b=342 / c=400 p_less = 0.01816；但该单位伪重复了 12 格（deff 14.22、n_eff 253.1），12 格精确符号翻转 p_less = 0.3159、4 窗口精确 p_less = 0.3125 —— 所以在独立单位上**两个方向都不能宣称**。"
+   },
+   {
+    "id": "C5",
+    "text": "存在「均值/中位数升、成功率降」的反向：均值升 +6.1069 决策（114.3894 vs 108.2825）、中位数升 +16.0 决策（69.0 vs 53.0），而成功数降 58 条（-1.6111 pp）；非成功 episode 的平均长度也升 10.9741 决策（89.4776 vs 78.5035）。"
+   },
+   {
+    "id": "C6",
+    "text": "P2 不成立，且本轮**可判定**（两臂都跑了）：K=48 3/12 格 vs K=12 3/12 格；格级 Fisher 双侧 p = 1.0000（单侧 0.6798）；12 格精确 McNemar p = 1.0000，翻转各 1 格（K=12 独占 s0_w17、K=48 独占 s2_w18）。"
+   },
+   {
+    "id": "C7",
+    "text": "管线保真在四个层级都是精确的：eval 行 3600/3600 条在 19 个字段上相同；逐种子与逐格聚合相同；标签 5166/5166 条在 17/17 个比对字段上 0 处不符（含每行的 `features_sha256` == K=12 参考哈希）；K=12 checkpoint 9/9 个与 `.tmp_v450_cf` 位相同（sha256 已列）。"
+   },
+   {
+    "id": "C8",
+    "text": "K=48 的效应是窗口特异的：w17 271 → 192（-79/900 = -8.7778 pp）、w18 31 → 64（+33/900 = +3.6667 pp），w11 -5、w12 -7；逐种子 s0 -108（-9.0000 pp）、s1 -21（-1.7500 pp）、s2 +71（+5.9167 pp）。池化 -58 主要由 w17（-79）贡献。"
+   },
+   {
+    "id": "C9",
+    "text": "有效性折扣很大：12 格单因素 ICC 为 0.1530（K=12）/ 0.1026（K=48），deff 46.75 / 31.68，因此 3,600 条只相当于 77.0 / 113.6 条独立 episode；12 格是本设计里仍能在 α=0.05 下拒绝的最粗层级（最小 p = 1/4096 = 0.000244），4 窗口做不到（最小 p = 0.0625）。"
+   },
+   {
+    "id": "C10",
+    "text": "预注册门禁：S-label 通过（标签器 18/18、5166 个状态 ≥ 4,000）、S-fork 通过（D3 保真 5/5 断言）、S-pipe 未触发（K=12 13.4444% 远高于 5%）；按预注册分支表，本轮判定为 S-fail（观测维度关闭）。"
+   }
+  ],
+  "cannot_claim": [
+   {
+    "id": "N1",
+    "text": "不能声称 K=48 胜过 K=12（或胜过 v4.5.0，或「观测密度是瓶颈、下一轮应把 K 推到 96」）：点估计为 -1.6111 pp，预注册方向 p = 0.9818；S-ok 分支未达到（K=48 11.8333% < 13.4444%）。"
+   },
+   {
+    "id": "N2",
+    "text": "也不能声称存在真实的（总体层面的）下降：折扣之后 -1.6111 pp 不可分辨 —— 12 格精确 p_less = 0.3159、4 窗口 p_less = 0.3125、12 格自助法 95% 差区间 [-7.5000, +3.5278] pp 含 0、deff 14.22。"
+   },
+   {
+    "id": "N3",
+    "text": "不能声称 greedy 变好或变差：3/12 vs 3/12、格级 Fisher p = 1.0000，12 个单位的分辨率分不开；两臂各赢 1 格，K=48 的 greedy 池化均值低 28.0 决策（135.25 vs 163.25），这是描述性而非推断性差异。"
+   },
+   {
+    "id": "N4",
+    "text": "不能把 +6.1069 决策的均值上升读成终点进展：预注册终点是「活满 300」，它下降 58 条（-1.6111 pp）；均值上升来自 60–299 中段变长，而恰好 300 的顶段变薄。"
+   },
+   {
+    "id": "N5",
+    "text": "不能把 3,600 条（或 7,200 条 greedy）当作独立样本：ICC 0.1530/0.1026 给出 n_eff 77.0/113.6（对比差值的 n_eff 253.1）；greedy 臂结构上只有 12 个单位（池化 25.0000% 恒等于 3/12）。"
+   },
+   {
+    "id": "N6",
+    "text": "不能把 4 窗口符号检验当证据：1 个正向窗口 / 4，精确单侧 p = 0.9375，而 4 单位的最小可达单侧 p = 0.0625 > 0.05，该检验在 α=0.05 下结构上无法拒绝；3 种子符号检验更弱。"
+   },
+   {
+    "id": "N7",
+    "text": "不能把 -1.6111 pp 单独因果归给「更多观测」：K=48 臂是 K=12 DAgger 行为策略所生成数据的分布外消费者（RUN.md §8.4），且比较只覆盖一条管线、一个锚点、一个 H、300 决策预算。"
+   },
+   {
+    "id": "N8",
+    "text": "不能拿训练集拟合说「K=48 训练得更好只是运气差」：其 final BCE 为 0.2131–0.2906 vs 0.3200–0.4042、准确率 0.8686–0.9105 vs 0.8087–0.8628，但这些是训练集统计（训练期从未读 dev），且没有迁移到终点（426 vs 484）。"
+   },
+   {
+    "id": "N9",
+    "text": "不能外推到 300 决策之外（没有 600/900 决策测量）、到其他锚点/窗口（只有 4 个 dev 窗口、3 个种子）、到像素，或到「学会了 20 秒躲弹幕」。"
+   },
+   {
+    "id": "N10",
+    "text": "不能把 P3 说成相对 v4.5.0 的「增益」：它是精确相等（484 = 484、13.4444% = 13.4444%、0.0000 pp），即管线保真，不是提升。"
+   }
+  ]
+ },
+ "created_utc": "2026-11-21T17:27:01Z",
+ "definitions": {
+  "arms_evaluated": [
+   "K=12 stochastic (3,600)",
+   "K=48 stochastic (3,600)",
+   "K=12 greedy (3,600 = 12 cells x 300 identical)",
+   "K=48 greedy (3,600 = 12 cells x 300 identical)"
+  ],
+  "arms_missing": [],
+  "cells": "3 policy seeds x 4 dev windows (11, 12, 17, 18) = 12 cells x 300 episodes per arm",
+  "decision_frames": 2,
+  "decisions_cap": 300,
+  "horizon_frames": 600,
+  "pairing": "K=48 vs K=12 are paired at the cell level and matched at (seed, window, episode) as an initial condition; not common random numbers",
+  "reference_S": "v4.5.0 S: stochastic 484/3,600 = 13.4444% (recomputed from its raw JSONL), greedy 3/12",
+  "success": "survived == true, equivalently decisions_executed >= decisions_cap (300); 0 contradictions across all 14,400 eval rows",
+  "unit_of_independence": "the (seed, window) cell, not the episode; greedy has structurally 12 units per arm"
+ },
+ "effect_sizes": {
+  "bands": [
+   {
+    "band": ">=29 and <60",
+    "diff": -223,
+    "k12": 1923,
+    "k48": 1700
+   },
+   {
+    "band": ">=60 and <120",
+    "diff": 84,
+    "k12": 463,
+    "k48": 547
+   },
+   {
+    "band": ">=120 and <180",
+    "diff": 83,
+    "k12": 416,
+    "k48": 499
+   },
+   {
+    "band": ">=180 and <240",
+    "diff": 50,
+    "k12": 203,
+    "k48": 253
+   },
+   {
+    "band": ">=240 and <300",
+    "diff": 64,
+    "k12": 111,
+    "k48": 175
+   },
+   {
+    "band": "==300",
+    "diff": -58,
+    "k12": 484,
+    "k48": 426
+   }
+  ],
+  "bands_reading": "K48 在 [29,60) 少 223 条，在 [60,120) / [120,180) / [180,240) / [240,300) 分别 +84 / +83 / +50 / +64 条，但在恰好 300 处少 58 条",
+  "mean_return_decisions": {
+   "diff": 6.106944444,
+   "k12": 108.2825,
+   "k48": 114.3894444,
+   "relative_change": 0.05639825867
+  },
+  "median_return_decisions": {
+   "diff": 16.0,
+   "k12": 53.0,
+   "k48": 69.0,
+   "relative_change": 0.3018867925
+  },
+  "non_success_mean": {
+   "diff": 10.97410058,
+   "k12": 78.50353017,
+   "k48": 89.47763075,
+   "n_k12": 3116,
+   "n_k48": 3174
+  },
+  "quantiles": [
+   {
+    "k12": 32.0,
+    "k48": 33.0,
+    "q": 10
+   },
+   {
+    "k12": 36.75,
+    "k48": 37.0,
+    "q": 25
+   },
+   {
+    "k12": 53.0,
+    "k48": 69.0,
+    "q": 50
+   },
+   {
+    "k12": 155.0,
+    "k48": 170.0,
+    "q": 75
+   },
+   {
+    "k12": 300.0,
+    "k48": 300.0,
+    "q": 90
+   },
+   {
+    "k12": 300.0,
+    "k48": 300.0,
+    "q": 95
+   }
+  ],
+  "reversal_present": true,
+  "reversal_statement": "均值与中位数上升（+6.1069 / +16.0 决策），而终点下降（426 vs 484 条成功 = -1.6111 pp）：质量从 <60 段与 300 段移入 60–299 的中段，所以均值升、但活满 300 的条数降",
+  "success_rate": {
+   "diff_pp": -1.611111111,
+   "k12": 0.1344444444,
+   "k48": 0.1183333333,
+   "ratio": 0.8801652893,
+   "relative_change": -0.1198347107,
+   "successes_lost": 58
+  }
+ },
+ "inputs": {
+  "RUN.md": {
+   "bytes": 37442,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\RUN.md",
+   "sha256": "c57bc1c3626a176026d9fe5ff32afd7a68192180b7a2605df0f525bdd11864c1"
+  },
+  "audio_audit.json": {
+   "bytes": 2906,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\audio_audit.json",
+   "sha256": "8072445ead0c88877797bc5938b687e166909246867d0f7d98f6543ce87c22e2"
+  },
+  "diagnostics.json": {
+   "bytes": 40341,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\diagnostics.json",
+   "sha256": "7215fc5c0719985d0967785a690fef0e9345aa65fef2cccc65ae5be5e71136e3"
+  },
+  "eval_k12_greedy.jsonl": {
+   "bytes": 2685981,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k12_greedy.jsonl",
+   "sha256": "727ca7aad667b93b1c42f98b99797e27d25414c9b6fbb243e429fe2355424625"
+  },
+  "eval_k12_greedy_seed0.summary.json": {
+   "bytes": 5554,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k12_greedy_seed0.summary.json",
+   "sha256": "dc2d7cfc18f24a99f937b12a92f6aaf3304e790aa580b0a0c9822dd138c20ab1"
+  },
+  "eval_k12_greedy_seed1.summary.json": {
+   "bytes": 5555,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k12_greedy_seed1.summary.json",
+   "sha256": "e86a8fe4ff2ee4af39e95c535448429761bc7e70a353b8a8a7b32fd8c9185b6e"
+  },
+  "eval_k12_greedy_seed2.summary.json": {
+   "bytes": 5554,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k12_greedy_seed2.summary.json",
+   "sha256": "39cbe68dcaac084d692e422857e4177a8ed8ae94ffa3084f05b434eb09742b15"
+  },
+  "eval_k12_stochastic.jsonl": {
+   "bytes": 2701160,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k12_stochastic.jsonl",
+   "sha256": "8a35fa1fb4e4052eee60a93217942a1cfbe300472c634373debb89cdb8a4ca7e"
+  },
+  "eval_k12_stochastic_seed0.summary.json": {
+   "bytes": 5653,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k12_stochastic_seed0.summary.json",
+   "sha256": "d32545bf77717879d090f3f378db45a3355d4832a46627e779b9ab452d25cc9b"
+  },
+  "eval_k12_stochastic_seed1.summary.json": {
+   "bytes": 5648,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k12_stochastic_seed1.summary.json",
+   "sha256": "6d45a7edb1458aa042963cbae3c66a3f2dae75d72c540bec020d79c00ae22484"
+  },
+  "eval_k12_stochastic_seed2.summary.json": {
+   "bytes": 5650,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k12_stochastic_seed2.summary.json",
+   "sha256": "f5263c94d97845da8b6aa69257a3173fa8f0e17d74ed17bd96b9b6eb13c3e432"
+  },
+  "eval_k48_greedy.jsonl": {
+   "bytes": 2685345,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k48_greedy.jsonl",
+   "sha256": "a371e1db4766aab1e7fa01fd1b81edc4f38944cfff9a61b76543b9840a4e8541"
+  },
+  "eval_k48_greedy_seed0.summary.json": {
+   "bytes": 5558,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k48_greedy_seed0.summary.json",
+   "sha256": "d6246e63a676a85432ec1e66bcfce42f5650ea0832f509df484681e955ca0285"
+  },
+  "eval_k48_greedy_seed1.summary.json": {
+   "bytes": 5550,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k48_greedy_seed1.summary.json",
+   "sha256": "e6a50dee91006b50188e0044eb3725724ec8e24e3eb6570dc29a0179c3a40cc8"
+  },
+  "eval_k48_greedy_seed2.summary.json": {
+   "bytes": 5553,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k48_greedy_seed2.summary.json",
+   "sha256": "ae9c09ac5b0cfdf211c4aa0c735a6847364338a9af443ab3b4f8be62f119a8f0"
+  },
+  "eval_k48_stochastic.jsonl": {
+   "bytes": 2702567,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k48_stochastic.jsonl",
+   "sha256": "48ff0f490cce68d56f2449931902f32dd1a8d76352cc408133c01b46cd58d745"
+  },
+  "eval_k48_stochastic_seed0.summary.json": {
+   "bytes": 5652,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k48_stochastic_seed0.summary.json",
+   "sha256": "1fa604ed0332f317070cd68eb220d6ad3d700fd1e2d1cbbd8f681e13afc000c6"
+  },
+  "eval_k48_stochastic_seed1.summary.json": {
+   "bytes": 5654,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k48_stochastic_seed1.summary.json",
+   "sha256": "5a23a059a131a3d168b03c4423cc11dcfa31ad9ca17e73a64500d267d936808c"
+  },
+  "eval_k48_stochastic_seed2.summary.json": {
+   "bytes": 5649,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_k48_stochastic_seed2.summary.json",
+   "sha256": "27bc1ce18c5fd8d63ca295489a92a109f56f33e7ef7faa7e63765be159259ddf"
+  },
+  "eval_merge.json": {
+   "bytes": 4557,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\eval_merge.json",
+   "sha256": "09fb8e57f3045d2514752d28e3ece8162f96126f9cc9552f6e7b3f2be4511153"
+  },
+  "fidelity_d3.json": {
+   "bytes": 26490,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\fidelity_d3.json",
+   "sha256": "efd73b483d89fc7df6850881f34f79ccefa4ea232cdf94f51b53692cfc8fe437"
+  },
+  "labeller_selfcheck.json": {
+   "bytes": 17676,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\labeller_selfcheck.json",
+   "sha256": "540a5f1f7891d7b958a99a49e3bde26f41537ee7ca6fe5c281298ed16b80ec48"
+  },
+  "labels_pipe.jsonl": {
+   "bytes": 41374900,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\labels_pipe.jsonl",
+   "sha256": "eeb2f9d6429dbc1430d48b1d18d0b1c127e851d86e476fa26a70124e94e04260"
+  },
+  "labels_stats.json": {
+   "bytes": 16382,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\labels_stats.json",
+   "sha256": "6ca5caa1090e86a6ea49768bffd0cb2b6abbe9af06cab92ed66b41f3151e8628"
+  },
+  "manifest.json": {
+   "bytes": 22483,
+   "in_manifest": false,
+   "matches_manifest": false,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\manifest.json",
+   "sha256": "7e3fbdc08fbac854ad3b49a4101ff3d377d2acbfcfc49fe064f2ad9f7f0817f2"
+  },
+  "merge.json": {
+   "bytes": 6488,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\merge.json",
+   "sha256": "6481c990fee094c641ecaa6ad2024f680f516f1f0fcb0de60780b4bb1722842a"
+  },
+  "preflight.json": {
+   "bytes": 4103,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\preflight.json",
+   "sha256": "ba2127cba7f379adc62faba97fc78ee40a2e0ddce6dda97a3b1eb9642f17dd91"
+  },
+  "selfcheck_equiv_rows.jsonl": {
+   "bytes": 1569419,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\selfcheck_equiv_rows.jsonl",
+   "sha256": "a4fec4be3a91cb4a0a41c54a1af271d872a3273a952317ce467c979fa7f54ce2"
+  },
+  "train_k12.json": {
+   "bytes": 6289,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\train_k12.json",
+   "sha256": "741412f1f187df3d975c414c7d6bde8a4b6fb453de00188af03430e972cde36f"
+  },
+  "train_k48.json": {
+   "bytes": 6285,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\train_k48.json",
+   "sha256": "25d8c0294113e9392e1eb97d5bb0c2c890cf1b6735849b7687fa516a2fa585c9"
+  },
+  "train_summary.json": {
+   "bytes": 12884,
+   "in_manifest": true,
+   "matches_manifest": true,
+   "path": "Document\\Update\\Alpha\\v6.0.0\\evidence\\OBSP\\train_summary.json",
+   "sha256": "5922c5eaa090d93161096eb7d917f13f1aba5d3f67f60aa2d08d1cf945ad55f0"
+  },
+  "v4.5.0/evidence/CF/eval_greedy.jsonl": {
+   "bytes": 2573842,
+   "in_manifest": null,
+   "matches_manifest": null,
+   "path": "Document/Update/Alpha/v4.5.0/evidence/CF/eval_greedy.jsonl",
+   "sha256": "db5aa75612613d89afa64b7af02314c471ff17d22b242fd8c270440702d91bd8"
+  },
+  "v4.5.0/evidence/CF/eval_stochastic.jsonl": {
+   "bytes": 2589631,
+   "in_manifest": null,
+   "matches_manifest": null,
+   "path": "Document/Update/Alpha/v4.5.0/evidence/CF/eval_stochastic.jsonl",
+   "sha256": "daf41e4f4d8a43b96bdf3e7201c8c58f05d93087101e688d77cbe52ea67f2b8b"
+  },
+  "v4.5.0/evidence/CF/labels_round0.jsonl": {
+   "bytes": 3909380,
+   "in_manifest": null,
+   "matches_manifest": null,
+   "path": "Document/Update/Alpha/v4.5.0/evidence/CF/labels_round0.jsonl",
+   "sha256": "0d8ef33e35ace45a2b7275f455d8d696ee28ce2e99088c2e7b74729ac478118f"
+  },
+  "v4.5.0/evidence/CF/labels_round1.jsonl": {
+   "bytes": 6696115,
+   "in_manifest": null,
+   "matches_manifest": null,
+   "path": "Document/Update/Alpha/v4.5.0/evidence/CF/labels_round1.jsonl",
+   "sha256": "56580bc363ca1d8d13d5b8ab03b2cb30a53c5540cb6d97ee7fd5fb6cb15c51f7"
+  },
+  "v4.5.0/evidence/CF/labels_round2.jsonl": {
+   "bytes": 6084791,
+   "in_manifest": null,
+   "matches_manifest": null,
+   "path": "Document/Update/Alpha/v4.5.0/evidence/CF/labels_round2.jsonl",
+   "sha256": "857daa116f5697d5543b1d09c61061164ec049fca5ccc7a4e08ac5db2ecd438f"
+  }
+ },
+ "integrity": {
+  "audio_all_muted": true,
+  "crosscheck_vs_diagnostics_json": {
+   "all_agree": true,
+   "arms": [
+    {
+     "agrees": true,
+     "arm": "k12_stochastic",
+     "diagnostics": {
+      "distinct_values": 241,
+      "max": 300.0,
+      "mean": 108.2825,
+      "median": 53.0,
+      "min": 29.0,
+      "n": 3600,
+      "success_rate": 0.134444,
+      "successes": 484
+     },
+     "recomputed": {
+      "distinct_values": 241,
+      "max": 300.0,
+      "mean": 108.2825,
+      "median": 53.0,
+      "min": 29.0,
+      "n": 3600,
+      "success_rate": 0.1344444444,
+      "successes": 484
+     }
+    },
+    {
+     "agrees": true,
+     "arm": "k48_stochastic",
+     "diagnostics": {
+      "distinct_values": 259,
+      "max": 300.0,
+      "mean": 114.3894,
+      "median": 69.0,
+      "min": 29.0,
+      "n": 3600,
+      "success_rate": 0.118333,
+      "successes": 426
+     },
+     "recomputed": {
+      "distinct_values": 259,
+      "max": 300.0,
+      "mean": 114.3894444,
+      "median": 69.0,
+      "min": 29.0,
+      "n": 3600,
+      "success_rate": 0.1183333333,
+      "successes": 426
+     }
+    },
+    {
+     "agrees": true,
+     "arm": "k12_greedy",
+     "diagnostics": {
+      "distinct_values": 10,
+      "max": 300.0,
+      "mean": 163.25,
+      "median": 162.0,
+      "min": 31.0,
+      "n": 3600,
+      "success_rate": 0.25,
+      "successes": 900
+     },
+     "recomputed": {
+      "distinct_values": 10,
+      "max": 300.0,
+      "mean": 163.25,
+      "median": 162.0,
+      "min": 31.0,
+      "n": 3600,
+      "success_rate": 0.25,
+      "successes": 900
+     }
+    },
+    {
+     "agrees": true,
+     "arm": "k48_greedy",
+     "diagnostics": {
+      "distinct_values": 8,
+      "max": 300.0,
+      "mean": 135.25,
+      "median": 92.0,
+      "min": 31.0,
+      "n": 3600,
+      "success_rate": 0.25,
+      "successes": 900
+     },
+     "recomputed": {
+      "distinct_values": 8,
+      "max": 300.0,
+      "mean": 135.25,
+      "median": 92.0,
+      "min": 31.0,
+      "n": 3600,
+      "success_rate": 0.25,
+      "successes": 900
+     }
+    }
+   ]
+  },
+  "crosscheck_vs_eval_merge_json": {
+   "all_agree": true,
+   "arms": [
+    {
+     "agrees": true,
+     "arm": "k12_stochastic",
+     "recomputed": {
+      "episodes": 3600,
+      "success_rate": 0.1344444444,
+      "survived": 484
+     }
+    },
+    {
+     "agrees": true,
+     "arm": "k48_stochastic",
+     "recomputed": {
+      "episodes": 3600,
+      "success_rate": 0.1183333333,
+      "survived": 426
+     }
+    },
+    {
+     "agrees": true,
+     "arm": "k12_greedy",
+     "recomputed": {
+      "episodes": 3600,
+      "success_rate": 0.25,
+      "survived": 900
+     }
+    },
+    {
+     "agrees": true,
+     "arm": "k48_greedy",
+     "recomputed": {
+      "episodes": 3600,
+      "success_rate": 0.25,
+      "survived": 900
+     }
+    }
+   ],
+   "missing": [],
+   "note": "k12_greedy is present in combos but absent from required_combos (see run_md_checks.structural_gap)",
+   "required_combos": [
+    "k12_stochastic",
+    "k48_stochastic",
+    "k48_greedy"
+   ]
+  },
+  "error_rows": 0,
+  "eval_merge_all_pass": true,
+  "eval_rows": {
+   "k12_greedy": 3600,
+   "k12_stochastic": 3600,
+   "k48_greedy": 3600,
+   "k48_stochastic": 3600,
+   "total": 14400
+  },
+  "fidelity_all_pass": true,
+  "invalid_rows": 0,
+  "labels_sha256_matches_train_reports": true,
+  "manifest": {
+   "files_checked": 57,
+   "files_listed": 57,
+   "mismatched": [],
+   "missing": []
+  },
+  "manifest_sha256": "7e3fbdc08fbac854ad3b49a4101ff3d377d2acbfcfc49fe064f2ad9f7f0817f2",
+  "merge_all_pass": true,
+  "preflight_all_pass": true,
+  "selfcheck_all_pass": true,
+  "success_definition_contradictions": 0
+ },
+ "prereg": {
+  "bytes": 5484,
+  "criteria_used": [
+   "P1 (stochastic: K=48 > same-pipeline K=12, directional; report vs 13.4444%)",
+   "P2 (greedy 12-cell success count: K=48 > same-pipeline K=12)",
+   "P3 (pipeline fidelity: K=12 reproduces >= 13.4444%)",
+   "§2.1 S-label / S-fork / S-pipe / S-ok / S-partial / S-fail"
+  ],
+  "erratum_note": "§0's mid-run snapshot (1,558/1,594, 0.39%/1.32%) is superseded by the erratum; the criteria used here are §1-§2 only",
+  "path": "Document/Update/Alpha/v6.0.0/PREREGISTRATION_OBS_PIPE_001.md",
+  "sha256": "47360e7da87d702318bdc7c18779d4f75f3dc89e5c162c5c557ee644893d0c60"
+ },
+ "producer": ".tmp_analysis_60/run_analysis.py (offline; no engine; no existing evidence file modified)",
+ "recomputed": {
+  "arms": {
+   "k12_greedy": {
+    "distinct_values": 10,
+    "invalid_rows": 0,
+    "max": 300.0,
+    "mean": 163.25,
+    "median": 162.0,
+    "min": 31.0,
+    "return_sum": 587700,
+    "rows": 3600,
+    "success_rate": 0.25,
+    "successes": 900
+   },
+   "k12_stochastic": {
+    "distinct_values": 241,
+    "invalid_rows": 0,
+    "max": 300.0,
+    "mean": 108.2825,
+    "median": 53.0,
+    "min": 29.0,
+    "return_sum": 389817,
+    "rows": 3600,
+    "success_rate": 0.1344444444,
+    "successes": 484
+   },
+   "k48_greedy": {
+    "distinct_values": 8,
+    "invalid_rows": 0,
+    "max": 300.0,
+    "mean": 135.25,
+    "median": 92.0,
+    "min": 31.0,
+    "return_sum": 486900,
+    "rows": 3600,
+    "success_rate": 0.25,
+    "successes": 900
+   },
+   "k48_stochastic": {
+    "distinct_values": 259,
+    "invalid_rows": 0,
+    "max": 300.0,
+    "mean": 114.3894444,
+    "median": 69.0,
+    "min": 29.0,
+    "return_sum": 411802,
+    "rows": 3600,
+    "success_rate": 0.1183333333,
+    "successes": 426
+   }
+  },
+  "cells": {
+   "s0_w11": {
+    "k12_mean": 63.48333333,
+    "k12_median": 43.0,
+    "k12_rate": 0.02666666667,
+    "k12_successes": 8,
+    "k48_mean": 63.64666667,
+    "k48_median": 37.0,
+    "k48_rate": 0.02,
+    "k48_successes": 6,
+    "n": 300,
+    "seed": 0,
+    "window": 11
+   },
+   "s0_w12": {
+    "k12_mean": 196.9466667,
+    "k12_median": 170.0,
+    "k12_rate": 0.3366666667,
+    "k12_successes": 101,
+    "k48_mean": 204.3366667,
+    "k48_median": 207.0,
+    "k48_rate": 0.2233333333,
+    "k48_successes": 67,
+    "n": 300,
+    "seed": 0,
+    "window": 12
+   },
+   "s0_w17": {
+    "k12_mean": 169.3166667,
+    "k12_median": 170.0,
+    "k12_rate": 0.3533333333,
+    "k12_successes": 106,
+    "k48_mean": 117.5866667,
+    "k48_median": 66.5,
+    "k48_rate": 0.08666666667,
+    "k48_successes": 26,
+    "n": 300,
+    "seed": 0,
+    "window": 17
+   },
+   "s0_w18": {
+    "k12_mean": 45.53,
+    "k12_median": 34.0,
+    "k12_rate": 0.01666666667,
+    "k12_successes": 5,
+    "k48_mean": 84.13333333,
+    "k48_median": 58.5,
+    "k48_rate": 0.04333333333,
+    "k48_successes": 13,
+    "n": 300,
+    "seed": 0,
+    "window": 18
+   },
+   "s1_w11": {
+    "k12_mean": 61.94333333,
+    "k12_median": 48.0,
+    "k12_rate": 0.01333333333,
+    "k12_successes": 4,
+    "k48_mean": 103.3633333,
+    "k48_median": 58.5,
+    "k48_rate": 0.02666666667,
+    "k48_successes": 8,
+    "n": 300,
+    "seed": 1,
+    "window": 11
+   },
+   "s1_w12": {
+    "k12_mean": 116.3666667,
+    "k12_median": 106.0,
+    "k12_rate": 0.11,
+    "k12_successes": 33,
+    "k48_mean": 108.74,
+    "k48_median": 86.0,
+    "k48_rate": 0.05666666667,
+    "k48_successes": 17,
+    "n": 300,
+    "seed": 1,
+    "window": 12
+   },
+   "s1_w17": {
+    "k12_mean": 160.3733333,
+    "k12_median": 112.0,
+    "k12_rate": 0.32,
+    "k12_successes": 96,
+    "k48_mean": 158.1466667,
+    "k48_median": 101.0,
+    "k48_rate": 0.2966666667,
+    "k48_successes": 89,
+    "n": 300,
+    "seed": 1,
+    "window": 17
+   },
+   "s1_w18": {
+    "k12_mean": 49.03333333,
+    "k12_median": 34.0,
+    "k12_rate": 0.03333333333,
+    "k12_successes": 10,
+    "k48_mean": 49.31,
+    "k48_median": 34.0,
+    "k48_rate": 0.02666666667,
+    "k48_successes": 8,
+    "n": 300,
+    "seed": 1,
+    "window": 18
+   },
+   "s2_w11": {
+    "k12_mean": 59.82333333,
+    "k12_median": 37.0,
+    "k12_rate": 0.03666666667,
+    "k12_successes": 11,
+    "k48_mean": 47.37,
+    "k48_median": 38.0,
+    "k48_rate": 0.01333333333,
+    "k48_successes": 4,
+    "n": 300,
+    "seed": 2,
+    "window": 11
+   },
+   "s2_w12": {
+    "k12_mean": 167.5366667,
+    "k12_median": 144.0,
+    "k12_rate": 0.08333333333,
+    "k12_successes": 25,
+    "k48_mean": 189.1033333,
+    "k48_median": 163.0,
+    "k48_rate": 0.2266666667,
+    "k48_successes": 68,
+    "n": 300,
+    "seed": 2,
+    "window": 12
+   },
+   "s2_w17": {
+    "k12_mean": 142.4533333,
+    "k12_median": 68.5,
+    "k12_rate": 0.23,
+    "k12_successes": 69,
+    "k48_mean": 144.2766667,
+    "k48_median": 71.5,
+    "k48_rate": 0.2566666667,
+    "k48_successes": 77,
+    "n": 300,
+    "seed": 2,
+    "window": 17
+   },
+   "s2_w18": {
+    "k12_mean": 66.58333333,
+    "k12_median": 35.0,
+    "k12_rate": 0.05333333333,
+    "k12_successes": 16,
+    "k48_mean": 102.66,
+    "k48_median": 58.0,
+    "k48_rate": 0.1433333333,
+    "k48_successes": 43,
+    "n": 300,
+    "seed": 2,
+    "window": 18
+   }
+  },
+  "greedy_cells": {
+   "s0_w11": {
+    "k12_distinct": 1,
+    "k12_return": 102.0,
+    "k48_distinct": 1,
+    "k48_return": 57.0
+   },
+   "s0_w12": {
+    "k12_distinct": 1,
+    "k12_return": 300.0,
+    "k48_distinct": 1,
+    "k48_return": 300.0
+   },
+   "s0_w17": {
+    "k12_distinct": 1,
+    "k12_return": 300.0,
+    "k48_distinct": 1,
+    "k48_return": 148.0
+   },
+   "s0_w18": {
+    "k12_distinct": 1,
+    "k12_return": 32.0,
+    "k48_distinct": 1,
+    "k48_return": 57.0
+   },
+   "s1_w11": {
+    "k12_distinct": 1,
+    "k12_return": 60.0,
+    "k48_distinct": 1,
+    "k48_return": 32.0
+   },
+   "s1_w12": {
+    "k12_distinct": 1,
+    "k12_return": 279.0,
+    "k48_distinct": 1,
+    "k48_return": 182.0
+   },
+   "s1_w17": {
+    "k12_distinct": 1,
+    "k12_return": 300.0,
+    "k48_distinct": 1,
+    "k48_return": 300.0
+   },
+   "s1_w18": {
+    "k12_distinct": 1,
+    "k12_return": 38.0,
+    "k48_distinct": 1,
+    "k48_return": 31.0
+   },
+   "s2_w11": {
+    "k12_distinct": 1,
+    "k12_return": 31.0,
+    "k48_distinct": 1,
+    "k48_return": 32.0
+   },
+   "s2_w12": {
+    "k12_distinct": 1,
+    "k12_return": 236.0,
+    "k48_distinct": 1,
+    "k48_return": 119.0
+   },
+   "s2_w17": {
+    "k12_distinct": 1,
+    "k12_return": 59.0,
+    "k48_distinct": 1,
+    "k48_return": 65.0
+   },
+   "s2_w18": {
+    "k12_distinct": 1,
+    "k12_return": 222.0,
+    "k48_distinct": 1,
+    "k48_return": 300.0
+   }
+  },
+  "labels": {
+   "H": [
+    120
+   ],
+   "alive_hist_cumulative": {
+    "<1": 162,
+    "<12": 3744,
+    "<120": 42235,
+    "<24": 7524,
+    "<48": 15084,
+    "<60": 19106,
+    ">=120": 50753
+   },
+   "alive_mean": 93.67905536,
+   "alive_median": 120.0,
+   "all_safe_by_round": {
+    "0": 4,
+    "1": 29,
+    "2": 24
+   },
+   "all_unsafe_by_round": {
+    "0": 325,
+    "1": 332,
+    "2": 307
+   },
+   "bad_safe": 0,
+   "bullet_count_summary": {
+    "max": 240,
+    "mean": 169.9732869,
+    "median": 171.5,
+    "min": 86
+   },
+   "bullets_stored_summary": {
+    "count_at_63": 18,
+    "count_at_64": 5148,
+    "max": 64,
+    "mean": 63.99651568,
+    "median": 64.0,
+    "min": 63,
+    "states_ge_48": 5166
+   },
+   "label_wall_summary": {
+    "max": 1.1707,
+    "mean": 0.7270698219,
+    "median": 0.8238
+   },
+   "labels": 92988,
+   "labels_by_round": {
+    "0": 21636,
+    "1": 37386,
+    "2": 33966
+   },
+   "live_bullets_available_summary": {
+    "max": 232,
+    "mean": 162.4670925,
+    "median": 164.0,
+    "min": 63
+   },
+   "per_round": {
+    "0": {
+     "alive_mean": 84.33795526,
+     "alive_median": 106.0,
+     "all_safe_states": 4,
+     "all_unsafe_states": 325,
+     "labels": 21636,
+     "safe": 10172,
+     "safe_rate": 0.4701423553,
+     "states": 1202
+    },
+    "1": {
+     "alive_mean": 96.03129514,
+     "alive_median": 120.0,
+     "all_safe_states": 29,
+     "all_unsafe_states": 332,
+     "labels": 37386,
+     "safe": 20903,
+     "safe_rate": 0.559113037,
+     "states": 2077
+    },
+    "2": {
+     "alive_mean": 97.0401578,
+     "alive_median": 120.0,
+     "all_safe_states": 24,
+     "all_unsafe_states": 307,
+     "labels": 33966,
+     "safe": 19678,
+     "safe_rate": 0.5793440499,
+     "states": 1887
+    }
+   },
+   "rows": 5166,
+   "safe": 50753,
+   "safe_by_round": {
+    "0": 10172,
+    "1": 20903,
+    "2": 19678
+   },
+   "safe_rate": 0.5458016088,
+   "states_by_round": {
+    "0": 1202,
+    "1": 2077,
+    "2": 1887
+   },
+   "trajectories_survived": 2,
+   "trajectory_count": 36,
+   "trajectory_state_counts": {
+    "s0_r0_w13": 76,
+    "s0_r0_w14": 61,
+    "s0_r0_w15": 56,
+    "s0_r0_w16": 69,
+    "s0_r1_w13": 138,
+    "s0_r1_w14": 145,
+    "s0_r1_w15": 141,
+    "s0_r1_w16": 121,
+    "s0_r2_w13": 62,
+    "s0_r2_w14": 196,
+    "s0_r2_w15": 114,
+    "s0_r2_w16": 123,
+    "s1_r0_w13": 117,
+    "s1_r0_w14": 39,
+    "s1_r0_w15": 89,
+    "s1_r0_w16": 300,
+    "s1_r1_w13": 201,
+    "s1_r1_w14": 177,
+    "s1_r1_w15": 247,
+    "s1_r1_w16": 293,
+    "s1_r2_w13": 46,
+    "s1_r2_w14": 154,
+    "s1_r2_w15": 129,
+    "s1_r2_w16": 300,
+    "s2_r0_w13": 102,
+    "s2_r0_w14": 101,
+    "s2_r0_w15": 92,
+    "s2_r0_w16": 100,
+    "s2_r1_w13": 163,
+    "s2_r1_w14": 147,
+    "s2_r1_w15": 127,
+    "s2_r1_w16": 177,
+    "s2_r2_w13": 201,
+    "s2_r2_w14": 243,
+    "s2_r2_w15": 150,
+    "s2_r2_w16": 169
+   }
+  },
+  "training_ranges": {
+   "k12_acc_max": 0.862807,
+   "k12_acc_min": 0.808665,
+   "k12_final_bce_max": 0.40425,
+   "k12_final_bce_min": 0.319997,
+   "k48_acc_max": 0.910505,
+   "k48_acc_min": 0.8686,
+   "k48_final_bce_max": 0.290617,
+   "k48_final_bce_min": 0.213091
+  }
+ },
+ "reproduce": {
+  "command": "python .tmp_analysis_60/run_analysis.py  (cwd = D:\\WorkShop\\Touhou_RL)",
+  "determinism": "every float passes through r10() (10 significant digits); JSON is emitted with sort_keys=True / indent=1; the only wall-clock field is created_utc, which --now pins; two runs with the same --now produce byte-identical analysis.json / ANALYSIS.md / analysis.log",
+  "engine": "none",
+  "log": ".tmp_analysis_60/analysis.log",
+  "network": "none",
+  "pin_timestamp": "python .tmp_analysis_60/run_analysis.py --now 2026-11-22T00:00:00Z",
+  "script": ".tmp_analysis_60/run_analysis.py"
+ },
+ "run_md_checks": {
+  "checks_equal": 364,
+  "checks_mismatched": 0,
+  "checks_total": 364,
+  "mismatches": [],
+  "structural_gap": {
+   "detail": "RUN.md §8.7.4 says the K=12 greedy arm was added as the same-pipeline P2 control, but eval_merge.json required_combos is ['k12_stochastic','k48_stochastic','k48_greedy'] and missing is [] only because the arm actually ran; a failed K=12 greedy evaluation would not have failed the merge gate",
+   "item": "eval_merge.json required_combos omits k12_greedy",
+   "severity": "structural (gate/documentation); no numeric effect, the arm's data is present and verified"
+  },
+  "unverifiable_offline": [
+   "§1 墙钟：首条命令 00:16:50、最后一个数据 01:03:11、约 46/49 分钟 —— 证据目录没有发布 timing 日志，无法离线复核",
+   "§1 唯一一次 rc=2 训练拒跑与随后的 resume（§8.2）—— 日志在 .tmp_v600_obsp/logs，不在已发布证据集内",
+   "§2.1/§2.3 引擎侧行走本身（HELLO/DEBUG/PARK、2,165 前缀哈希）—— 离线只能核对已记录的 JSON 断言；本次分析没有启动引擎",
+   "§8.5 音频声明中超出已发布审计 JSON 的部分（85/85 muted、0 个自有进程）—— 没有重新解码那 85 个 cfg（它们在 .tmp_v600_obsp/data，不在已发布证据集内）",
+   "§8.1/§8.6 并发编辑历史 —— 只能核对当前工具文件哈希；它们与 §8.6 所记的 post-edit 值一致"
+  ]
+ },
+ "schema": "v600-obsp-analysis/1",
+ "scope": {
+  "engine_runs": 0,
+  "existing_evidence_modified": false,
+  "files_written": [
+   "Document/Update/Alpha/v6.0.0/evidence/OBSP/analysis.json",
+   "Document/Update/Alpha/v6.0.0/evidence/OBSP/ANALYSIS.md",
+   ".tmp_analysis_60/run_analysis.py",
+   ".tmp_analysis_60/analysis.log"
+  ],
+  "git_add_or_commit": false,
+  "offline": true,
+  "read_only_inputs": true
+ },
+ "stop_conditions": {
+  "S-fail": {
+   "P1_holds": false,
+   "requirement": "P1 does not hold",
+   "triggered": true
+  },
+  "S-fork": {
+   "assertions_passed": 5,
+   "assertions_total": 5,
+   "d3_all_pass": true,
+   "requirement": "D3 fidelity gate passes",
+   "triggered": false
+  },
+  "S-label": {
+   "labeller_selfcheck_all_pass": true,
+   "labeller_selfcheck_matched": 18,
+   "requirement": "labeller selfcheck == 18/18 and states >= 4,000",
+   "states": 5166,
+   "states_floor": 4000,
+   "triggered": false
+  },
+  "S-ok": {
+   "P1_holds": false,
+   "k48_ge_reference": false,
+   "requirement": "P1 holds and K=48 >= 13.4444%",
+   "triggered": false
+  },
+  "S-partial": {
+   "P1_holds": false,
+   "k48_lt_reference": true,
+   "requirement": "P1 holds but K=48 < 13.4444%",
+   "triggered": false
+  },
+  "S-pipe": {
+   "k12_rate": 0.1344444444,
+   "requirement": "K=12 control < 5% (far below 13.4444%)",
+   "threshold": 0.05,
+   "triggered": false
+  },
+  "verdict": "S-fail",
+  "verdict_note": "S-fail 是预注册分支表的机械判定（P1 不成立），不等于「观测对行为无影响」：均值/中位数确实上升（见 C5），但预注册终点没有增益，且终点差在 12 格独立单位上也不可分辨（12 格 p_less = 0.3159、4 窗口 p_less = 0.3125）。"
+ },
+ "validity_discount": {
+  "contrast_design_discount": {
+   "ci_inflation_factor": 3.771508215,
+   "design_effect_vs_naive": 14.22427422,
+   "fisher_with_n_eff_rounded": {
+    "k12": 34,
+    "k48": 30,
+    "n": 253,
+    "one_sided_p_greater": 0.7480394863,
+    "one_sided_p_less": 0.3442522183
+   },
+   "n_eff": 253.0884842,
+   "se_cluster_12_cells": 0.0295300832,
+   "se_naive_unpaired_binomial": 0.007829780956,
+   "se_paired_mcnemar_row_level": 0.007561810909
+  },
+  "crosscheck_k12_equals_v450_S_in_v580_analysis": {
+   "cp95_equal": true,
+   "equal": true,
+   "my_k12_cp95": [
+    0.1234623635,
+    0.1460237354
+   ],
+   "my_k12_icc": 0.1530067514,
+   "note": "K=12 is bit-identical to v4.5.0 S, so its clustering discount and CP95 must equal the values v5.8.0 computed independently for S; they do",
+   "v580_analysis_json_sha256": "a3d599f7b88e84c532a76c3242c581ba70e0981fdf52ca266d670076c077b69c",
+   "v580_reported_v450_S_cp95": [
+    0.1234623635,
+    0.1460237354
+   ],
+   "v580_reported_v450_S_icc": 0.1530067514
+  },
+  "icc_deff_neff_12_cells": {
+   "k12_greedy": {
+    "binomial_sd_of_cell_rate_at_pooled_p": 0.025,
+    "design_effect": 300.0,
+    "design_effect_from_cell_rate_sd": null,
+    "icc_anova_oneway": 1.0,
+    "ms_between": 61.36363636,
+    "ms_within": 0.0,
+    "n_eff": 12.0,
+    "n_eff_from_cell_rate_sd": null,
+    "note": "deterministic arm: every cell has one repeated outcome, so ICC = 1 by construction, n_eff = 12 and the cell-rate-SD path is undefined",
+    "observed_sd_of_cell_rate": 0.4522670169
+   },
+   "k12_stochastic": {
+    "binomial_sd_of_cell_rate_at_pooled_p": 0.01969510394,
+    "design_effect": 46.74901867,
+    "design_effect_from_cell_rate_sd": 47.36408098,
+    "icc_anova_oneway": 0.1530067514,
+    "ms_between": 5.511717172,
+    "ms_within": 0.0998606466,
+    "n_eff": 77.00696404,
+    "n_eff_from_cell_rate_sd": 76.00696404,
+    "observed_sd_of_cell_rate": 0.1355447918
+   },
+   "k48_greedy": {
+    "binomial_sd_of_cell_rate_at_pooled_p": 0.025,
+    "design_effect": 300.0,
+    "design_effect_from_cell_rate_sd": null,
+    "icc_anova_oneway": 1.0,
+    "ms_between": 61.36363636,
+    "ms_within": 0.0,
+    "n_eff": 12.0,
+    "n_eff_from_cell_rate_sd": null,
+    "note": "deterministic arm: every cell has one repeated outcome, so ICC = 1 by construction, n_eff = 12 and the cell-rate-SD path is undefined",
+    "observed_sd_of_cell_rate": 0.4522670169
+   },
+   "k48_stochastic": {
+    "binomial_sd_of_cell_rate_at_pooled_p": 0.01864855272,
+    "design_effect": 31.67723619,
+    "design_effect_from_cell_rate_sd": 31.95844598,
+    "icc_anova_oneway": 0.1025994522,
+    "ms_between": 3.334242424,
+    "ms_within": 0.09445745076,
+    "n_eff": 113.6462783,
+    "n_eff_from_cell_rate_sd": 112.6462783,
+    "observed_sd_of_cell_rate": 0.1054236283
+   }
+  },
+  "permutation_12_units_vs_4_units": {
+   "greedy_return": {
+    "four_windows": {
+     "can_reach_alpha_005_one_sided": false,
+     "counts_greater": [
+      14,
+      16
+     ],
+     "counts_less": [
+      3,
+      16
+     ],
+     "counts_two_sided": [
+      6,
+      16
+     ],
+     "exact_sign_flip_p_greater": 0.875,
+     "exact_sign_flip_p_less": 0.1875,
+     "exact_sign_flip_p_two_sided": 0.375,
+     "mean": -28.0,
+     "min_attainable_one_sided_p": 0.0625,
+     "negative_units": 3,
+     "pairs": 4,
+     "positive_units": 1,
+     "sum": -112.0,
+     "unit": "dev window, mean of 3 deterministic cell returns",
+     "zero_units": 0
+    },
+    "twelve_cells": {
+     "can_reach_alpha_005_one_sided": true,
+     "counts_greater": [
+      3772,
+      4096
+     ],
+     "counts_less": [
+      336,
+      4096
+     ],
+     "counts_two_sided": [
+      672,
+      4096
+     ],
+     "exact_sign_flip_p_greater": 0.9208984375,
+     "exact_sign_flip_p_less": 0.08203125,
+     "exact_sign_flip_p_two_sided": 0.1640625,
+     "mean": -28.0,
+     "min_attainable_one_sided_p": 0.000244140625,
+     "negative_units": 6,
+     "pairs": 12,
+     "positive_units": 4,
+     "sum": -336.0,
+     "unit": "(seed, window) cell, paired, single deterministic return",
+     "zero_units": 2
+    }
+   },
+   "greedy_success_cells": {
+    "four_windows": {
+     "can_reach_alpha_005_one_sided": false,
+     "counts_greater": [
+      12,
+      16
+     ],
+     "counts_less": [
+      12,
+      16
+     ],
+     "counts_two_sided": [
+      16,
+      16
+     ],
+     "exact_sign_flip_p_greater": 0.75,
+     "exact_sign_flip_p_less": 0.75,
+     "exact_sign_flip_p_two_sided": 1.0,
+     "mean": 0.0,
+     "min_attainable_one_sided_p": 0.0625,
+     "negative_units": 1,
+     "pairs": 4,
+     "positive_units": 1,
+     "sum": 0.0,
+     "unit": "dev window, 3 cells x 300 identical episodes",
+     "zero_units": 2
+    },
+    "twelve_cells": {
+     "can_reach_alpha_005_one_sided": true,
+     "counts_greater": [
+      3072,
+      4096
+     ],
+     "counts_less": [
+      3072,
+      4096
+     ],
+     "counts_two_sided": [
+      4096,
+      4096
+     ],
+     "exact_sign_flip_p_greater": 0.75,
+     "exact_sign_flip_p_less": 0.75,
+     "exact_sign_flip_p_two_sided": 1.0,
+     "mean": 0.0,
+     "min_attainable_one_sided_p": 0.000244140625,
+     "negative_units": 1,
+     "pairs": 12,
+     "positive_units": 1,
+     "sum": 0.0,
+     "unit": "(seed, window) cell, binary success",
+     "zero_units": 10
+    }
+   },
+   "reading": "at 4 window units the smallest attainable one-sided p is 1/16 = 0.0625 > 0.05, so a window-level exact test can never reject at alpha=0.05 whatever the effect; the 12-cell level (min 1/4096 = 0.000244141) is the coarsest resolution that can still reject",
+   "stochastic_mean": {
+    "four_windows": {
+     "can_reach_alpha_005_one_sided": false,
+     "counts_greater": [
+      5,
+      16
+     ],
+     "counts_less": [
+      12,
+      16
+     ],
+     "counts_two_sided": [
+      10,
+      16
+     ],
+     "exact_sign_flip_p_greater": 0.3125,
+     "exact_sign_flip_p_less": 0.75,
+     "exact_sign_flip_p_two_sided": 0.625,
+     "mean": 6.106944444,
+     "min_attainable_one_sided_p": 0.0625,
+     "negative_units": 1,
+     "pairs": 4,
+     "positive_units": 3,
+     "sum": 24.42777778,
+     "unit": "dev window, mean return decisions",
+     "zero_units": 0
+    },
+    "twelve_cells": {
+     "can_reach_alpha_005_one_sided": true,
+     "counts_greater": [
+      898,
+      4096
+     ],
+     "counts_less": [
+      3199,
+      4096
+     ],
+     "counts_two_sided": [
+      1796,
+      4096
+     ],
+     "exact_sign_flip_p_greater": 0.2192382812,
+     "exact_sign_flip_p_less": 0.7810058594,
+     "exact_sign_flip_p_two_sided": 0.4384765625,
+     "mean": 6.106944444,
+     "min_attainable_one_sided_p": 0.000244140625,
+     "negative_units": 4,
+     "pairs": 12,
+     "positive_units": 8,
+     "sum": 73.28333333,
+     "unit": "(seed, window) cell, paired K48-K12, mean return decisions",
+     "zero_units": 0
+    }
+   },
+   "stochastic_success": {
+    "four_windows": {
+     "can_reach_alpha_005_one_sided": false,
+     "counts_greater": [
+      12,
+      16
+     ],
+     "counts_less": [
+      5,
+      16
+     ],
+     "counts_two_sided": [
+      10,
+      16
+     ],
+     "exact_sign_flip_p_greater": 0.75,
+     "exact_sign_flip_p_less": 0.3125,
+     "exact_sign_flip_p_two_sided": 0.625,
+     "mean": -14.5,
+     "min_attainable_one_sided_p": 0.0625,
+     "negative_units": 3,
+     "pairs": 4,
+     "positive_units": 1,
+     "sum": -58.0,
+     "unit": "dev window, 3 seeds x 300 episodes pooled (900 per window)",
+     "zero_units": 0
+    },
+    "twelve_cells": {
+     "can_reach_alpha_005_one_sided": true,
+     "counts_greater": [
+      2826,
+      4096
+     ],
+     "counts_less": [
+      1294,
+      4096
+     ],
+     "counts_two_sided": [
+      2588,
+      4096
+     ],
+     "exact_sign_flip_p_greater": 0.6899414062,
+     "exact_sign_flip_p_less": 0.3159179688,
+     "exact_sign_flip_p_two_sided": 0.6318359375,
+     "mean": -1.611111111,
+     "min_attainable_one_sided_p": 0.000244140625,
+     "negative_units": 7,
+     "pairs": 12,
+     "positive_units": 5,
+     "sum": -19.33333333,
+     "unit": "(seed, window) cell, paired K48-K12, 300 episodes each",
+     "zero_units": 0
+    }
+   }
+  },
+  "reading": "with only 4 windows (1 positive of 4) and 3 seeds (1 positive of 3) the sign tests carry no resolution; they are reported to show why the pooled row-level p-values must not be read as evidence",
+  "seed_sign_test": {
+   "exact_binomial_one_sided_p_gain": 0.875,
+   "exact_binomial_one_sided_p_loss": 0.5,
+   "exact_binomial_two_sided_p": 1.0,
+   "negative_seeds": 2,
+   "positive_seeds": 1
+  },
+  "why": "each arm's 3,600 rows are 12 (seed, window) cells x 300 episodes; episodes inside a cell share a window (map segment) and a checkpoint, so the independent replication count is 12, not 3,600",
+  "window_sign_test": {
+   "exact_binomial_one_sided_p_gain": 0.9375,
+   "exact_binomial_one_sided_p_loss": 0.3125,
+   "exact_binomial_two_sided_p": 0.625,
+   "min_attainable_one_sided_p": 0.0625,
+   "negative_windows": 3,
+   "positive_windows": 1,
+   "tied_windows": 0
+  }
+ },
+ "window_seed_breakdown": {
+  "net_success_change": -58,
+  "per_seed": [
+   {
+    "diff_pp": -9.0,
+    "fisher_one_sided_p_greater": 1.0,
+    "k12_mean": 118.8191667,
+    "k12_rate": 0.1833333333,
+    "k12_successes": 220,
+    "k48_mean": 117.4258333,
+    "k48_rate": 0.09333333333,
+    "k48_successes": 112,
+    "mean_diff": -1.393333333,
+    "n": 1200,
+    "ratio": 0.5090909091,
+    "seed": 0
+   },
+   {
+    "diff_pp": -1.75,
+    "fisher_one_sided_p_greater": 0.9241059362,
+    "k12_mean": 96.92916667,
+    "k12_rate": 0.1191666667,
+    "k12_successes": 143,
+    "k48_mean": 104.89,
+    "k48_rate": 0.1016666667,
+    "k48_successes": 122,
+    "mean_diff": 7.960833333,
+    "n": 1200,
+    "ratio": 0.8531468531,
+    "seed": 1
+   },
+   {
+    "diff_pp": 5.916666667,
+    "fisher_one_sided_p_greater": 1.032164103e-05,
+    "k12_mean": 109.0991667,
+    "k12_rate": 0.1008333333,
+    "k12_successes": 121,
+    "k48_mean": 120.8525,
+    "k48_rate": 0.16,
+    "k48_successes": 192,
+    "mean_diff": 11.75333333,
+    "n": 1200,
+    "ratio": 1.58677686,
+    "seed": 2
+   }
+  ],
+  "per_window": [
+   {
+    "diff_pp": -0.5555555556,
+    "fisher_one_sided_p_greater": 0.8283462178,
+    "fisher_one_sided_p_less": 0.2639706582,
+    "k12_mean": 61.75,
+    "k12_median": 44.0,
+    "k12_rate": 0.02555555556,
+    "k12_successes": 23,
+    "k48_mean": 71.46,
+    "k48_median": 44.0,
+    "k48_rate": 0.02,
+    "k48_successes": 18,
+    "mean_diff": 9.71,
+    "n": 900,
+    "ratio": 0.7826086957,
+    "window": 11
+   },
+   {
+    "diff_pp": -0.7777777778,
+    "fisher_one_sided_p_greater": 0.6910040072,
+    "fisher_one_sided_p_less": 0.354196151,
+    "k12_mean": 160.2833333,
+    "k12_median": 132.0,
+    "k12_rate": 0.1766666667,
+    "k12_successes": 159,
+    "k48_mean": 167.3933333,
+    "k48_median": 142.5,
+    "k48_rate": 0.1688888889,
+    "k48_successes": 152,
+    "mean_diff": 7.11,
+    "n": 900,
+    "ratio": 0.9559748428,
+    "window": 12
+   },
+   {
+    "diff_pp": -8.777777778,
+    "fisher_one_sided_p_greater": 0.9999922633,
+    "fisher_one_sided_p_less": 1.257852983e-05,
+    "k12_mean": 157.3811111,
+    "k12_median": 114.0,
+    "k12_rate": 0.3011111111,
+    "k12_successes": 271,
+    "k48_mean": 140.0033333,
+    "k48_median": 88.5,
+    "k48_rate": 0.2133333333,
+    "k48_successes": 192,
+    "mean_diff": -17.37777778,
+    "n": 900,
+    "ratio": 0.7084870849,
+    "window": 17
+   },
+   {
+    "diff_pp": 3.666666667,
+    "fisher_one_sided_p_greater": 0.0003343430562,
+    "fisher_one_sided_p_less": 0.9998522779,
+    "k12_mean": 53.71555556,
+    "k12_median": 34.0,
+    "k12_rate": 0.03444444444,
+    "k12_successes": 31,
+    "k48_mean": 78.70111111,
+    "k48_median": 38.0,
+    "k48_rate": 0.07111111111,
+    "k48_successes": 64,
+    "mean_diff": 24.98555556,
+    "n": 900,
+    "ratio": 2.064516129,
+    "window": 18
+   }
+  ],
+  "reading": "池化的 -58 条并不均匀：w17 贡献 -79（271 → 192，-8.7778 pp）、w18 贡献 +33（31 → 64，+3.6667 pp），w11 -5、w12 -7；逐种子 s0 -108（-9.0000 pp）、s1 -21（-1.7500 pp）、s2 +71（+5.9167 pp）。",
+  "window_contributions": {
+   "w11": -5,
+   "w12": -7,
+   "w17": -79,
+   "w18": 33
+  }
+ }
+}

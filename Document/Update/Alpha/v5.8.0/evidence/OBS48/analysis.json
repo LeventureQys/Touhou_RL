@@ -1,0 +1,2026 @@
+{
+ "P1": {
+  "arm": {
+   "k": 91,
+   "n": 3600,
+   "rate": 0.02527777778
+  },
+  "cell_level_vs_S": {
+   "cells_tied": 1,
+   "cells_where_k48_better": 4,
+   "cells_where_k48_worse": 7,
+   "k48_cells": {
+    "s0_w11": 8,
+    "s0_w12": 3,
+    "s0_w17": 0,
+    "s0_w18": 24,
+    "s1_w11": 6,
+    "s1_w12": 0,
+    "s1_w17": 1,
+    "s1_w18": 19,
+    "s2_w11": 5,
+    "s2_w12": 1,
+    "s2_w17": 0,
+    "s2_w18": 24
+   },
+   "k48_minus_s_cells": {
+    "s0_w11": 0,
+    "s0_w12": -98,
+    "s0_w17": -106,
+    "s0_w18": 19,
+    "s1_w11": 2,
+    "s1_w12": -33,
+    "s1_w17": -95,
+    "s1_w18": 9,
+    "s2_w11": -6,
+    "s2_w12": -24,
+    "s2_w17": -69,
+    "s2_w18": 8
+   },
+   "min_attainable_one_sided_p": 0.000244140625,
+   "note": "the S reference has the same 12 (seed, window) cells (v4.5.0 eval_stochastic.jsonl), so this is a legitimate cell-paired comparison and it is the clustering-honest form of P1",
+   "s_cells": {
+    "s0_w11": 8,
+    "s0_w12": 101,
+    "s0_w17": 106,
+    "s0_w18": 5,
+    "s1_w11": 4,
+    "s1_w12": 33,
+    "s1_w17": 96,
+    "s1_w18": 10,
+    "s2_w11": 11,
+    "s2_w12": 25,
+    "s2_w17": 69,
+    "s2_w18": 16
+   },
+   "sign_flip_exact_one_sided_p_k48_gt_S": 0.9809570312,
+   "sign_flip_exact_one_sided_p_k48_lt_S": 0.02001953125,
+   "windows_vs_S": [
+    {
+     "S": 23,
+     "S_rate": 0.02555555556,
+     "diff_pp": -0.4444444444,
+     "k48": 19,
+     "k48_rate": 0.02111111111,
+     "n": 900,
+     "window": 11
+    },
+    {
+     "S": 159,
+     "S_rate": 0.1766666667,
+     "diff_pp": -17.22222222,
+     "k48": 4,
+     "k48_rate": 0.004444444444,
+     "n": 900,
+     "window": 12
+    },
+    {
+     "S": 271,
+     "S_rate": 0.3011111111,
+     "diff_pp": -30.0,
+     "k48": 1,
+     "k48_rate": 0.001111111111,
+     "n": 900,
+     "window": 17
+    },
+    {
+     "S": 31,
+     "S_rate": 0.03444444444,
+     "diff_pp": 4.0,
+     "k48": 67,
+     "k48_rate": 0.07444444444,
+     "n": 900,
+     "window": 18
+    }
+   ],
+   "windows_vs_S_reading": "the pipeline gap is window-specific, not uniform: K=48 is ABOVE S on w18 (+4.0000 pp) and far below it on w12 (-17.2222 pp) and w17 (-30.0000 pp). Any statement of the form 'the new observation is worse than the v4.5.0 pipeline' must name the window."
+  },
+  "cp95_one_sided_k48": [
+   0.02112435085,
+   0.03001744101
+  ],
+  "cp95_two_sided_S": [
+   0.1234623635,
+   0.1460237354
+  ],
+  "cp95_two_sided_k48": [
+   0.02039977284,
+   0.03094578247
+  ],
+  "criterion": "K=48 stochastic pooled success rate > 13.4444% (v4.5.0 S): one-sided Fisher + CP95",
+  "difference_pp": -10.91666667,
+  "fisher_direction_note": "the prereg alternative is p_K48 > p_S, so its one-sided p is the GREATER tail (= 1.0 here). The p = 4.67e-71 belongs to the LESS tail, i.e. the data say K=48 is far BELOW S, which is the opposite of the criterion.",
+  "fisher_one_sided_p_greater_prereg_direction": 1.0,
+  "fisher_one_sided_p_less_observed_direction": 4.67332321e-71,
+  "holds": false,
+  "reference_S": {
+   "k": 484,
+   "n": 3600,
+   "rate": 0.1344444444,
+   "source": "v4.5.0/evidence/CF/analysis.json C_P2_stochastic.rate_a = 0.1344444444; recomputed from eval_stochastic.jsonl (484/3600)"
+  },
+  "s_rate_inside_k48_cp95": false,
+  "sensitivity_cluster_robust": {
+   "fisher_with_n_eff_rounded": {
+    "k_S": 41,
+    "k_k48": 8,
+    "n": 306,
+    "p": 3.802514019e-07
+   },
+   "n_eff_k48": 306.249761,
+   "rate_k48_ci95_t11": [
+    0.005503559328,
+    0.04505199623
+   ],
+   "reading": "even the cluster-robust 95% interval for the K=48 rate stays far below 13.4444%",
+   "se_of_rate_from_12_cells": 0.008984257962
+  },
+  "verdict_note": "fails, and not marginally: the point estimate is 10.9167 pp below the reference and the entire CP95 sits below it"
+ },
+ "P2": {
+  "criterion_prereg_verbatim": "K=48 greedy success cells out of 12 > 3 (v4.5.0 S greedy = 3/12)",
+  "k12_greedy_counterpart": {
+   "evidence": [
+    "eval_merge.json -> 'missing': [{'k': 12, 'mode_kind': 'greedy'}] and required_combos = [k12_stochastic, k48_stochastic, k48_greedy] (K=12 greedy was never a required arm)",
+    "commands.tsv: exactly 3 rows with '--mode-kind greedy', all '--k 48'; no '--k 12 ... greedy' row",
+    "no eval_k12_greedy*.jsonl / *.summary.json anywhere under Document/Update/Alpha/v5.8.0/"
+   ],
+   "run": false,
+   "verdict": "UNDECIDABLE (无法判定)",
+   "why_it_is_a_prereg_execution_gap": "预注册 §1 承诺**两个 K 臂都在同一批 2,400 状态上训练并评测（各 3 种子）**，而 §2.1 的 S-partial / S-ok 分支本身就是对「同数据 K48−K12」的陈述。P2 的字面写法只比较 K=48 greedy 与 v4.5.0 的 3，所以字面条款仍可回答；但把 greedy 的变化归因到观测就**不可回答**，因为 v4.5.0 的 greedy 臂在数据（5,166 DAgger 状态 vs 2,400 均匀随机行为状态）、观测（12 vs 48 弹）与 checkpoint 种子上**同时**不同。缺失的 K=12 greedy 臂恰好是把这三者拆开的唯一工具；runner 把缺口记在了 eval_merge.json，却没把它放进 required_combos，也没写进 RUN.md 的偏差清单。"
+  },
+  "k48_greedy": {
+   "all_cells_exactly_one_value": true,
+   "cells": 12,
+   "rate_over_cells": 0.1666666667,
+   "success_cell_ids": [
+    "s1_w18",
+    "s2_w11"
+   ],
+   "success_cells": 2
+  },
+  "literal_comparison": {
+   "cell_level_fisher_one_sided_p": 0.5,
+   "cells_short_by": 1,
+   "holds": false,
+   "reading": "2/12 vs 3/12, one-sided exact p = 0.5 at 12 vs 12 units: the two greedy arms are not distinguishable on cell count"
+  },
+  "v450_S_greedy": {
+   "cells": 12,
+   "rate_over_cells": 0.25,
+   "source": "v4.5.0/evidence/CF/analysis.json B_P1_greedy.successes_over_cells = '3/12'",
+   "success_cells": 3
+  }
+ },
+ "P3": {
+  "cell_level": {
+   "cells": 12,
+   "cells_improved": 8,
+   "cells_tied": 2,
+   "cells_worse": 2,
+   "mean_cell_diff_pp": 1.472222222,
+   "median_cell_diff_pp": 0.6666666667,
+   "min_attainable_one_sided_p_12_units": 0.000244140625,
+   "paired_t_one_sided_p": 0.02585097289,
+   "paired_t_two_sided_ci95_pp": [
+    -0.01294062225,
+    2.957385067
+   ],
+   "sd_cell_diff_pp": 2.337478281,
+   "sign_flip_exact_counts": [
+    68,
+    4096
+   ],
+   "sign_flip_exact_one_sided_p": 0.0166015625,
+   "sign_test_on_non_tied_units": {
+    "one_sided_p": 0.0546875,
+    "units": 10,
+    "wins": 8
+   }
+  },
+  "cells": [
+   {
+    "cell": "s0_w11",
+    "diff_pp": 2.666666667,
+    "k12_mean": 129.3833333,
+    "k12_rate": 0.0,
+    "k12_successes": 0,
+    "k48_mean": 154.3433333,
+    "k48_rate": 0.02666666667,
+    "k48_successes": 8,
+    "n": 300,
+    "seed": 0,
+    "window": 11
+   },
+   {
+    "cell": "s0_w12",
+    "diff_pp": 0.6666666667,
+    "k12_mean": 129.9566667,
+    "k12_rate": 0.003333333333,
+    "k12_successes": 1,
+    "k48_mean": 106.4433333,
+    "k48_rate": 0.01,
+    "k48_successes": 3,
+    "n": 300,
+    "seed": 0,
+    "window": 12
+   },
+   {
+    "cell": "s0_w17",
+    "diff_pp": -0.6666666667,
+    "k12_mean": 124.19,
+    "k12_rate": 0.006666666667,
+    "k12_successes": 2,
+    "k48_mean": 116.39,
+    "k48_rate": 0.0,
+    "k48_successes": 0,
+    "n": 300,
+    "seed": 0,
+    "window": 17
+   },
+   {
+    "cell": "s0_w18",
+    "diff_pp": 7.333333333,
+    "k12_mean": 135.4333333,
+    "k12_rate": 0.006666666667,
+    "k12_successes": 2,
+    "k48_mean": 140.17,
+    "k48_rate": 0.08,
+    "k48_successes": 24,
+    "n": 300,
+    "seed": 0,
+    "window": 18
+   },
+   {
+    "cell": "s1_w11",
+    "diff_pp": 1.333333333,
+    "k12_mean": 141.5666667,
+    "k12_rate": 0.006666666667,
+    "k12_successes": 2,
+    "k48_mean": 150.9533333,
+    "k48_rate": 0.02,
+    "k48_successes": 6,
+    "n": 300,
+    "seed": 1,
+    "window": 11
+   },
+   {
+    "cell": "s1_w12",
+    "diff_pp": 0.0,
+    "k12_mean": 129.8633333,
+    "k12_rate": 0.0,
+    "k12_successes": 0,
+    "k48_mean": 101.9766667,
+    "k48_rate": 0.0,
+    "k48_successes": 0,
+    "n": 300,
+    "seed": 1,
+    "window": 12
+   },
+   {
+    "cell": "s1_w17",
+    "diff_pp": 0.0,
+    "k12_mean": 125.8366667,
+    "k12_rate": 0.003333333333,
+    "k12_successes": 1,
+    "k48_mean": 128.14,
+    "k48_rate": 0.003333333333,
+    "k48_successes": 1,
+    "n": 300,
+    "seed": 1,
+    "window": 17
+   },
+   {
+    "cell": "s1_w18",
+    "diff_pp": 4.333333333,
+    "k12_mean": 133.27,
+    "k12_rate": 0.02,
+    "k12_successes": 6,
+    "k48_mean": 130.6733333,
+    "k48_rate": 0.06333333333,
+    "k48_successes": 19,
+    "n": 300,
+    "seed": 1,
+    "window": 18
+   },
+   {
+    "cell": "s2_w11",
+    "diff_pp": 0.6666666667,
+    "k12_mean": 141.6466667,
+    "k12_rate": 0.01,
+    "k12_successes": 3,
+    "k48_mean": 154.97,
+    "k48_rate": 0.01666666667,
+    "k48_successes": 5,
+    "n": 300,
+    "seed": 2,
+    "window": 11
+   },
+   {
+    "cell": "s2_w12",
+    "diff_pp": 0.3333333333,
+    "k12_mean": 125.5733333,
+    "k12_rate": 0.0,
+    "k12_successes": 0,
+    "k48_mean": 99.65333333,
+    "k48_rate": 0.003333333333,
+    "k48_successes": 1,
+    "n": 300,
+    "seed": 2,
+    "window": 12
+   },
+   {
+    "cell": "s2_w17",
+    "diff_pp": -0.6666666667,
+    "k12_mean": 118.2433333,
+    "k12_rate": 0.006666666667,
+    "k12_successes": 2,
+    "k48_mean": 127.3733333,
+    "k48_rate": 0.0,
+    "k48_successes": 0,
+    "n": 300,
+    "seed": 2,
+    "window": 17
+   },
+   {
+    "cell": "s2_w18",
+    "diff_pp": 1.666666667,
+    "k12_mean": 155.0266667,
+    "k12_rate": 0.06333333333,
+    "k12_successes": 19,
+    "k48_mean": 142.19,
+    "k48_rate": 0.08,
+    "k48_successes": 24,
+    "n": 300,
+    "seed": 2,
+    "window": 18
+   }
+  ],
+  "cluster_bootstrap": {
+   "diff_pp_ci95": [
+    0.3611111111,
+    2.861111111
+   ],
+   "fraction_of_resamples_with_positive_diff": 0.9979,
+   "ratio_ci95": [
+    1.362297014,
+    5.642857143
+   ],
+   "ratio_undefined_reps": 0,
+   "reps": 20000,
+   "resampling_unit": "the 12 (seed, window) cells, paired (300 episodes travel together)",
+   "seed": 20261122
+  },
+  "cp95_mover_row_level": [
+   0.008474177636,
+   0.02117076349
+  ],
+  "criterion": "K=48 minus K=12 pooled success rate on the same dataset (same 12 cells) > 0",
+  "design_discount": {
+   "ci_inflation_factor": 2.161524561,
+   "design_effect_vs_unpaired": 4.672188426,
+   "fisher_with_n_eff_rounded": {
+    "k12": 8,
+    "k48": 19,
+    "n": 771,
+    "one_sided_greater_p": 0.02510384655
+   },
+   "n_eff_for_the_contrast": 770.5168696,
+   "se_cluster_12_cells": 0.006747718573,
+   "se_naive_paired_mcnemar": 0.003070917472,
+   "se_naive_row_level": 0.003121740412
+  },
+  "fisher": {
+   "one_sided_greater_p": 1.418812904e-06,
+   "table": [
+    [
+     91,
+     3509
+    ],
+    [
+     38,
+     3562
+    ]
+   ],
+   "unit": "row (episode) -- the pre-registered unit; it pseudo-replicates the 12 cells"
+  },
+  "holds": true,
+  "matched_pairs": {
+   "b_k12_fail_k48_success": 88,
+   "c_k12_success_k48_fail": 35,
+   "concordant_both_fail": 3474,
+   "concordant_both_success": 3,
+   "discordant": 123,
+   "matching_key": "(policy_seed, window, episode): the same anchored start-state family (frame 8663), but a fresh engine spawn per episode and independently drawn actions, so this is 'matched initial condition', not common-random-numbers pairing",
+   "mcnemar_exact_one_sided_p": 9.675623905e-07,
+   "mcnemar_exact_two_sided_p": 1.935124781e-06,
+   "pairs": 3600
+  },
+  "pooled": {
+   "diff": 0.01472222222,
+   "diff_pp": 1.472222222,
+   "extra_successes": 53,
+   "k12": {
+    "k": 38,
+    "n": 3600,
+    "rate": 0.01055555556
+   },
+   "k48": {
+    "k": 91,
+    "n": 3600,
+    "rate": 0.02527777778
+   }
+  }
+ },
+ "claims": {
+  "boundary_sentence": {
+   "sentence": "观测有增益（同数据 2.3947× ≈ 2.39× / +1.4722 pp）但不足以弥补管线差异（-10.9167 pp）",
+   "what_supports_it": [
+    "2.3947× = 2.5278% ⁄ 1.0556%：同 2,400 状态、同标签、同 12 格、同 300 决策上限",
+    "8/12 格、3/4 窗口、3/3 种子同向；12 格配对符号翻转精确 p = 0.0166",
+    "-10.9167 pp = 2.5278% − 13.4444%，且 (+1.4722) + (-12.3889) = (-10.9167) 精确闭合"
+   ],
+   "where_it_stops": [
+    "2.3947× 的 12 格自助法 95% 区间是 [1.362, 5.643]；0/20000 次重抽样出现 K=12 计数为 0（比值始终有定义）",
+    "+1.4722 pp 只覆盖 10.9167 pp 差距的 11.88%；观测项需放大 8.42× 才能追平 `S`",
+    "-12.3889 pp 这一项**不等于「数据」**：它同时含 DAgger→均匀随机的行为改变、RUN.md §8.1 披露的窗口并行 RNG 拓扑、以及 3 个新 checkpoint；本轮无法再拆",
+    "S-partial 的下一轮处方（同数据、加大 epoch/种子）本轮**没有执行**；现有证据不支持「差距可被训练预算填平」",
+    "在 12 格单位上这个对比只是边际（配对 t 区间下界 -0.0129 pp），所以「有增益」是**有格级方向支持的量级估计**，不是已定案的效应量"
+   ]
+  },
+  "can_claim": [
+   {
+    "id": "C1",
+    "text": "同一批 2,400 状态上，K=48 stochastic 达 91/3,600 = 2.5278%，K=12 为 38/3,600 = 1.0556%，即 +1.4722 pp、比值 2.3947×（行级单侧 Fisher p = 1.419e-06，预注册单位）。",
+    "unit": "成功率 / pp / 比值"
+   },
+   {
+    "id": "C2",
+    "text": "方向在三个层级一致：8/12 格改善、3/4 个 dev 窗口改善、3/3 种子改善；12 格配对符号翻转精确 p = 0.0166，格级配对自助法 95% 差区间 [0.3611, 2.8611] pp。",
+    "unit": "格 / 窗口 / 种子 / pp"
+   },
+   {
+    "id": "C3",
+    "text": "K=48 stochastic 比 v4.5.0 `S` 低 10.9167 pp（2.5278% vs 13.4444%）；K=48 的 CP95 [2.0400%, 3.0946%] 与聚类稳健区间 [0.5504%, 4.5052%] 整体落在 13.4444% 之下。格级上 K=48 只在 4/12 格优于 S，且差距是窗口特异的：w18 +4.0000 pp（67/900 vs 31/900），w12 -17.2222 pp、w17 -30.0000 pp。",
+    "unit": "pp"
+   },
+   {
+    "id": "C4",
+    "text": "观测项覆盖与 `S` 差距的 11.88%；恒等式 (K48−K12) + (K12−S) = (K48−S) 精确成立：(+1.4722) + (-12.3889) = (-10.9167) pp，因此要让 K=48 追平 `S`，观测项需放大 8.42×。",
+    "unit": "pp / 倍数"
+   },
+   {
+    "id": "C5",
+    "text": "K=48 greedy 复现 2/12 个成功格（格比例为 16.6667%，12 格 CP95 [2.0863%, 48.4138%]），低于 v4.5.0 的 3/12；12 个 greedy 格合计只有 8 个不同 return，10 个失败格跨度 36–256 决策（中位数 143）。",
+    "unit": "格 / 决策数"
+   },
+   {
+    "id": "C6",
+    "text": "聚类折扣很大：ANOVA ICC 0.0360（K=48）/ 0.0261（K=12），deff 11.76 / 8.79，n_eff 只有 306 / 410 条而不是 3,600；对 K48−K12 差值，deff 4.67、n_eff 771（区间放大约 2.16×）。",
+    "unit": "ICC / deff / 条数"
+   },
+   {
+    "id": "C7",
+    "text": "S-label 与 S-fork 均通过，本轮有效：标签器 18/18（H=600）、新增 2400 状态（≥ 1,500）、D3 保真 5/5 断言。",
+    "unit": "计数"
+   }
+  ],
+  "cannot_claim": [
+   {
+    "id": "N1",
+    "text": "不能声称 K=48 在**聚合层面**胜过 v4.5.0 管线（池化 2.5278% vs 13.4444%；greedy 2/12 vs 3/12），也不能声称「观测密度是瓶颈之一」（那是 S-ok 分支，需要 P1 成立）。唯一 K=48 领先的是单个窗口 w18（67/900 vs 31/900，+4.0000 pp），而 w12/w17 分别落后 17.2222/30.0000 pp；本轮诚实分支是 S-partial。"
+   },
+   {
+    "id": "N2",
+    "text": "不能声称 greedy 掉格（3 → 2）是观测造成的：本轮没有 K=12 greedy 臂，本轮内比较**无法判定**；唯一可用的对照（2/12 vs 3/12，格级精确单侧 p = 0.50）在 12 对 12 单位下分辨不出，且同时混淆了数据、观测与 checkpoint 种子。"
+   },
+   {
+    "id": "N3",
+    "text": "不能把 3,600 条当作 3,600 个独立 episode：独立单位是 12 格（差值 n_eff 771），greedy 臂在结构上就是 12（2/12 恰等于 16.6667%）。"
+   },
+   {
+    "id": "N4",
+    "text": "不能把 2.3947× 当成稳定效应量：它是两个小计数（91 vs 38）的比，12 格自助法 95% 区间为 [1.362, 5.643]。"
+   },
+   {
+    "id": "N5",
+    "text": "不能声称 return 分布整体变好：K=48 的均值反而差 3.0594 决策（129.4397 vs 132.4992），只是成功次数高 2.3947×。成功率增益是尾部/双峰形态变化，不是分布右移。"
+   },
+   {
+    "id": "N6",
+    "text": "不能把池化 +1.4722 pp 因果地归给观测：净增益的 75.5% 集中在单个窗口（w18），w17 反向（-0.4444 pp），且逐种子效应大小跟着 K=12 对照的强弱走（seed 0 +2.5000 pp vs seed 2 +0.5000 pp）。"
+   },
+   {
+    "id": "N7",
+    "text": "不能外推到 300 决策之外，也不能用 4 窗口符号检验当证据：4 单位时最小可达单侧 p = 0.0625 > 0.05，该检验结构上无法拒绝。"
+   },
+   {
+    "id": "N8",
+    "text": "不能在折扣之后仍称「P3 显著」：格级证据方向一致但只是边际（符号翻转精确 p = 0.0166、配对 t 双侧区间 [-0.0129, 2.9574] pp 的下界压在 0 附近、非持平 10 格的符号检验 p = 0.05469）。"
+   }
+  ]
+ },
+ "comparisons": {
+  "cfair_1200_truncated_at_300": {
+   "decisions_cap": [
+    600
+   ],
+   "file": "v5.1.0/evidence/LADDER/cfair_1200.jsonl",
+   "k_at_cap_600": 0,
+   "k_ge_300": 15,
+   "note": "DISCREPANCY: at a 300-decision horizon this file gives 15/1200 = 1.2500%, not 14/1200 = 1.1667%; v5.1.0's own analysis.json B_baselines tail['300'] says k=15 (0.0125) while its D_endpoints says '600_frame_side_recomputed: cfair 14/1200 = 1.1667%'. 14/1200 belongs to the separate 300-cap v4.3.2 file.",
+   "rate_ge_300": 0.0125,
+   "rows": 1200
+  },
+  "cfair_canonical": {
+   "k": 14,
+   "n": 1200,
+   "rate": 0.01166666667,
+   "recomputed_k": 14,
+   "recomputed_n": 1200,
+   "source": "v4.3.2/evidence/FORK/eval_cfair.jsonl (decisions_cap=300): the file behind 1.1667%"
+  },
+  "side_by_side_greedy_cells": {
+   "v450_S": "3/12",
+   "v580_k12": "not run",
+   "v580_k48": "2/12"
+  },
+  "side_by_side_success_rates": {
+   "cfair_canonical": 0.01166666667,
+   "v450_S_stochastic": 0.1344444444,
+   "v580_k12_stochastic": 0.01055555556,
+   "v580_k48_stochastic": 0.02527777778
+  },
+  "v450_S_greedy": {
+   "cells": 12,
+   "pooled_rows": 900,
+   "rate_over_cells": 0.25,
+   "source": "v4.5.0/evidence/CF/analysis.json B_P1_greedy",
+   "success_cells": 3
+  },
+  "v450_S_stochastic": {
+   "k": 484,
+   "n": 3600,
+   "rate": 0.1344444444,
+   "recomputed_k": 484,
+   "recomputed_mean": 108.2825,
+   "source": "v4.5.0/evidence/CF/analysis.json C_P2_stochastic.rate_a = 0.1344444444"
+  }
+ },
+ "created_utc": "2026-11-21T16:35:25Z",
+ "definitions": {
+  "arms_evaluated": [
+   "K=12 stochastic (3,600)",
+   "K=48 stochastic (3,600)",
+   "K=48 greedy (3,600)"
+  ],
+  "arms_missing": [
+   "K=12 greedy"
+  ],
+  "cells": "3 policy seeds x 4 dev windows (11, 12, 17, 18) = 12 cells x 300 episodes",
+  "decision_frames": 2,
+  "decisions_cap": 300,
+  "horizon_frames": 600,
+  "reference_S": "v4.5.0 S: stochastic 484/3,600 = 13.4444% (recomputed from its raw JSONL), greedy 3/12",
+  "reference_cfair": "C-fair 14/1,200 = 1.1667% (v4.3.2 300-decision file)",
+  "success": "survived == true, equivalently decisions_executed >= decisions_cap (300); 0 contradictions across all 3 eval files, 0 invalid/error rows",
+  "unit_of_independence": "the (seed, window) cell, not the episode"
+ },
+ "effect_sizes": {
+  "gap_to_full_pipeline": {
+   "additional_multiplier_on_top_of_current_gain": 7.41509434,
+   "exact_additive_decomposition": {
+    "everything_else_term_pp": -12.38888889,
+    "gap_pp": -10.91666667,
+    "identity": "(K48-K12) + (K12-S) == (K48-S)",
+    "observation_term_pp": 1.472222222,
+    "sum_pp": -10.91666667
+   },
+   "fraction_of_gap_closed_by_observation": 0.1188340807,
+   "k12_minus_S_pp": -12.38888889,
+   "k48_minus_S_pp": -10.91666667,
+   "k48_rate_over_S": 0.1880165289,
+   "multiplier_to_reach_S": 8.41509434,
+   "reading": "the -10.9167 pp gap is 7.42x the observation term; the observation axis would have to grow 8.42x to reach S at all"
+  },
+  "observation_effect_within_same_data": {
+   "diff_ci95_cluster_bootstrap_pp": [
+    0.3611111111,
+    2.861111111
+   ],
+   "diff_ci95_row_level_mover_pp": [
+    0.8474177636,
+    2.117076349
+   ],
+   "diff_pp": 1.472222222,
+   "mean_return_diff_decisions": -3.059444444,
+   "mean_return_k12": 132.4991667,
+   "mean_return_k48": 129.4397222,
+   "median_return_k12": 143.0,
+   "median_return_k48": 141.0,
+   "ratio_ci95_cluster_bootstrap": [
+    1.362297014,
+    5.642857143
+   ],
+   "ratio_expression": "91/3600 over 38/3600 = 2.3947x",
+   "ratio_k48_over_k12": 2.394736842,
+   "reading": "the observation change buys +1.4722 pp / 2.3947x success on the SAME data, while the mean return gets 3.0594 decisions WORSE (129.4397 vs 132.4992). Success is 'alive at decision 300', so this is a two-sided thickening of the return distribution (more deep runs AND more early deaths), not a rightward shift."
+  },
+  "vs_cfair": {
+   "k12_minus_cfair_pp": -0.1111111111,
+   "k48_minus_cfair_pp": 1.361111111,
+   "note": "both K arms exceed C-fair (1.1667%); K=12 already does (1.0556% does not -- K=12 is below C-fair by 0.1111 pp)"
+  }
+ },
+ "greedy_diagnostics": {
+  "all_cells_have_exactly_one_value": true,
+  "cells": 12,
+  "cp95_over_12_cells": [
+   0.02086252546,
+   0.4841377487
+  ],
+  "distinct_values_per_cell": {
+   "s0_w11": 1,
+   "s0_w12": 1,
+   "s0_w17": 1,
+   "s0_w18": 1,
+   "s1_w11": 1,
+   "s1_w12": 1,
+   "s1_w17": 1,
+   "s1_w18": 1,
+   "s2_w11": 1,
+   "s2_w12": 1,
+   "s2_w17": 1,
+   "s2_w18": 1
+  },
+  "distinct_values_with_cells": [
+   {
+    "cells": [
+     "s0_w12",
+     "s2_w12"
+    ],
+    "return_decisions": 36.0
+   },
+   {
+    "cells": [
+     "s0_w17",
+     "s2_w17"
+    ],
+    "return_decisions": 81.0
+   },
+   {
+    "cells": [
+     "s0_w18",
+     "s1_w12"
+    ],
+    "return_decisions": 143.0
+   },
+   {
+    "cells": [
+     "s0_w11"
+    ],
+    "return_decisions": 153.0
+   },
+   {
+    "cells": [
+     "s1_w17"
+    ],
+    "return_decisions": 192.0
+   },
+   {
+    "cells": [
+     "s2_w18"
+    ],
+    "return_decisions": 221.0
+   },
+   {
+    "cells": [
+     "s1_w11"
+    ],
+    "return_decisions": 256.0
+   },
+   {
+    "cells": [
+     "s1_w18",
+     "s2_w11"
+    ],
+    "return_decisions": 300.0
+   }
+  ],
+  "fail_cells_detail": [
+   {
+    "cell": "s0_w11",
+    "fraction_of_300": 0.51,
+    "n": 300,
+    "return_decisions": 153.0
+   },
+   {
+    "cell": "s0_w12",
+    "fraction_of_300": 0.12,
+    "n": 300,
+    "return_decisions": 36.0
+   },
+   {
+    "cell": "s0_w17",
+    "fraction_of_300": 0.27,
+    "n": 300,
+    "return_decisions": 81.0
+   },
+   {
+    "cell": "s0_w18",
+    "fraction_of_300": 0.4766666667,
+    "n": 300,
+    "return_decisions": 143.0
+   },
+   {
+    "cell": "s1_w11",
+    "fraction_of_300": 0.8533333333,
+    "n": 300,
+    "return_decisions": 256.0
+   },
+   {
+    "cell": "s1_w12",
+    "fraction_of_300": 0.4766666667,
+    "n": 300,
+    "return_decisions": 143.0
+   },
+   {
+    "cell": "s1_w17",
+    "fraction_of_300": 0.64,
+    "n": 300,
+    "return_decisions": 192.0
+   },
+   {
+    "cell": "s2_w12",
+    "fraction_of_300": 0.12,
+    "n": 300,
+    "return_decisions": 36.0
+   },
+   {
+    "cell": "s2_w17",
+    "fraction_of_300": 0.27,
+    "n": 300,
+    "return_decisions": 81.0
+   },
+   {
+    "cell": "s2_w18",
+    "fraction_of_300": 0.7366666667,
+    "n": 300,
+    "return_decisions": 221.0
+   }
+  ],
+  "fail_cells_return_distribution": {
+   "max": 256.0,
+   "mean": 134.2,
+   "median": 143.0,
+   "min": 36.0,
+   "n": 10,
+   "values_sorted": [
+    36.0,
+    36.0,
+    81.0,
+    81.0,
+    143.0,
+    143.0,
+    153.0,
+    192.0,
+    221.0,
+    256.0
+   ]
+  },
+  "greedy_vs_stochastic_same_ckpt": {
+   "fisher_one_sided_greater_p": 9.704733214e-102,
+   "greedy": {
+    "k": 600,
+    "n": 3600,
+    "rate": 0.1666666667
+   },
+   "note": "same 3 checkpoints, only the action rule (argmax vs sampling) differs: this is NOT an observation effect and must not be pooled with P1/P3",
+   "ratio": 6.593406593,
+   "stochastic": {
+    "k": 91,
+    "n": 3600,
+    "rate": 0.02527777778
+   }
+  },
+  "pooled_distinct_return_values": 8,
+  "pooled_rate_is_exactly_the_cell_fraction": "600/3600 = 0.166667 == 2/12: for a deterministic arm the pooled rate IS the cell fraction, so n_eff(greedy) = 12",
+  "pooled_success_rate": 0.1666666667,
+  "reading": "greedy collapses to one outcome per cell (all 12 cells distinct_values == 1) and to 8 distinct outcomes over 3,600 episodes (stochastic arms: 221/222). 4 values are shared by 2 cells each, so 12 cells carry 8 effective outcomes: a near-deterministic policy.",
+  "return_mean_pooled": 161.8333333,
+  "return_median_pooled": 148.0,
+  "success_cell_ids": [
+   "s1_w18",
+   "s2_w11"
+  ],
+  "success_cells": 2,
+  "success_cells_detail": [
+   {
+    "cell": "s1_w18",
+    "n": 300,
+    "return_decisions": 300.0
+   },
+   {
+    "cell": "s2_w11",
+    "n": 300,
+    "return_decisions": 300.0
+   }
+  ],
+  "unit": "(seed, window) cell: greedy is argmax, so all 300 episodes of a cell replay one trajectory",
+  "v450_S_greedy": {
+   "cp95_over_12_cells": [
+    0.05486064453,
+    0.5718584619
+   ],
+   "fail_cell_returns_sorted": [
+    31.0,
+    32.0,
+    38.0,
+    59.0,
+    60.0,
+    102.0,
+    222.0,
+    236.0,
+    279.0
+   ],
+   "source": "v4.5.0/evidence/CF/analysis.json B_P1_greedy.per_cell (rows_are_identical=true)",
+   "success_cell_ids": [
+    "s0_w12",
+    "s0_w17",
+    "s1_w17"
+   ],
+   "success_cells": 3
+  }
+ },
+ "inputs": {
+  "RUN.md": {
+   "bytes": 13953,
+   "sha256": "28d65a4d40f021a9e69d664aadd255998175be89cf6a074ac09e2c76885202f0",
+   "sha256_match_manifest": true
+  },
+  "commands.tsv": {
+   "bytes": 10153,
+   "sha256": "9ea12c4bc6e87547f808761865ec720b4d1ba1fe1031c8c8d4687e4122009988",
+   "sha256_match_manifest": true
+  },
+  "diagnostics.json": {
+   "bytes": 23278,
+   "sha256": "6d5b3d9ccecc460c96e52e4a4303dcc2c730e147d3d020096341abae42d369f9",
+   "sha256_match_manifest": true
+  },
+  "eval_k12_stochastic.jsonl": {
+   "bytes": 2709006,
+   "sha256": "486da3ec0708aa18979f3a56138c802bdcebe48f6d3851849e58b55f06128a41",
+   "sha256_match_manifest": true
+  },
+  "eval_k48_greedy.jsonl": {
+   "bytes": 2689872,
+   "sha256": "ee6e4557649408ba8ff3a4c4b94e3659c1b8efb7bdb756745e42371ee3379901",
+   "sha256_match_manifest": true
+  },
+  "eval_k48_stochastic.jsonl": {
+   "bytes": 2707937,
+   "sha256": "998c7663d602a00f1efa8f78fc07c25f930b03472462d22b36b9ebb04003a706",
+   "sha256_match_manifest": true
+  },
+  "eval_merge.json": {
+   "bytes": 3895,
+   "sha256": "d04fbad8f733bd4c9cd5b742242cc638c0651f36c2feebf3eaa61ae9d87cbd96",
+   "sha256_match_manifest": true
+  },
+  "fidelity_d3.json": {
+   "bytes": 26532,
+   "sha256": "70fa05444ee424e359847ec4ef25d849e965866da365322802b75f86e04bbcf2",
+   "sha256_match_manifest": true
+  },
+  "labeller_selfcheck.json": {
+   "bytes": 17578,
+   "sha256": "f0b20edd1c60a5d1dce99049e332c0cc9e5a928c78f4d8b036807c73e5545ac8",
+   "sha256_match_manifest": true
+  },
+  "labels_obs.jsonl": {
+   "bytes": 19450373,
+   "sha256": "ca25d747dd3baec3c8f7e3f020fe11dc446d9027e9cdfcf009a74687f26c4330",
+   "sha256_match_manifest": true
+  },
+  "labels_stats.json": {
+   "bytes": 3594,
+   "sha256": "7c9f506b9993dd005ed793094945e24c346da243aa2a47b7a288a378153be28e",
+   "sha256_match_manifest": true
+  },
+  "manifest.json": {
+   "bytes": 14265,
+   "sha256": "440256615c7081fc0695ffa16afccf0d1dc0a2824e94ff0588fe7ee43969eeb4",
+   "sha256_match_manifest": null
+  },
+  "merge.json": {
+   "bytes": 2844,
+   "sha256": "c6da1416ca830a12b2708c16db9f6817d394385daa48a9f6b9ecdeb587d741ef",
+   "sha256_match_manifest": true
+  },
+  "preflight.json": {
+   "bytes": 3921,
+   "sha256": "8384818244ad9fcefa047d867132d2bd712f6aa93ad6907b96d4934cc8a796a8",
+   "sha256_match_manifest": true
+  },
+  "train_k12.json": {
+   "bytes": 3069,
+   "sha256": "d1a9fb63129f3f124527776afbce04538e0a5619d529e45ba4ac9cbc427c8188",
+   "sha256_match_manifest": true
+  },
+  "train_k48.json": {
+   "bytes": 2962,
+   "sha256": "e845a0e5aebaa77f2cb0aab482854e97665750ca318aa82943de6aa0e6e5abac",
+   "sha256_match_manifest": true
+  },
+  "v4.3.2/evidence/FORK/eval_cfair.jsonl": {
+   "bytes": 1039718,
+   "sha256": "1330fb1074622d435e048112e91d200163915c058e5f0a428698487cf84601fe",
+   "sha256_match_manifest": null
+  },
+  "v4.5.0/evidence/CF/analysis.json": {
+   "bytes": 44791,
+   "sha256": "aa608cf6507fd9456c7363ba59e18c84f4c0e58619f95491a7faf63879d49d94",
+   "sha256_match_manifest": null
+  },
+  "v4.5.0/evidence/CF/eval_stochastic.jsonl": {
+   "bytes": 2589631,
+   "sha256": "daf41e4f4d8a43b96bdf3e7201c8c58f05d93087101e688d77cbe52ea67f2b8b",
+   "sha256_match_manifest": null
+  },
+  "v5.1.0/evidence/LADDER/cfair_1200.jsonl": {
+   "bytes": 1044678,
+   "sha256": "0f612abd620ef39759554d4a809de135d2e4ec070f3d1c12244d6cc5bf864632",
+   "sha256_match_manifest": null
+  }
+ },
+ "integrity": {
+  "checkpoint_sha_matches_manifest": {
+   "g48": true,
+   "k12": true,
+   "k48": true
+  },
+  "crosscheck_all_agree": true,
+  "crosscheck_vs_diagnostics_json": [
+   {
+    "agrees": true,
+    "arm": "k12_stochastic",
+    "diagnostics": {
+     "distinct_values": 221,
+     "mean": 132.4992,
+     "median": 143.0,
+     "n": 3600,
+     "success_rate": 0.010556,
+     "successes": 38
+    },
+    "recomputed": {
+     "distinct_values": 221,
+     "mean": 132.4991667,
+     "median": 143.0,
+     "n": 3600,
+     "success_rate": 0.01055555556,
+     "successes": 38
+    }
+   },
+   {
+    "agrees": true,
+    "arm": "k48_stochastic",
+    "diagnostics": {
+     "distinct_values": 222,
+     "mean": 129.4397,
+     "median": 141.0,
+     "n": 3600,
+     "success_rate": 0.025278,
+     "successes": 91
+    },
+    "recomputed": {
+     "distinct_values": 222,
+     "mean": 129.4397222,
+     "median": 141.0,
+     "n": 3600,
+     "success_rate": 0.02527777778,
+     "successes": 91
+    }
+   },
+   {
+    "agrees": true,
+    "arm": "k48_greedy",
+    "diagnostics": {
+     "distinct_values": 8,
+     "mean": 161.8333,
+     "median": 148.0,
+     "n": 3600,
+     "success_rate": 0.166667,
+     "successes": 600
+    },
+    "recomputed": {
+     "distinct_values": 8,
+     "mean": 161.8333333,
+     "median": 148.0,
+     "n": 3600,
+     "success_rate": 0.1666666667,
+     "successes": 600
+    }
+   }
+  ],
+  "invalid_rows": 0,
+  "success_definition_contradictions": 0
+ },
+ "prereg": {
+  "criteria_used": [
+   "P1 (stochastic > 13.4444%, one-sided Fisher + CP95)",
+   "P2 (greedy success cells > 3 of 12)",
+   "P3 (K=48 - K=12 pooled success rate > 0)",
+   "S-label / S-fork / S-fail / S-ok / S-partial (section 2.1)"
+  ],
+  "path": "Document/Update/Alpha/v5.8.0/PREREGISTRATION_OBS48_001.md",
+  "sha256": "4f605c0c15fd3ddf63fab090f7bd15929ed08099e76325040ad7666b7361bf77"
+ },
+ "producer": ".tmp_analysis_58/run_analysis.py (offline; no engine; no existing evidence file modified)",
+ "recomputed": {
+  "arms": {
+   "k12_stochastic": {
+    "distinct_values": 221,
+    "feature_dim": 106,
+    "k": 12,
+    "max": 300.0,
+    "mean": 132.4991667,
+    "median": 143.0,
+    "min": 29.0,
+    "n": 3600,
+    "return_sum": 476997,
+    "success_rate": 0.01055555556,
+    "successes": 38
+   },
+   "k48_greedy": {
+    "distinct_values": 8,
+    "feature_dim": 322,
+    "k": 48,
+    "max": 300.0,
+    "mean": 161.8333333,
+    "median": 148.0,
+    "min": 36.0,
+    "n": 3600,
+    "return_sum": 582600,
+    "success_rate": 0.1666666667,
+    "successes": 600
+   },
+   "k48_stochastic": {
+    "distinct_values": 222,
+    "feature_dim": 322,
+    "k": 48,
+    "max": 300.0,
+    "mean": 129.4397222,
+    "median": 141.0,
+    "min": 29.0,
+    "n": 3600,
+    "return_sum": 465983,
+    "success_rate": 0.02527777778,
+    "successes": 91
+   },
+   "v450_S_stochastic": {
+    "distinct_values": 241,
+    "feature_dim": 106,
+    "k": 12,
+    "max": 300.0,
+    "mean": 108.2825,
+    "median": 53.0,
+    "min": 29.0,
+    "n": 3600,
+    "return_sum": 389817,
+    "success_rate": 0.1344444444,
+    "successes": 484
+   }
+  },
+  "cells": {
+   "k12_stochastic": {
+    "s0_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 94,
+      "max": 291.0,
+      "mean": 129.3833333,
+      "median": 142.0,
+      "min": 32.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s0_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 38,
+      "max": 300.0,
+      "mean": 129.9566667,
+      "median": 143.0,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.003333333333,
+     "successes": 1
+    },
+    "s0_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 58,
+      "max": 300.0,
+      "mean": 124.19,
+      "median": 80.0,
+      "min": 39.0,
+      "n": 300
+     },
+     "success_rate": 0.006666666667,
+     "successes": 2
+    },
+    "s0_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 104,
+      "max": 300.0,
+      "mean": 135.4333333,
+      "median": 125.0,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.006666666667,
+     "successes": 2
+    },
+    "s1_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 105,
+      "max": 300.0,
+      "mean": 141.5666667,
+      "median": 160.0,
+      "min": 33.0,
+      "n": 300
+     },
+     "success_rate": 0.006666666667,
+     "successes": 2
+    },
+    "s1_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 33,
+      "max": 264.0,
+      "mean": 129.8633333,
+      "median": 143.0,
+      "min": 30.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s1_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 56,
+      "max": 300.0,
+      "mean": 125.8366667,
+      "median": 81.0,
+      "min": 36.0,
+      "n": 300
+     },
+     "success_rate": 0.003333333333,
+     "successes": 1
+    },
+    "s1_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 98,
+      "max": 300.0,
+      "mean": 133.27,
+      "median": 84.5,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.02,
+     "successes": 6
+    },
+    "s2_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 108,
+      "max": 300.0,
+      "mean": 141.6466667,
+      "median": 160.0,
+      "min": 32.0,
+      "n": 300
+     },
+     "success_rate": 0.01,
+     "successes": 3
+    },
+    "s2_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 33,
+      "max": 200.0,
+      "mean": 125.5733333,
+      "median": 143.0,
+      "min": 30.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s2_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 55,
+      "max": 300.0,
+      "mean": 118.2433333,
+      "median": 79.0,
+      "min": 34.0,
+      "n": 300
+     },
+     "success_rate": 0.006666666667,
+     "successes": 2
+    },
+    "s2_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 111,
+      "max": 300.0,
+      "mean": 155.0266667,
+      "median": 168.5,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.06333333333,
+     "successes": 19
+    }
+   },
+   "k48_greedy": {
+    "s0_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 153.0,
+      "mean": 153.0,
+      "median": 153.0,
+      "min": 153.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s0_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 36.0,
+      "mean": 36.0,
+      "median": 36.0,
+      "min": 36.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s0_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 81.0,
+      "mean": 81.0,
+      "median": 81.0,
+      "min": 81.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s0_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 143.0,
+      "mean": 143.0,
+      "median": 143.0,
+      "min": 143.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s1_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 256.0,
+      "mean": 256.0,
+      "median": 256.0,
+      "min": 256.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s1_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 143.0,
+      "mean": 143.0,
+      "median": 143.0,
+      "min": 143.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s1_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 192.0,
+      "mean": 192.0,
+      "median": 192.0,
+      "min": 192.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s1_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 300.0,
+      "mean": 300.0,
+      "median": 300.0,
+      "min": 300.0,
+      "n": 300
+     },
+     "success_rate": 1.0,
+     "successes": 300
+    },
+    "s2_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 300.0,
+      "mean": 300.0,
+      "median": 300.0,
+      "min": 300.0,
+      "n": 300
+     },
+     "success_rate": 1.0,
+     "successes": 300
+    },
+    "s2_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 36.0,
+      "mean": 36.0,
+      "median": 36.0,
+      "min": 36.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s2_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 81.0,
+      "mean": 81.0,
+      "median": 81.0,
+      "min": 81.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s2_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 1,
+      "max": 221.0,
+      "mean": 221.0,
+      "median": 221.0,
+      "min": 221.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    }
+   },
+   "k48_stochastic": {
+    "s0_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 97,
+      "max": 300.0,
+      "mean": 154.3433333,
+      "median": 158.5,
+      "min": 46.0,
+      "n": 300
+     },
+     "success_rate": 0.02666666667,
+     "successes": 8
+    },
+    "s0_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 70,
+      "max": 300.0,
+      "mean": 106.4433333,
+      "median": 140.0,
+      "min": 30.0,
+      "n": 300
+     },
+     "success_rate": 0.01,
+     "successes": 3
+    },
+    "s0_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 35,
+      "max": 226.0,
+      "mean": 116.39,
+      "median": 81.0,
+      "min": 38.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s0_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 107,
+      "max": 300.0,
+      "mean": 140.17,
+      "median": 143.5,
+      "min": 30.0,
+      "n": 300
+     },
+     "success_rate": 0.08,
+     "successes": 24
+    },
+    "s1_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 78,
+      "max": 300.0,
+      "mean": 150.9533333,
+      "median": 155.0,
+      "min": 33.0,
+      "n": 300
+     },
+     "success_rate": 0.02,
+     "successes": 6
+    },
+    "s1_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 60,
+      "max": 283.0,
+      "mean": 101.9766667,
+      "median": 141.0,
+      "min": 30.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s1_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 31,
+      "max": 300.0,
+      "mean": 128.14,
+      "median": 81.0,
+      "min": 43.0,
+      "n": 300
+     },
+     "success_rate": 0.003333333333,
+     "successes": 1
+    },
+    "s1_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 99,
+      "max": 300.0,
+      "mean": 130.6733333,
+      "median": 56.0,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.06333333333,
+     "successes": 19
+    },
+    "s2_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 84,
+      "max": 300.0,
+      "mean": 154.97,
+      "median": 161.0,
+      "min": 31.0,
+      "n": 300
+     },
+     "success_rate": 0.01666666667,
+     "successes": 5
+    },
+    "s2_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 65,
+      "max": 300.0,
+      "mean": 99.65333333,
+      "median": 85.5,
+      "min": 31.0,
+      "n": 300
+     },
+     "success_rate": 0.003333333333,
+     "successes": 1
+    },
+    "s2_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 30,
+      "max": 251.0,
+      "mean": 127.3733333,
+      "median": 81.0,
+      "min": 41.0,
+      "n": 300
+     },
+     "success_rate": 0.0,
+     "successes": 0
+    },
+    "s2_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 91,
+      "max": 300.0,
+      "mean": 142.19,
+      "median": 142.5,
+      "min": 30.0,
+      "n": 300
+     },
+     "success_rate": 0.08,
+     "successes": 24
+    }
+   },
+   "v450_S_stochastic": {
+    "s0_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 64,
+      "max": 300.0,
+      "mean": 63.48333333,
+      "median": 43.0,
+      "min": 31.0,
+      "n": 300
+     },
+     "success_rate": 0.02666666667,
+     "successes": 8
+    },
+    "s0_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 75,
+      "max": 300.0,
+      "mean": 196.9466667,
+      "median": 170.0,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.3366666667,
+     "successes": 101
+    },
+    "s0_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 71,
+      "max": 300.0,
+      "mean": 169.3166667,
+      "median": 170.0,
+      "min": 38.0,
+      "n": 300
+     },
+     "success_rate": 0.3533333333,
+     "successes": 106
+    },
+    "s0_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 41,
+      "max": 300.0,
+      "mean": 45.53,
+      "median": 34.0,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.01666666667,
+     "successes": 5
+    },
+    "s1_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 67,
+      "max": 300.0,
+      "mean": 61.94333333,
+      "median": 48.0,
+      "min": 31.0,
+      "n": 300
+     },
+     "success_rate": 0.01333333333,
+     "successes": 4
+    },
+    "s1_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 94,
+      "max": 300.0,
+      "mean": 116.3666667,
+      "median": 106.0,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.11,
+     "successes": 33
+    },
+    "s1_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 82,
+      "max": 300.0,
+      "mean": 160.3733333,
+      "median": 112.0,
+      "min": 38.0,
+      "n": 300
+     },
+     "success_rate": 0.32,
+     "successes": 96
+    },
+    "s1_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 41,
+      "max": 300.0,
+      "mean": 49.03333333,
+      "median": 34.0,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.03333333333,
+     "successes": 10
+    },
+    "s2_w11": {
+     "n": 300,
+     "return": {
+      "distinct_values": 56,
+      "max": 300.0,
+      "mean": 59.82333333,
+      "median": 37.0,
+      "min": 30.0,
+      "n": 300
+     },
+     "success_rate": 0.03666666667,
+     "successes": 11
+    },
+    "s2_w12": {
+     "n": 300,
+     "return": {
+      "distinct_values": 114,
+      "max": 300.0,
+      "mean": 167.5366667,
+      "median": 144.0,
+      "min": 32.0,
+      "n": 300
+     },
+     "success_rate": 0.08333333333,
+     "successes": 25
+    },
+    "s2_w17": {
+     "n": 300,
+     "return": {
+      "distinct_values": 92,
+      "max": 300.0,
+      "mean": 142.4533333,
+      "median": 68.5,
+      "min": 35.0,
+      "n": 300
+     },
+     "success_rate": 0.23,
+     "successes": 69
+    },
+    "s2_w18": {
+     "n": 300,
+     "return": {
+      "distinct_values": 68,
+      "max": 300.0,
+      "mean": 66.58333333,
+      "median": 35.0,
+      "min": 29.0,
+      "n": 300
+     },
+     "success_rate": 0.05333333333,
+     "successes": 16
+    }
+   }
+  }
+ },
+ "reproduce": {
+  "command": "python .tmp_analysis_58/run_analysis.py  (cwd = D:\\WorkShop\\Touhou_RL)",
+  "determinism": "all floats pass through round(...,10); JSON emitted with sort_keys=True, indent=1; the only wall-clock field is created_utc; the cluster bootstrap is seeded (20261122) and fixed at 20000 reps",
+  "log": ".tmp_analysis_58/analysis.log",
+  "script": ".tmp_analysis_58/run_analysis.py"
+ },
+ "run_md_discrepancies": [
+  {
+   "id": "D1",
+   "item": "任务书说 RUN.md 报 greedy 只有 6 个不同取值；RUN.md §5.1 表里写的是 8",
+   "recomputed": 8,
+   "run_md": 8,
+   "severity": "无关紧要（任务书侧笔误，不是证据缺陷）",
+   "verdict": "RUN.md 对：8 个不同 return {36, 81, 143, 153, 192, 221, 256, 300}。「6」很可能是把 greedy 池化成功率 600/3,600 = 1/6 当成了取值数。"
+  },
+  {
+   "id": "D2",
+   "item": "RUN.md §5.1/§5.4 与 §7 把 greedy 2/12 直接对 v4.5.0 的 3/12，未说明本轮没有同数据的 K=12 greedy 对照",
+   "recomputed": {
+    "k12_greedy_cells": null,
+    "k48_greedy_cells": 2
+   },
+   "run_md": "P2 = 否（2 vs 3）",
+   "severity": "实质性",
+   "verdict": "字面 P2 判定正确，但缺失的 K=12 greedy 臂是一处执行缺口，而且 RUN.md §8 的偏差清单没有登记；它是唯一能把「掉格」归因到观测的工具。"
+  },
+  {
+   "id": "D3",
+   "item": "RUN.md §5.1 把 greedy 的 16.6667% 与 3,600 条臂并列，未标注伪重复",
+   "recomputed": {
+    "pooled_rate": 0.1666666667,
+    "有效单位数": 12
+   },
+   "run_md": "16.6667%（of 3,600 rows）",
+   "severity": "对任何 greedy 声称都是实质性",
+   "verdict": "16.6667% 恰等于 2/12：它是格比例，不是独立 episode 上的率。v4.5.0 的 `analysis.json` `deviations[1]` 正是这样标注自己的 greedy 臂的（并量化：把 900/3,600 拿去做检验会让区间窄 18.10 倍），v5.8.0 的 RUN.md 没有。"
+  },
+  {
+   "id": "D4",
+   "item": "任务书把 1.1667% 的 C-fair 基线归给 v5.1.0/evidence/LADDER/cfair_1200.jsonl",
+   "recomputed": {
+    "cfair_1200_at_300_decisions": 15,
+    "cfair_canonical_300cap": 14,
+    "rate": 0.0125
+   },
+   "run_md": "无此声称（RUN.md 只引 13.4444%）",
+   "severity": "次要（0.0833 pp，且两种口径都远低于 `S`）",
+   "verdict": "cfair_1200.jsonl 截到 300 决策是 15/1,200 = 1.2500%；14/1,200 = 1.1667% 来自 300 决策上限的 v4.3.2 文件。参考值本身没错，归错的是文件（差一个事件）。"
+  },
+  {
+   "id": "D5",
+   "item": "RUN.md §6/§7 把 K48−S 的差写成 -10.9166 pp",
+   "recomputed": -10.91666667,
+   "run_md": -10.9166,
+   "severity": "无关紧要",
+   "verdict": "精确值是 -393/3600 = -10.916667 pp；RUN.md 的 -10.9166 来自用 6 位小数的率相减。差 0.00007 pp —— 四舍五入痕迹，不是错误；本文统一用 -10.9167 pp。"
+  },
+  {
+   "id": "D6",
+   "item": "RUN.md §8.1（窗口并行 RNG 流）与 §8.4（源 cfg 仍可出声）",
+   "recomputed": null,
+   "run_md": "两项均已披露",
+   "severity": "已披露",
+   "verdict": "确认已披露。RNG 拓扑偏差进一步削弱「与 v4.5.0 同数据」的前提，这正是内部 K=12 对照是正确比较对象的原因，也是 -12.3889 pp 这一项不能读作「纯数据」的原因之一。"
+  }
+ ],
+ "schema": "v580-obs48-analysis/1",
+ "scope": {
+  "engine_runs": 0,
+  "git": "no git add / commit",
+  "mode": "offline recomputation from the published JSONL/JSON only",
+  "read_only_inputs": [
+   "RUN.md",
+   "commands.tsv",
+   "diagnostics.json",
+   "eval_k12_stochastic.jsonl",
+   "eval_k48_greedy.jsonl",
+   "eval_k48_stochastic.jsonl",
+   "eval_merge.json",
+   "fidelity_d3.json",
+   "labeller_selfcheck.json",
+   "labels_obs.jsonl",
+   "labels_stats.json",
+   "manifest.json",
+   "merge.json",
+   "preflight.json",
+   "train_k12.json",
+   "train_k48.json",
+   "v4.3.2/evidence/FORK/eval_cfair.jsonl",
+   "v4.5.0/evidence/CF/analysis.json",
+   "v4.5.0/evidence/CF/eval_stochastic.jsonl",
+   "v5.1.0/evidence/LADDER/cfair_1200.jsonl"
+  ],
+  "written": [
+   "Document/Update/Alpha/v5.8.0/evidence/OBS48/analysis.json",
+   "Document/Update/Alpha/v5.8.0/evidence/OBS48/ANALYSIS.md"
+  ]
+ },
+ "stop_conditions": {
+  "S-fail": {
+   "gate": "neither P1 nor P3 holds",
+   "observed": {
+    "P1": false,
+    "P3": true
+   },
+   "triggered": false
+  },
+  "S-fork": {
+   "gate": "D3 fidelity gate",
+   "observed": {
+    "all_pass": true,
+    "assertions_present": [
+     "1_hello_role_shadow",
+     "2_debug_threads_1",
+     "3_prefix_2165_checkpoints",
+     "4_r24_18_constants",
+     "5_park_frame_8663"
+    ],
+    "engine_expected_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6"
+   },
+   "triggered": false,
+   "verdict": "PASS (not triggered): 5/5 D3 assertions"
+  },
+  "S-label": {
+   "gate": "labeller selfcheck == 18/18 AND new states >= 1,500",
+   "observed": {
+    "candidates": 43200,
+    "safe_rate": 0.532477,
+    "selfcheck_H": 600,
+    "selfcheck_all_pass": true,
+    "selfcheck_matched": 18,
+    "states": 2400
+   },
+   "triggered": false,
+   "verdict": "PASS (not triggered): 18/18 at H=600 and 2400 states >= 1,500"
+  },
+  "S-ok": {
+   "gate": "P1 holds",
+   "observed": {
+    "P1": false
+   },
+   "triggered": false
+  },
+  "S-partial": {
+   "gate": "only P3 holds (K48 > K12 but not above v4.5.0)",
+   "observed": {
+    "P1": false,
+    "P3": true
+   },
+   "prereg_consequence": "next round: same data, larger training budget (more epochs/seeds)",
+   "triggered": true
+  },
+  "branch": "S-partial"
+ },
+ "validity_discount": {
+  "icc_deff_neff_12_cells": {
+   "k12_stochastic": {
+    "binomial_sd_of_cell_rate_at_pooled_p": 0.005900320839,
+    "design_effect": 8.789194404,
+    "design_effect_from_cell_rate_sd": 8.810705238,
+    "icc_anova_oneway": 0.02605081741,
+    "ms_between": 0.09202020202,
+    "ms_within": 0.01019695281,
+    "n_eff": 409.5938529,
+    "n_eff_from_cell_rate_sd": 408.5938529,
+    "observed_sd_of_cell_rate": 0.0175138233
+   },
+   "k48_stochastic": {
+    "binomial_sd_of_cell_rate_at_pooled_p": 0.00906252572,
+    "design_effect": 11.75511121,
+    "design_effect_from_cell_rate_sd": 11.79362103,
+    "icc_anova_oneway": 0.03597027162,
+    "ms_between": 0.2905808081,
+    "ms_within": 0.02383036046,
+    "n_eff": 306.249761,
+    "n_eff_from_cell_rate_sd": 305.249761,
+    "observed_sd_of_cell_rate": 0.03112238252
+   },
+   "v450_S_stochastic": {
+    "binomial_sd_of_cell_rate_at_pooled_p": 0.01969510394,
+    "design_effect": 46.74901867,
+    "design_effect_from_cell_rate_sd": 47.36408098,
+    "icc_anova_oneway": 0.1530067514,
+    "ms_between": 5.511717172,
+    "ms_within": 0.0998606466,
+    "n_eff": 77.00696404,
+    "n_eff_from_cell_rate_sd": 76.00696404,
+    "observed_sd_of_cell_rate": 0.1355447918
+   }
+  },
+  "per_seed": [
+   {
+    "diff_pp": 2.5,
+    "fisher_one_sided_greater_p": 5.73916311e-07,
+    "k12": 5,
+    "k12_rate": 0.004166666667,
+    "k48": 35,
+    "k48_rate": 0.02916666667,
+    "n": 1200,
+    "ratio": 7.0,
+    "seed": 0
+   },
+   {
+    "diff_pp": 1.416666667,
+    "fisher_one_sided_greater_p": 0.00281879021,
+    "k12": 9,
+    "k12_rate": 0.0075,
+    "k48": 26,
+    "k48_rate": 0.02166666667,
+    "n": 1200,
+    "ratio": 2.888888889,
+    "seed": 1
+   },
+   {
+    "diff_pp": 0.5,
+    "fisher_one_sided_greater_p": 0.2458404734,
+    "k12": 24,
+    "k12_rate": 0.02,
+    "k48": 30,
+    "k48_rate": 0.025,
+    "n": 1200,
+    "ratio": 1.25,
+    "seed": 2
+   }
+  ],
+  "per_seed_reading": "3 个种子同向，但幅度跟着 K=12 对照的强弱走（seed 0 +2.5000 pp / 7.000×，seed 1 +1.4167 pp / 2.889×，seed 2 +0.5000 pp / 1.250×）；也就是说这个效应有一部分是「救最差的 checkpoint」，不是均匀抬升。",
+  "permutation_12_units_vs_4_units": {
+   "four_window_units": {
+    "can_reach_alpha_005": false,
+    "exact_sign_flip_one_sided_p": 0.1875,
+    "min_attainable_one_sided_p": 0.0625,
+    "observed_positive_units": 3,
+    "pairs": 4,
+    "unit": "dev window, 3 seeds x 300 episodes pooled (900 per window)"
+   },
+   "reading": "at 4 window units the smallest attainable one-sided p is 0.0625 > 0.05, so a window-level exact test can never reject at alpha=0.05; the 12-cell level is the coarsest resolution that can still reject",
+   "twelve_cell_units": {
+    "can_reach_alpha_005": true,
+    "exact_sign_flip_one_sided_p": 0.0166015625,
+    "min_attainable_one_sided_p": 0.000244140625,
+    "observed_positive_units": 8,
+    "pairs": 12,
+    "unit": "(seed, window) cell, paired K48-K12"
+   }
+  },
+  "why": "each arm's 3,600 rows are 12 (seed, window) cells x 300 episodes; episodes inside a cell share a window (map segment) and a checkpoint, so the independent replication count is 12, not 3,600",
+  "window_sign_test": {
+   "exact_sign_test_one_sided_p": 0.3125,
+   "largest_diff_window": 18,
+   "negative_windows": 1,
+   "positive_windows": 3,
+   "share_of_net_gain_from_largest_window": 0.7547169811,
+   "windows": [
+    {
+     "diff_pp": 1.555555556,
+     "fisher_one_sided_greater_p": 0.003133925215,
+     "k12": 5,
+     "k12_rate": 0.005555555556,
+     "k48": 19,
+     "k48_rate": 0.02111111111,
+     "n": 900,
+     "window": 11
+    },
+    {
+     "diff_pp": 0.3333333333,
+     "fisher_one_sided_greater_p": 0.1871522948,
+     "k12": 1,
+     "k12_rate": 0.001111111111,
+     "k48": 4,
+     "k48_rate": 0.004444444444,
+     "n": 900,
+     "window": 12
+    },
+    {
+     "diff_pp": -0.4444444444,
+     "fisher_one_sided_greater_p": 0.9845050633,
+     "k12": 5,
+     "k12_rate": 0.005555555556,
+     "k48": 1,
+     "k48_rate": 0.001111111111,
+     "n": 900,
+     "window": 17
+    },
+    {
+     "diff_pp": 4.444444444,
+     "fisher_one_sided_greater_p": 1.404714306e-05,
+     "k12": 27,
+     "k12_rate": 0.03,
+     "k48": 67,
+     "k48_rate": 0.07444444444,
+     "n": 900,
+     "window": 18
+    }
+   ]
+  }
+ }
+}

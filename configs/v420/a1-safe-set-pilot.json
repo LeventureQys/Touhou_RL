@@ -1,0 +1,174 @@
+{
+  "schema": "v420-a1-safe-set-pilot/1",
+  "purpose": "WP420-02 label branch, A1 feasibility pilot: on 40 frozen states, run ALL 18 candidate first actions under the frozen A0 student's own continuation at H=120, and measure the safe-set size |S| distribution and the discriminating-state rate. No training, no 1M, no new engine protocol.",
+  "owner": "T08",
+  "created_by_task": "WP420-02 label branch (DAgger stop-condition first choice)",
+  "local_config": "configs/v420/local.json",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "engine_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "work_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08",
+  "script_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_a1",
+
+  "contract": "v420-contract/1",
+  "obs_contract": "obs-v420-2f",
+  "decision_frames": 2,
+  "commit_frames": 2,
+  "candidates": 18,
+  "rollout_policy": "student",
+  "role": "env",
+  "role_note": "obs-v3 is built from pixels; PARK/BRANCH are shadow-only and a forked child cannot produce pixels (evidence/T03/PILOT_COST.md §9.3), so every arm replays in role=env under xvfb-run and pays its own RESET plus prefix replay. This is the same role and the same arm semantics as T03s.",
+  "stage": 0,
+  "difficulty": 1,
+  "team": 0,
+
+  "horizon_frames": 120,
+  "horizon_note": "T03/T03s口径: H=120 frames per arm, 2-frame decisions, candidate applied for exactly 2 frames, then the frozen student's own 2-frame closed loop. Terminals: the first death, a local stage clear, or reaching H; anything else (timeout, lost frame, process failure) is unknown.",
+  "max_frames_note": "one arm never advances more than horizon_frames = 120 frames after the parked state; the prefix is bounded by the recorded trace length and the probe cap below",
+
+  "student_checkpoint": ".tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+  "student_checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+  "student_checkpoint_note": "A0 = the frozen v4.2.0 2-frame BC arm (arm B0, 731,802 parameters, ProbeNet) at .tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt, sha256 96cb219e...6b89ad. Loaded through the frozen v4.1.0 loader (tools/rl/v410_student_eval.py::load_v410_checkpoint, read-only); argmax over the 18 move logits with bomb pinned to 0, exactly the frozen evaluator's actuation rule. A0 is chosen (not D2) so this pilot is comparable with the T03/T03s rounds, whose states were frozen on the same family of checkpoints.",
+
+  "data_template_source": "/root/v400-data/game",
+  "data_template_note": "read-only source of the engine data directory. A private template is built once under work_dir/data/template with th08.dat/thbgm.dat as symlinks into the read-only tree (exactly the layout the v4.1.0 collector produced for its shard env dirs) and every writable file copied; every engine process then gets its own cp -a copy of the template (touhou_rl.v420.rl.check_data_dir is the fail-closed gate on the private path). /root/v400-data is never opened for writing; its score.dat/th08.cfg mtimes are recorded before and after the pass.",
+  "readonly_probe_paths": [
+    "/root/v400-data/game/score.dat",
+    "/root/v400-data/game/th08.cfg",
+    "/root/v400-data/game/modern-files.txt"
+  ],
+
+  "probe": {
+    "max_frames": 6000,
+    "note": "the A0 closed-loop probe records one STEP per frame until the first death; 6000 frames is the same cap T03s used for its student probe, and a seed that has not died by then is recorded as frame_cap rather than being retried"
+  },
+
+  "states_total": 40,
+  "strata": {
+    "t03_carry_over": {
+      "count": 6,
+      "definition": "the six states T03s reported as having both a death and a survival among the arms it measured (evidence/T03/student_continuation.json §5.2), kept verbatim: (seed 10, frame 1448), (seed 11, frame 1716), (seed 11, frame 1760), (seed 11, frame 1896), (seed 12, frame 1704), (seed 12, frame 1736)",
+      "why": "the task requires the six already-known discriminating states to be part of the pilot; keeping them also pins a bridge to the previous round's verdicts",
+      "trace_dir": ".tmp_v420_data/T03/student_traces",
+      "trace_note": "read-only T03 traces (the frozen 20k student's own recorded trajectory). The prefix is policy-independent: it is the recorded per-frame mask sequence of the same RESET, so A0 can continue from these states and the expected HASH is the trace's own."
+    },
+    "dev_proximate": {
+      "count": 20,
+      "definition": "one state per dev seed 1000..1019; for seed 1000+i the offset is offset_grid[i % 8]; the state frame is floor_to_2(first_death_frame(seed) - offset)",
+      "why": "the rule A1 would actually use: pre-death proximate states on the development split, with the offset rotating over the whole 0.5-5 s window so the pilot measures the offset dependence of discrimination instead of one arbitrary offset"
+    },
+    "train_proximate": {
+      "count": 5,
+      "definition": "one state per train seed 3000..3004; for seed 3000+j the offset is offset_grid[j]; the state frame is floor_to_2(first_death_frame(seed) - offset)",
+      "why": "fresh, never-before-used train ancestors (the D410-S1 corpus only has seeds 10/11/12). G420-1 also needs >= 10 distinct training ancestors, so these seeds are the cheapest way to grow that denominator without touching dev or confirm"
+    },
+    "fixed_grid": {
+      "count": 9,
+      "definition": "dev seeds 1000, 1001, 1002 x frames 400, 800, 1200 (each floored to the 2-frame decision grid)",
+      "why": "the control stratum: normal, far-from-death states at fixed episode frames. It measures the base rate of discrimination away from the death window, so a low overall rate can be read as 'the sampling rule, not the machinery, decides feasibility'."
+    }
+  },
+
+  "offset_grid": [30, 60, 90, 120, 165, 210, 255, 300],
+  "fixed_grid_frames": [400, 800, 1200],
+  "dev_seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+  "train_seeds": [3000, 3001, 3002, 3003, 3004],
+  "t03_carry_over": [
+    {"seed": 10, "decision_frame": 1448},
+    {"seed": 11, "decision_frame": 1716},
+    {"seed": 11, "decision_frame": 1760},
+    {"seed": 11, "decision_frame": 1896},
+    {"seed": 12, "decision_frame": 1704},
+    {"seed": 12, "decision_frame": 1736}
+  ],
+  "fixed_grid_seeds": [1000, 1001, 1002],
+
+  "sampling_rule": {
+    "frozen_before_any_engine_run": true,
+    "order": "the 40 states are built by the plan phase in this fixed order: stratum t03_carry_over (6, as listed), then dev_proximate (seed 1000..1019), then train_proximate (seed 3000..3004), then fixed_grid (seed 1000,1001,1002 x 400,800,1200); indices 0..39 are assigned in that order",
+    "floor": "every state frame is floored to the 2-frame decision grid (floor_to_2)",
+    "dedup": "no two states of this pilot share (seed, decision_frame); the strata are constructed to be disjoint and the plan phase refuses a duplicate instead of silently dropping one",
+    "fallback": "if a seed has no first death within probe.max_frames, or the floored proximate frame would be < 40, that seed's proximate state is replaced by the fixed-grid frame 1200 floored and clamped to the last decision of its recorded trace (needs >= 40 frames of prefix); the replacement is recorded per state as fallback_used = true with the reason",
+    "uniqueness_note": "the fallback is the only branch in the rule; it is decided by data (does the A0 probe die before 6000 frames) but its form is fixed here, before any arm runs",
+    "no_reselection": "after states_frozen.json is written the state list is never edited; a shard that fails is rerun on the same frozen list"
+  },
+
+  "seed_policy": {
+    "dev": "1000-1019 (development exposure only; the same 20 seeds every v4.2.0 dev ruling used)",
+    "train": "3000-3004 (train partition 1..49999 excluding 1000-1099 and 60000-60199)",
+    "t03_traces": "seeds 10, 11, 12 (D410-S1 train seeds) are read only as the recorded prefix of the six T03 states",
+    "never_read": "60000-60199 (legacy reserved) and 61000-61499 (confirm) are never read by this pass",
+    "note": "the probe asserts each seed against its own partition (contracts.assert_seed_allowed with purpose dev or train) instead of widening the train-only check the T03s probe used"
+  },
+
+  "unknown_policy": {
+    "fail_closed": true,
+    "rule": "an unknown arm never becomes engine_alive and never becomes engine_death; it is left out of the safe set |S| and counted in unknown_arms with its error string",
+    "discriminating_rule": "a state counts as discriminating only when every one of its 18 arms carries a valid verdict (no unknown) and 0 < |S| < 18. A state with any unknown is reported separately and is never counted as discriminating, so incompleteness can never be mistaken for discrimination",
+    "all_unknown_rule": "a state whose 18 arms are all unknown is neither empty nor all-dead; it is reported as incomplete and excluded"
+  },
+
+  "safe_set_definition": {
+    "|S|": "number of candidates among 0..17 whose verdict is engine_alive or executed (contracts.safe_action_set); engine_death and unknown are never members",
+    "buckets": {
+      "|S| = 18": "all 18 candidates survived the horizon (or reached it) under this continuation",
+      "1 < |S| < 18": "2..17 candidates survived",
+      "|S| = 1": "exactly one candidate survived",
+      "|S| = 0": "no candidate survived (all engine_death) - not a usable safe set"
+    },
+    "note": "the four buckets are disjoint and sum to the number of states with a complete verdict set; the discriminating bucket is |S|=1 plus 1<|S|<18"
+  },
+
+  "decision_rule": {
+    "pre_registered": true,
+    "feasibility_threshold": 0.05,
+    "statement": "A1 is judged feasible for this sampling rule when the discriminator rate (complete states with 0 < |S| < 18) is >= 5% and the |S| histogram carries real spread (at least two non-empty buckets among the four). Below 5% the conclusion is that the teacher/student continuation on the current checkpoint does not produce a usable safe set and A1 must first be made discriminative (different checkpoint, longer H, or different start points) - never 'scale the state count'."
+  },
+
+  "repeat_arms": [
+    {"state_index": 0, "cand": 0},
+    {"state_index": 20, "cand": 9},
+    {"state_index": 39, "cand": 17}
+  ],
+  "repeat_note": "three (state, candidate) pairs are run twice in the same process; the per-frame HASH trace digest and the verdict must match. This is the pilot-scale repeat-agreement check, not the gate's 200-state repeat requirement.",
+
+  "cost_model": {
+    "engine_start_s": 5.89,
+    "reset_s": 1.65,
+    "env_us_per_frame": 13280.0,
+    "student_us_per_forward": 1650.0,
+    "source": "evidence/T03/PILOT_COST.md §3/§8 and evidence/T03/STUDENT_CONTINUATION.md §7 (env role: 12.9-13.7 ms/frame under contention, 7.84 ms/frame idle, RESET 0.72 s, student forward 1.68 ms); this pass reports the measured value and never the model as a result"
+  },
+  "budget": {
+    "outer_branch_frames_cap": 1500000,
+    "teacher_queries_cap": 650000,
+    "teacher_internal_frames_cap": 64000000,
+    "note": "v4.2.0 README §8. This pass spends zero teacher queries and 40 x 18 x 120 = 86,400 outer branch frames; prefix replays are recorded separately because they replay an already-recorded trajectory."
+  },
+
+  "command_policy": {
+    "max_wall_s": 600,
+    "shard": "one state per command (18 arms); a state is the shard unit, so argv/exit code/wall clock are recorded per state",
+    "parallelism": "shards may run in parallel on the same host; every wall clock is therefore reported as a contention-observed value, and the cost extrapolation uses the measured per-arm min/median/max rather than a promise",
+    "retry": "a shard that fails is retried serially with the identical argv and a note is recorded; the frozen state list is never edited"
+  },
+
+  "required_in_evidence": [
+    "per arm: outcome (engine_alive / engine_death / unknown / executed), death frame, lives, frames, wall clock",
+    "per state: |S|, the safe set, the outcome of all 18 candidates, and whether every arm carried a valid verdict",
+    "the |S| histogram 0..18 and the four ratios (|S|=18, 1<|S|<18, |S|=1, |S|=0)",
+    "the discriminating-state rate, computed fail-closed (complete states only) and also raw, per stratum and per offset",
+    "every unknown with its reason, and the explicit statement that unknown was never counted as survival",
+    "per-arm and total wall clock, labelled as contention-observed values",
+    "the 200 states x 18 candidates extrapolation as an arithmetic interval (best/worst from the measured per-arm wall clock), explicitly not a promise",
+    "the A1 feasibility verdict and the recommended state count and budget, or what has to be fixed first"
+  ],
+
+  "notes": [
+    "no training, no 1M/5M run, no checkpoint is written; the only writes are work_dir, script_dir, this pilot's config, the T08 evidence files and appended tests",
+    "the six T03 states are continued with A0, not with the checkpoint T03s used, so their verdicts are not expected to reproduce T03s's; the T03s verdict is carried alongside as a reference, never as this pass's result",
+    "the teacher is never queried: teacher_queries = 0 for the whole pass"
+  ]
+}

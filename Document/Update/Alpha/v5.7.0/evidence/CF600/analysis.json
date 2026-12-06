@@ -1,0 +1,3751 @@
+{
+ "schema": "v570-cf600-analysis/1",
+ "created_utc": "2026-11-22T00:13:11+08:00",
+ "producer": ".tmp_analysis_57/analyze_v570.py (offline; no engine, no network)",
+ "pass": "independent analysis pass over v5.7.0 / CF600 (was NOT published at analysis time)",
+ "prereg": {
+  "path": "Document\\Update\\Alpha\\v5.7.0\\PREREGISTRATION_CF600_001.md",
+  "sha256": "5bdd2a28b47a4f718b23e962138b7db1e153c8a5f234257b3637450bf77594b8",
+  "bytes": 5147,
+  "criteria_applied": [
+   "2 P1 rate reaching 300 decisions > 14.0000% (one-sided Fisher + CP95)",
+   "2 P2 count reaching 600 decisions >= 5 (plus Fisher 14 vs 5)",
+   "2 P3 pooled mean >= 127.8628 (permutation 20,000, seed 0) + median (R52)",
+   "2 P4 descriptive (full 600, max, >=150 rate, per-seed/window, greedy 12)",
+   "2.1 S-label / S-fork / S-fail / S-ok / S-mixed",
+   "5 can/cannot claim"
+  ]
+ },
+ "source_state": {
+  "evidence_dir": "Document\\Update\\Alpha\\v5.7.0\\evidence\\CF600",
+  "read_from": ".tmp_v570_cf600",
+  "timeline": "the published directory did not exist when this pass started (23:58); it was published by the executor at 2026-11-22 00:07:53, while this pass was writing. All per-seed inputs are byte-identical between the work dir and the published dir (see publication_state), so reading from the work dir is equivalent.",
+  "run_md": "exists in the published dir (written by the executor at 00:07:53); the crosscheck is in L_crosscheck.RUN.md",
+  "files_absent_at_read_time": [
+   ".tmp_v570_cf600\\manifest.json"
+  ],
+  "controls_json_state": "publish_dryrun/controls.json was an empty shell at 23:17; the real controls.json (9,269 B) was published at 00:07:53 and is cross-checked in L_crosscheck['controls.json']",
+  "environment_is_live": "the work dir was still being written while this pass ran: diagnostics.json and commands.tsv appeared at 23:57, the four control evaluations landed between 00:01 and 00:05, and the whole evidence/CF600/ tree was published at 00:07:53"
+ },
+ "inputs_sha256": {
+  "PREREGISTRATION_CF600_001.md": {
+   "path": "Document\\Update\\Alpha\\v5.7.0\\PREREGISTRATION_CF600_001.md",
+   "sha256": "5bdd2a28b47a4f718b23e962138b7db1e153c8a5f234257b3637450bf77594b8",
+   "bytes": 5147
+  },
+  "eval_stochastic_seed0.jsonl": {
+   "path": ".tmp_v570_cf600\\eval\\eval_stochastic_seed0.jsonl",
+   "sha256": "e0f0ac24cc4c5ad1b21150f9dd6b0b6394988633972f60711ddae258b8c866b3",
+   "bytes": 863171
+  },
+  "eval_stochastic_seed1.jsonl": {
+   "path": ".tmp_v570_cf600\\eval\\eval_stochastic_seed1.jsonl",
+   "sha256": "daa090af537be5e2cbb4071dc44dfe695ad7ca50f5859e2123c6a8a48ca0c117",
+   "bytes": 862506
+  },
+  "eval_stochastic_seed2.jsonl": {
+   "path": ".tmp_v570_cf600\\eval\\eval_stochastic_seed2.jsonl",
+   "sha256": "b7e9edbaf876a378133ac4f42b5ac9fe227657b58e7a52410485d6688ce09f3f",
+   "bytes": 862886
+  },
+  "eval_greedy_seed0.jsonl": {
+   "path": ".tmp_v570_cf600\\eval\\eval_greedy_seed0.jsonl",
+   "sha256": "5525328f32258c2d54782ba81ec38c58bbbafebbf5b42a61e5ccb8c53f7f5744",
+   "bytes": 860045
+  },
+  "eval_greedy_seed1.jsonl": {
+   "path": ".tmp_v570_cf600\\eval\\eval_greedy_seed1.jsonl",
+   "sha256": "32aefd6c9e287f78148efe57cdd185bb42be70fedf2b56bb6703736642770ce8",
+   "bytes": 858819
+  },
+  "eval_greedy_seed2.jsonl": {
+   "path": ".tmp_v570_cf600\\eval\\eval_greedy_seed2.jsonl",
+   "sha256": "de06373f38aa5e12652596ade9ba5ac209deacb0c36ea2fb3a501494a41923c2",
+   "bytes": 858808
+  },
+  "train_seed0.json": {
+   "path": ".tmp_v570_cf600\\train\\seed0.json",
+   "sha256": "c86bfb4ea6ac320ff013932d67506a5fccc5ff1d8fa91080a480a7cddfc22af5",
+   "bytes": 6063
+  },
+  "train_seed1.json": {
+   "path": ".tmp_v570_cf600\\train\\seed1.json",
+   "sha256": "a52483009f334da0aaf24d86fe52c49fae93e7e3c6f99b571ac75ac83e88ca6f",
+   "bytes": 6064
+  },
+  "train_seed2.json": {
+   "path": ".tmp_v570_cf600\\train\\seed2.json",
+   "sha256": "1a46287650ceee94ef753802b1cfc3d7e92be571693e63e307fb646710202d03",
+   "bytes": 6060
+  },
+  "train_control_base.json": {
+   "path": ".tmp_v570_cf600\\train\\control_base.json",
+   "sha256": "8b55c40db2c1cbe9ee924741b744ba8128d49c9b0d5ed2aef87270426334c8bb",
+   "bytes": 5824
+  },
+  "train_control_new.json": {
+   "path": ".tmp_v570_cf600\\train\\control_new.json",
+   "sha256": "0c2d48fba2f391b9e9d08c7dba66f709c561b8a7484fe30be3ec42fef5aed080",
+   "bytes": 5823
+  },
+  "labels_extension.jsonl": {
+   "path": ".tmp_v570_cf600\\labels_extension.jsonl",
+   "sha256": "216bc977b9ab0e9accfbed6603b92eef477053b891d1b2c8eb52cba665ac2dc3",
+   "bytes": 8427235
+  },
+  "labeller_selfcheck.json": {
+   "path": ".tmp_v570_cf600\\labeller_selfcheck.json",
+   "sha256": "6ffefe05d1c63889f1ddab0305863baaf5320bd439ed83134fceaa6eab100c9a",
+   "bytes": 15321
+  },
+  "fidelity_d3.json": {
+   "path": ".tmp_v570_cf600\\fidelity_d3.json",
+   "sha256": "56d2762e5d2a20a16a0e2ad41bbb1753c5a6579376b392e672b59bf903135da5",
+   "bytes": 26552
+  },
+  "diagnostics.json": {
+   "path": ".tmp_v570_cf600\\diagnostics.json",
+   "sha256": "830aa2f7f5aa9cac34649b9e09dad826fbeaed00663d52cc6fb54780d87479ab",
+   "bytes": 27713
+  },
+  "labels_stats.json": {
+   "path": ".tmp_v570_cf600\\labels_stats.json",
+   "sha256": "59ef2cff35609017d898eab92c1a3c6bf98bef9a26ed00c10d18a62b90a7c6b8",
+   "bytes": 8902
+  },
+  "collect_outcomes.json": {
+   "path": ".tmp_v570_cf600\\collect_outcomes.json",
+   "sha256": "8cf7bc1a28d17be77c7adea8f64ea6a64493026625332b57c8a2a9ff73c0d16a",
+   "bytes": 43767
+  },
+  "preflight.json": {
+   "path": ".tmp_v570_cf600\\preflight.json",
+   "sha256": "c277fdc5a68e60c7eabb0f0b600b007911c12991daeaa9d1d49efa76ae6a93cf",
+   "bytes": 7317
+  },
+  "v520_eval_S_stochastic_seed0.jsonl": {
+   "path": "Document\\Update\\Alpha\\v5.2.0\\evidence\\XLADDER\\eval_S_stochastic_seed0.jsonl",
+   "sha256": "0983e4addbfeb08e426099ab4717434df4dbd08c0a0b98e63b416cd8ca525ea4",
+   "bytes": 863013
+  },
+  "v520_eval_S_stochastic_seed1.jsonl": {
+   "path": "Document\\Update\\Alpha\\v5.2.0\\evidence\\XLADDER\\eval_S_stochastic_seed1.jsonl",
+   "sha256": "d6d1b24daf2f4923f70348f0cd8fb79450a11b58017d2185e56c93e036af8c5d",
+   "bytes": 862406
+  },
+  "v520_eval_S_stochastic_seed2.jsonl": {
+   "path": "Document\\Update\\Alpha\\v5.2.0\\evidence\\XLADDER\\eval_S_stochastic_seed2.jsonl",
+   "sha256": "c88d5381704b9a7d175ed8b7d019be51fc7799f43578b7db52145bb92bbbffd5",
+   "bytes": 862947
+  },
+  "v520_eval_S_greedy_seed0.jsonl": {
+   "path": "Document\\Update\\Alpha\\v5.2.0\\evidence\\XLADDER\\eval_S_greedy_seed0.jsonl",
+   "sha256": "3053d8305726911c27e7e96fffba4a4b3122e5fb5d953153c5cf45be9cd2c87a",
+   "bytes": 859879
+  },
+  "v520_eval_S_greedy_seed1.jsonl": {
+   "path": "Document\\Update\\Alpha\\v5.2.0\\evidence\\XLADDER\\eval_S_greedy_seed1.jsonl",
+   "sha256": "a47596c0a32348b1eb72bbd4764783f51efe90bd22b1fcc9e7ad48e5f8bc1f44",
+   "bytes": 859182
+  },
+  "v520_eval_S_greedy_seed2.jsonl": {
+   "path": "Document\\Update\\Alpha\\v5.2.0\\evidence\\XLADDER\\eval_S_greedy_seed2.jsonl",
+   "sha256": "ded7f31d38de59422a068482d8b8a5b293320ad0d279e692c81b3474221b4aa0",
+   "bytes": 859089
+  }
+ },
+ "publication_state": {
+  "published_dir": "Document\\Update\\Alpha\\v5.7.0\\evidence\\CF600",
+  "published_dir_exists": true,
+  "files_in_published_dir": [
+   "ANALYSIS.md",
+   "RUN.md",
+   "analysis.json",
+   "audio_audit.json",
+   "ckpt_control_base.pt",
+   "ckpt_control_new.pt",
+   "ckpt_seed0.pt",
+   "ckpt_seed1.pt",
+   "ckpt_seed2.pt",
+   "collect_outcomes.json",
+   "commands.tsv",
+   "control_eval.json",
+   "controls.json",
+   "diagnostics.json",
+   "eval_delegate_stochastic_seed0.json",
+   "eval_delegate_stochastic_seed1.json",
+   "eval_delegate_stochastic_seed2.json",
+   "eval_greedy.jsonl",
+   "eval_greedy_seed0.summary.json",
+   "eval_greedy_seed1.summary.json",
+   "eval_greedy_seed2.summary.json",
+   "eval_stochastic.jsonl",
+   "eval_stochastic_seed0.summary.json",
+   "eval_stochastic_seed1.summary.json",
+   "eval_stochastic_seed2.summary.json",
+   "exec.sh",
+   "fidelity_d3.json",
+   "labeller_selfcheck.json",
+   "labels_extension.jsonl",
+   "labels_stats.json",
+   "manifest.json",
+   "merge.json",
+   "preflight.json",
+   "train_control_base.json",
+   "train_control_new.json",
+   "train_seed0.json",
+   "train_seed1.json",
+   "train_seed2.json"
+  ],
+  "note": "the evidence/CF600/ directory did not exist when this pass started; the executor published it at 2026-11-22 00:07:53, i.e. while this analysis was being written. Every per-seed input used here is byte-identical between the work dir and the published dir (verified below); the published dir adds the merged eval_*.jsonl, RUN.md, manifest.json and a populated controls.json.",
+  "byte_identical_check": {
+   "diagnostics.json": true,
+   "labels_stats.json": true,
+   "labeller_selfcheck.json": true,
+   "fidelity_d3.json": true,
+   "labels_extension.jsonl": true,
+   "collect_outcomes.json": true,
+   "merge.json": true,
+   "preflight.json": true,
+   "commands.tsv": true,
+   "exec.sh": true,
+   "train_seed0.json": true,
+   "train_seed1.json": true,
+   "train_seed2.json": true
+  },
+  "all_compared_identical": true
+ },
+ "frozen_reference": {
+  "arm": "v5.2.0 S (counterfactual supervision, base pool H=120, coverage 0-300)",
+  "n": 3600,
+  "mean": 127.8627777778,
+  "median": 55.0,
+  "ge300_k": 504,
+  "ge300_rate": 0.14,
+  "ge600_k": 5,
+  "ge600_rate": 0.0013888889,
+  "prereg_mean": 127.8628,
+  "prereg_ge300_rate": 0.14,
+  "prereg_ge600": 5
+ },
+ "A_integrity": {
+  "v570_stochastic": {
+   "n": 3600,
+   "rows_expected": 3600,
+   "rows_ok": true,
+   "invalid_rows": 0,
+   "decisions_cap_values": [
+    600
+   ],
+   "cell_sizes": [
+    300
+   ],
+   "cells": 12,
+   "per_file": [
+    {
+     "seed": 0,
+     "path": ".tmp_v570_cf600\\eval\\eval_stochastic_seed0.jsonl",
+     "rows": 1200,
+     "invalid_or_error_rows": 0,
+     "decisions_cap": [
+      600
+     ],
+     "seed_field": [
+      0
+     ],
+     "mode_kind": [
+      "stochastic"
+     ],
+     "windows": [
+      11,
+      12,
+      17,
+      18
+     ],
+     "sha256": "e0f0ac24cc4c5ad1b21150f9dd6b0b6394988633972f60711ddae258b8c866b3",
+     "bytes": 863171
+    },
+    {
+     "seed": 1,
+     "path": ".tmp_v570_cf600\\eval\\eval_stochastic_seed1.jsonl",
+     "rows": 1200,
+     "invalid_or_error_rows": 0,
+     "decisions_cap": [
+      600
+     ],
+     "seed_field": [
+      1
+     ],
+     "mode_kind": [
+      "stochastic"
+     ],
+     "windows": [
+      11,
+      12,
+      17,
+      18
+     ],
+     "sha256": "daa090af537be5e2cbb4071dc44dfe695ad7ca50f5859e2123c6a8a48ca0c117",
+     "bytes": 862506
+    },
+    {
+     "seed": 2,
+     "path": ".tmp_v570_cf600\\eval\\eval_stochastic_seed2.jsonl",
+     "rows": 1200,
+     "invalid_or_error_rows": 0,
+     "decisions_cap": [
+      600
+     ],
+     "seed_field": [
+      2
+     ],
+     "mode_kind": [
+      "stochastic"
+     ],
+     "windows": [
+      11,
+      12,
+      17,
+      18
+     ],
+     "sha256": "b7e9edbaf876a378133ac4f42b5ac9fe227657b58e7a52410485d6688ce09f3f",
+     "bytes": 862886
+    }
+   ],
+   "ckpt_sha256_recorded": [
+    "0d2d447a5e7030787bd97571c2514bdf06aec178463e10e4959eace9d1093a31",
+    "4fd00dbda1f8174fbbdd2df8ce400f984b43bbe6bcb367bb574365382b0bab52",
+    "feb072a43df3984e9a08539b4efbb3481877c6fae67d026860bd83d673d147f6"
+   ]
+  },
+  "v570_greedy": {
+   "n": 3600,
+   "rows_ok": true,
+   "invalid_rows": 0,
+   "decisions_cap_values": [
+    600
+   ],
+   "cell_sizes": [
+    300
+   ],
+   "cells": 12,
+   "per_file": [
+    {
+     "seed": 0,
+     "path": ".tmp_v570_cf600\\eval\\eval_greedy_seed0.jsonl",
+     "rows": 1200,
+     "invalid_or_error_rows": 0,
+     "decisions_cap": [
+      600
+     ],
+     "seed_field": [
+      0
+     ],
+     "mode_kind": [
+      "greedy"
+     ],
+     "windows": [
+      11,
+      12,
+      17,
+      18
+     ],
+     "sha256": "5525328f32258c2d54782ba81ec38c58bbbafebbf5b42a61e5ccb8c53f7f5744",
+     "bytes": 860045
+    },
+    {
+     "seed": 1,
+     "path": ".tmp_v570_cf600\\eval\\eval_greedy_seed1.jsonl",
+     "rows": 1200,
+     "invalid_or_error_rows": 0,
+     "decisions_cap": [
+      600
+     ],
+     "seed_field": [
+      1
+     ],
+     "mode_kind": [
+      "greedy"
+     ],
+     "windows": [
+      11,
+      12,
+      17,
+      18
+     ],
+     "sha256": "32aefd6c9e287f78148efe57cdd185bb42be70fedf2b56bb6703736642770ce8",
+     "bytes": 858819
+    },
+    {
+     "seed": 2,
+     "path": ".tmp_v570_cf600\\eval\\eval_greedy_seed2.jsonl",
+     "rows": 1200,
+     "invalid_or_error_rows": 0,
+     "decisions_cap": [
+      600
+     ],
+     "seed_field": [
+      2
+     ],
+     "mode_kind": [
+      "greedy"
+     ],
+     "windows": [
+      11,
+      12,
+      17,
+      18
+     ],
+     "sha256": "de06373f38aa5e12652596ade9ba5ac209deacb0c36ea2fb3a501494a41923c2",
+     "bytes": 858808
+    }
+   ],
+   "ckpt_sha256_recorded": [
+    "0d2d447a5e7030787bd97571c2514bdf06aec178463e10e4959eace9d1093a31",
+    "4fd00dbda1f8174fbbdd2df8ce400f984b43bbe6bcb367bb574365382b0bab52",
+    "feb072a43df3984e9a08539b4efbb3481877c6fae67d026860bd83d673d147f6"
+   ]
+  },
+  "v520_S_stochastic": {
+   "n": 3600,
+   "rows_ok": true,
+   "invalid_rows": 0,
+   "cell_sizes": [
+    300
+   ],
+   "cells": 12,
+   "per_file": [
+    {
+     "seed": 0,
+     "path": "Document\\Update\\Alpha\\v5.2.0\\evidence\\XLADDER\\eval_S_stochastic_seed0.jsonl",
+     "rows": 1200,
+     "invalid_or_error_rows": 0,
+     "decisions_cap": [
+      600
+     ],
+     "seed_field": [
+      0
+     ],
+     "mode_kind": [
+      "stochastic"
+     ],
+     "windows": [
+      11,
+      12,
+      17,
+      18
+     ],
+     "sha256": "0983e4addbfeb08e426099ab4717434df4dbd08c0a0b98e63b416cd8ca525ea4",
+     "bytes": 863013
+    },
+    {
+     "seed": 1,
+     "path": "Document\\Update\\Alpha\\v5.2.0\\evidence\\XLADDER\\eval_S_stochastic_seed1.jsonl",
+     "rows": 1200,
+     "invalid_or_error_rows": 0,
+     "decisions_cap": [
+      600
+     ],
+     "seed_field": [
+      1
+     ],
+     "mode_kind": [
+      "stochastic"
+     ],
+     "windows": [
+      11,
+      12,
+      17,
+      18
+     ],
+     "sha256": "d6d1b24daf2f4923f70348f0cd8fb79450a11b58017d2185e56c93e036af8c5d",
+     "bytes": 862406
+    },
+    {
+     "seed": 2,
+     "path": "Document\\Update\\Alpha\\v5.2.0\\evidence\\XLADDER\\eval_S_stochastic_seed2.jsonl",
+     "rows": 1200,
+     "invalid_or_error_rows": 0,
+     "decisions_cap": [
+      600
+     ],
+     "seed_field": [
+      2
+     ],
+     "mode_kind": [
+      "stochastic"
+     ],
+     "windows": [
+      11,
+      12,
+      17,
+      18
+     ],
+     "sha256": "c88d5381704b9a7d175ed8b7d019be51fc7799f43578b7db52145bb92bbbffd5",
+     "bytes": 862947
+    }
+   ],
+   "ckpt_sha256_recorded": [
+    "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   ]
+  }
+ },
+ "B_reference_recount": {
+  "criterion": "recompute every frozen v5.2.0 S reference value from its 3,600 raw rows",
+  "n": 3600,
+  "mean": 127.86277777777778,
+  "median": 55.0,
+  "min": 29.0,
+  "max": 600.0,
+  "ge300_k": 504,
+  "ge300_rate": 0.14,
+  "ge600_k": 5,
+  "ge600_rate": 0.001388888888888889,
+  "prereg": {
+   "mean": 127.8628,
+   "ge300_rate": 0.14,
+   "ge600": 5,
+   "n": 3600
+  },
+  "matches_prereg": {
+   "mean": true,
+   "ge300": true,
+   "ge600": true
+  },
+  "per_seed": {
+   "0": {
+    "n": 1200,
+    "mean": 147.24666666666667,
+    "median": 66.0,
+    "ge300": 236,
+    "ge600": 2,
+    "max": 600.0
+   },
+   "1": {
+    "n": 1200,
+    "mean": 113.4775,
+    "median": 51.0,
+    "ge300": 153,
+    "ge600": 1,
+    "max": 600.0
+   },
+   "2": {
+    "n": 1200,
+    "mean": 122.86416666666666,
+    "median": 67.0,
+    "ge300": 115,
+    "ge600": 2,
+    "max": 600.0
+   }
+  }
+ },
+ "C_P1_reached_300": {
+  "criterion": "prereg 2 P1: rate(reached >= 300 decisions) > 14.0000% (v5.2.0 S, 504/3600), stochastic arm, n=3600, one-sided Fisher + CP95",
+  "observed": {
+   "k": 257,
+   "n": 3600,
+   "rate": 0.07138888888888889
+  },
+  "reference": {
+   "k": 504,
+   "n": 3600,
+   "rate": 0.14
+  },
+  "fisher_vs_S": {
+   "table": [
+    [
+     257,
+     3343
+    ],
+    [
+     504,
+     3096
+    ]
+   ],
+   "table_order": "[[A_success, A_fail], [B_success, B_fail]]",
+   "rate_a": 0.07138888888888889,
+   "rate_b": 0.14,
+   "rate_ratio": 0.5099206349206349,
+   "rate_difference": -0.06861111111111112,
+   "fisher_one_sided_p_A_gt_B": 1.0,
+   "fisher_two_sided_p": 1.9930013602128088e-21,
+   "odds_ratio_greater": 0.4722447758642793,
+   "alpha": 0.05,
+   "reject_one_sided_at_alpha": false
+  },
+  "clopper_pearson": {
+   "k": 257,
+   "n": 3600,
+   "rate": 0.07138888888888889,
+   "ci95_two_sided": [
+    0.06319003153826157,
+    0.08029160853344161
+   ],
+   "ci95_width": 0.017101576995180043,
+   "lower_one_sided_95": 0.06445128273396053,
+   "upper_one_sided_95": 0.07884780223974534,
+   "method": "Clopper-Pearson via scipy.stats.beta.ppf"
+  },
+  "cp95_covers_reference": false,
+  "holds": false,
+  "direction": "below"
+ },
+ "D_P2_reached_600": {
+  "criterion": "prereg 2 P2: count(reached 600 decisions) >= 5 (v5.2.0 S is 5/3600)",
+  "observed": {
+   "k": 14,
+   "n": 3600,
+   "rate": 0.0038888888888888888
+  },
+  "reference": {
+   "k": 5,
+   "n": 3600,
+   "rate": 0.001388888888888889
+  },
+  "fisher_14_vs_5": {
+   "table": [
+    [
+     14,
+     3586
+    ],
+    [
+     5,
+     3595
+    ]
+   ],
+   "table_order": "[[A_success, A_fail], [B_success, B_fail]]",
+   "rate_a": 0.0038888888888888888,
+   "rate_b": 0.001388888888888889,
+   "rate_ratio": 2.8,
+   "rate_difference": 0.0024999999999999996,
+   "fisher_one_sided_p_A_gt_B": 0.031611605260463874,
+   "fisher_two_sided_p": 0.06322321052092775,
+   "odds_ratio_greater": 2.807027328499721,
+   "alpha": 0.05,
+   "reject_one_sided_at_alpha": true
+  },
+  "clopper_pearson": {
+   "k": 14,
+   "n": 3600,
+   "rate": 0.0038888888888888888,
+   "ci95_two_sided": [
+    0.002127672776320199,
+    0.00651629470149945
+   ],
+   "ci95_width": 0.0043886219251792515,
+   "lower_one_sided_95": 0.002352577125832886,
+   "upper_one_sided_95": 0.006072919111565665,
+   "method": "Clopper-Pearson via scipy.stats.beta.ppf"
+  },
+  "holds": true,
+  "note": "P2 is a bare count threshold (>=5); it says nothing about the rate and is compatible with P1 failing, because the two endpoints are counting different tails of the same distribution"
+ },
+ "E_P3_mean": {
+  "criterion": "prereg 2 P3: pooled mean >= 127.8628 (v5.2.0 S); permutation 20,000 draws, seed 0, one-sided",
+  "observed_mean": 140.30944444444444,
+  "reference_mean": 127.8627777778,
+  "difference": 12.446666666644433,
+  "holds": true,
+  "permutation_test": {
+   "statistic": "mean(A) - mean(B)",
+   "unit": "episode (return_decisions, right-censored at 600)",
+   "n_a": 3600,
+   "n_b": 3600,
+   "mean_a": 140.30944444444444,
+   "mean_b": 127.86277777777778,
+   "observed_difference": 12.446666666666658,
+   "n_perm": 20000,
+   "seed": 0,
+   "exceedances": 0,
+   "p_one_sided_A_gt_B": 4.999750012499375e-05,
+   "alpha": 0.05,
+   "reject_one_sided_at_alpha": true,
+   "mc_standard_error": 4.999750012499375e-05,
+   "mc_floor": 4.999750012499375e-05,
+   "at_mc_floor": true,
+   "rng": "numpy.random.default_rng(seed); keysort permutation of the pooled 7,200 values"
+  },
+  "median_R52": {
+   "observed": 88.0,
+   "reference": 55.0,
+   "difference": 33.0,
+   "direction": "higher",
+   "note": "R52 asks for the median next to every mean; the prereg makes P3 a mean threshold, so the median is reported, not judged"
+  }
+ },
+ "F_P4_descriptive": {
+  "criterion": "prereg 2 P4 (descriptive only): full segment 600, max, >=150 rate, per-seed / per-window distributions, greedy 12 cells",
+  "stochastic_pooled": {
+   "n": 3600,
+   "mean": 140.30944444444444,
+   "median": 88.0,
+   "sd_pop": 111.59123481967679,
+   "min": 28.0,
+   "max": 600.0,
+   "q1": 45.0,
+   "q3": 220.0,
+   "distinct": 362,
+   "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+   "ge_150": {
+    "k": 1678,
+    "n": 3600,
+    "rate": 0.4661111111111111
+   },
+   "ge_300": {
+    "k": 257,
+    "n": 3600,
+    "rate": 0.07138888888888889
+   },
+   "ge_600": {
+    "k": 14,
+    "n": 3600,
+    "rate": 0.0038888888888888888
+   }
+  },
+  "full_segment_600": {
+   "k": 14,
+   "n": 3600,
+   "rate": 0.0038888888888888888,
+   "definition": "survived == true AND decisions_executed == 600 AND terminal is null"
+  },
+  "per_seed": {
+   "0": {
+    "n": 1200,
+    "mean": 145.84916666666666,
+    "median": 160.0,
+    "sd_pop": 104.30297894102652,
+    "min": 28.0,
+    "max": 600.0,
+    "q1": 51.0,
+    "q3": 220.0,
+    "distinct": 236,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 641,
+     "n": 1200,
+     "rate": 0.5341666666666667
+    },
+    "ge_300": {
+     "k": 70,
+     "n": 1200,
+     "rate": 0.058333333333333334
+    },
+    "ge_600": {
+     "k": 3,
+     "n": 1200,
+     "rate": 0.0025
+    }
+   },
+   "1": {
+    "n": 1200,
+    "mean": 128.27333333333334,
+    "median": 66.0,
+    "sd_pop": 114.87769709081432,
+    "min": 29.0,
+    "max": 600.0,
+    "q1": 44.0,
+    "q3": 200.0,
+    "distinct": 255,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 449,
+     "n": 1200,
+     "rate": 0.37416666666666665
+    },
+    "ge_300": {
+     "k": 91,
+     "n": 1200,
+     "rate": 0.07583333333333334
+    },
+    "ge_600": {
+     "k": 8,
+     "n": 1200,
+     "rate": 0.006666666666666667
+    }
+   },
+   "2": {
+    "n": 1200,
+    "mean": 146.80583333333334,
+    "median": 106.0,
+    "sd_pop": 114.29809621907776,
+    "min": 28.0,
+    "max": 600.0,
+    "q1": 45.0,
+    "q3": 226.0,
+    "distinct": 256,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 588,
+     "n": 1200,
+     "rate": 0.49
+    },
+    "ge_300": {
+     "k": 96,
+     "n": 1200,
+     "rate": 0.08
+    },
+    "ge_600": {
+     "k": 3,
+     "n": 1200,
+     "rate": 0.0025
+    }
+   }
+  },
+  "per_window": {
+   "11": {
+    "n": 900,
+    "mean": 156.50333333333333,
+    "median": 172.0,
+    "sd_pop": 87.67233815621537,
+    "min": 31.0,
+    "max": 551.0,
+    "q1": 55.0,
+    "q3": 228.0,
+    "distinct": 146,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 550,
+     "n": 900,
+     "rate": 0.6111111111111112
+    },
+    "ge_300": {
+     "k": 12,
+     "n": 900,
+     "rate": 0.013333333333333334
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 900,
+     "rate": 0.0
+    }
+   },
+   "12": {
+    "n": 900,
+    "mean": 164.53555555555556,
+    "median": 177.0,
+    "sd_pop": 75.60376138660344,
+    "min": 30.0,
+    "max": 546.0,
+    "q1": 95.0,
+    "q3": 203.0,
+    "distinct": 166,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 645,
+     "n": 900,
+     "rate": 0.7166666666666667
+    },
+    "ge_300": {
+     "k": 15,
+     "n": 900,
+     "rate": 0.016666666666666666
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 900,
+     "rate": 0.0
+    }
+   },
+   "17": {
+    "n": 900,
+    "mean": 172.33444444444444,
+    "median": 74.0,
+    "sd_pop": 150.95184784935824,
+    "min": 35.0,
+    "max": 600.0,
+    "q1": 52.0,
+    "q3": 264.0,
+    "distinct": 213,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 384,
+     "n": 900,
+     "rate": 0.4266666666666667
+    },
+    "ge_300": {
+     "k": 206,
+     "n": 900,
+     "rate": 0.2288888888888889
+    },
+    "ge_600": {
+     "k": 12,
+     "n": 900,
+     "rate": 0.013333333333333334
+    }
+   },
+   "18": {
+    "n": 900,
+    "mean": 67.86444444444444,
+    "median": 40.0,
+    "sd_pop": 80.61365656445165,
+    "min": 28.0,
+    "max": 600.0,
+    "q1": 33.0,
+    "q3": 51.0,
+    "distinct": 132,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 99,
+     "n": 900,
+     "rate": 0.11
+    },
+    "ge_300": {
+     "k": 24,
+     "n": 900,
+     "rate": 0.02666666666666667
+    },
+    "ge_600": {
+     "k": 2,
+     "n": 900,
+     "rate": 0.0022222222222222222
+    }
+   }
+  },
+  "per_cell": {
+   "s0_w11": {
+    "n": 300,
+    "mean": 173.94333333333333,
+    "median": 174.0,
+    "sd_pop": 73.01127850468644,
+    "min": 40.0,
+    "max": 377.0,
+    "q1": 160.0,
+    "q3": 227.25,
+    "distinct": 81,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 231,
+     "n": 300,
+     "rate": 0.77
+    },
+    "ge_300": {
+     "k": 3,
+     "n": 300,
+     "rate": 0.01
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0
+    },
+    "seed": 0,
+    "window": 11,
+    "distinct_outcomes": 81,
+    "full_600": 0
+   },
+   "s0_w12": {
+    "n": 300,
+    "mean": 176.68333333333334,
+    "median": 170.5,
+    "sd_pop": 63.09075253597436,
+    "min": 31.0,
+    "max": 546.0,
+    "q1": 159.0,
+    "q3": 203.0,
+    "distinct": 97,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 252,
+     "n": 300,
+     "rate": 0.84
+    },
+    "ge_300": {
+     "k": 5,
+     "n": 300,
+     "rate": 0.016666666666666666
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0
+    },
+    "seed": 0,
+    "window": 12,
+    "distinct_outcomes": 97,
+    "full_600": 0
+   },
+   "s0_w17": {
+    "n": 300,
+    "mean": 154.12,
+    "median": 68.0,
+    "sd_pop": 141.46978098991082,
+    "min": 38.0,
+    "max": 600.0,
+    "q1": 52.0,
+    "q3": 248.5,
+    "distinct": 113,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 110,
+     "n": 300,
+     "rate": 0.36666666666666664
+    },
+    "ge_300": {
+     "k": 56,
+     "n": 300,
+     "rate": 0.18666666666666668
+    },
+    "ge_600": {
+     "k": 2,
+     "n": 300,
+     "rate": 0.006666666666666667
+    },
+    "seed": 0,
+    "window": 17,
+    "distinct_outcomes": 113,
+    "full_600": 2
+   },
+   "s0_w18": {
+    "n": 300,
+    "mean": 78.65,
+    "median": 42.0,
+    "sd_pop": 88.69889608482546,
+    "min": 28.0,
+    "max": 600.0,
+    "q1": 33.0,
+    "q3": 58.0,
+    "distinct": 82,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 48,
+     "n": 300,
+     "rate": 0.16
+    },
+    "ge_300": {
+     "k": 6,
+     "n": 300,
+     "rate": 0.02
+    },
+    "ge_600": {
+     "k": 1,
+     "n": 300,
+     "rate": 0.0033333333333333335
+    },
+    "seed": 0,
+    "window": 18,
+    "distinct_outcomes": 82,
+    "full_600": 1
+   },
+   "s1_w11": {
+    "n": 300,
+    "mean": 123.02,
+    "median": 61.0,
+    "sd_pop": 92.3593684112951,
+    "min": 32.0,
+    "max": 551.0,
+    "q1": 49.75,
+    "q3": 225.0,
+    "distinct": 91,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 112,
+     "n": 300,
+     "rate": 0.37333333333333335
+    },
+    "ge_300": {
+     "k": 5,
+     "n": 300,
+     "rate": 0.016666666666666666
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0
+    },
+    "seed": 1,
+    "window": 11,
+    "distinct_outcomes": 91,
+    "full_600": 0
+   },
+   "s1_w12": {
+    "n": 300,
+    "mean": 152.68,
+    "median": 164.0,
+    "sd_pop": 86.07301706497029,
+    "min": 30.0,
+    "max": 509.0,
+    "q1": 83.75,
+    "q3": 202.0,
+    "distinct": 105,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 180,
+     "n": 300,
+     "rate": 0.6
+    },
+    "ge_300": {
+     "k": 7,
+     "n": 300,
+     "rate": 0.023333333333333334
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0
+    },
+    "seed": 1,
+    "window": 12,
+    "distinct_outcomes": 105,
+    "full_600": 0
+   },
+   "s1_w17": {
+    "n": 300,
+    "mean": 180.26333333333332,
+    "median": 102.0,
+    "sd_pop": 154.34727291259654,
+    "min": 37.0,
+    "max": 600.0,
+    "q1": 52.0,
+    "q3": 264.0,
+    "distinct": 125,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 138,
+     "n": 300,
+     "rate": 0.46
+    },
+    "ge_300": {
+     "k": 72,
+     "n": 300,
+     "rate": 0.24
+    },
+    "ge_600": {
+     "k": 7,
+     "n": 300,
+     "rate": 0.023333333333333334
+    },
+    "seed": 1,
+    "window": 17,
+    "distinct_outcomes": 125,
+    "full_600": 7
+   },
+   "s1_w18": {
+    "n": 300,
+    "mean": 57.13,
+    "median": 37.0,
+    "sd_pop": 68.10305744482646,
+    "min": 29.0,
+    "max": 600.0,
+    "q1": 32.0,
+    "q3": 46.25,
+    "distinct": 66,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 19,
+     "n": 300,
+     "rate": 0.06333333333333334
+    },
+    "ge_300": {
+     "k": 7,
+     "n": 300,
+     "rate": 0.023333333333333334
+    },
+    "ge_600": {
+     "k": 1,
+     "n": 300,
+     "rate": 0.0033333333333333335
+    },
+    "seed": 1,
+    "window": 18,
+    "distinct_outcomes": 66,
+    "full_600": 1
+   },
+   "s2_w11": {
+    "n": 300,
+    "mean": 172.54666666666665,
+    "median": 220.0,
+    "sd_pop": 86.69337434634527,
+    "min": 31.0,
+    "max": 442.0,
+    "q1": 58.75,
+    "q3": 231.0,
+    "distinct": 87,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 207,
+     "n": 300,
+     "rate": 0.69
+    },
+    "ge_300": {
+     "k": 4,
+     "n": 300,
+     "rate": 0.013333333333333334
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0
+    },
+    "seed": 2,
+    "window": 11,
+    "distinct_outcomes": 87,
+    "full_600": 0
+   },
+   "s2_w12": {
+    "n": 300,
+    "mean": 164.24333333333334,
+    "median": 191.0,
+    "sd_pop": 73.96330704402615,
+    "min": 30.0,
+    "max": 346.0,
+    "q1": 95.0,
+    "q3": 205.0,
+    "distinct": 98,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 213,
+     "n": 300,
+     "rate": 0.71
+    },
+    "ge_300": {
+     "k": 3,
+     "n": 300,
+     "rate": 0.01
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0
+    },
+    "seed": 2,
+    "window": 12,
+    "distinct_outcomes": 98,
+    "full_600": 0
+   },
+   "s2_w17": {
+    "n": 300,
+    "mean": 182.62,
+    "median": 79.5,
+    "sd_pop": 154.990888764469,
+    "min": 35.0,
+    "max": 600.0,
+    "q1": 54.75,
+    "q3": 352.25,
+    "distinct": 133,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 136,
+     "n": 300,
+     "rate": 0.4533333333333333
+    },
+    "ge_300": {
+     "k": 78,
+     "n": 300,
+     "rate": 0.26
+    },
+    "ge_600": {
+     "k": 3,
+     "n": 300,
+     "rate": 0.01
+    },
+    "seed": 2,
+    "window": 17,
+    "distinct_outcomes": 133,
+    "full_600": 3
+   },
+   "s2_w18": {
+    "n": 300,
+    "mean": 67.81333333333333,
+    "median": 40.0,
+    "sd_pop": 82.21073625479555,
+    "min": 28.0,
+    "max": 471.0,
+    "q1": 33.0,
+    "q3": 50.25,
+    "distinct": 71,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 32,
+     "n": 300,
+     "rate": 0.10666666666666667
+    },
+    "ge_300": {
+     "k": 11,
+     "n": 300,
+     "rate": 0.03666666666666667
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0
+    },
+    "seed": 2,
+    "window": 18,
+    "distinct_outcomes": 71,
+    "full_600": 0
+   }
+  },
+  "greedy": {
+   "pooled": {
+    "n": 3600,
+    "mean": 177.0,
+    "median": 195.0,
+    "sd_pop": 65.21630675426712,
+    "min": 38.0,
+    "max": 233.0,
+    "q1": 171.25,
+    "q3": 226.25,
+    "distinct": 10,
+    "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+    "ge_150": {
+     "k": 3000,
+     "n": 3600,
+     "rate": 0.8333333333333334
+    },
+    "ge_300": {
+     "k": 0,
+     "n": 3600,
+     "rate": 0.0
+    },
+    "ge_600": {
+     "k": 0,
+     "n": 3600,
+     "rate": 0.0
+    }
+   },
+   "cells": {
+    "s0_w11": {
+     "n": 300,
+     "mean": 226.0,
+     "median": 226.0,
+     "sd_pop": 0.0,
+     "min": 226.0,
+     "max": 226.0,
+     "q1": 226.0,
+     "q3": 226.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 0,
+     "window": 11,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s0_w12": {
+     "n": 300,
+     "mean": 157.0,
+     "median": 157.0,
+     "sd_pop": 0.0,
+     "min": 157.0,
+     "max": 157.0,
+     "q1": 157.0,
+     "q3": 157.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 0,
+     "window": 12,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s0_w17": {
+     "n": 300,
+     "mean": 176.0,
+     "median": 176.0,
+     "sd_pop": 0.0,
+     "min": 176.0,
+     "max": 176.0,
+     "q1": 176.0,
+     "q3": 176.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 0,
+     "window": 17,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s0_w18": {
+     "n": 300,
+     "mean": 227.0,
+     "median": 227.0,
+     "sd_pop": 0.0,
+     "min": 227.0,
+     "max": 227.0,
+     "q1": 227.0,
+     "q3": 227.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 0,
+     "window": 18,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s1_w11": {
+     "n": 300,
+     "mean": 227.0,
+     "median": 227.0,
+     "sd_pop": 0.0,
+     "min": 227.0,
+     "max": 227.0,
+     "q1": 227.0,
+     "q3": 227.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 1,
+     "window": 11,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s1_w12": {
+     "n": 300,
+     "mean": 191.0,
+     "median": 191.0,
+     "sd_pop": 0.0,
+     "min": 191.0,
+     "max": 191.0,
+     "q1": 191.0,
+     "q3": 191.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 1,
+     "window": 12,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s1_w17": {
+     "n": 300,
+     "mean": 180.0,
+     "median": 180.0,
+     "sd_pop": 0.0,
+     "min": 180.0,
+     "max": 180.0,
+     "q1": 180.0,
+     "q3": 180.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 1,
+     "window": 17,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s1_w18": {
+     "n": 300,
+     "mean": 38.0,
+     "median": 38.0,
+     "sd_pop": 0.0,
+     "min": 38.0,
+     "max": 38.0,
+     "q1": 38.0,
+     "q3": 38.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 1,
+     "window": 18,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s2_w11": {
+     "n": 300,
+     "mean": 233.0,
+     "median": 233.0,
+     "sd_pop": 0.0,
+     "min": 233.0,
+     "max": 233.0,
+     "q1": 233.0,
+     "q3": 233.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 2,
+     "window": 11,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s2_w12": {
+     "n": 300,
+     "mean": 199.0,
+     "median": 199.0,
+     "sd_pop": 0.0,
+     "min": 199.0,
+     "max": 199.0,
+     "q1": 199.0,
+     "q3": 199.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 2,
+     "window": 12,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s2_w17": {
+     "n": 300,
+     "mean": 44.0,
+     "median": 44.0,
+     "sd_pop": 0.0,
+     "min": 44.0,
+     "max": 44.0,
+     "q1": 44.0,
+     "q3": 44.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 2,
+     "window": 17,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    },
+    "s2_w18": {
+     "n": 300,
+     "mean": 226.0,
+     "median": 226.0,
+     "sd_pop": 0.0,
+     "min": 226.0,
+     "max": 226.0,
+     "q1": 226.0,
+     "q3": 226.0,
+     "distinct": 1,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 300,
+      "n": 300,
+      "rate": 1.0
+     },
+     "ge_300": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 300,
+      "rate": 0.0
+     },
+     "seed": 2,
+     "window": 18,
+     "distinct_outcomes": 1,
+     "full_600": 0
+    }
+   },
+   "cell_values_in_seed_window_order": {
+    "s0_w11": 226.0,
+    "s0_w12": 157.0,
+    "s0_w17": 176.0,
+    "s0_w18": 227.0,
+    "s1_w11": 227.0,
+    "s1_w12": 191.0,
+    "s1_w17": 180.0,
+    "s1_w18": 38.0,
+    "s2_w11": 233.0,
+    "s2_w12": 199.0,
+    "s2_w17": 44.0,
+    "s2_w18": 226.0
+   },
+   "cells_reaching_300": [],
+   "cells_reaching_300_count": 0,
+   "cells_total": 12,
+   "all_cells_deterministic": true,
+   "note": "each greedy cell is ONE deterministic trajectory repeated 300 times; the 12 cells are 12 distinct trajectories, not 3,600 samples",
+   "v520_S_greedy_12_cells": {
+    "pooled": {
+     "n": 3600,
+     "mean": 179.5,
+     "median": 162.0,
+     "sd_pop": 135.05585264376117,
+     "min": 31.0,
+     "max": 397.0,
+     "q1": 53.75,
+     "q3": 292.25,
+     "distinct": 12,
+     "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+     "ge_150": {
+      "k": 1800,
+      "n": 3600,
+      "rate": 0.5
+     },
+     "ge_300": {
+      "k": 900,
+      "n": 3600,
+      "rate": 0.25
+     },
+     "ge_600": {
+      "k": 0,
+      "n": 3600,
+      "rate": 0.0
+     }
+    },
+    "cell_values_in_seed_window_order": {
+     "s0_w11": 102.0,
+     "s0_w12": 397.0,
+     "s0_w17": 366.0,
+     "s0_w18": 32.0,
+     "s1_w11": 60.0,
+     "s1_w12": 279.0,
+     "s1_w17": 332.0,
+     "s1_w18": 38.0,
+     "s2_w11": 31.0,
+     "s2_w12": 236.0,
+     "s2_w17": 59.0,
+     "s2_w18": 222.0
+    },
+    "cells_reaching_300": [
+     "s0_w12",
+     "s0_w17",
+     "s1_w17"
+    ],
+    "cells_total": 12
+   },
+   "v570_vs_v520_cells": {
+    "v570_cells": [
+     226.0,
+     157.0,
+     176.0,
+     227.0,
+     227.0,
+     191.0,
+     180.0,
+     38.0,
+     233.0,
+     199.0,
+     44.0,
+     226.0
+    ],
+    "v520_cells": [
+     102.0,
+     397.0,
+     366.0,
+     32.0,
+     60.0,
+     279.0,
+     332.0,
+     38.0,
+     31.0,
+     236.0,
+     59.0,
+     222.0
+    ],
+    "v570_mean": 177.0,
+    "v520_mean": 179.5,
+    "difference_of_means": -2.5,
+    "v570_max": 233.0,
+    "v520_max": 397.0,
+    "v570_cells_ge300": 0,
+    "v520_cells_ge300": 3,
+    "v570_ge300_cells": [],
+    "v520_ge300_cells": [
+     "s0_w12",
+     "s0_w17",
+     "s1_w17"
+    ],
+    "reading": "the greedy means nearly coincide (177.00 vs 179.50) but the shapes are opposite: every v5.7.0 greedy cell sits in 38-233, while v5.2.0 S spans 31-397 and clears 300 on 3 cells. Greedy is where the round lost ground."
+   }
+  },
+  "v520_S_reference_pooled": {
+   "n": 3600,
+   "mean": 127.86277777777778,
+   "median": 55.0,
+   "sd_pop": 134.45439975882596,
+   "min": 29.0,
+   "max": 600.0,
+   "q1": 37.0,
+   "q3": 169.0,
+   "distinct": 437,
+   "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+   "ge_150": {
+    "k": 982,
+    "n": 3600,
+    "rate": 0.2727777777777778
+   },
+   "ge_300": {
+    "k": 504,
+    "n": 3600,
+    "rate": 0.14
+   },
+   "ge_600": {
+    "k": 5,
+    "n": 3600,
+    "rate": 0.001388888888888889
+   }
+  },
+  "survival_curve": {
+   "grid": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600
+   ],
+   "per_threshold": {
+    "50": {
+     "v570_k": 2539,
+     "v570_rate": 0.7052777777777778,
+     "v520_k": 1982,
+     "v520_rate": 0.5505555555555556,
+     "v570_minus_v520": 0.1547222222222222
+    },
+    "100": {
+     "v570_k": 1747,
+     "v570_rate": 0.48527777777777775,
+     "v520_k": 1398,
+     "v520_rate": 0.3883333333333333,
+     "v570_minus_v520": 0.09694444444444444
+    },
+    "150": {
+     "v570_k": 1678,
+     "v570_rate": 0.4661111111111111,
+     "v520_k": 982,
+     "v520_rate": 0.2727777777777778,
+     "v570_minus_v520": 0.1933333333333333
+    },
+    "200": {
+     "v570_k": 1085,
+     "v570_rate": 0.3013888888888889,
+     "v520_k": 751,
+     "v520_rate": 0.2086111111111111,
+     "v570_minus_v520": 0.09277777777777776
+    },
+    "250": {
+     "v570_k": 509,
+     "v570_rate": 0.1413888888888889,
+     "v520_k": 557,
+     "v520_rate": 0.15472222222222223,
+     "v570_minus_v520": -0.013333333333333336
+    },
+    "300": {
+     "v570_k": 257,
+     "v570_rate": 0.07138888888888889,
+     "v520_k": 504,
+     "v520_rate": 0.14,
+     "v570_minus_v520": -0.06861111111111112
+    },
+    "350": {
+     "v570_k": 235,
+     "v570_rate": 0.06527777777777778,
+     "v520_k": 438,
+     "v520_rate": 0.12166666666666667,
+     "v570_minus_v520": -0.05638888888888889
+    },
+    "400": {
+     "v570_k": 102,
+     "v570_rate": 0.028333333333333332,
+     "v520_k": 268,
+     "v520_rate": 0.07444444444444444,
+     "v570_minus_v520": -0.0461111111111111
+    },
+    "450": {
+     "v570_k": 65,
+     "v570_rate": 0.018055555555555554,
+     "v520_k": 157,
+     "v520_rate": 0.043611111111111114,
+     "v570_minus_v520": -0.02555555555555556
+    },
+    "500": {
+     "v570_k": 43,
+     "v570_rate": 0.011944444444444445,
+     "v520_k": 86,
+     "v520_rate": 0.02388888888888889,
+     "v570_minus_v520": -0.011944444444444445
+    },
+    "550": {
+     "v570_k": 23,
+     "v570_rate": 0.006388888888888889,
+     "v520_k": 30,
+     "v520_rate": 0.008333333333333333,
+     "v570_minus_v520": -0.001944444444444444
+    },
+    "600": {
+     "v570_k": 14,
+     "v570_rate": 0.0038888888888888888,
+     "v520_k": 5,
+     "v520_rate": 0.001388888888888889,
+     "v570_minus_v520": 0.0024999999999999996
+    }
+   },
+   "crossover_thresholds_where_v570_is_lower": [
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550
+   ],
+   "v570_beats_v520_at": [
+    50,
+    100,
+    150,
+    200,
+    600
+   ],
+   "conditional_P600_given_300": {
+    "v570": 0.054474708171206226,
+    "v520": 0.00992063492063492,
+    "note": "conditional survival past the old segment length; this is the one place the mixed-horizon arm is clearly ahead"
+   },
+   "reading": "the mixed-horizon arm is above S everywhere up to ~250 decisions and below S from 300 to 550; only the very last bin (>=600) flips back. The gain is a middle-of-the-distribution gain, the loss is in the 300-550 band"
+  }
+ },
+ "G_mixed_horizon": {
+  "criterion": "prereg 1: the base pool defines safe at H=120, the new pool at H=240; they are sampled 1:1 and never relabelled. The two single-pool controls are the only way to separate coverage from horizon. DESCRIPTIVE ONLY: neither control is a P1-P4 endpoint.",
+  "pools": {
+   "base": {
+    "H": 120,
+    "rows": 5166,
+    "source": "v4.5.0 labels_round{0,1,2}.jsonl (read-only)",
+    "sha256": {
+     "0": "0d8ef33e35ace45a2b7275f455d8d696ee28ce2e99088c2e7b74729ac478118f",
+     "1": "56580bc363ca1d8d13d5b8ab03b2cb30a53c5540cb6d97ee7fd5fb6cb15c51f7",
+     "2": "857daa116f5697d5543b1d09c61061164ec049fca5ccc7a4e08ac5db2ecd438f"
+    }
+   },
+   "new": {
+    "H": 240,
+    "rows": 2400,
+    "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v570_cf600/labels_extension.jsonl",
+    "sha256": "216bc977b9ab0e9accfbed6603b92eef477053b891d1b2c8eb52cba665ac2dc3"
+   },
+   "rows_total": 7566,
+   "labels_total": 136188,
+   "sampling": {
+    "kind": "1:1 per epoch over base and new",
+    "per_epoch_per_pool": "max(n_base, n_new)",
+    "replacement": "the smaller pool is sampled with replacement to the size of the larger one; the larger pool uses one seeded permutation prefix",
+    "rng": "numpy default_rng(seed), consumed sequentially",
+    "rows_per_epoch": 10332,
+    "steps_per_epoch": 41
+   }
+  },
+  "training_metrics": {
+   "mixed_main": {
+    "per_seed": {
+     "0": {
+      "final_train_bce": 0.377883,
+      "train_accuracy": 0.820315,
+      "loss_first_epoch": 0.663712,
+      "loss_last_epoch": 0.389422,
+      "per_pool": {
+       "base": {
+        "rows": 5166,
+        "bce": 0.359164,
+        "accuracy": 0.830107,
+        "positive_rate": 0.545802
+       },
+       "new": {
+        "rows": 2400,
+        "bce": 0.418177,
+        "accuracy": 0.799236,
+        "positive_rate": 0.38713
+       }
+      }
+     },
+     "1": {
+      "final_train_bce": 0.379045,
+      "train_accuracy": 0.817612,
+      "loss_first_epoch": 0.664943,
+      "loss_last_epoch": 0.390826,
+      "per_pool": {
+       "base": {
+        "rows": 5166,
+        "bce": 0.360462,
+        "accuracy": 0.827558,
+        "positive_rate": 0.545802
+       },
+       "new": {
+        "rows": 2400,
+        "bce": 0.419045,
+        "accuracy": 0.796204,
+        "positive_rate": 0.38713
+       }
+      }
+     },
+     "2": {
+      "final_train_bce": 0.381593,
+      "train_accuracy": 0.817142,
+      "loss_first_epoch": 0.665009,
+      "loss_last_epoch": 0.395267,
+      "per_pool": {
+       "base": {
+        "rows": 5166,
+        "bce": 0.362512,
+        "accuracy": 0.827193,
+        "positive_rate": 0.545802
+       },
+       "new": {
+        "rows": 2400,
+        "bce": 0.422666,
+        "accuracy": 0.795509,
+        "positive_rate": 0.38713
+       }
+      }
+     }
+    },
+    "base_bce": {
+     "mean": 0.3607126666666667,
+     "min": 0.359164,
+     "max": 0.362512,
+     "values": [
+      0.359164,
+      0.360462,
+      0.362512
+     ]
+    },
+    "base_acc": {
+     "mean": 0.828286,
+     "min": 0.827193,
+     "max": 0.830107,
+     "values": [
+      0.830107,
+      0.827558,
+      0.827193
+     ]
+    },
+    "base_positive_rate": {
+     "mean": 0.545802,
+     "min": 0.545802,
+     "max": 0.545802,
+     "values": [
+      0.545802,
+      0.545802,
+      0.545802
+     ]
+    },
+    "new_bce": {
+     "mean": 0.4199626666666667,
+     "min": 0.418177,
+     "max": 0.422666,
+     "values": [
+      0.418177,
+      0.419045,
+      0.422666
+     ]
+    },
+    "new_acc": {
+     "mean": 0.796983,
+     "min": 0.795509,
+     "max": 0.799236,
+     "values": [
+      0.799236,
+      0.796204,
+      0.795509
+     ]
+    },
+    "new_positive_rate": {
+     "mean": 0.38713,
+     "min": 0.38713,
+     "max": 0.38713,
+     "values": [
+      0.38713,
+      0.38713,
+      0.38713
+     ]
+    }
+   },
+   "control_base": {
+    "pools": "base",
+    "states": 5166,
+    "final_train_bce": 0.387439,
+    "train_accuracy": 0.816923,
+    "per_pool": {
+     "base": {
+      "rows": 5166,
+      "bce": 0.387439,
+      "accuracy": 0.816923,
+      "positive_rate": 0.545802
+     }
+    },
+    "ckpt_sha256": "becc496c3bf00bc673a238fbb7fb2734c3bed7eccc81e6db817eb6cb4f5abcf7"
+   },
+   "control_new": {
+    "pools": "new",
+    "states": 2400,
+    "final_train_bce": 0.449316,
+    "train_accuracy": 0.783727,
+    "per_pool": {
+     "new": {
+      "rows": 2400,
+      "bce": 0.449316,
+      "accuracy": 0.783727,
+      "positive_rate": 0.38713
+     }
+    },
+    "ckpt_sha256": "e1794f5cac616576618397eb4900280086157d5e482e53a367e8967286022965"
+   }
+  },
+  "in_distribution_contrast": {
+   "base_pool": {
+    "single_pool_bce": 0.387439,
+    "mixed_bce": 0.3607126666666667,
+    "bce_delta_mixed_minus_single": -0.026726333333333296,
+    "single_pool_acc": 0.816923,
+    "mixed_acc": 0.828286,
+    "acc_delta_mixed_minus_single": 0.011363000000000012
+   },
+   "new_pool": {
+    "single_pool_bce": 0.449316,
+    "mixed_bce": 0.4199626666666667,
+    "bce_delta_mixed_minus_single": -0.029353333333333287,
+    "single_pool_acc": 0.783727,
+    "mixed_acc": 0.796983,
+    "acc_delta_mixed_minus_single": 0.013256000000000046
+   },
+   "reading": "1:1 mixing lowers BCE and raises accuracy on BOTH pools relative to the matching single-pool control, so the mixed arm is not simply 'the base arm plus noise'"
+  },
+  "control_evaluation": {
+   "note": "all four control evaluations completed while this pass was running; they are read from .tmp_v570_cf600/control_eval/, which is NOT part of the prereg 4 file list and has no controls.json counterpart yet",
+   "arms": {
+    "control_base_stochastic": {
+     "path": ".tmp_v570_cf600\\control_eval\\eval_stochastic_control_base.jsonl",
+     "sha256": "c16a27889e511502d4a643e8888d97084a95264d82793e31e1bd8e3386498bae",
+     "bytes": 861968,
+     "mtime": "2026-11-22T00:02:14+08:00",
+     "rows": 1200,
+     "seeds": [
+      0
+     ],
+     "mode_kind": [
+      "stochastic"
+     ],
+     "invalid_rows": 0,
+     "pooled": {
+      "n": 1200,
+      "mean": 114.71333333333334,
+      "median": 51.0,
+      "sd_pop": 128.07330383634036,
+      "min": 29.0,
+      "max": 600.0,
+      "q1": 36.0,
+      "q3": 126.25,
+      "distinct": 267,
+      "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+      "ge_150": {
+       "k": 281,
+       "n": 1200,
+       "rate": 0.23416666666666666
+      },
+      "ge_300": {
+       "k": 148,
+       "n": 1200,
+       "rate": 0.12333333333333334
+      },
+      "ge_600": {
+       "k": 1,
+       "n": 1200,
+       "rate": 0.0008333333333333334
+      }
+     },
+     "per_window": {
+      "11": {
+       "n": 300,
+       "mean": 84.52,
+       "median": 51.0,
+       "sd_pop": 92.60555922837463,
+       "min": 31.0,
+       "max": 519.0,
+       "q1": 44.0,
+       "q3": 68.0,
+       "distinct": 93,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 38,
+        "n": 300,
+        "rate": 0.12666666666666668
+       },
+       "ge_300": {
+        "k": 15,
+        "n": 300,
+        "rate": 0.05
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 93
+      },
+      "12": {
+       "n": 300,
+       "mean": 112.6,
+       "median": 52.5,
+       "sd_pop": 114.83237058135363,
+       "min": 30.0,
+       "max": 510.0,
+       "q1": 36.0,
+       "q3": 143.5,
+       "distinct": 116,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 75,
+        "n": 300,
+        "rate": 0.25
+       },
+       "ge_300": {
+        "k": 29,
+        "n": 300,
+        "rate": 0.09666666666666666
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 116
+      },
+      "17": {
+       "n": 300,
+       "mean": 205.81,
+       "median": 177.5,
+       "sd_pop": 162.88879816201808,
+       "min": 36.0,
+       "max": 600.0,
+       "q1": 55.0,
+       "q3": 354.25,
+       "distinct": 142,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 155,
+        "n": 300,
+        "rate": 0.5166666666666667
+       },
+       "ge_300": {
+        "k": 96,
+        "n": 300,
+        "rate": 0.32
+       },
+       "ge_600": {
+        "k": 1,
+        "n": 300,
+        "rate": 0.0033333333333333335
+       },
+       "distinct_outcomes": 142
+      },
+      "18": {
+       "n": 300,
+       "mean": 55.92333333333333,
+       "median": 37.0,
+       "sd_pop": 68.15490289692215,
+       "min": 29.0,
+       "max": 509.0,
+       "q1": 32.0,
+       "q3": 45.0,
+       "distinct": 61,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 13,
+        "n": 300,
+        "rate": 0.043333333333333335
+       },
+       "ge_300": {
+        "k": 8,
+        "n": 300,
+        "rate": 0.02666666666666667
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 61
+      }
+     },
+     "cell_means": [
+      84.52,
+      112.6,
+      205.81,
+      55.92333333333333
+     ],
+     "ckpt_sha256": [
+      "becc496c3bf00bc673a238fbb7fb2734c3bed7eccc81e6db817eb6cb4f5abcf7"
+     ]
+    },
+    "control_new_stochastic": {
+     "path": ".tmp_v570_cf600\\control_eval\\eval_stochastic_control_new.jsonl",
+     "sha256": "c7e8e6f1f692a8f056f30924a395f7107409efe5ea3f919ccfea30f10019dcfb",
+     "bytes": 863569,
+     "mtime": "2026-11-22T00:02:53+08:00",
+     "rows": 1200,
+     "seeds": [
+      0
+     ],
+     "mode_kind": [
+      "stochastic"
+     ],
+     "invalid_rows": 0,
+     "pooled": {
+      "n": 1200,
+      "mean": 134.76166666666666,
+      "median": 136.0,
+      "sd_pop": 67.70047905213735,
+      "min": 31.0,
+      "max": 270.0,
+      "q1": 45.0,
+      "q3": 166.0,
+      "distinct": 61,
+      "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+      "ge_150": {
+       "k": 595,
+       "n": 1200,
+       "rate": 0.49583333333333335
+      },
+      "ge_300": {
+       "k": 0,
+       "n": 1200,
+       "rate": 0.0
+      },
+      "ge_600": {
+       "k": 0,
+       "n": 1200,
+       "rate": 0.0
+      }
+     },
+     "per_window": {
+      "11": {
+       "n": 300,
+       "mean": 136.36333333333334,
+       "median": 131.0,
+       "sd_pop": 18.92788037672353,
+       "min": 127.0,
+       "max": 254.0,
+       "q1": 128.75,
+       "q3": 134.0,
+       "distinct": 20,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 29,
+        "n": 300,
+        "rate": 0.09666666666666666
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 20
+      },
+      "12": {
+       "n": 300,
+       "mean": 161.75,
+       "median": 163.0,
+       "sd_pop": 3.2384409829422554,
+       "min": 157.0,
+       "max": 166.0,
+       "q1": 158.0,
+       "q3": 164.0,
+       "distinct": 9,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 300,
+        "n": 300,
+        "rate": 1.0
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 9
+      },
+      "17": {
+       "n": 300,
+       "mean": 174.04333333333332,
+       "median": 218.0,
+       "sd_pop": 80.6939575735934,
+       "min": 36.0,
+       "max": 270.0,
+       "q1": 40.5,
+       "q3": 218.0,
+       "distinct": 12,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 224,
+        "n": 300,
+        "rate": 0.7466666666666667
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 12
+      },
+      "18": {
+       "n": 300,
+       "mean": 66.89,
+       "median": 32.0,
+       "sd_pop": 67.6210364211217,
+       "min": 31.0,
+       "max": 261.0,
+       "q1": 31.0,
+       "q3": 45.0,
+       "distinct": 34,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 42,
+        "n": 300,
+        "rate": 0.14
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 34
+      }
+     },
+     "cell_means": [
+      136.36333333333334,
+      161.75,
+      174.04333333333332,
+      66.89
+     ],
+     "ckpt_sha256": [
+      "e1794f5cac616576618397eb4900280086157d5e482e53a367e8967286022965"
+     ]
+    },
+    "control_base_greedy": {
+     "path": ".tmp_v570_cf600\\control_eval\\eval_greedy_control_base.jsonl",
+     "sha256": "219f58933f43380c106ea084b7916f7b0465259b319e35e63b64c05a7d1dd9fb",
+     "bytes": 859053,
+     "mtime": "2026-11-22T00:04:57+08:00",
+     "rows": 1200,
+     "seeds": [
+      0
+     ],
+     "mode_kind": [
+      "greedy"
+     ],
+     "invalid_rows": 0,
+     "pooled": {
+      "n": 1200,
+      "mean": 194.75,
+      "median": 123.0,
+      "sd_pop": 187.86215025917275,
+      "min": 30.0,
+      "max": 503.0,
+      "q1": 50.25,
+      "q3": 267.5,
+      "distinct": 4,
+      "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+      "ge_150": {
+       "k": 600,
+       "n": 1200,
+       "rate": 0.5
+      },
+      "ge_300": {
+       "k": 300,
+       "n": 1200,
+       "rate": 0.25
+      },
+      "ge_600": {
+       "k": 0,
+       "n": 1200,
+       "rate": 0.0
+      }
+     },
+     "per_window": {
+      "11": {
+       "n": 300,
+       "mean": 30.0,
+       "median": 30.0,
+       "sd_pop": 0.0,
+       "min": 30.0,
+       "max": 30.0,
+       "q1": 30.0,
+       "q3": 30.0,
+       "distinct": 1,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 1
+      },
+      "12": {
+       "n": 300,
+       "mean": 189.0,
+       "median": 189.0,
+       "sd_pop": 0.0,
+       "min": 189.0,
+       "max": 189.0,
+       "q1": 189.0,
+       "q3": 189.0,
+       "distinct": 1,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 300,
+        "n": 300,
+        "rate": 1.0
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 1
+      },
+      "17": {
+       "n": 300,
+       "mean": 503.0,
+       "median": 503.0,
+       "sd_pop": 0.0,
+       "min": 503.0,
+       "max": 503.0,
+       "q1": 503.0,
+       "q3": 503.0,
+       "distinct": 1,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 300,
+        "n": 300,
+        "rate": 1.0
+       },
+       "ge_300": {
+        "k": 300,
+        "n": 300,
+        "rate": 1.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 1
+      },
+      "18": {
+       "n": 300,
+       "mean": 57.0,
+       "median": 57.0,
+       "sd_pop": 0.0,
+       "min": 57.0,
+       "max": 57.0,
+       "q1": 57.0,
+       "q3": 57.0,
+       "distinct": 1,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 1
+      }
+     },
+     "cell_means": [
+      30.0,
+      189.0,
+      503.0,
+      57.0
+     ],
+     "ckpt_sha256": [
+      "becc496c3bf00bc673a238fbb7fb2734c3bed7eccc81e6db817eb6cb4f5abcf7"
+     ]
+    },
+    "control_new_greedy": {
+     "path": ".tmp_v570_cf600\\control_eval\\eval_greedy_control_new.jsonl",
+     "sha256": "bee16068659be7cf11e7516aa364caf40a7710fbc3d276a48aa2ca5f56233946",
+     "bytes": 857616,
+     "mtime": "2026-11-22T00:01:27+08:00",
+     "rows": 1200,
+     "seeds": [
+      0
+     ],
+     "mode_kind": [
+      "greedy"
+     ],
+     "invalid_rows": 0,
+     "pooled": {
+      "n": 1200,
+      "mean": 96.75,
+      "median": 97.5,
+      "sd_pop": 63.278649637930805,
+      "min": 31.0,
+      "max": 161.0,
+      "q1": 34.75,
+      "q3": 159.5,
+      "distinct": 4,
+      "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+      "ge_150": {
+       "k": 600,
+       "n": 1200,
+       "rate": 0.5
+      },
+      "ge_300": {
+       "k": 0,
+       "n": 1200,
+       "rate": 0.0
+      },
+      "ge_600": {
+       "k": 0,
+       "n": 1200,
+       "rate": 0.0
+      }
+     },
+     "per_window": {
+      "11": {
+       "n": 300,
+       "mean": 159.0,
+       "median": 159.0,
+       "sd_pop": 0.0,
+       "min": 159.0,
+       "max": 159.0,
+       "q1": 159.0,
+       "q3": 159.0,
+       "distinct": 1,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 300,
+        "n": 300,
+        "rate": 1.0
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 1
+      },
+      "12": {
+       "n": 300,
+       "mean": 161.0,
+       "median": 161.0,
+       "sd_pop": 0.0,
+       "min": 161.0,
+       "max": 161.0,
+       "q1": 161.0,
+       "q3": 161.0,
+       "distinct": 1,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 300,
+        "n": 300,
+        "rate": 1.0
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 1
+      },
+      "17": {
+       "n": 300,
+       "mean": 36.0,
+       "median": 36.0,
+       "sd_pop": 0.0,
+       "min": 36.0,
+       "max": 36.0,
+       "q1": 36.0,
+       "q3": 36.0,
+       "distinct": 1,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 1
+      },
+      "18": {
+       "n": 300,
+       "mean": 31.0,
+       "median": 31.0,
+       "sd_pop": 0.0,
+       "min": 31.0,
+       "max": 31.0,
+       "q1": 31.0,
+       "q3": 31.0,
+       "distinct": 1,
+       "quantile_method": "numpy.percentile method='linear'; sd_pop is ddof=0",
+       "ge_150": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_300": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "ge_600": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0
+       },
+       "distinct_outcomes": 1
+      }
+     },
+     "cell_means": [
+      159.0,
+      161.0,
+      36.0,
+      31.0
+     ],
+     "ckpt_sha256": [
+      "e1794f5cac616576618397eb4900280086157d5e482e53a367e8967286022965"
+     ]
+    }
+   },
+   "single_trajectory_greedy_probes": {
+    "main_seed0": {
+     "path": ".tmp_v570_cf600\\diag\\greedy_arm_seed0.jsonl",
+     "sha256": "2dce8aa9ec775cafc267ced68434712dd2296fb43b9856018c31a7fdbf659758",
+     "rows": 4,
+     "per_window": {
+      "11": 226.0,
+      "12": 157.0,
+      "17": 176.0,
+      "18": 227.0
+     },
+     "mean": 196.5,
+     "max": 227.0,
+     "ge300": 0
+    },
+    "control_base": {
+     "path": ".tmp_v570_cf600\\diag\\greedy_control_base.jsonl",
+     "sha256": "982d52572910642d26704649baa4abfa97b0776429c3924134ec007056b9fb33",
+     "rows": 4,
+     "per_window": {
+      "11": 30.0,
+      "12": 189.0,
+      "17": 503.0,
+      "18": 57.0
+     },
+     "mean": 194.75,
+     "max": 503.0,
+     "ge300": 1
+    },
+    "S_seed0_v450": {
+     "path": ".tmp_v570_cf600\\diag\\greedy_S_seed0_v450.jsonl",
+     "sha256": "370067d100c7367af6ce479b89ed4420c9f9e258626f0cf9eba34d0c3837bbe5",
+     "rows": 4,
+     "per_window": {
+      "11": 102.0,
+      "12": 397.0,
+      "17": 366.0,
+      "18": 32.0
+     },
+     "mean": 224.25,
+     "max": 397.0,
+     "ge300": 2
+    }
+   },
+   "greedy_probe_reproduces_control_eval": true,
+   "control_eval_logs": {
+    "controleval-greedy-base.out": {
+     "exists": true,
+     "bytes": 2703,
+     "last_line": "[v570] eval delegate seed 0 greedy: rc=0 checks={\"rc_zero\": true, \"status_complete\": true, \"decisions_cap_600\": true, \"episodes_per_window\": 300, \"windows\": [11, 12, 17, 18], \"ckpt_sha256_matches\": true, \"episodes_total\": 1200, \"all_pass\": true} wall=443.645s"
+    },
+    "controleval-greedy-new.out": {
+     "exists": true,
+     "bytes": 2699,
+     "last_line": "[v570] eval delegate seed 0 greedy: rc=0 checks={\"rc_zero\": true, \"status_complete\": true, \"decisions_cap_600\": true, \"episodes_per_window\": 300, \"windows\": [11, 12, 17, 18], \"ckpt_sha256_matches\": true, \"episodes_total\": 1200, \"all_pass\": true} wall=233.36s"
+    },
+    "controleval-stochastic-base.out": {
+     "exists": true,
+     "bytes": 2835,
+     "last_line": "[v570] eval delegate seed 0 stochastic: rc=0 checks={\"rc_zero\": true, \"status_complete\": true, \"decisions_cap_600\": true, \"episodes_per_window\": 300, \"windows\": [11, 12, 17, 18], \"ckpt_sha256_matches\": true, \"episodes_total\": 1200, \"all_pass\": true} wall=280.723s"
+    },
+    "controleval-stochastic-new.out": {
+     "exists": true,
+     "bytes": 2837,
+     "last_line": "[v570] eval delegate seed 0 stochastic: rc=0 checks={\"rc_zero\": true, \"status_complete\": true, \"decisions_cap_600\": true, \"episodes_per_window\": 300, \"windows\": [11, 12, 17, 18], \"ckpt_sha256_matches\": true, \"episodes_total\": 1200, \"all_pass\": true} wall=319.812s"
+    }
+   },
+   "arms_missing": [],
+   "seed_coverage": "controls were evaluated on policy seed 0 only (4 windows x 300 episodes = 1,200 rows each), so seed-matched comparison with the main arm is possible for seed 0 only"
+  },
+  "decomposition": {
+   "question": "how much of the P1-P4 movement is 'coverage expanded 0-300 -> 0-600' versus 'label horizon H 120 -> 240'?",
+   "measured_cells_stochastic": {
+    "coverage_old__horizon_old": {
+     "arm": "control_base (base pool only, H=120)",
+     "mean": 114.71333333333334,
+     "median": 51.0,
+     "ge300": {
+      "k": 148,
+      "n": 1200,
+      "rate": 0.12333333333333334
+     },
+     "ge600": {
+      "k": 1,
+      "n": 1200,
+      "rate": 0.0008333333333333334
+     },
+     "max": 600.0
+    },
+    "coverage_new__horizon_new": {
+     "arm": "control_new (extension pool only, H=240)",
+     "mean": 134.76166666666666,
+     "median": 136.0,
+     "ge300": {
+      "k": 0,
+      "n": 1200,
+      "rate": 0.0
+     },
+     "ge600": {
+      "k": 0,
+      "n": 1200,
+      "rate": 0.0
+     },
+     "max": 270.0
+    },
+    "coverage_new__horizon_mixed": {
+     "arm": "main (both pools, 1:1)",
+     "mean": 140.30944444444444,
+     "median": 88.0,
+     "ge300": {
+      "k": 257,
+      "n": 3600,
+      "rate": 0.07138888888888889
+     },
+     "ge600": {
+      "k": 14,
+      "n": 3600,
+      "rate": 0.0038888888888888888
+     },
+     "max": 600.0
+    },
+    "coverage_new__horizon_old": {
+     "arm": "NOT RUN: the 2,400 extension states relabelled at H=120",
+     "status": "missing",
+     "consequence": "this is the cell that would isolate the horizon leg; without it 'coverage' and 'horizon' stay entangled on the new-pool side"
+    }
+   },
+   "contrasts_stochastic": {
+    "main_minus_control_base": {
+     "mean": 25.5961111111111,
+     "ge300_rate": -0.051944444444444446,
+     "ge600_rate": 0.0030555555555555553,
+     "reading": "the total effect of 'swap in the mixed pool': mixes coverage and horizon, plus the 1:1 sampling"
+    },
+    "control_new_minus_control_base": {
+     "mean": 20.048333333333318,
+     "ge300_rate": -0.12333333333333334,
+     "ge600_rate": -0.0008333333333333334,
+     "reading": "the joint effect of (new coverage interval, H=240). It cannot be split further with the cells that exist"
+    },
+    "main_minus_control_new": {
+     "mean": 5.547777777777782,
+     "ge300_rate": 0.07138888888888889,
+     "ge600_rate": 0.0038888888888888888,
+     "reading": "the effect of adding the base pool back in at 1:1"
+    }
+   },
+   "training_side": {
+    "base_pool_bce": {
+     "single_pool_control": 0.387439,
+     "mixed_mean_over_3_seeds": 0.3607126666666667,
+     "delta": -0.026726333333333296
+    },
+    "base_pool_acc": {
+     "single_pool_control": 0.816923,
+     "mixed_mean_over_3_seeds": 0.828286,
+     "delta": 0.011363000000000012
+    },
+    "new_pool_bce": {
+     "single_pool_control": 0.449316,
+     "mixed_mean_over_3_seeds": 0.4199626666666667,
+     "delta": -0.029353333333333287
+    },
+    "new_pool_acc": {
+     "single_pool_control": 0.783727,
+     "mixed_mean_over_3_seeds": 0.796983,
+     "delta": 0.013256000000000046
+    },
+    "reading": "1:1 mixing lowers BCE and raises accuracy on BOTH pools relative to the matching single-pool control, so the mixed arm is not simply 'the base arm plus noise'. This is an in-distribution statement on the labelled states only; it is not a statement about dev evaluation"
+   },
+   "verdict": {
+    "coverage_leg": "cannot_be_determined",
+    "horizon_leg": "cannot_be_determined",
+    "why": "the 2x2 needs (new coverage, old horizon) and it was never run; the three cells that do exist are (old,old), (new,new) and (new,mixed), so any difference between control_new and control_base carries the coverage change and the horizon change together",
+    "what_can_be_said": "the direction of the total effect is measurable: the mixed arm beats control_base on mean and on P2's count, and control_new alone is far below both, so the gain is not coming from the extension pool on its own"
+   }
+  }
+ },
+ "H_validity_discount": {
+  "criterion": "how much of the episode-level n=3,600 is real replication?",
+  "icc": {
+   "k_cells": 12,
+   "m_per_cell": 300,
+   "n": 3600,
+   "icc1": 0.17043337766758668,
+   "ms_between": 656507.5726262628,
+   "ms_within": 10481.54681716834,
+   "design_effect": 51.95957992260842,
+   "n_eff": 69.28462480570563,
+   "n_eff_if_cells_are_the_units": 12.0,
+   "estimator": "ICC(1) one-way random effects; deff = 1 + (m-1)*ICC; n_eff = n/deff"
+  },
+  "cell_level": {
+   "n_cells": 12,
+   "cell_means_in_seed_window_order": {
+    "s0_w11": 173.94333333333333,
+    "s0_w12": 176.68333333333334,
+    "s0_w17": 154.12,
+    "s0_w18": 78.65,
+    "s1_w11": 123.02,
+    "s1_w12": 152.68,
+    "s1_w17": 180.26333333333332,
+    "s1_w18": 57.13,
+    "s2_w11": 172.54666666666665,
+    "s2_w12": 164.24333333333334,
+    "s2_w17": 182.62,
+    "s2_w18": 67.81333333333333
+   },
+   "distinct_outcomes_per_cell": {
+    "s0_w11": 81,
+    "s0_w12": 97,
+    "s0_w17": 113,
+    "s0_w18": 82,
+    "s1_w11": 91,
+    "s1_w12": 105,
+    "s1_w17": 125,
+    "s1_w18": 66,
+    "s2_w11": 87,
+    "s2_w12": 98,
+    "s2_w17": 133,
+    "s2_w18": 71
+   },
+   "cell_mean_sd": 44.78833956290933
+  },
+  "exact_permutation_12_vs_4": {
+   "layout": "12 cells vs 4 cells",
+   "statistic": "mean(A_cells) - mean(B_cells)",
+   "n_a": 12,
+   "n_b": 4,
+   "observed_difference": 25.59611111111107,
+   "assignments_enumerated": 1820,
+   "exceedances": 348,
+   "p_exact_one_sided_A_gt_B": 0.1912087912087912,
+   "exhaustive": true
+  },
+  "exact_permutation_12_vs_4_greedy": {
+   "layout": "12 cells vs 4 cells",
+   "statistic": "mean(A_cells) - mean(B_cells)",
+   "n_a": 12,
+   "n_b": 4,
+   "observed_difference": -17.75,
+   "assignments_enumerated": 1820,
+   "exceedances": 1137,
+   "p_exact_one_sided_A_gt_B": 0.6247252747252747,
+   "exhaustive": true
+  },
+  "exact_permutation_4_vs_4_seed_matched": {
+   "v570_seed0_vs_control_base": {
+    "layout": "4 cells vs 4 cells",
+    "statistic": "mean(A_cells) - mean(B_cells)",
+    "n_a": 4,
+    "n_b": 4,
+    "observed_difference": 31.135833333333323,
+    "assignments_enumerated": 70,
+    "exceedances": 16,
+    "p_exact_one_sided_A_gt_B": 0.22857142857142856,
+    "exhaustive": true
+   },
+   "v570_seed0_vs_control_new": {
+    "layout": "4 cells vs 4 cells",
+    "statistic": "mean(A_cells) - mean(B_cells)",
+    "n_a": 4,
+    "n_b": 4,
+    "observed_difference": 11.087500000000006,
+    "assignments_enumerated": 70,
+    "exceedances": 22,
+    "p_exact_one_sided_A_gt_B": 0.3142857142857143,
+    "exhaustive": true
+   }
+  },
+  "sign_test_4_windows_stochastic": {
+   "n": 4,
+   "positive": 2,
+   "negative": 2,
+   "p_two_sided": 1.0,
+   "p_one_sided_positive": 0.6875,
+   "min_attainable_p_two_sided": 0.125,
+   "note": "with n=4 the smallest attainable two-sided p is 0.125 (one-sided 0.0625): a 4-window sign test cannot reach alpha=0.05",
+   "per_window": {
+    "11": {
+     "v570_mean": 156.50333333333333,
+     "v520_mean": 64.16,
+     "difference": 92.34333333333333
+    },
+    "12": {
+     "v570_mean": 164.53555555555556,
+     "v520_mean": 192.49333333333334,
+     "difference": -27.95777777777778
+    },
+    "17": {
+     "v570_mean": 172.33444444444444,
+     "v520_mean": 194.45888888888888,
+     "difference": -22.124444444444435
+    },
+    "18": {
+     "v570_mean": 67.86444444444444,
+     "v520_mean": 60.33888888888889,
+     "difference": 7.525555555555556
+    }
+   }
+  },
+  "sign_test_4_windows_greedy": {
+   "n": 4,
+   "positive": 2,
+   "negative": 2,
+   "p_two_sided": 1.0,
+   "p_one_sided_positive": 0.6875,
+   "min_attainable_p_two_sided": 0.125,
+   "note": "with n=4 the smallest attainable two-sided p is 0.125 (one-sided 0.0625): a 4-window sign test cannot reach alpha=0.05",
+   "per_window": {
+    "11": {
+     "v570_seed0_greedy": 226.0,
+     "control_base_greedy": 30.0,
+     "difference": 196.0
+    },
+    "12": {
+     "v570_seed0_greedy": 157.0,
+     "control_base_greedy": 189.0,
+     "difference": -32.0
+    },
+    "17": {
+     "v570_seed0_greedy": 176.0,
+     "control_base_greedy": 503.0,
+     "difference": -327.0
+    },
+    "18": {
+     "v570_seed0_greedy": 227.0,
+     "control_base_greedy": 57.0,
+     "difference": 170.0
+    }
+   }
+  },
+  "sign_test_4_windows_vs_control_base": {
+   "n": 4,
+   "positive": 3,
+   "negative": 1,
+   "p_two_sided": 0.625,
+   "p_one_sided_positive": 0.3125,
+   "min_attainable_p_two_sided": 0.125,
+   "note": "with n=4 the smallest attainable two-sided p is 0.125 (one-sided 0.0625): a 4-window sign test cannot reach alpha=0.05",
+   "per_window": {
+    "11": {
+     "v570_mean": 156.50333333333333,
+     "control_base_mean": 84.52,
+     "difference": 71.98333333333333
+    },
+    "12": {
+     "v570_mean": 164.53555555555556,
+     "control_base_mean": 112.6,
+     "difference": 51.93555555555557
+    },
+    "17": {
+     "v570_mean": 172.33444444444444,
+     "control_base_mean": 205.81,
+     "difference": -33.47555555555556
+    },
+    "18": {
+     "v570_mean": 67.86444444444444,
+     "control_base_mean": 55.92333333333333,
+     "difference": 11.941111111111113
+    }
+   }
+  },
+  "sign_test_4_windows_vs_control_new": {
+   "n": 4,
+   "positive": 3,
+   "negative": 1,
+   "p_two_sided": 0.625,
+   "p_one_sided_positive": 0.3125,
+   "min_attainable_p_two_sided": 0.125,
+   "note": "with n=4 the smallest attainable two-sided p is 0.125 (one-sided 0.0625): a 4-window sign test cannot reach alpha=0.05",
+   "per_window": {
+    "11": {
+     "v570_mean": 156.50333333333333,
+     "control_new_mean": 136.36333333333334,
+     "difference": 20.139999999999986
+    },
+    "12": {
+     "v570_mean": 164.53555555555556,
+     "control_new_mean": 161.75,
+     "difference": 2.785555555555561
+    },
+    "17": {
+     "v570_mean": 172.33444444444444,
+     "control_new_mean": 174.04333333333332,
+     "difference": -1.708888888888879
+    },
+    "18": {
+     "v570_mean": 67.86444444444444,
+     "control_new_mean": 66.89,
+     "difference": 0.974444444444444
+    }
+   }
+  },
+  "per_seed_vs_S": {
+   "0": {
+    "v570_mean": 145.84916666666666,
+    "v520_mean": 147.24666666666667,
+    "difference": -1.397500000000008,
+    "v570_gt_v520": false
+   },
+   "1": {
+    "v570_mean": 128.27333333333334,
+    "v520_mean": 113.4775,
+    "difference": 14.795833333333334,
+    "v570_gt_v520": true
+   },
+   "2": {
+    "v570_mean": 146.80583333333334,
+    "v520_mean": 122.86416666666666,
+    "difference": 23.941666666666677,
+    "v570_gt_v520": true
+   },
+   "seeds_above": 2,
+   "seeds_total": 3
+  },
+  "per_seed_vs_controls": {
+   "0": {
+    "v570_mean": 145.84916666666666,
+    "seed_matched": true,
+    "vs_control_base": 31.135833333333323,
+    "above_control_base": true,
+    "vs_control_new": 11.087500000000006,
+    "above_control_new": true
+   },
+   "1": {
+    "v570_mean": 128.27333333333334,
+    "seed_matched": false,
+    "vs_control_base": 13.560000000000002,
+    "above_control_base": true,
+    "vs_control_new": -6.4883333333333155,
+    "above_control_new": false
+   },
+   "2": {
+    "v570_mean": 146.80583333333334,
+    "seed_matched": false,
+    "vs_control_base": 32.0925,
+    "above_control_base": true,
+    "vs_control_new": 12.044166666666683,
+    "above_control_new": true
+   },
+   "seeds_above_control_base": 3,
+   "seeds_total": 3,
+   "caveat": "only seed 0 is seed-matched; seeds 1 and 2 are compared against a control that was never run on those seeds, so 'above_control_base' for seeds 1-2 is a cross-seed comparison"
+  },
+  "reading": "the 3,600 stochastic rows are 12 (seed,window) clusters of 300; cell-level inference has 12 units and the 4-window sign test has 4, so neither can reach alpha=0.05 at the width the episode-level test reaches. Report the episode-level p and the cell-level p together."
+ },
+ "I_gate_and_labels": {
+  "labeller_selfcheck": {
+   "all_pass": true,
+   "requirement": "H = 600 on the 18 candidates at frame 8663 must reproduce R24's first_death_offset bit for bit (S-label)",
+   "matched_count": 18,
+   "rows_count": 18,
+   "H": 600,
+   "per_candidate_alive_frames": [
+    195,
+    124,
+    58,
+    306,
+    286,
+    201,
+    315,
+    310,
+    176,
+    256,
+    118,
+    60,
+    361,
+    286,
+    269,
+    520,
+    391,
+    304
+   ],
+   "per_candidate_all_match": true,
+   "prereg_S_label_threshold": "18/18 (H=600) per prereg 2.1; new-state floor 800",
+   "S_label_triggered": false
+  },
+  "labels": {
+   "states": 2400,
+   "labels": 43200,
+   "H": [
+    240
+   ],
+   "safe_rate": 0.38713,
+   "safe_candidates": 16724,
+   "decision_range": [
+    250,
+    449
+   ],
+   "frame_range": [
+    9163,
+    9561
+   ],
+   "states_all_unsafe": 207,
+   "states_all_safe": 0,
+   "per_cell_states": {
+    "s0_w13": 200,
+    "s0_w14": 200,
+    "s0_w15": 200,
+    "s0_w16": 200,
+    "s1_w13": 200,
+    "s1_w14": 200,
+    "s1_w15": 200,
+    "s1_w16": 200,
+    "s2_w13": 200,
+    "s2_w14": 200,
+    "s2_w15": 200,
+    "s2_w16": 200
+   },
+   "per_cell_detail": {
+    "s0_w13": {
+     "seed": 0,
+     "window": 13,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.4125,
+     "decision_min": 250,
+     "decision_max": 449,
+     "all_unsafe": 0,
+     "episodes": 1
+    },
+    "s0_w14": {
+     "seed": 0,
+     "window": 14,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.420833,
+     "decision_min": 250,
+     "decision_max": 449,
+     "all_unsafe": 0,
+     "episodes": 1
+    },
+    "s0_w15": {
+     "seed": 0,
+     "window": 15,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.376667,
+     "decision_min": 250,
+     "decision_max": 400,
+     "all_unsafe": 30,
+     "episodes": 2
+    },
+    "s0_w16": {
+     "seed": 0,
+     "window": 16,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.513056,
+     "decision_min": 250,
+     "decision_max": 449,
+     "all_unsafe": 0,
+     "episodes": 1
+    },
+    "s1_w13": {
+     "seed": 1,
+     "window": 13,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.420278,
+     "decision_min": 250,
+     "decision_max": 449,
+     "all_unsafe": 22,
+     "episodes": 1
+    },
+    "s1_w14": {
+     "seed": 1,
+     "window": 14,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.433611,
+     "decision_min": 250,
+     "decision_max": 449,
+     "all_unsafe": 0,
+     "episodes": 1
+    },
+    "s1_w15": {
+     "seed": 1,
+     "window": 15,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.363056,
+     "decision_min": 250,
+     "decision_max": 449,
+     "all_unsafe": 14,
+     "episodes": 1
+    },
+    "s1_w16": {
+     "seed": 1,
+     "window": 16,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.437222,
+     "decision_min": 250,
+     "decision_max": 449,
+     "all_unsafe": 0,
+     "episodes": 1
+    },
+    "s2_w13": {
+     "seed": 2,
+     "window": 13,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.301944,
+     "decision_min": 250,
+     "decision_max": 390,
+     "all_unsafe": 28,
+     "episodes": 2
+    },
+    "s2_w14": {
+     "seed": 2,
+     "window": 14,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.234722,
+     "decision_min": 250,
+     "decision_max": 328,
+     "all_unsafe": 57,
+     "episodes": 3
+    },
+    "s2_w15": {
+     "seed": 2,
+     "window": 15,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.345278,
+     "decision_min": 250,
+     "decision_max": 360,
+     "all_unsafe": 28,
+     "episodes": 2
+    },
+    "s2_w16": {
+     "seed": 2,
+     "window": 16,
+     "states": 200,
+     "labels": 3600,
+     "safe_rate": 0.386389,
+     "decision_min": 250,
+     "decision_max": 388,
+     "all_unsafe": 28,
+     "episodes": 2
+    }
+   },
+   "crossed_300_all": true,
+   "min_episode_decisions_completed": 308,
+   "by_window": {
+    "13": {
+     "states": 600,
+     "labels": 10800,
+     "safe": 4085,
+     "safe_rate": 0.378241,
+     "mean_cost_per_state_s": 1.7892
+    },
+    "14": {
+     "states": 600,
+     "labels": 10800,
+     "safe": 3921,
+     "safe_rate": 0.363056,
+     "mean_cost_per_state_s": 1.7866
+    },
+    "15": {
+     "states": 600,
+     "labels": 10800,
+     "safe": 3906,
+     "safe_rate": 0.361667,
+     "mean_cost_per_state_s": 1.4523
+    },
+    "16": {
+     "states": 600,
+     "labels": 10800,
+     "safe": 4812,
+     "safe_rate": 0.445556,
+     "mean_cost_per_state_s": 1.5434
+    }
+   },
+   "by_seed": {
+    "0": {
+     "states": 800,
+     "labels": 14400,
+     "safe": 6203,
+     "safe_rate": 0.430764,
+     "mean_cost_per_state_s": 1.705
+    },
+    "1": {
+     "states": 800,
+     "labels": 14400,
+     "safe": 5955,
+     "safe_rate": 0.413542,
+     "mean_cost_per_state_s": 1.7252
+    },
+    "2": {
+     "states": 800,
+     "labels": 14400,
+     "safe": 4566,
+     "safe_rate": 0.317083,
+     "mean_cost_per_state_s": 1.4985
+    }
+   },
+   "new_state_floor_800_met": true,
+   "collection_windows": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "dev_eval_windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "windows_disjoint": true
+  },
+  "fidelity": {
+   "flags": {
+    "/assertions/1_hello_role_shadow/passed": true,
+    "/assertions/3_prefix_2165_checkpoints/passed": true,
+    "/assertions/2_debug_threads_1/passed": true,
+    "/assertions/5_park_frame_8663/passed": true,
+    "/assertions/4_r24_18_constants/passed": true,
+    "/all_pass": true
+   },
+   "all_flags_true": true,
+   "path": ".tmp_v570_cf600\\fidelity_d3.json",
+   "sha256": "56d2762e5d2a20a16a0e2ad41bbb1753c5a6579376b392e672b59bf903135da5"
+  }
+ },
+ "J_stop_conditions": {
+  "criterion": "prereg 2.1 stop conditions",
+  "S-label": {
+   "triggered": false,
+   "detail": "selfcheck all_pass=True, matched 18/18 at H=600 (prereg needs 18/18 at H=600); new states=2400 (floor 800) -> both legs pass"
+  },
+  "S-fork": {
+   "triggered": false,
+   "detail": "fidelity gate flags from fidelity_d3.json"
+  },
+  "S-fail": {
+   "triggered": false,
+   "condition": "P1 and P3 both fail"
+  },
+  "S-ok": {
+   "triggered": false,
+   "condition": "P1 and P3 both hold"
+  },
+  "S-mixed": {
+   "triggered": true,
+   "condition": "exactly one of P1/P3 holds",
+   "prescribed_next_step": "prereg 2.1: report which one holds; adjust the next round in the direction that held"
+  },
+  "verdict": "S-mixed",
+  "inputs": {
+   "P1_holds": false,
+   "P2_holds": true,
+   "P3_holds": true
+  },
+  "note": "P2 is not part of the S-* ladder (prereg 2.1 names only P1 and P3), so P2's PASS does not promote S-mixed to S-ok"
+ },
+ "K_claims": {
+  "can_claim": [
+   "v5.7.0 mixed-horizon arm reaches 300 decisions on 257/3600 = 7.1389% of the 3,600 stochastic dev episodes, which is BELOW v5.2.0 S's 14.0000% (one-sided Fisher p = 1)",
+   "it reaches the full 600-decision cap 14 times vs S's 5, i.e. P2's bare count threshold of >=5 is met",
+   "its pooled mean is 140.3094 vs S's 127.8628 (permutation p = 4.99975e-05) and its median is 88.0 vs 55.0 - both higher, so the mean gain is not a mean-only artefact of a longer tail",
+   "the 2,400 new labels are all in decisions 250-449 on windows [13, 14, 15, 16], which are disjoint from the dev eval windows [11, 12, 17, 18]"
+  ],
+  "cannot_claim": [
+   "cannot claim 'expanding coverage to 600 decisions helped': P1 is the primary endpoint and it failed; the prereg's own ladder (2.1) makes the ruling S-mixed, not S-ok",
+   "cannot claim the mean gain is caused by the coverage expansion: there is no stochastic single-pool control at all, and control_new was never evaluated, so 'coverage expanded' and 'horizon changed 120 -> 240' are not separable here",
+   "cannot claim 12 greedy cells are 12 independent samples: each cell is ONE deterministic trajectory repeated 300 times (ICC = 1 within a cell)",
+   "cannot claim 20 s of bullet-dodging skill: full-segment 600 is 14/3600 = 0.3889%",
+   "cannot claim the mixed-horizon model and the pure H=120 S are the same measurement: they differ in pool composition and in the safe definition",
+   "cannot claim any pixel-arm result, and cannot claim P2's count threshold implies a higher rate (P1 is lower while P2 is higher)"
+  ]
+ },
+ "L_crosscheck": {
+  "RUN.md": {
+   "path": "Document\\Update\\Alpha\\v5.7.0\\evidence\\CF600\\RUN.md",
+   "sha256": "1853eefd87295d8bca0217cdd024acec5b2c9aa7bc5f31f4b668f5bd5a3e516c",
+   "bytes": 33522,
+   "probes": {
+    "P1_257_7.1389": true,
+    "P2_14": true,
+    "P3_140.3094": true,
+    "ref_127.8628": true,
+    "ref_504_14.0000": true,
+    "median_88": true,
+    "median_55": true,
+    "greedy_0_0.0000": true,
+    "greedy_mean_177": true,
+    "greedy_mean_179.5": true,
+    "verdict_S_mixed": true,
+    "selfcheck_18_18": true,
+    "audio_71_71": true
+   },
+   "all_probes_found": true,
+   "recomputed_agreement": {
+    "P1_257": true,
+    "P2_14": true,
+    "P3_mean": true,
+    "ref_ge300_504": true,
+    "ref_mean_127.8628": true,
+    "median_88": true,
+    "median_55": true,
+    "greedy_mean_177": true,
+    "greedy_ge300_0": true
+   },
+   "note": "RUN.md's own preamble states that its analysis.json/ANALYSIS.md are written by this separate pass and are not listed in manifest.json",
+   "all_agree": true
+  },
+  "manifest.json": {
+   "path": "Document\\Update\\Alpha\\v5.7.0\\evidence\\CF600\\manifest.json",
+   "sha256": "92a74801da5373f66a09465b89096a1bcf1e8e8250670ccbd3b090a5ec9d3b54",
+   "bytes": 10906,
+   "files_listed": 35,
+   "lists_analysis_json": false,
+   "lists_analysis_md": false,
+   "note": "the executor's manifest does not register this pass's analysis.json / ANALYSIS.md; RUN.md says so explicitly, so that is consistent, not a gap"
+  },
+  "diagnostics.json": {
+   "stochastic_reported": {
+    "n": 3600,
+    "mean": 140.3094,
+    "median": 88.0,
+    "max": 600.0,
+    "ge300": 257,
+    "ge600": 14
+   },
+   "stochastic_recomputed": {
+    "n": 3600,
+    "mean": 140.309444,
+    "median": 88.0,
+    "max": 600.0,
+    "ge300": 257,
+    "ge600": 14
+   },
+   "greedy_reported": {
+    "n": 3600,
+    "mean": 177.0,
+    "median": 195.0,
+    "max": 233.0,
+    "ge300": 0
+   },
+   "greedy_recomputed": {
+    "n": 3600,
+    "mean": 177.0,
+    "median": 195.0,
+    "max": 233.0,
+    "ge300": 0
+   },
+   "match": true
+  },
+  "controls.json": {
+   "path": "Document\\Update\\Alpha\\v5.7.0\\evidence\\CF600\\controls.json",
+   "sha256": "fdd2886783ef217be60069b80b74a7cec48b793b7b7759485705292dea010a11",
+   "bytes": 9269,
+   "train_only_flag": true,
+   "descriptive_eval_present": true,
+   "per_arm": {
+    "control_base_stochastic": {
+     "published_mean": 114.7133,
+     "recomputed_mean": 114.7133,
+     "published_ge300": 148,
+     "recomputed_ge300": 148,
+     "published_ge600": 1,
+     "recomputed_ge600": 1,
+     "published_max": 600.0,
+     "recomputed_max": 600.0,
+     "agree": true
+    },
+    "control_base_greedy": {
+     "published_mean": 194.75,
+     "recomputed_mean": 194.75,
+     "published_ge300": 300,
+     "recomputed_ge300": 300,
+     "published_ge600": 0,
+     "recomputed_ge600": 0,
+     "published_max": 503.0,
+     "recomputed_max": 503.0,
+     "agree": true
+    },
+    "control_new_stochastic": {
+     "published_mean": 134.7617,
+     "recomputed_mean": 134.7617,
+     "published_ge300": 0,
+     "recomputed_ge300": 0,
+     "published_ge600": 0,
+     "recomputed_ge600": 0,
+     "published_max": 270.0,
+     "recomputed_max": 270.0,
+     "agree": true
+    },
+    "control_new_greedy": {
+     "published_mean": 96.75,
+     "recomputed_mean": 96.75,
+     "published_ge300": 0,
+     "recomputed_ge300": 0,
+     "published_ge600": 0,
+     "recomputed_ge600": 0,
+     "published_max": 161.0,
+     "recomputed_max": 161.0,
+     "agree": true
+    }
+   },
+   "all_agree": true,
+   "internal_tension": "controls.json sets train_only=true and evaluated='descriptive only' while also carrying a full descriptive_eval block added after the main evaluation; both statements describe the same thing (not a P1-P4 endpoint) but read as contradictory",
+   "cell_means_agree": {
+    "control_base_stochastic": [
+     84.52,
+     112.6,
+     205.81,
+     55.9233
+    ],
+    "published": [
+     84.52,
+     112.6,
+     205.81,
+     55.9233
+    ]
+   }
+  }
+ },
+ "verdicts": {
+  "P1": "FAIL: 257/3600 = 7.1389% vs 14.0000%; one-sided Fisher p = 1",
+  "P2": "PASS: 14 >= 5 (v5.2.0 S = 5); Fisher 14-vs-5 p = 0.0316116",
+  "P3": "PASS: mean 140.3094 vs 127.8628; permutation p = 4.99975e-05; median 88.0000 vs 55.0000 (R52)",
+  "P4": "descriptive only: full-600 14/3600; max 600; greedy 12 cells 0/12 reach 300",
+  "S-verdict": "S-mixed",
+  "one_line": "P1 fails, P2 holds, P3 holds -> S-mixed"
+ },
+ "reproduce": {
+  "command": "python .tmp_analysis_57/analyze_v570.py",
+  "determinism": "every field except created_utc is a pure function of the input bytes",
+  "environment": {
+   "python": "3.12",
+   "numpy": ">=2",
+   "scipy": ">=1.11"
+  }
+ }
+}

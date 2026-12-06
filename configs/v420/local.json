@@ -1,0 +1,109 @@
+{
+  "schema": "v420-local-config/1",
+  "created_by_task": "T00",
+  "created_at": "2026-11-13T17:22:00+08:00",
+  "verified_at_utc": "2026-11-13T09:22:00Z",
+  "host_id": "wsl2-ubuntu-asset-host",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "engine420_laser": "/root/Touhou_RL/third_party/th08-rl/build/rl_laser/th08-modern",
+  "data_dir": "/root/v400-data/game",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "xvfb_run": "/usr/bin/xvfb-run",
+  "xvfb_args": ["-a", "-s", "-screen 0 1024x768x24"],
+  "xvfb_prefix": "xvfb-run -a -s '-screen 0 1024x768x24'",
+  "windows_repo": "D:\\WorkShop\\Touhou_RL",
+  "host": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "wsl_distro": "Ubuntu",
+    "python_version": "3.10.12",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 4070 SUPER (12282 MiB)",
+    "xvfb_present": true,
+    "git_head": "8684ae10482043a019262eb60cd92af8f58a274d",
+    "git_branch": "v400",
+    "git_describe": "8684ae1-dirty",
+    "git_tracked_dirty_entries": 3608,
+    "wsl_old_checkout": {
+      "path": "/root/Touhou_RL",
+      "git_head": "d55c26a6c465b26f11e26ba4fc1bdb888e8b130b",
+      "has_v410_code": false,
+      "role": "asset host for engines/data only; never run v4.2.0 code from this checkout"
+    }
+  },
+  "verified_sha256": {
+    "engine420": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+    "engine420_laser": "1462829ba756bab49aae0878686988687dbaa109ea1750729d1202b555340d2f",
+    "legacy_evaluator": "2db2caaf9089c1698cef9b6a682991a7594ebac47ae93244c3d9932591eddddc",
+    "asset_sync_sha256": "22fe78b3d78a3aa92a06c0b0c02d6ad7cdefd66cb309ac50e6d4311cf1701bd2",
+    "evidence": "Document/Update/Alpha/v4.2.0/evidence/T00/assets_verify.json"
+  },
+  "legacy_evaluator": {
+    "path": "tools/rl/v410_student_eval.py",
+    "sha256": "2db2caaf9089c1698cef9b6a682991a7594ebac47ae93244c3d9932591eddddc",
+    "seeds": "1000-1019",
+    "stage": 0,
+    "difficulty": "normal",
+    "max_frames": 19887,
+    "stop_on_death": true,
+    "note": "reuse read-only; T02 must pin this sha or declare a new evaluator identity"
+  },
+  "legacy_checkpoints": {
+    "b0": {
+      "path": ".tmp_v410_wp04_arms/b0_seed0_last.pt",
+      "sha256": "3bc0ec4461701bebb2ffc551d61dffff77f15cd486125baf9db6eaafc741b3a6"
+    },
+    "dagger_step20000": {
+      "path": ".tmp_v410_wp05_train_beta05_20k/b0_s0_dagger_step20000.pt",
+      "sha256": "15ae1fd5b9a6e0cbbddfd668bb342444bdb44db123b5f7e56abf3c5e7215bd95"
+    },
+    "classweight_step5000": {
+      "path": ".tmp_v410_wp05_classweight/b0_s0_dagger_step5000.pt",
+      "sha256": "f447664c660933af9c2840dd2c8e43051e9757c2f520fa9706178c92b53a4919"
+    },
+    "tiebreak_step5000": {
+      "path": ".tmp_v410_wp05_tiebreak/b0_s0_dagger_step5000.pt",
+      "sha256": "adc4fa9b8b5f2b57e059a99f81e0082156737593db92f962adabc1f07857e4d0"
+    }
+  },
+  "datasets_readonly": {
+    "d1_canonical": ".tmp_v400_d1/d1",
+    "d1_shards_effective": 137,
+    "d1_decisions": 469216,
+    "d1_frames": 1876864,
+    "s1c": ".tmp_v410_s1c/d1",
+    "s1c_shards": 12,
+    "s1c_decisions_this_dir": 39518,
+    "s1_decisions_referenced_total": 66143,
+    "dagger_round1": ".tmp_v410_wp05_round1",
+    "dagger_round2": ".tmp_v410_wp05_round2",
+    "dagger_round3": ".tmp_v410_wp05_round3",
+    "note": "read-only; round3 status is a moving target while a collection process is alive (see evidence/T00/assets_verify.json)"
+  },
+  "seed_policy": {
+    "train": "1-49999 excluding 1000-1099 and 60000-60199",
+    "dev_used": "1000-1019",
+    "dev_candidate_selection_reserved": "1020-1039",
+    "dev_reserved": "1040-1099",
+    "confirm_reserved": "61000-61499",
+    "confirm_teacher_exposed": "61300-61399 (G410-1 teacher 100/100; never a student eval seed)",
+    "confirm_never_exposed": "61000-61299, 61400-61499",
+    "forbidden_for_train": "60000-60199",
+    "note": "v4.1.0 assignment table is authoritative; any new confirm batch must be checked against it first"
+  },
+  "notes": [
+    "All v4.2.0 code runs from root420 (/mnt/d/WorkShop/Touhou_RL, branch v400, dirty tree). /root/Touhou_RL is an older checkout (d55c26a) with engines/data only.",
+    "Engines, game data and v4.1.0 datasets live on the asset host; they are not in Git and must never be copied into the repository or uploaded.",
+    "v420_data does not exist yet by design; the first T01 run creates it. T00 did not create it.",
+    "xvfb-run prefix is required for real-engine runs; plain python without xvfb fails on the window.",
+    "sha256sum -c ASSET_SYNC.sha256 is 18/18 OK at T00 time; no hash was edited or recomputed into the manifest.",
+    "T00 status snapshot: a v410_dagger_collect process was alive during T00 (seeds 2044-2054) although v4.1.0 state.json still says paused; T00 did not start, stop or modify it.",
+    "Budget: v4.2.0 first-round caps (48 GPU-h / 96 wall-h / 12M env frames / 40 GB) are the binding planning numbers; v4.1.0 state.json says authorized_remaining_gpu_h=160 with spent_gpu_h=0.22, while budget.jsonl records 3.985 GPU-h, so unlogged spend is unknown."
+  ],
+  "unresolved": [
+    "remaining GPU/wall budget lower bound is unknown for v4.1.0 history older than budget.jsonl",
+    "old evaluator blob sha c63100ea (used for the B0 20-dev baseline) is not present in the current tree; whether it is recoverable from Git history is unknown (T02 decision)"
+  ]
+}

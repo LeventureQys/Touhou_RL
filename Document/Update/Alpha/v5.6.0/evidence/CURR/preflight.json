@@ -1,0 +1,102 @@
+{
+ "schema": "v560-curr-preflight/1",
+ "prereg": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.6.0/PREREGISTRATION_CURR_001.md",
+  "exists": true,
+  "sha256": "739c28e58630bd10d7f17f27de87ac6bdcbb19cd3c9b87d4bddf5a7c9ea9abcb"
+ },
+ "runner": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+  "sha256": "c018758b0ecdb8510067bcedb2d0dd543d0e89cf19476d560dfbd3fedb1fb10d",
+  "sha256_before_this_round": "cf8d38a42ecff34b9c734dc7d3ef359b57e6998a876fde299e8c164c212342fa",
+  "before_copy": "/mnt/d/WorkShop/Touhou_RL/.tmp_v560_curr/before_run/v432_fork_arm.py",
+  "before_copy_exists": true,
+  "before_copy_sha256": "cf8d38a42ecff34b9c734dc7d3ef359b57e6998a876fde299e8c164c212342fa",
+  "before_copy_matches_before_sha": true,
+  "modified_this_round": true,
+  "change": "adds --learner curr; the default stays frozen",
+  "learners": [
+   "frozen",
+   "repair",
+   "terminal",
+   "thresh",
+   "curr"
+  ],
+  "curr_constants": {
+   "marks": [
+    75,
+    150,
+    300,
+    600
+   ],
+   "reward_per_mark": 1.0,
+   "min_decisions": 600,
+   "ema_span": 200,
+   "ema_alpha": 0.009950248756218905,
+   "ema_init": 0.5,
+   "degenerate_std": 1e-08,
+   "sparse_threshold": 0.5,
+   "gamma": 0.99,
+   "entropy_beta": 0.01,
+   "lr": 0.003,
+   "clip": 1.0,
+   "gnorm_eps": 1e-08,
+   "gnorm_std_unbiased": true
+  }
+ },
+ "ab": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v560_curr/ab_compare.json",
+  "sha256": "7296582bd0fc147f796c9ac1b5e0f16e4220c205f327401af01ffeb0d4ddb6dc",
+  "verdict": "PASS",
+  "per_learner": {
+   "frozen": "60/60",
+   "repair": "60/60",
+   "terminal": "60/60",
+   "thresh": "60/60"
+  },
+  "before_sha_matches": true
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "exists": true,
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "matches": true
+ },
+ "python": {
+  "executable": "/root/v400-venv/bin/python",
+  "version": "3.10.12",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.2.6"
+ },
+ "git_head": "7ec767473a72651959e756dfe00c36ac61938be4",
+ "audio": {
+  "SDL_AUDIODRIVER": "dummy (set by exec.sh and by the runner)",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null,
+  "cfg_rule": "tools/rl/v400_make_cfg.py --out then --inspect in build_private_data_dir, before every engine start; fail-closed on any non-zero field"
+ },
+ "design": {
+  "decisions": 600,
+  "decision_frames": 2,
+  "train_windows": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "dev_windows": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "train_episodes_per_policy_seed": 4000,
+  "dev_episodes_per_policy_seed": 1200,
+  "policy_seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+}

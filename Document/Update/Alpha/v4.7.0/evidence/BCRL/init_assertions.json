@@ -1,0 +1,628 @@
+{
+ "schema": "v470-bcrl-init-assertions/1",
+ "prereg": "Document/Update/Alpha/v4.7.0/PREREGISTRATION_BCRL_001.md §2 (single factor: initialisation)",
+ "runner": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+  "sha256": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+  "modified_by_this_round": false,
+  "code_path": "v432_fork_arm.make_arm() --load-policy branch, unmodified"
+ },
+ "assertions": [
+  "A1 checkpoint present (missing -> S-init stop, exit != 0)",
+  "A2 ckpt sha256 equals the value registered in v4.5.0 train_index.json",
+  "A3 state_dict key set identical (ckpt vs after load)",
+  "A4 per-key shape identical (ckpt vs after load)",
+  "A5 per-tensor sha256 identical (ckpt vs after load)",
+  "A6 max|dparam| == 0.0 exactly (ckpt vs after load)",
+  "A7 the load actually changed the random init",
+  "A8 the runner's own recorded ckpt sha256 equals the file sha256"
+ ],
+ "tensor_sha256_definition": "sha256(dtype_str || shape_str || little-endian raw bytes), CPU contiguous, float32 parameters/buffers",
+ "learner_config_terminal": {
+  "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+  "reward": "r_t = 0 on every decision; r_T = 1 iff the episode walked all 300 decisions (full-segment success); a death gives an all-zero reward vector for the whole episode",
+  "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last decision; so G_t = gamma^(T-t) on a success, 0 on a failure",
+  "gamma": 0.99,
+  "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
+  "normalisation_std_unbiased": true,
+  "normalisation_std_call": "unbiased sample std (correction=1, numpy ddof=1, torch.std default); std=0 when the episode has a single decision",
+  "normalisation_eps": 1e-08,
+  "degenerate_rule": "iff this episode's std(G) < 1e-8 (with this reward that is exactly the all-zero / failed episode) the episode uses (G_t - b) / (b(1-b) + 1e-8) instead, with b = the EMA of the success indicator",
+  "degenerate_std_threshold": 1e-08,
+  "ema_span": 200,
+  "ema_alpha": 0.009950248756218905,
+  "ema_init": 0.5,
+  "ema_update_order": "b is read (used) before this episode's outcome is folded in; b covers the episodes before this one",
+  "entropy_beta": 0.01,
+  "entropy": "mean of torch.distributions.Categorical(logits).entropy() over the episode's decisions",
+  "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
+  "optimizer": {
+   "name": "Adam",
+   "lr": 0.003,
+   "clip_grad_norm": 1.0
+  },
+  "ema_baseline": null,
+  "unchanged": "observation, model, 18 candidates, 2 frames per decision, 300-decision cap, windows, gate; the update rule is v4.3.3 repair with only the reward replaced"
+ },
+ "lr_used": 0.003,
+ "hidden": 64,
+ "feature_dim": 106,
+ "model": "tools/rl/v431_arm_a.py::Policy(106, 64) -> 18 candidates",
+ "source_index": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.5.0/evidence/CF/train_index.json",
+ "source_index_sha256": "ce6f0aa0ba70b7552468066696015a70f28ec800f15fe9eef21e34ecf3807fd6",
+ "seeds": [
+  {
+   "policy_seed": 0,
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+   "supervision_origin": "v4.5.0 CF round2 (counterfactual supervision)",
+   "exists": true,
+   "bytes": 34387,
+   "failures": [],
+   "sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+   "sha256_expected_v450_train_index": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+   "sha256_matches_v450_index": true,
+   "keys": {
+    "count_ckpt": 4,
+    "count_fresh": 4,
+    "count_after_load": 4,
+    "identical_ckpt_vs_after_load": true,
+    "identical_ckpt_vs_fresh": true,
+    "only_ckpt": [],
+    "only_after_load": [],
+    "names": [
+     "net.0.bias",
+     "net.0.weight",
+     "net.2.bias",
+     "net.2.weight"
+    ]
+   },
+   "shapes": {
+    "net.0.bias": {
+     "ckpt": [
+      64
+     ],
+     "fresh": [
+      64
+     ],
+     "after_load": [
+      64
+     ]
+    },
+    "net.0.weight": {
+     "ckpt": [
+      64,
+      106
+     ],
+     "fresh": [
+      64,
+      106
+     ],
+     "after_load": [
+      64,
+      106
+     ]
+    },
+    "net.2.bias": {
+     "ckpt": [
+      18
+     ],
+     "fresh": [
+      18
+     ],
+     "after_load": [
+      18
+     ]
+    },
+    "net.2.weight": {
+     "ckpt": [
+      18,
+      64
+     ],
+     "fresh": [
+      18,
+      64
+     ],
+     "after_load": [
+      18,
+      64
+     ]
+    }
+   },
+   "shape_sets_identical": true,
+   "per_tensor": {
+    "net.0.bias": {
+     "ckpt": "7944fc78adadf1ce85524dbe36a6342998230bc1f5cf5714e50fccf1e2751145",
+     "fresh": "3f47015aa47439bc20c1119c3a7d61e2341c889a1c15d690c8cea680bcd1ae42",
+     "after_load": "7944fc78adadf1ce85524dbe36a6342998230bc1f5cf5714e50fccf1e2751145",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    },
+    "net.0.weight": {
+     "ckpt": "d717b728880f1327e0d646a9f807e661682ba88b7afa094f12d6ff4ceb9fe42e",
+     "fresh": "c81e4a6e47f4796c9842e8914d2191311c68acf5d522693466ea87b4187bfdf8",
+     "after_load": "d717b728880f1327e0d646a9f807e661682ba88b7afa094f12d6ff4ceb9fe42e",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    },
+    "net.2.bias": {
+     "ckpt": "2e0c619aeb1e9c989cfca0d17f5a960e0f82d167b9b346e11967e8cff8658a51",
+     "fresh": "5bdba0587b3cf7e89f368ae179acad2b7c56a3110f6e3e468bc1c17caf177112",
+     "after_load": "2e0c619aeb1e9c989cfca0d17f5a960e0f82d167b9b346e11967e8cff8658a51",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    },
+    "net.2.weight": {
+     "ckpt": "54298be5db13232d6829a877928fe090fb57834108dd5c70becb410daf2c418a",
+     "fresh": "eef8601390cb6f2f8883fc7a69eb8a1b4947a0de97dc459a9341bca78e9f8c55",
+     "after_load": "54298be5db13232d6829a877928fe090fb57834108dd5c70becb410daf2c418a",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    }
+   },
+   "all_tensor_sha256_identical": true,
+   "tensor_sha256_mismatches": [],
+   "max_abs_delta_param": 0.0,
+   "max_abs_delta_before_to_after": 0.8866401314735413,
+   "state_sha256": {
+    "ckpt": "512f903b8c9447a6616e0a157d6a76f10ad83c692c6684bc821f9298177f92c5",
+    "fresh": "3a4b99213a3bad045fb66d9c28300acde0ce514a27634fd9666c214cb57e4177",
+    "after_load": "512f903b8c9447a6616e0a157d6a76f10ad83c692c6684bc821f9298177f92c5"
+   },
+   "changed_tensors": [
+    "net.0.bias",
+    "net.0.weight",
+    "net.2.bias",
+    "net.2.weight"
+   ],
+   "unchanged_tensors": [],
+   "changed_tensor_count": 4,
+   "runner_loaded_meta": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+    "sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+   },
+   "runner_recorded_sha256_matches_file": true,
+   "assertions": {
+    "A1_checkpoint_present": true,
+    "A2_ckpt_sha256_matches_v450_index": true,
+    "A3_key_sets_identical": true,
+    "A4_shapes_identical": true,
+    "A5_per_tensor_sha256_identical": true,
+    "A6_max_abs_delta_param_is_zero": true,
+    "A7_load_changed_weights": true,
+    "A8_runner_recorded_sha256_matches_file": true
+   },
+   "passed": true
+  },
+  {
+   "policy_seed": 1,
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed1/round2.pt",
+   "supervision_origin": "v4.5.0 CF round2 (counterfactual supervision)",
+   "exists": true,
+   "bytes": 34387,
+   "failures": [],
+   "sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+   "sha256_expected_v450_train_index": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+   "sha256_matches_v450_index": true,
+   "keys": {
+    "count_ckpt": 4,
+    "count_fresh": 4,
+    "count_after_load": 4,
+    "identical_ckpt_vs_after_load": true,
+    "identical_ckpt_vs_fresh": true,
+    "only_ckpt": [],
+    "only_after_load": [],
+    "names": [
+     "net.0.bias",
+     "net.0.weight",
+     "net.2.bias",
+     "net.2.weight"
+    ]
+   },
+   "shapes": {
+    "net.0.bias": {
+     "ckpt": [
+      64
+     ],
+     "fresh": [
+      64
+     ],
+     "after_load": [
+      64
+     ]
+    },
+    "net.0.weight": {
+     "ckpt": [
+      64,
+      106
+     ],
+     "fresh": [
+      64,
+      106
+     ],
+     "after_load": [
+      64,
+      106
+     ]
+    },
+    "net.2.bias": {
+     "ckpt": [
+      18
+     ],
+     "fresh": [
+      18
+     ],
+     "after_load": [
+      18
+     ]
+    },
+    "net.2.weight": {
+     "ckpt": [
+      18,
+      64
+     ],
+     "fresh": [
+      18,
+      64
+     ],
+     "after_load": [
+      18,
+      64
+     ]
+    }
+   },
+   "shape_sets_identical": true,
+   "per_tensor": {
+    "net.0.bias": {
+     "ckpt": "a03a00ec7de4c425985cbfa078af076136faebe6e917a7a19e4de741d8a62fec",
+     "fresh": "2d18170de0c7d1a5529e1db6f242eff96431e712d463a977aaa5b609ffe972ca",
+     "after_load": "a03a00ec7de4c425985cbfa078af076136faebe6e917a7a19e4de741d8a62fec",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    },
+    "net.0.weight": {
+     "ckpt": "2127c87dff09b74ed6685cf36c2248b5f40740251cdaa1f59f254a1087f48ff7",
+     "fresh": "894005c1bcde4b5b8b56cc36decb47db04479546269b9b23ad3cbc4be1752263",
+     "after_load": "2127c87dff09b74ed6685cf36c2248b5f40740251cdaa1f59f254a1087f48ff7",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    },
+    "net.2.bias": {
+     "ckpt": "65c491a1e70c501c24bcad5d8771f412be954ecb265e8e444e9c935fc25ac963",
+     "fresh": "f290c5da2417f67f71fd5300389b50e94735cdbe049414ca05e161d48d4bec41",
+     "after_load": "65c491a1e70c501c24bcad5d8771f412be954ecb265e8e444e9c935fc25ac963",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    },
+    "net.2.weight": {
+     "ckpt": "541abfe7d593ef0ab548884b7b34208020251250795078bc6f5998f98acc69c1",
+     "fresh": "75a3acdab03d7909c8b3f403a9902437326b710698d1c77b58af2757947be335",
+     "after_load": "541abfe7d593ef0ab548884b7b34208020251250795078bc6f5998f98acc69c1",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    }
+   },
+   "all_tensor_sha256_identical": true,
+   "tensor_sha256_mismatches": [],
+   "max_abs_delta_param": 0.0,
+   "max_abs_delta_before_to_after": 1.2909884452819824,
+   "state_sha256": {
+    "ckpt": "5da1654c0490c8475a3d05afa8836c0626282cca86df5492f6a48b5a4315e566",
+    "fresh": "29b1ea3c0857478adbd4bbc4d714eefc91a1e7875cec2f36246c1c7a6bf87258",
+    "after_load": "5da1654c0490c8475a3d05afa8836c0626282cca86df5492f6a48b5a4315e566"
+   },
+   "changed_tensors": [
+    "net.0.bias",
+    "net.0.weight",
+    "net.2.bias",
+    "net.2.weight"
+   ],
+   "unchanged_tensors": [],
+   "changed_tensor_count": 4,
+   "runner_loaded_meta": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed1/round2.pt",
+    "sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+   },
+   "runner_recorded_sha256_matches_file": true,
+   "assertions": {
+    "A1_checkpoint_present": true,
+    "A2_ckpt_sha256_matches_v450_index": true,
+    "A3_key_sets_identical": true,
+    "A4_shapes_identical": true,
+    "A5_per_tensor_sha256_identical": true,
+    "A6_max_abs_delta_param_is_zero": true,
+    "A7_load_changed_weights": true,
+    "A8_runner_recorded_sha256_matches_file": true
+   },
+   "passed": true
+  },
+  {
+   "policy_seed": 2,
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+   "supervision_origin": "v4.5.0 CF round2 (counterfactual supervision)",
+   "exists": true,
+   "bytes": 34387,
+   "failures": [],
+   "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "sha256_expected_v450_train_index": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "sha256_matches_v450_index": true,
+   "keys": {
+    "count_ckpt": 4,
+    "count_fresh": 4,
+    "count_after_load": 4,
+    "identical_ckpt_vs_after_load": true,
+    "identical_ckpt_vs_fresh": true,
+    "only_ckpt": [],
+    "only_after_load": [],
+    "names": [
+     "net.0.bias",
+     "net.0.weight",
+     "net.2.bias",
+     "net.2.weight"
+    ]
+   },
+   "shapes": {
+    "net.0.bias": {
+     "ckpt": [
+      64
+     ],
+     "fresh": [
+      64
+     ],
+     "after_load": [
+      64
+     ]
+    },
+    "net.0.weight": {
+     "ckpt": [
+      64,
+      106
+     ],
+     "fresh": [
+      64,
+      106
+     ],
+     "after_load": [
+      64,
+      106
+     ]
+    },
+    "net.2.bias": {
+     "ckpt": [
+      18
+     ],
+     "fresh": [
+      18
+     ],
+     "after_load": [
+      18
+     ]
+    },
+    "net.2.weight": {
+     "ckpt": [
+      18,
+      64
+     ],
+     "fresh": [
+      18,
+      64
+     ],
+     "after_load": [
+      18,
+      64
+     ]
+    }
+   },
+   "shape_sets_identical": true,
+   "per_tensor": {
+    "net.0.bias": {
+     "ckpt": "5116112adc698d07f90303d431aee1ac57bbc1d1a31622111090be7190b1903e",
+     "fresh": "fcd872f4dcf2f420dce24d5ddbbb060c3474566e8a3a8958ec5da433832ce2b7",
+     "after_load": "5116112adc698d07f90303d431aee1ac57bbc1d1a31622111090be7190b1903e",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    },
+    "net.0.weight": {
+     "ckpt": "2ec8dac63c269d3aa41c7eda485489c0c6d4f2387204717ad20f3577bc2b8053",
+     "fresh": "b2008693669f28a1f4bcc1150a40fa08c10432b97ab60187205246475a645bbe",
+     "after_load": "2ec8dac63c269d3aa41c7eda485489c0c6d4f2387204717ad20f3577bc2b8053",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    },
+    "net.2.bias": {
+     "ckpt": "68abc056108477b3298a011d1f8dd9766fe0bbccfe2c850465d21afa33c54b56",
+     "fresh": "180bae613a70c118e7f650d9ce3d51bc51cc4704373a37a1eaef276bd82edc76",
+     "after_load": "68abc056108477b3298a011d1f8dd9766fe0bbccfe2c850465d21afa33c54b56",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    },
+    "net.2.weight": {
+     "ckpt": "a743fe75a906c7690b0c82151e200c74aa4608f9fea3a7c0ff5cf6dd601e5819",
+     "fresh": "ee1422418fcda133b51b29bed32dbf9f3ba1ec9fe5262fdbe3faf859093c7584",
+     "after_load": "a743fe75a906c7690b0c82151e200c74aa4608f9fea3a7c0ff5cf6dd601e5819",
+     "sha_ckpt_equals_after_load": true,
+     "max_abs_delta": 0.0
+    }
+   },
+   "all_tensor_sha256_identical": true,
+   "tensor_sha256_mismatches": [],
+   "max_abs_delta_param": 0.0,
+   "max_abs_delta_before_to_after": 1.1189230680465698,
+   "state_sha256": {
+    "ckpt": "56aed128a35d0ea816c7a82ac9299a9c34effb35b9b3e4a4681cfeff634b2b34",
+    "fresh": "e21ad26d128488bdcd4941264eb8961380273f6ae586e5fd0afb9ed37d3bf44b",
+    "after_load": "56aed128a35d0ea816c7a82ac9299a9c34effb35b9b3e4a4681cfeff634b2b34"
+   },
+   "changed_tensors": [
+    "net.0.bias",
+    "net.0.weight",
+    "net.2.bias",
+    "net.2.weight"
+   ],
+   "unchanged_tensors": [],
+   "changed_tensor_count": 4,
+   "runner_loaded_meta": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+    "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   },
+   "runner_recorded_sha256_matches_file": true,
+   "assertions": {
+    "A1_checkpoint_present": true,
+    "A2_ckpt_sha256_matches_v450_index": true,
+    "A3_key_sets_identical": true,
+    "A4_shapes_identical": true,
+    "A5_per_tensor_sha256_identical": true,
+    "A6_max_abs_delta_param_is_zero": true,
+    "A7_load_changed_weights": true,
+    "A8_runner_recorded_sha256_matches_file": true
+   },
+   "passed": true
+  }
+ ],
+ "e2e_episode0": [
+  {
+   "policy_seed": 0,
+   "path": ".tmp_v470_bcrl/e2e_init/ep0_seed0.pt",
+   "exists": true,
+   "failures": [],
+   "sha256": "4feef8a2bb06b3ee8c72a260a206216d6848ffaea74963bae50079445ab9432b",
+   "bytes": 34609,
+   "max_abs_delta_param_vs_source": 0.0,
+   "per_tensor_sha256": {
+    "net.0.bias": {
+     "shape": [
+      64
+     ],
+     "dtype": "torch.float32",
+     "numel": 64,
+     "sha256": "7944fc78adadf1ce85524dbe36a6342998230bc1f5cf5714e50fccf1e2751145"
+    },
+    "net.0.weight": {
+     "shape": [
+      64,
+      106
+     ],
+     "dtype": "torch.float32",
+     "numel": 6784,
+     "sha256": "d717b728880f1327e0d646a9f807e661682ba88b7afa094f12d6ff4ceb9fe42e"
+    },
+    "net.2.bias": {
+     "shape": [
+      18
+     ],
+     "dtype": "torch.float32",
+     "numel": 18,
+     "sha256": "2e0c619aeb1e9c989cfca0d17f5a960e0f82d167b9b346e11967e8cff8658a51"
+    },
+    "net.2.weight": {
+     "shape": [
+      18,
+      64
+     ],
+     "dtype": "torch.float32",
+     "numel": 1152,
+     "sha256": "54298be5db13232d6829a877928fe090fb57834108dd5c70becb410daf2c418a"
+    }
+   },
+   "state_sha256": "512f903b8c9447a6616e0a157d6a76f10ad83c692c6684bc821f9298177f92c5",
+   "identical_per_tensor": true,
+   "passed": true
+  },
+  {
+   "policy_seed": 1,
+   "path": ".tmp_v470_bcrl/e2e_init/ep0_seed1.pt",
+   "exists": true,
+   "failures": [],
+   "sha256": "254836f04db82b584883f2af397ea71a94293728f835a9113a7657122db3e7ec",
+   "bytes": 34609,
+   "max_abs_delta_param_vs_source": 0.0,
+   "per_tensor_sha256": {
+    "net.0.bias": {
+     "shape": [
+      64
+     ],
+     "dtype": "torch.float32",
+     "numel": 64,
+     "sha256": "a03a00ec7de4c425985cbfa078af076136faebe6e917a7a19e4de741d8a62fec"
+    },
+    "net.0.weight": {
+     "shape": [
+      64,
+      106
+     ],
+     "dtype": "torch.float32",
+     "numel": 6784,
+     "sha256": "2127c87dff09b74ed6685cf36c2248b5f40740251cdaa1f59f254a1087f48ff7"
+    },
+    "net.2.bias": {
+     "shape": [
+      18
+     ],
+     "dtype": "torch.float32",
+     "numel": 18,
+     "sha256": "65c491a1e70c501c24bcad5d8771f412be954ecb265e8e444e9c935fc25ac963"
+    },
+    "net.2.weight": {
+     "shape": [
+      18,
+      64
+     ],
+     "dtype": "torch.float32",
+     "numel": 1152,
+     "sha256": "541abfe7d593ef0ab548884b7b34208020251250795078bc6f5998f98acc69c1"
+    }
+   },
+   "state_sha256": "5da1654c0490c8475a3d05afa8836c0626282cca86df5492f6a48b5a4315e566",
+   "identical_per_tensor": true,
+   "passed": true
+  },
+  {
+   "policy_seed": 2,
+   "path": ".tmp_v470_bcrl/e2e_init/ep0_seed2.pt",
+   "exists": true,
+   "failures": [],
+   "sha256": "4bf6172482acaacbe514ebfac95189f74dcfaa66b6e348f26ece5dc0e6c61e75",
+   "bytes": 34609,
+   "max_abs_delta_param_vs_source": 0.0,
+   "per_tensor_sha256": {
+    "net.0.bias": {
+     "shape": [
+      64
+     ],
+     "dtype": "torch.float32",
+     "numel": 64,
+     "sha256": "5116112adc698d07f90303d431aee1ac57bbc1d1a31622111090be7190b1903e"
+    },
+    "net.0.weight": {
+     "shape": [
+      64,
+      106
+     ],
+     "dtype": "torch.float32",
+     "numel": 6784,
+     "sha256": "2ec8dac63c269d3aa41c7eda485489c0c6d4f2387204717ad20f3577bc2b8053"
+    },
+    "net.2.bias": {
+     "shape": [
+      18
+     ],
+     "dtype": "torch.float32",
+     "numel": 18,
+     "sha256": "68abc056108477b3298a011d1f8dd9766fe0bbccfe2c850465d21afa33c54b56"
+    },
+    "net.2.weight": {
+     "shape": [
+      18,
+      64
+     ],
+     "dtype": "torch.float32",
+     "numel": 1152,
+     "sha256": "a743fe75a906c7690b0c82151e200c74aa4608f9fea3a7c0ff5cf6dd601e5819"
+    }
+   },
+   "state_sha256": "56aed128a35d0ea816c7a82ac9299a9c34effb35b9b3e4a4681cfeff634b2b34",
+   "identical_per_tensor": true,
+   "passed": true
+  }
+ ],
+ "all_pass": true
+}

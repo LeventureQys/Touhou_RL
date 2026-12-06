@@ -1,0 +1,65 @@
+--- a/tools/rl/v450_cf_label.py
++++ b/tools/rl/v450_cf_label.py
+@@ -59,6 +59,19 @@
+ ``H_DEFAULT   = 120``  every label in ``--mode collect`` (20 decisions).
+ A state's label is *one* number per candidate: ``safe`` and ``alive_frames``.
+ 
++``--decision-frames N`` (v7.0.0 CTRLFREQ-001, added 2026-11-22)
++---------------------------------------------------------------
++**Evaluation path only.**  ``DECISION_FRAMES = 2`` stays the module default and the
++argument's default, so every v4.5.0/v5.x invocation reproduces its records field
++for field.  ``--mode eval`` now hands the value to
++``v432_fork_arm.run_episode``'s ``decision_frames``; the behaviour policy, the
++observation, the 4 dev windows, the 300 episodes per window and the RNG rule
++(``torch.Generator().manual_seed(seed * 1000 + 7)``, ``softmax(z / 1.0)``) are
++untouched.  ``--mode collect`` deliberately keeps the frozen
++:data:`DECISION_FRAMES` on the parent's own 2-frame advance and ``--mode train``
++never executes a frame, so the labelling and training arithmetic of v4.5.0/§2.2
++cannot move (see the RUN.md of v7.0.0).
++
+ Failure policy (fail closed)
+ ---------------------------
+ * a labeler selfcheck mismatch exits 2 and voids the round (prereg S-label);
+@@ -1150,6 +1163,12 @@
+     # (300), so every v4.5.0 invocation reproduces its arithmetic bit for bit; it
+     # only raises this run's episode cap (the v5.2.0 evaluation budget, 600).
+     decisions = int(getattr(args, "decisions", DECISIONS))
++    # v7.0.0 CTRLFREQ-001 §1: --decision-frames is a NEW switch whose default is
++    # DECISION_FRAMES (2), so every earlier invocation reproduces its episodes bit
++    # for bit; only --mode eval reads it (collect/train keep the frozen 2 frames).
++    frames_per_decision = int(getattr(args, "decision_frames", DECISION_FRAMES))
++    if frames_per_decision < 1:
++        raise CfError(f"--decision-frames must be >= 1, got {frames_per_decision}")
+     if kind not in ("greedy", "stochastic"):
+         raise CfError(f"--mode-kind must be greedy or stochastic, got {kind!r}")
+     windows = DEV_WINDOWS if split == "dev" else TRAIN_WINDOWS
+@@ -1182,6 +1201,7 @@
+         "seed": seed, "mode_kind": kind, "split": split,
+         "windows": list(windows), "episodes_per_window": int(args.episodes),
+         "decisions_cap": decisions,
++        "decision_frames": frames_per_decision,
+         "ckpt": ckpt_info, "engine": engine, "launch_env": prepare_env(),
+         "temperature": TEMPERATURE if kind == "stochastic" else None,
+         "sampler": ({"kind": "torch.multinomial", "generator_seed": seed * 1000 + 7}
+@@ -1210,7 +1230,8 @@
+             for episode in range(int(args.episodes)):
+                 record = m.run_episode(
+                     parent, mode="eval", episode=episode, policy_seed=seed,
+-                    decisions=decisions, decide=decide, learn=None)
++                    decisions=decisions, decide=decide, learn=None,
++                    decision_frames=frames_per_decision)
+                 record.update({"schema": SCHEMA_EVAL, "seed": seed,
+                                "mode_kind": kind, "split": split,
+                                "ckpt_sha256": ckpt_info["sha256"]})
+@@ -1348,6 +1369,11 @@
+     parser.add_argument("--decisions", type=int, default=DECISIONS,
+                         help="eval only: per-episode decision cap (v5.2.0 added "
+                              f"this switch; default is the frozen {DECISIONS})")
++    parser.add_argument("--decision-frames", type=int, default=DECISION_FRAMES,
++                        help="eval only: frames executed per decision (v7.0.0 §1's "
++                             f"single factor; default is the frozen {DECISION_FRAMES}). "
++                             "collect/train always keep "
++                             f"{DECISION_FRAMES}")
+     parser.add_argument("--limit-states", type=int, default=0,
+                         help="diagnostic only: stop each window after N states; "
+                              "requires --labels-out")

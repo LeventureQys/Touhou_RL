@@ -1,0 +1,298 @@
+{
+ "schema": "v8u0-features-train-smoke/1",
+ "producer": "tools/rl/v8u0_features.py (live engine, HarnessClient role=shadow, episode loop = tools/rl/v830_bombpol.py::run_episode36)",
+ "status": "complete",
+ "created_at": "2026-11-22T18:39:13+0800",
+ "tag": "v8u0-smoke-s0",
+ "requirement": "REINFORCE, terminal return only: R = survived(900) + 0.5 * alive_frames / 1800; moving-average baseline; entropy 0.01; Adam 3e-4; 300 episodes x 900 decisions",
+ "policy_seed": 0,
+ "episodes": 1,
+ "decisions": 900,
+ "frames": 1800,
+ "windows": [
+  11,
+  12,
+  17,
+  18
+ ],
+ "loop": "window = WINDOWS[episode % 4]",
+ "reward": {
+  "survived": 1.0,
+  "alive_weight": 0.5,
+  "alive_frames_norm": 1800.0
+ },
+ "optimizer": {
+  "name": "Adam",
+  "lr": 0.0003,
+  "baseline_ema": 0.95,
+  "entropy_coef": 0.01,
+  "grad_clip": 1.0
+ },
+ "candidate": {
+  "readout": "argmax",
+  "frozen": true
+ },
+ "ckpt": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v860_bombdag/ckpt/seed0/bombdag.pt",
+  "sha256": "9c6d5d4ac7c9a6120ecd33aa9de7a0762c916413cc8f52e0c82f8ac41f8a483b"
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "init": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8u0_features/ckpt/seed0/bomb_head_seed0_bc.pt",
+  "sha256": "02b3137172b95d3066b74d4bc09a0b4ada76362bee104a73bab79368dca93976"
+ },
+ "head": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8u0_features/ckpt/seed0/bomb_head_seed0_probe1.pt",
+  "sha256": "b88f9b5592ddaea1b6c07500980cdecab225772f71cc4dbcb9130c8b22558b11",
+  "bytes": 31347,
+  "shape": "Linear(109,64)->Tanh->Linear(64,2)"
+ },
+ "episodes_run": [
+  {
+   "episode": 0,
+   "window": 11,
+   "survived": false,
+   "alive_frames": 1726,
+   "decisions_executed": 863,
+   "bombs_used": 3,
+   "bomb_emits": 9,
+   "bombs_remaining_at_emit": [
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "reward": 0.479444,
+   "advantage": 0.479444,
+   "loss": 0.003605,
+   "logp_mean": -0.007605,
+   "entropy_mean": 0.004172,
+   "grad_norm": 0.004127,
+   "grad_max_abs": 0.000362,
+   "grad_finite": true,
+   "baseline_after": 0.479444,
+   "wall_s": 1.1615,
+   "tag": "v8u0-smoke-s0",
+   "explicit_features": {
+    "names": [
+     "bombs_left/3",
+     "decisions_left/budget",
+     "clip(nearest_all_px,0,200)/200"
+    ],
+    "decisions": 864,
+    "min": {
+     "f1": 0.0,
+     "f2": 0.041111,
+     "f3": 0.012476
+    },
+    "max": {
+     "f1": 1.0,
+     "f2": 1.0,
+     "f3": 1.0
+    },
+    "all_in_unit_interval": true,
+    "no_bullets_decisions": 0
+   },
+   "first_bombs": [
+    {
+     "decision": 0,
+     "f1": 1.0,
+     "f2": 1.0,
+     "f3": 0.12481,
+     "nearest_all_px": 24.9619,
+     "bombs_left": 3.0,
+     "decisions_left": 900
+    },
+    {
+     "decision": 1,
+     "f1": 0.666667,
+     "f2": 0.998889,
+     "f3": 0.10561,
+     "nearest_all_px": 21.1221,
+     "bombs_left": 2.0,
+     "decisions_left": 899
+    },
+    {
+     "decision": 2,
+     "f1": 0.666667,
+     "f2": 0.997778,
+     "f3": 0.074962,
+     "nearest_all_px": 14.9924,
+     "bombs_left": 2.0,
+     "decisions_left": 898
+    },
+    {
+     "decision": 3,
+     "f1": 0.666667,
+     "f2": 0.996667,
+     "f3": 0.067916,
+     "nearest_all_px": 13.5833,
+     "bombs_left": 2.0,
+     "decisions_left": 897
+    },
+    {
+     "decision": 4,
+     "f1": 0.666667,
+     "f2": 0.995556,
+     "f3": 0.081581,
+     "nearest_all_px": 16.3161,
+     "bombs_left": 2.0,
+     "decisions_left": 896
+    }
+   ],
+   "head_input_dim": 109
+  }
+ ],
+ "baseline_final": 0.479444,
+ "gradients": {
+  "finite_all": true,
+  "nan_or_inf_episodes": []
+ },
+ "error": null,
+ "wall_s": 9.979,
+ "gates": {
+  "11": {
+   "hello_role_shadow": true,
+   "park_ok": true,
+   "park_frame": "8663",
+   "threads_1": true,
+   "all_pass": true,
+   "cfg_muted_four_zero": true
+  },
+  "12": {
+   "hello_role_shadow": true,
+   "park_ok": true,
+   "park_frame": "8663",
+   "threads_1": true,
+   "all_pass": true,
+   "cfg_muted_four_zero": true
+  },
+  "17": {
+   "hello_role_shadow": true,
+   "park_ok": true,
+   "park_frame": "8663",
+   "threads_1": true,
+   "all_pass": true,
+   "cfg_muted_four_zero": true
+  },
+  "18": {
+   "hello_role_shadow": true,
+   "park_ok": true,
+   "park_frame": "8663",
+   "threads_1": true,
+   "all_pass": true,
+   "cfg_muted_four_zero": true
+  }
+ },
+ "summary": {
+  "episodes": 1,
+  "reward_mean": 0.479444,
+  "survived": 0,
+  "bombs_used_mean": 3.0,
+  "entropy_first": 0.004172,
+  "entropy_last": 0.004172,
+  "grad_finite_all": true,
+  "grad_norm_mean": 0.004127
+ },
+ "checks": {
+  "episodes_expected": true,
+  "return_nonzero": true,
+  "return_in_arm_range": true,
+  "return_matches_arm_formula": true,
+  "alive_frames_positive": true,
+  "grad_finite": true,
+  "grad_nonzero": true,
+  "head_input_is_109": true,
+  "features_audited": true,
+  "features_cover_every_decision": true,
+  "features_in_unit_interval": true,
+  "first_bombs_logged": true,
+  "cfg_muted_four_zero": true,
+  "gate_all_pass": true,
+  "head_saved": true
+ },
+ "first_bombs": [
+  {
+   "decision": 0,
+   "f1": 1.0,
+   "f2": 1.0,
+   "f3": 0.12481,
+   "nearest_all_px": 24.9619,
+   "bombs_left": 3.0,
+   "decisions_left": 900
+  },
+  {
+   "decision": 1,
+   "f1": 0.666667,
+   "f2": 0.998889,
+   "f3": 0.10561,
+   "nearest_all_px": 21.1221,
+   "bombs_left": 2.0,
+   "decisions_left": 899
+  },
+  {
+   "decision": 2,
+   "f1": 0.666667,
+   "f2": 0.997778,
+   "f3": 0.074962,
+   "nearest_all_px": 14.9924,
+   "bombs_left": 2.0,
+   "decisions_left": 898
+  },
+  {
+   "decision": 3,
+   "f1": 0.666667,
+   "f2": 0.996667,
+   "f3": 0.067916,
+   "nearest_all_px": 13.5833,
+   "bombs_left": 2.0,
+   "decisions_left": 897
+  },
+  {
+   "decision": 4,
+   "f1": 0.666667,
+   "f2": 0.995556,
+   "f3": 0.081581,
+   "nearest_all_px": 16.3161,
+   "bombs_left": 2.0,
+   "decisions_left": 896
+  }
+ ],
+ "explicit_features": {
+  "names": [
+   "bombs_left/3",
+   "decisions_left/budget",
+   "clip(nearest_all_px,0,200)/200"
+  ],
+  "decisions": 864,
+  "min": {
+   "f1": 0.0,
+   "f2": 0.041111,
+   "f3": 0.012476
+  },
+  "max": {
+   "f1": 1.0,
+   "f2": 1.0,
+   "f3": 1.0
+  },
+  "all_in_unit_interval": true,
+  "no_bullets_decisions": 0
+ },
+ "head_input_dim": 109,
+ "all_pass": true
+}

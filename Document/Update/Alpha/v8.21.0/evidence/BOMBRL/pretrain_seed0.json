@@ -1,0 +1,247 @@
+{
+ "schema": "v8m0-bombrl-pretrain/1",
+ "producer": "tools/rl/v8m0_bombrl.py (live engine, HarnessClient role=shadow, episode loop = tools/rl/v830_bombpol.py::run_episode36)",
+ "status": "complete",
+ "created_at": "2026-11-22T16:37:44+0800",
+ "tag": "v8m0-pretrain-s0",
+ "requirement": "warm-start BombHead(106->64->2) from the 60/40/20 rule's own decisions with 200 BCE steps (prereg §1)",
+ "policy_seed": 0,
+ "decisions": 600,
+ "ckpt": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v860_bombdag/ckpt/seed0/bombdag.pt",
+  "sha256": "9c6d5d4ac7c9a6120ecd33aa9de7a0762c916413cc8f52e0c82f8ac41f8a483b",
+  "bytes": 39069
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "bc": {
+  "steps": 200,
+  "batch": 256,
+  "lr": 0.01,
+  "pos_fraction": 0.5,
+  "episodes_per_window": 1
+ },
+ "dataset": {
+  "states": 2338,
+  "positives": 131,
+  "negatives": 2207,
+  "positive_rate": 0.056031,
+  "features_shape": [
+   2338,
+   106
+  ],
+  "episodes": 4,
+  "survived_episodes": 3,
+  "windows": [
+   11,
+   12,
+   17,
+   18
+  ]
+ },
+ "outcomes": [
+  {
+   "window": 11,
+   "episode": 0,
+   "survived": true,
+   "alive_frames": 1200,
+   "decisions": 600,
+   "bombs_used": 3,
+   "bomb_emits": 9,
+   "positives": 9,
+   "wall_s": 0.8444,
+   "invalid": false
+  },
+  {
+   "window": 12,
+   "episode": 0,
+   "survived": true,
+   "alive_frames": 1200,
+   "decisions": 600,
+   "bombs_used": 3,
+   "bomb_emits": 9,
+   "positives": 9,
+   "wall_s": 0.7752,
+   "invalid": false
+  },
+  {
+   "window": 17,
+   "episode": 0,
+   "survived": false,
+   "alive_frames": 1074,
+   "decisions": 538,
+   "bombs_used": 3,
+   "bomb_emits": 105,
+   "positives": 105,
+   "wall_s": 0.7496,
+   "invalid": false
+  },
+  {
+   "window": 18,
+   "episode": 0,
+   "survived": true,
+   "alive_frames": 1200,
+   "decisions": 600,
+   "bombs_used": 2,
+   "bomb_emits": 8,
+   "positives": 8,
+   "wall_s": 0.7999,
+   "invalid": false
+  }
+ ],
+ "gates": {
+  "11": {
+   "hello_role_shadow": true,
+   "park_ok": true,
+   "park_frame": "8663",
+   "threads_1": true,
+   "all_pass": true,
+   "cfg_muted_four_zero": true,
+   "cfg_sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa"
+  },
+  "12": {
+   "hello_role_shadow": true,
+   "park_ok": true,
+   "park_frame": "8663",
+   "threads_1": true,
+   "all_pass": true,
+   "cfg_muted_four_zero": true,
+   "cfg_sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa"
+  },
+  "17": {
+   "hello_role_shadow": true,
+   "park_ok": true,
+   "park_frame": "8663",
+   "threads_1": true,
+   "all_pass": true,
+   "cfg_muted_four_zero": true,
+   "cfg_sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa"
+  },
+  "18": {
+   "hello_role_shadow": true,
+   "park_ok": true,
+   "park_frame": "8663",
+   "threads_1": true,
+   "all_pass": true,
+   "cfg_muted_four_zero": true,
+   "cfg_sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa"
+  }
+ },
+ "bce": {
+  "history": [
+   {
+    "step": 0,
+    "loss": 0.699101
+   },
+   {
+    "step": 20,
+    "loss": 0.234944
+   },
+   {
+    "step": 40,
+    "loss": 0.129352
+   },
+   {
+    "step": 60,
+    "loss": 0.126172
+   },
+   {
+    "step": 80,
+    "loss": 0.102756
+   },
+   {
+    "step": 100,
+    "loss": 0.077101
+   },
+   {
+    "step": 120,
+    "loss": 0.073558
+   },
+   {
+    "step": 140,
+    "loss": 0.042385
+   },
+   {
+    "step": 160,
+    "loss": 0.024605
+   },
+   {
+    "step": 180,
+    "loss": 0.042538
+   },
+   {
+    "step": 199,
+    "loss": 0.018945
+   }
+  ],
+  "final_loss": 0.018945,
+  "dataset_accuracy_at_0.5": 0.989307,
+  "argmax_bomb_rate": 0.064157,
+  "rule_positive_rate": 0.056031,
+  "mean_predicted_p": 0.068897,
+  "agreement_with_rule": 0.989307
+ },
+ "clone_probe": {
+  "episodes": [
+   {
+    "window": 11,
+    "survived": true,
+    "alive_frames": 1200,
+    "bombs_used": 2,
+    "bomb_emits": 12,
+    "first_bomb_decision": 0,
+    "invalid": false,
+    "gate_all_pass": true
+   },
+   {
+    "window": 12,
+    "survived": true,
+    "alive_frames": 1200,
+    "bombs_used": 2,
+    "bomb_emits": 8,
+    "first_bomb_decision": 0,
+    "invalid": false,
+    "gate_all_pass": true
+   },
+   {
+    "window": 17,
+    "survived": false,
+    "alive_frames": 926,
+    "bombs_used": 3,
+    "bomb_emits": 107,
+    "first_bomb_decision": 0,
+    "invalid": false,
+    "gate_all_pass": true
+   },
+   {
+    "window": 18,
+    "survived": true,
+    "alive_frames": 1200,
+    "bombs_used": 2,
+    "bomb_emits": 12,
+    "first_bomb_decision": 0,
+    "invalid": false,
+    "gate_all_pass": true
+   }
+  ],
+  "survived": 3,
+  "bombs_used_mean": 2.25
+ },
+ "head": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8m0_bombrl/ckpt/seed0/bomb_head_seed0_bc.pt",
+  "sha256": "b52c1dfb5b01214fd4fb221dd394e4e0b51ee2d18aa0d7742f9bf546b225ff61",
+  "bytes": 30475,
+  "shape": "Linear(106,64)->Tanh->Linear(64,2)"
+ },
+ "error": null,
+ "wall_s": 25.408
+}

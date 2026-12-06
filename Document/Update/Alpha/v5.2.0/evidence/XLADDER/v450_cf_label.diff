@@ -1,0 +1,40 @@
+--- .tmp_v520_x/before_run/v450_cf_label.py	2026-11-21 18:41:06.000000000 +0800
++++ tools/rl/v450_cf_label.py	2026-11-21 21:18:43.706756200 +0800
+@@ -1146,6 +1146,10 @@
+     seed = int(args.seed)
+     kind = str(args.mode_kind)
+     split = str(args.split)
++    # v5.2.0 XLADDER-001: --decisions is a NEW switch whose default is DECISIONS
++    # (300), so every v4.5.0 invocation reproduces its arithmetic bit for bit; it
++    # only raises this run's episode cap (the v5.2.0 evaluation budget, 600).
++    decisions = int(getattr(args, "decisions", DECISIONS))
+     if kind not in ("greedy", "stochastic"):
+         raise CfError(f"--mode-kind must be greedy or stochastic, got {kind!r}")
+     windows = DEV_WINDOWS if split == "dev" else TRAIN_WINDOWS
+@@ -1177,6 +1181,7 @@
+         "prereg": "Document/Update/Alpha/v4.5.0/PREREGISTRATION_CF_001.md §2.3/§3.1",
+         "seed": seed, "mode_kind": kind, "split": split,
+         "windows": list(windows), "episodes_per_window": int(args.episodes),
++        "decisions_cap": decisions,
+         "ckpt": ckpt_info, "engine": engine, "launch_env": prepare_env(),
+         "temperature": TEMPERATURE if kind == "stochastic" else None,
+         "sampler": ({"kind": "torch.multinomial", "generator_seed": seed * 1000 + 7}
+@@ -1205,7 +1210,7 @@
+             for episode in range(int(args.episodes)):
+                 record = m.run_episode(
+                     parent, mode="eval", episode=episode, policy_seed=seed,
+-                    decisions=DECISIONS, decide=decide, learn=None)
++                    decisions=decisions, decide=decide, learn=None)
+                 record.update({"schema": SCHEMA_EVAL, "seed": seed,
+                                "mode_kind": kind, "split": split,
+                                "ckpt_sha256": ckpt_info["sha256"]})
+@@ -1340,6 +1345,9 @@
+                         choices=("greedy", "stochastic"))
+     parser.add_argument("--split", default="dev", choices=("dev", "train"))
+     parser.add_argument("--episodes", type=int, default=DECISIONS)
++    parser.add_argument("--decisions", type=int, default=DECISIONS,
++                        help="eval only: per-episode decision cap (v5.2.0 added "
++                             f"this switch; default is the frozen {DECISIONS})")
+     parser.add_argument("--limit-states", type=int, default=0,
+                         help="diagnostic only: stop each window after N states; "
+                              "requires --labels-out")

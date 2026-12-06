@@ -1,0 +1,88 @@
+"""Independently inspect real37-option PPO optimizer, behavior and export."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import sys
+import time
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tools.rl.v1346_temporal_option_policy import TemporalOptionPolicy
+from tools.rl.v1058_terminal_branch_teacher import REFERENCE
+from tools.rl.v904_logic_learning import save_json
+from touhou_rl.training_arena.logic import sha256
+
+
+def main(args):
+    args.out.mkdir(exist_ok=False)
+    shutil.copy2(__file__, args.out / Path(__file__).name)
+    deadline = time.monotonic() + 7200
+    while not (args.source / 'verification.json').exists():
+        if (args.source / 'execution_failure.json').exists():
+            raise RuntimeError('PPO source failed; no checkpoint substitute')
+        if time.monotonic() > deadline:
+            raise TimeoutError('actual optimizer/export required')
+        time.sleep(5)
+    proof = json.loads((args.source / 'verification.json').read_text())
+    assert sha256(args.source / 'policy.ts') == proof['checkpoint_sha256']
+    assert sha256(args.source / 'last.pt') == proof['last_checkpoint_sha256']
+    checkpoint = torch.load(args.source / 'last.pt', map_location='cpu', weights_only=False)
+    steps = checkpoint['actual_actor_updates']
+    counters = sorted({int(v['step']) for v in checkpoint['optimizer']['state'].values()})
+    warm = sorted({int(v['step']) for v in checkpoint['critic_warm_optimizer']['state'].values()})
+    assert counters == [steps] and warm == [500] and steps == proof['actual_actor_updates'] > 0
+    manifest = json.loads((args.source / 'manifest.json').read_text())
+    assert sha256(args.source / 'behavior.npz') == manifest['behavior_sha256']
+    assert [s['seed'] for s in manifest['sources']] == list(range(36732, 36740))
+    behavior_checks = json.loads((args.source / 'behavior_audit/verification.json').read_text())
+    assert len(behavior_checks['episodes']) == 8
+    with np.load(args.source / 'behavior.npz', allow_pickle=False) as data:
+        values, prior = data['features'].copy(), data['prior'].copy()
+        action, old, returns, seeds = [data[k].copy() for k in ('option', 'log_prob', 'terminal_return', 'seed')]
+    assert len(values) == manifest['option_decisions'] == behavior_checks['all_exact_RNG_draws']
+    for s in manifest['sources']:
+        assert np.all(returns[seeds == s['seed']] == float(s['normal_cleared']))
+    assert set(np.unique(returns)) == {0., 1.}
+    torch.set_num_threads(1)
+    model = TemporalOptionPolicy(REFERENCE).eval()
+    model.load_state_dict(checkpoint['model'])
+    exported = torch.jit.load(str(args.source / 'policy.ts')).eval()
+    assert all(torch.equal(v, exported.state_dict()[k]) for k, v in model.state_dict().items())
+    initial = torch.jit.load(str(args.initial)).eval()
+    assert sha256(args.initial) == proof['initial_checkpoint_sha256']
+    reference = torch.jit.load(str(REFERENCE)).state_dict()
+    assert all(torch.equal(v, checkpoint['model']['reference.' + k]) for k, v in reference.items())
+    error, changed = 0., 0
+    with torch.inference_mode():
+        for begin in range(0, len(values), 256):
+            xx = torch.from_numpy(values[begin:begin + 256])
+            pp = torch.from_numpy(prior[begin:begin + 256])
+            a = model.option_logits(xx, pp)[0]
+            b = exported.option_logits(xx, pp)[0]
+            assert torch.equal(a, b)
+            old_logits = initial.option_logits(xx, pp)[0]
+            logp = (old_logits / .15).log_softmax(-1).gather(1, torch.from_numpy(action[begin:begin + 256])[:, None]).flatten()
+            error = max(error, float((logp - torch.from_numpy(old[begin:begin + 256])).abs().max()))
+            changed += int((old_logits.argmax(-1) != b.argmax(-1)).sum())
+    assert error < 1e-4
+    save_json(args.out / 'verification.json', {'checkpoint_sha256': proof['checkpoint_sha256'], 'actual_actor_updates': steps,
+        'actual_critic_warm_updates': 500, 'all_Adam_counters': counters, 'critic_warm_Adam_counters': warm,
+        'real_sampled_option_inputs': len(values), 'real_full_campaigns': 8, 'sampled_fullNormal_clears': int(sum(s['normal_cleared'] for s in manifest['sources'])),
+        'all_actual_physical_decisions_audited': behavior_checks['all_actual_physical_decisions'],
+        'all_exact_option_RNG_draws_audited': behavior_checks['all_exact_RNG_draws'],
+        'initial_CPU1_logp_max_error': error, 'frozen_reference_equal': True, 'export_all_tensors_equal': True,
+        'python_jit_actual_inputs_equal': len(values), 'changed_greedy_options_on_behavior': changed,
+        'terminal_returns_reconstructed': True, 'scope': 'real terminal-return37-option PPO and independent behavior/export checks; frozen full-game capability still requires native evaluation',
+        'goal_complete': False})
+    print('independent temporal PPO audit passed', steps, len(values), 'greedy changes', changed, flush=True)
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in ('source', 'initial', 'out'):
+        p.add_argument('--' + key, type=Path, required=True)
+    main(p.parse_args())

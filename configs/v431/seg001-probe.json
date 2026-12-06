@@ -1,0 +1,246 @@
+{
+ "schema": "v420-a1-safe-set-full/1",
+ "purpose": "v4.3.1 SEG-001 restore probe: re-run ONE frozen A1 state (index 0, seed 3042) through the unchanged a1_expand.py arm path, in an isolated work dir, with the template th08.cfg muted and SDL_AUDIODRIVER=dummy. Purpose is to prove the restore + hash gate still reproduces the A1 verdicts, not to produce new labels.",
+ "owner": "T08",
+ "created_by_task": "WP420-02 label branch (A1 full generation after the DAgger stop condition)",
+ "pilot_reference": "evidence/T08/A1_SAFE_SET_PILOT.md + a1_safe_set_pilot.json (40 states x 18 candidates = 720 arms; discriminating rate 60.0%; measured per-arm min 4.309 / p50 12.4147 / mean 12.2215 / max 19.1312 s; 200x18 extrapolation 4.309 / 12.415 / 19.131 h)",
+ "local_config": "configs/v420/local.json",
+ "root420": "/mnt/d/WorkShop/Touhou_RL",
+ "py420": "/root/v400-venv/bin/python",
+ "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+ "engine_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+ "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+ "work_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v431_seg001/full",
+ "script_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_a1full",
+ "contract": "v420-contract/1",
+ "obs_contract": "obs-v420-2f",
+ "decision_frames": 2,
+ "commit_frames": 2,
+ "candidates": 18,
+ "rollout_policy": "student",
+ "role": "env",
+ "role_note": "obs-v3 is built from pixels, and HarnessClient drops DISPLAY only for role=shadow; the student continuation therefore runs in role=env, exactly as in the pilot. The engine is started headless with the software renderer (SDL_AUDIODRIVER=dummy, LIBGL_ALWAYS_SOFTWARE=1, GALLIUM_DRIVER=llvmpipe), so no X server and no xvfb is needed; the probe records the DISPLAY value it actually ran under, so the mode is evidence instead of an assumption (see A1_SAFE_SET_FULL.md §2.3 for the smoke test that decided it).",
+ "stage": 0,
+ "difficulty": 1,
+ "team": 0,
+ "horizon_frames": 120,
+ "horizon_note": "same ruler as T03/T03s/the pilot: H=120 frames per arm, 2-frame decisions, the candidate applied for exactly 2 frames, then the frozen A0 student's own 2-frame closed loop. Terminals: first death, local stage clear, or H reached; anything else (timeout, lost frame, process failure) is unknown.",
+ "student_checkpoint": ".tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+ "student_checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+ "student_checkpoint_note": "A0 = the frozen v4.2.0 2-frame BC arm (arm B0, ProbeNet, 731,802 parameters), loaded through the frozen v4.1.0 loader (load_v410_checkpoint), argmax over the 18 move logits with bomb pinned to 0. The sha256 is re-checked by every probe shard and every arm shard.",
+ "data_template_source": "/root/v400-data/game",
+ "data_template_note": "read-only source of the engine data directory; the private template symlinks the two immutable blobs (th08.dat 46,838,025 B / thbgm.dat 449,961,024 B) and copies every writable file (208 KB), so one private cp -a per engine process is cheap. /root/v400-data is never written; its score.dat / th08.cfg / modern-files.txt mtime+size+sha256 are recorded before and after.",
+ "readonly_probe_paths": [
+  "/root/v400-data/game/score.dat",
+  "/root/v400-data/game/th08.cfg",
+  "/root/v400-data/game/modern-files.txt"
+ ],
+ "probe": {
+  "max_frames": 6000,
+  "note": "the A0 closed-loop probe records one STEP per frame until the first death; 6000 frames is the same cap T03s and the pilot used. A seed that has not died by then has no pre-death state and is a hard failure of this pass (no substitute frame is invented)."
+ },
+ "states_total": 200,
+ "seed_source": {
+  "partition": "train",
+  "seeds": [
+   3042,
+   3043,
+   3044,
+   3045,
+   3046,
+   3047,
+   3048,
+   3049,
+   3050,
+   3051,
+   3052,
+   3053,
+   3054,
+   3055,
+   3056,
+   3057,
+   3058,
+   3059,
+   3060,
+   3061,
+   3062,
+   3063,
+   3064,
+   3065,
+   3066,
+   3067,
+   3068,
+   3069,
+   3070,
+   3071,
+   3072,
+   3073,
+   3074,
+   3075,
+   3076,
+   3077,
+   3078,
+   3079,
+   3080,
+   3081,
+   3082,
+   3083,
+   3084,
+   3085,
+   3086,
+   3087,
+   3088,
+   3089,
+   3090,
+   3091
+  ],
+  "count": 50,
+  "why": "G420-1 requires >= 10 distinct TRAINING ancestors. These 50 seeds are D3-used training seeds (the D3 pass consumed 3042-3091), so no state of this pass sits on a development seed (1000-1019) or a confirm seed (61000-61499). 50 ancestors x 4 offsets = 200 states, i.e. 50 ancestors against a floor of 10.",
+  "never_read": "60000-60199 (legacy reserved) and 61000-61499 (confirm) are never read by this pass; only 3042-3091 are probed and only their frames are used as states",
+  "partition_check": "contracts.assert_seed_allowed(seed, 'train') is asserted per seed, so a dev or confirm seed cannot enter this pass even by a typo"
+ },
+ "offsets": [
+  30,
+  60,
+  90,
+  120
+ ],
+ "states_per_seed": 4,
+ "offset_note": "30/60/90/120 frames before the recorded first death, i.e. the 0.5 s / 1 s / 1.5 s / 2 s window. The pilot measured 90.0% discrimination (18/20) at offsets <= 121 frames versus 46.2% at 165-301 frames and 11.1% on a fixed frame grid; this pass therefore uses only the first four offsets of the same pre-registered grid and forbids the fixed frame grid entirely.",
+ "state_frame_formula": "decision_frame = floor_to_2(first_death_frame(seed) - offset)",
+ "floor": "every state frame is floored to the 2-frame decision grid (floor_to_2)",
+ "dedup": "no two states of this pass share (seed, decision_frame); the plan refuses a duplicate instead of silently dropping one",
+ "sampling_rule": {
+  "frozen_before_any_engine_run": true,
+  "order": "the 200 states are built by the plan phase in this fixed order: for each TRAIN seed in seed_source.seeds (3042..3091, ascending), for each offset in offsets (30, 60, 90, 120, ascending), one state at floor_to_2(first_death_frame(seed) - offset); state index = seed_index * 4 + offset_index, so index 0 is (3042, offset 30) and index 199 is (3091, offset 120)",
+  "stratum_names": "train_proximate_offset30 / _offset60 / _offset90 / _offset120 - four strata of 50 states each, so every per-offset rate has denominator 50",
+  "floor": "every state frame is floored to the 2-frame decision grid (floor_to_2); the actual offset recorded per state (death_frame - decision_frame) is therefore the nominal offset or one frame more",
+  "dedup": "no two states of this pass share (seed, decision_frame); the plan refuses a duplicate instead of silently dropping one",
+  "fallback": "there is no fallback in this pass. A seed whose probe records no first death within probe.max_frames, or whose floored proximate frame would be < 40 or beyond the recorded trace, is a hard failure: the plan refuses to freeze a list and names the seed. Substituting a different frame (a fixed grid frame, a different seed) would change the pre-registered sampling rule and is not allowed, because the whole point of the pass is to measure that rule.",
+  "no_reselection": "after states_frozen.json is written the state list is never edited; a shard that fails is rerun on the same frozen list, and a state whose arms cannot all be judged stays in the report as invalid (never dropped, never padded)",
+  "forbidden": [
+   "the fixed frame grid (frames 400/800/1200): the pilot measured 1/9 = 11.1% discrimination there, i.e. ~909 states for 100 proper",
+   "dev seeds 1000-1019 as a state source: the gate needs TRAIN ancestors and dev is development exposure",
+   "confirm seeds 61000-61499 and legacy 60000-60199: never read",
+   "post-hoc selection of states after seeing their |S|"
+  ]
+ },
+ "fallback": {
+  "used": false,
+  "rule": "there is no fallback in this pass. A seed whose probe records no first death within probe.max_frames, or whose floored proximate frame would be < 40 or beyond the recorded trace, is a hard failure: the plan refuses to freeze a list and names the seed. Substituting a different frame (a fixed grid frame, a different seed) would change the pre-registered sampling rule and is not allowed, because the whole point of the pass is to measure that rule.",
+  "why": "the pilot used a fallback only for its dev/train strata; this pass has a single rule and 50 seeds whose A0 first death is expected around frames 1200-2200, so a fallback would never be a legitimate state, only a substituted one"
+ },
+ "no_reselection": "after states_frozen.json is written the state list is never edited; a shard that fails is rerun on the same frozen list, and a state whose arms cannot all be judged stays in the report as invalid (never dropped, never padded)",
+ "seed_policy": {
+  "train": "3042-3091 (train partition 1..49999 excluding 1000-1099 and 60000-60199)",
+  "dev": "1000-1019 is NOT used as a state source by this pass (pilot only)",
+  "confirm": "61000-61499 is never read",
+  "legacy_reserved": "60000-60199 is never read",
+  "note": "contracts.assert_seed_allowed(seed, 'train') per seed; the probe and every arm shard re-read the seed from the frozen state and assert it again"
+ },
+ "unknown_policy": {
+  "fail_closed": true,
+  "rule": "an unknown arm never becomes engine_alive and never becomes engine_death; it is left out of |S| and counted in unknown_arms with its error string",
+  "discriminating_rule": "a state counts as discriminating only when every one of its 18 arms carries a valid verdict (no unknown) and 0 < |S| < 18. A state with any unknown is reported separately (invalid) and is never counted as discriminating or proper",
+  "invalid_rule": "a state is invalid when at least one of its 18 arms is unknown, when fewer than 18 verdicts exist, when a prefix HASH mismatch occurred, or when the shard itself failed. An invalid state is listed individually with its reason; it is never counted as a survival",
+  "all_unknown_rule": "a state whose 18 arms are all unknown is neither empty nor all-dead; it is reported as invalid and excluded"
+ },
+ "safe_set_definition": {
+  "|S|": "number of candidates among 0..17 whose verdict is engine_alive or executed (contracts.safe_action_set); engine_death and unknown are never members",
+  "buckets": {
+   "|S| = 18": "all 18 candidates survived the horizon under this continuation",
+   "1 < |S| < 18": "2..17 candidates survived",
+   "|S| = 1": "exactly one candidate survived",
+   "|S| = 0": "no candidate survived (all engine_death) - not a usable safe set"
+  },
+  "note": "the four buckets are disjoint and sum to the number of states with a complete verdict set; the proper bucket is |S|=1 plus 1<|S|<18, counted with the fail-closed requirement that all 18 arms are valid"
+ },
+ "decision_rule": {
+  "pre_registered": true,
+  "pilot_threshold": 0.05,
+  "pilot_statement": "the pilot's own feasibility rule (discriminating rate >= 5% and >= 2 non-empty |S| buckets) was already MET at 60.0%; this pass does not re-litigate it, it measures the same rule at 200 states",
+  "proper_states_min": 100,
+  "ancestors_min": 10,
+  "unknown_share_max": 0.0,
+  "invalid_share_max": 0.0,
+  "dataset_usable_statement": "the A1 dataset is usable for the next training step when proper_states >= 100 (0 < |S| < 18 with all 18 arms valid), distinct training ancestors >= 10, and the unknown and invalid shares are 0 (fail-closed). Anything below that is reported as a shortfall, never rounded up.",
+  "not_capability_evidence": "this pass is label generation. It produces no score, no clear rate, no generalisation measurement and no G420-1 pass; |S|=18 is a truncation effect of H=120, and |S|=0 is 'no first action survived this horizon', never 'this state is unwinnable'"
+ },
+ "repeat_arms": [
+  {
+   "state_index": 0,
+   "cand": 0
+  },
+  {
+   "state_index": 99,
+   "cand": 9
+  },
+  {
+   "state_index": 199,
+   "cand": 17
+  },
+  {
+   "state_index": 157,
+   "cand": 4
+  }
+ ],
+ "repeat_note": "four (state, candidate) pairs are run twice in the same process; the per-frame HASH trace digest, the verdict and the death frame must all match. This is the repeat-agreement check that G420-1 names; it is cheap (4 extra arms) and it is the only part of the gate this pass can touch.",
+ "cost_model": {
+  "measured_in_pilot": {
+   "per_arm_s": {
+    "min": 4.309,
+    "p50": 12.4147,
+    "mean": 12.2215,
+    "max": 19.1312
+   },
+   "arms_720_total_s": 9068.959,
+   "holdout_200x18_h": {
+    "best": 4.309,
+    "median": 12.415,
+    "worst": 19.131
+   },
+   "workers_3_elapsed_min_720": 60.5,
+   "source": "evidence/T08/A1_SAFE_SET_PILOT.md §6"
+  },
+  "pilot_extrapolation_interval_h": [
+   4.309,
+   19.131
+  ],
+  "note": "this pass reports the measured wall clock next to that interval and says explicitly whether the 3,600-arm total landed inside it. Every wall clock is a contention-observed value on a shared host, not a benchmark."
+ },
+ "budget": {
+  "outer_branch_frames_cap": 1500000,
+  "teacher_queries_cap": 650000,
+  "note": "v4.2.0 README §8. This pass spends zero teacher queries and at most 200 x 18 x 120 = 432,000 outer branch frames (death arms stop early); prefix replays are recorded separately because they replay an already-recorded trajectory, not new counterfactual frames."
+ },
+ "command_policy": {
+  "max_wall_s": 600,
+  "workers": 3,
+  "worker_note": "three worker processes at most, each running one state per command (18 arms). Every command's argv, exit code, wall clock and the host load average at start/end are appended to logs/shards.tsv by run_state.sh.",
+  "shard": "one state per command; a state is the shard unit, so argv/exit code/wall clock are recorded per state",
+  "retry": "a shard that fails is retried serially with the identical argv and a note is recorded; the frozen state list is never edited",
+  "process_cleanup": "cleanup is by OWN pid only: every worker writes its own pid (and its engine children) to logs/pids.tsv, and a stale process is killed only after its pid and argv have been printed and checked. Pattern-matching kills (pkill -f, 'Xvfb' or 'th08-modern' + etime matches) are forbidden: a previous A1 round killed another agent's Xvfb that way.",
+  "no_xvfb": "this pass starts no Xvfb of its own (the engine runs headless in role=env with the software renderer), so there is no display server of this pass that a cleanup could touch"
+ },
+ "required_in_evidence": [
+  "per arm: outcome (engine_alive / engine_death / unknown / executed), death frame, executed frames, lives, wall clock, trace digest, keyed by state index, seed, decision frame and the state's offset",
+  "per state: seed, ancestor, decision frame, nominal offset, offset to the recorded first death, |S|, the safe set, all 18 verdicts, whether every arm carried a valid verdict, the state's wall clock",
+  "the |S| histogram 0..18 and the four ratios with denominator 200",
+  "the discriminating-state rate, computed fail-closed and also raw, overall and per offset stratum (30/60/90/120)",
+  "the proper count (0 < |S| < 18 with all 18 arms valid) and its Wilson 95% interval",
+  "every unknown and every invalid state with its reason, and the explicit statement that unknown was never counted as survival",
+  "per-arm quantiles and the total wall clock, plus whether the total landed inside the pilot's 4.309-19.131 h extrapolation interval",
+  "the one-line judgement whether the A1 dataset is usable for the next training step, and the explicit list of what this pass cannot claim",
+  "repeat-arm agreement over the four configured pairs"
+ ],
+ "notes": [
+  "no training, no 1M/5M run, no checkpoint is written; the only writes are work_dir, script_dir, this config, the two T08 evidence files and the appended tests",
+  "the teacher is never queried: teacher_queries = 0 for the whole pass",
+  "the 200 states are label positions on the frozen student's own recorded trajectories; they are not an evaluation set and no episode here is counted as a pass or a clear",
+  "this pass is not G420-1: it delivers the 200-state / 18-candidate label table and the repeat agreement, but G420-1 also needs the frozen-student continuation contrast and the gate's own repeat requirement, and its passed flag is untouched here",
+  "Isolated work_dir: this run writes only under .tmp_v431_seg001/full and must not append to .tmp_v420_data/T08/full.",
+  "Audio: the template th08.cfg is the muted 60-byte template written by tools/rl/v400_make_cfg.py, and the runner sets SDL_AUDIODRIVER=dummy (AGENTS.md 9)."
+ ],
+ "config_path": "configs/v431/seg001-probe.json",
+ "probe_of": "configs/v420/a1-safe-set-full.json"
+}

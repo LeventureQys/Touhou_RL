@@ -91,6 +91,10 @@ class DatasetManifest:
     splits: dict = field(default_factory=dict)
     stats: dict = field(default_factory=dict)
     provenance: dict = field(default_factory=dict)
+    # Proof summary copied from the collect stage (``frame-proof.json``).  Empty
+    # for manifests written before v3.7.5.  ``verify`` re-derives it from disk:
+    # a hand-written "passed" string in here carries no authority.
+    proof: dict = field(default_factory=dict)
 
     # -- construction ------------------------------------------------------
     @classmethod
@@ -107,6 +111,7 @@ class DatasetManifest:
         val_fraction: float,
         stats: dict,
         provenance: dict,
+        proof: dict | None = None,
     ) -> "DatasetManifest":
         total = sum(shard.frames for shard in shards)
         _train, val = split_indices(total, seed, val_fraction)
@@ -128,6 +133,7 @@ class DatasetManifest:
             },
             stats=stats,
             provenance=provenance,
+            proof=dict(proof or {}),
         )
 
     # -- io ----------------------------------------------------------------
@@ -160,6 +166,7 @@ class DatasetManifest:
             splits=payload.get("splits", {}),
             stats=payload.get("stats", {}),
             provenance=payload.get("provenance", {}),
+            proof=payload.get("proof", {}) or {},
         )
 
     # -- validation --------------------------------------------------------
@@ -213,6 +220,13 @@ class DatasetManifest:
             raise ManifestError(
                 f"{len(extra)} shard(s) on disk are not in the manifest (re-run process): {extra[:3]}"
             )
+        # The proof claim travels with the dataset, so every consumer that calls
+        # verify() (train included) re-derives it from disk instead of trusting
+        # the recorded strings.
+        if self.proof:
+            from ..exact_audit import verify_manifest_proof
+
+            verify_manifest_proof(self, dataset_dir)
         return train, val
 
     def summary(self) -> dict:
@@ -226,4 +240,5 @@ class DatasetManifest:
             "frame_shape": self.frame_shape,
             "splits": {key: value for key, value in self.splits.items() if key != "val_index_sha256"},
             "stats": self.stats,
+            "proof": {key: value for key, value in self.proof.items() if key != "artifacts"},
         }

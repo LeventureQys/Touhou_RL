@@ -1,0 +1,94 @@
+{
+  "schema": "v420-audit-time/1",
+  "purpose": "T02 audit-time input: offline audit of the legacy four-frame shard plus the pre-registered online slice (3 training seeds x 2 repeats x >= 2000 frames at a 2-frame beat)",
+  "owner": "T01 wrote this config; T02 runs the online leg",
+  "local_config": "configs/v420/local.json",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/root/v400-data/game",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "engine_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+
+  "contract": "v420-contract/1",
+  "obs_contract": "obs-v420-2f",
+  "action_contract": "action-v420-2f",
+  "decision_frames": 2,
+  "frames_per_decision": 2,
+  "frame_stack": 4,
+  "action_history": 8,
+
+  "frames": 2000,
+  "min_frames": 2000,
+  "repeats": 2,
+  "train_seeds": [1, 2, 3],
+  "seed_purpose": "train",
+  "seed_note": "training seeds only: 1-2-3 sit inside the S1c corpus train split (train 1-14), outside dev 1000-1099 and outside the legacy confirm split 60000-60199; a time audit is not an evaluation, so replaying a training seed is allowed",
+
+  "policy": {
+    "mode": "cycle",
+    "checkpoint": null,
+    "deterministic": true,
+    "note": "a fixed deterministic cycle keeps the audit about time and HASH, not about a policy's quality; the frozen model below is used as a forward-pass oracle only, never as the actuating policy"
+  },
+
+  "legacy_shards": [
+    ".tmp_v410_s1c/d1/shards/d1-s0d1-n3300-seed10-shard"
+  ],
+  "offline_expectation": {
+    "rows": 3300,
+    "slots_total": 6600,
+    "slots_with_own_label": 3300,
+    "slots_action_only": 3300,
+    "slots_hud_missing": 3300,
+    "decision_frame_stride": {"4": 3299},
+    "history_stride_frames": 4,
+    "hash_chain_breaks": 0,
+    "mask_decode_mismatches": {
+      "slot0_mismatch": 0,
+      "slot1_lead_mismatch": 0,
+      "slot1_tail_mismatch": 137
+    },
+    "bomb_nonzero": 0,
+    "status": "fail",
+    "unexplained_diffs": 0
+  },
+
+  "online_leg": {
+    "implemented_by": "T02",
+    "frames": 2000,
+    "min_frames": 2000,
+    "seeds": [1, 2, 3],
+    "repeats": 2,
+    "device": "cpu",
+    "stage": 0,
+    "difficulty": "normal",
+    "team": 0,
+    "max_segments": 8,
+    "timeout_s": 1800.0,
+    "xvfb": true,
+    "env_role": "env",
+    "decision_frames": 2,
+    "preroll_frames": 16,
+    "forward_checkpoint": ".tmp_v410_wp04_arms/b0_seed0_last.pt",
+    "forward_checkpoint_sha256": "3bc0ec4461701bebb2ffc551d61dffff77f15cd486125baf9db6eaafc741b3a6",
+    "forward_checkpoint_note": "B0 probe (731,802 parameters, arm B0, obs-v3 ef2fbd15…); loaded through tools/rl/v410_student_eval.py::load_v410_checkpoint, never as the actuating policy",
+    "records_per_decision": 1,
+    "must_record": [
+      "absolute logic frame, rendered frame number, decision point",
+      "key send frame and key effective frame (distinct, and the engine's own input latency measured once per run)",
+      "actual duration frames",
+      "four contiguous rendered frames d-4..d-1 with pixel SHAs",
+      "history of the last 8 executed two-frame actions, no current, no future",
+      "per-frame engine HASH, and the same sequence on a replay of the same prefix",
+      "the frozen model's 18-way logits online, and the same logits recomputed offline from the saved obs planes"
+    ],
+    "acceptance": "unexplained_diffs == 0 and hash_mismatches == 0 and forward_mismatches == 0 on the online leg; a frame cap is not a clear"
+  },
+
+  "notes": [
+    "audit-time --execute runs the online leg: real engines under xvfb-run, one child process per run, a private copy of the engine data dir per seed, and a second child process for the offline forward pass",
+    "status=fail with unexplained_diffs=0 is the expected legacy outcome, not G420-0 passing",
+    "nothing here may write into .tmp_v400_* / .tmp_v410_* or the v4.0.0/v4.1.0 evidence trees"
+  ]
+}

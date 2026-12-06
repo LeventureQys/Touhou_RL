@@ -31,6 +31,7 @@ import numpy as np
 
 from . import menu, obs, spec, winapi
 from .dataset import ShardWriter
+from .frame_proof import PROOF_EXACT, PROOF_LEVELS, PROOF_UNKNOWN
 from .session import GameSession, SessionOptions, prepare_run_dir
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +59,21 @@ def replay_first_stage(replay: Path) -> int:
         return 0
 
 
+def resolve_stage(stage: int | None, replay: Path) -> int:
+    """Normalise the two "auto" spellings used by the pipeline.
+
+    ``pipeline.collect`` passes ``stage=None`` for "the replay's own first stage"
+    while ``capture_replay`` historically used ``stage < 0``.  Comparing ``None``
+    with ``0`` raised ``TypeError`` on the collect path, so both spellings are
+    resolved here and covered by a regression test.
+    """
+    if stage is None:
+        return replay_first_stage(Path(replay))
+    if int(stage) < 0:
+        return replay_first_stage(Path(replay))
+    return int(stage)
+
+
 @dataclass
 class CaptureReport:
     replay: str
@@ -73,6 +89,10 @@ class CaptureReport:
     ended_reason: str = ""
     elapsed_seconds: float = 0.0
     final_state: dict = field(default_factory=dict)
+    # v3.7.5 WP1: the legacy GDI path can only ever be alignment_unknown; the
+    # exact path records which proof manifest it published.
+    frame_proof: str = PROOF_UNKNOWN
+    exact_manifest: dict | None = None
 
     def as_dict(self) -> dict:
         data = {
@@ -89,6 +109,8 @@ class CaptureReport:
             "ended_reason": self.ended_reason,
             "elapsed_seconds": round(self.elapsed_seconds, 1),
             "final_state": self.final_state,
+            "frame_proof": self.frame_proof,
+            "exact_manifest": self.exact_manifest,
         }
         return data
 
@@ -101,19 +123,51 @@ def capture_replay(
     template_dir: Path | None = None,
     run_dir: Path | None = None,
     shard_size: int = 2048,
-    stage: int = 0,
+    stage: int | None = 0,
     max_seconds: float = 3600.0,
     start_timeout: float = 60.0,
     overwrite: bool = False,
     verbose: bool = True,
+    frame_proof: str = PROOF_UNKNOWN,
+    exact=None,
 ) -> CaptureReport:
+    """Capture a replay into a dataset.
+
+    ``frame_proof="exact"`` (v3.7.5 WP1) runs the frame-fence path and needs an
+    ``ExactCaptureConfig`` in ``exact``; the default ``alignment_unknown`` keeps
+    the historical GDI path, which now also writes an explicit proof marker so no
+    downstream reader has to guess which kind of directory it has.
+    """
+    if frame_proof not in PROOF_LEVELS:
+        raise ValueError(f"frame_proof must be one of {PROOF_LEVELS}, got {frame_proof!r}")
+    if frame_proof == PROOF_EXACT:
+        if exact is None:
+            raise ValueError("frame_proof='exact' requires exact=<ExactCaptureConfig>")
+        if overwrite:
+            raise ValueError(
+                "frame_proof='exact' always writes a new directory; overwrite would mix a failed "
+                "run with a successful one"
+            )
+        return _capture_exact(
+            replay,
+            out_dir,
+            exact=exact,
+            tag=tag,
+            stage=stage,
+            start_timeout=start_timeout,
+            verbose=verbose,
+        )
+    if exact is not None:
+        raise ValueError("exact=... only applies to frame_proof='exact'; refusing to ignore it")
     template = template_dir or (ROOT / "third_party/th08/build/play")
     work = run_dir or (ROOT / "third_party/th08/build/rl/capture-session")
     out_dir = Path(out_dir)
-    if stage < 0:
-        stage = replay_first_stage(Path(replay))
-        if verbose:
-            print(f"[capture] starting playback at stage index {stage}", flush=True)
+    auto_stage = stage is None
+    if isinstance(stage, int) and not isinstance(stage, bool) and stage < 0:
+        auto_stage = True
+    stage = resolve_stage(stage, Path(replay))
+    if auto_stage and verbose:
+        print(f"[capture] starting playback at stage index {stage}", flush=True)
     if out_dir.exists() and any(out_dir.glob("*.npz")):
         if not overwrite:
             raise FileExistsError(
@@ -124,12 +178,17 @@ def capture_replay(
                 stale.unlink()
     prepare_run_dir(work, template, windowed=True)
     menu.install_replay(work, Path(replay))
-    report = CaptureReport(replay=str(replay), dataset_dir=str(out_dir))
+    report = CaptureReport(replay=str(replay), dataset_dir=str(out_dir), frame_proof=PROOF_UNKNOWN)
     writer = ShardWriter(
         out_dir,
         shard_size=shard_size,
         tag=tag,
-        provenance={"replay": str(replay), "tag": tag, "stage_start": stage},
+        provenance={
+            "replay": str(replay),
+            "tag": tag,
+            "stage_start": stage,
+            "frameProof": PROOF_UNKNOWN,
+        },
     )
     session = GameSession(SessionOptions(run_dir=work))
     started = time.time()
@@ -240,9 +299,177 @@ def capture_replay(
         report.frames = int(summary["frames"])
         report.foreground_fixes = foreground_fixes
         session.close()
+        # U01-06: keep the old path, but say explicitly what it cannot prove.
+        # A reader must never have to infer "this directory has no proof, so it
+        # is probably fine".
+        try:
+            from .exact_capture import write_unknown_proof
+
+            write_unknown_proof(
+                out_dir,
+                frames=int(summary["frames"]),
+                source="capture_replay/legacy-gdi",
+                reason=(
+                    "the free-running GDI capture cannot prove the saved pixels and the memory read "
+                    "describe the same presented frame"
+                ),
+            )
+        except Exception as exc:  # report, do not fail, a completed legacy capture
+            report.ended_reason = f"{report.ended_reason} (proof marker failed: {exc!r})"
         (out_dir / "capture-report.json").write_text(
             json.dumps(report.as_dict(), ensure_ascii=False, indent=2), encoding="utf-8"
         )
+    return report
+
+
+def _capture_exact(
+    replay: Path,
+    out_dir: Path,
+    *,
+    exact,
+    tag: str = "exact",
+    stage: int | None = None,
+    start_timeout: float = 60.0,
+    verbose: bool = True,
+) -> CaptureReport:
+    """Frame-fence probe of a replay; publishes ``frame-proof.json`` or nothing.
+
+    Everything from preflight to publication lives in
+    :mod:`touhou_rl.exact_capture`; this function only owns the game session, the
+    fence bring-up and the cleanup order (release the hold, release keys, close
+    the process).  No cleanup error may replace the original capture failure.
+    """
+    from . import exact_capture
+    from .framefence import FenceFrameSampler, FrameFence
+
+    exact_capture.verify_loaded_address_source()
+    identity = exact_capture.inspect_build(
+        exact.build_exe, exact.build_map, exact.address_table
+    )
+    environment = exact_capture.collect_environment(
+        extra={
+            "captureMode": "replay",
+            "trialMode": bool(exact.trial),
+            "template": str(exact.template_dir or exact_capture.FENCE_TEMPLATE),
+        }
+    )
+    if exact.replay is None:
+        exact.replay = Path(replay)
+    template = Path(exact.template_dir or exact_capture.FENCE_TEMPLATE)
+    work = Path(
+        exact.work_dir
+        or (ROOT / "third_party/th08/build/rl/exact-capture-session")
+    )
+    prepare_run_dir(work, template, windowed=True)
+    menu.install_replay(work, Path(replay))
+    report = CaptureReport(
+        replay=str(replay), dataset_dir=str(out_dir), frame_proof=PROOF_EXACT
+    )
+    session = GameSession(SessionOptions(run_dir=work))
+    fence = None
+    fence_owned = False
+    started = time.time()
+    cleaned = False
+
+    def cleanup() -> list[str]:
+        nonlocal cleaned
+        if cleaned:
+            return []
+        cleaned = True
+        errors: list[str] = []
+        if fence is not None:
+            # Only touch the section when it proved to belong to our process: a
+            # stale section belongs to some other game and must not be disabled
+            # or acknowledged.
+            if fence_owned:
+                try:
+                    fence.disable()
+                except Exception as exc:
+                    errors.append(f"fence.disable failed: {type(exc).__name__}: {exc}")
+            try:
+                fence.close()
+            except Exception as exc:
+                errors.append(f"fence.close failed: {type(exc).__name__}: {exc}")
+        try:
+            if session.keyboard is not None:
+                session.keyboard.release_all()
+        except Exception as exc:
+            errors.append(f"keyboard.release_all failed: {type(exc).__name__}: {exc}")
+        try:
+            session.close()
+        except Exception as exc:
+            errors.append(f"session.close failed: {type(exc).__name__}: {exc}")
+        return errors
+
+    try:
+        session.start()
+        fence = FrameFence.open(timeout=float(exact.fence_open_timeout_s))
+        # The section must belong to the process we started: a stale section from
+        # a previous run would let us ack another game's ticket.
+        exact_capture.verify_fence_pid(session.pid, fence.header())
+        fence_owned = True
+        # framefence.cpp publishes nothing while CTL_ENABLE is clear (it zeroes
+        # the ticket and returns), so publication is enabled *before* any ticket
+        # wait.  hold_every=0 = never hold, i.e. "publish, do not stop".
+        exact_capture.enable_fence_publication(fence, hold_max_us=int(exact.hold_max_us))
+        resolved_stage = (
+            int(exact.stage) if exact.stage is not None else resolve_stage(stage, Path(replay))
+        )
+        menu.enter_replay(session, stage=int(resolved_stage), timeout=float(start_timeout))
+        if session.keyboard is not None:
+            session.keyboard.release_all()
+        # A title-screen/menu frame is also "same frame" but is not gameplay data.
+        exact_capture.wait_for_gameplay(
+            session, timeout=float(exact.gameplay_timeout_s)
+        )
+        # Acknowledge one ordinary ticket, then switch to the hold+pixels mode.
+        exact_capture.bootstrap_fence(fence, float(exact.bootstrap_timeout_s))
+        exact_capture.arm_fence_hold(
+            fence,
+            hold_every=int(exact.hold_every),
+            hold_min_us=int(exact.hold_min_us),
+            hold_max_us=int(exact.hold_max_us),
+        )
+        sampler = FenceFrameSampler(
+            session,
+            fence,
+            with_pixels=True,
+            with_enemies=True,
+            verify_pixels=True,
+            accept_current=True,
+            fail_fast=True,
+        )
+        manifest = exact_capture.run_exact_capture(
+            exact,
+            sampler,
+            identity=identity,
+            environment=environment,
+            cleanup=cleanup,
+        )
+        report.frames = int(manifest["frames"])
+        report.ended_reason = "exact proof manifest published"
+        report.exact_manifest = {
+            key: value
+            for key, value in manifest.items()
+            if key not in {"artifacts", "environment", "build"}
+        }
+        report.final_state = {
+            "ticket": manifest["tickets"]["last"],
+            "frame": manifest["logicFrames"]["last"],
+        }
+    finally:
+        # Runs when the failure happened before run_exact_capture took ownership;
+        # it is idempotent, so the successful path does not clean up twice.
+        cleanup()
+        report.elapsed_seconds = time.time() - started
+        target = Path(out_dir)
+        if target.is_dir():
+            try:
+                (target / "capture-report.json").write_text(
+                    json.dumps(report.as_dict(), ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+            except OSError:  # a diagnostics file must never mask the capture result
+                pass
     return report
 
 

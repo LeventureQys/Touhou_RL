@@ -1,0 +1,235 @@
+{
+ "schema": "v433-repair-learner-math/1",
+ "runner_sha256_before": "44b1fad24720479e51c0c90bb2bb1d1400ba684ddea4455e2ae6fc46b73d195a",
+ "runner_sha256_after": "d68bfb103b1579d1a8efbefad20873fe9b8b8aa7721d27bef12e8a82e916bd40",
+ "checks": [
+  {
+   "check": "gamma is 0.99 as \u00a72 freezes",
+   "passed": true,
+   "detail": "0.99"
+  },
+  {
+   "check": "G_t closed form, 4 surviving decisions",
+   "passed": true,
+   "detail": "got=[3.940399, 2.9701, 1.99, 1.0] want=[3.940399, 2.9701, 1.99, 1.0]"
+  },
+  {
+   "check": "G_T = 0 on the death decision",
+   "passed": true,
+   "detail": "G_T=0.0"
+  },
+  {
+   "check": "G_t independent re-derivation, death at T",
+   "passed": true,
+   "detail": "got=[2.9701, 1.99, 1.0, 0.0]"
+  },
+  {
+   "check": "300 surviving decisions: G_0 = sum gamma^k",
+   "passed": true,
+   "detail": "95.0959105929 vs 95.0959105929"
+  },
+  {
+   "check": "300 surviving decisions: G_299 = 1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "random sequences (200 x n<=60) match the definition",
+   "passed": true,
+   "detail": "max abs diff 7.105e-15"
+  },
+  {
+   "check": "normalised mean is 0",
+   "passed": true,
+   "detail": "-1.187e-16"
+  },
+  {
+   "check": "std uses the UNBIASED divisor (ddof=1)",
+   "passed": true,
+   "detail": "12.889531331243 vs 12.889531331243"
+  },
+  {
+   "check": "std is not the biased one",
+   "passed": true,
+   "detail": "unbiased=12.8895313312 biased=12.7779315568"
+  },
+  {
+   "check": "(G - mean)/(std + 1e-8) matches numpy",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "single-decision episode: std=0, normed=0 (no NaN)",
+   "passed": true,
+   "detail": "[0.0]"
+  },
+  {
+   "check": "all-equal G -> normed all 0 (1e-8 guard)",
+   "passed": true,
+   "detail": "[0.0, 0.0, 0.0]"
+  },
+  {
+   "check": "frozen arm reports learner='frozen'",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "frozen arm has no repair config",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "frozen update episode 0 == v4.3.2 block (weights bit-identical)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "frozen EMA baseline episode 0 == 0.95/0.05",
+   "passed": true,
+   "detail": "120.0 vs 120.0"
+  },
+  {
+   "check": "frozen update episode 1 == v4.3.2 block (weights bit-identical)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "frozen EMA baseline episode 1 == 0.95/0.05",
+   "passed": true,
+   "detail": "118.5 vs 118.5"
+  },
+  {
+   "check": "frozen update episode 2 == v4.3.2 block (weights bit-identical)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "frozen EMA baseline episode 2 == 0.95/0.05",
+   "passed": true,
+   "detail": "127.575 vs 127.575"
+  },
+  {
+   "check": "frozen update episode 3 == v4.3.2 block (weights bit-identical)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "frozen EMA baseline episode 3 == 0.95/0.05",
+   "passed": true,
+   "detail": "123.44624999999999 vs 123.44624999999999"
+  },
+  {
+   "check": "frozen update episode 4 == v4.3.2 block (weights bit-identical)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "frozen EMA baseline episode 4 == 0.95/0.05",
+   "passed": true,
+   "detail": "127.7739375 vs 127.7739375"
+  },
+  {
+   "check": "frozen stats.baseline_last is not None",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair arm reports learner='repair'",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair config records gamma=0.99",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair config records beta=0.01",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair config records no EMA baseline",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair config records the unbiased std",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "30 decisions -> 30 entropies buffered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair update actually moves the weights",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair consumes (clears) the entropy buffer",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair loss equals -(mean(logp*Gnorm)) - 0.01*mean(H)",
+   "passed": true,
+   "detail": "want=0.00323722 got=0.00323727"
+  },
+  {
+   "check": "repair policy term is recorded separately",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair records no EMA baseline",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair records the entropy mean",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair records G mean/std",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair keeps baseline at 0 (removed, not just unused)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repair survives a 300-decision episode (finite loss)",
+   "passed": true,
+   "detail": "loss=-0.028299"
+  },
+  {
+   "check": "repair G_0 for 300 survivors ~ 100",
+   "passed": true,
+   "detail": "95.095911"
+  },
+  {
+   "check": "Categorical sample sequence stable over the replay itself",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "an extra entropy() call consumes no RNG",
+   "passed": true,
+   "detail": "0 of 50 differ"
+  },
+  {
+   "check": "before-file still parses and has no --learner flag",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "checks_total": 45,
+ "checks_failed": 0,
+ "verdict": "PASS"
+}

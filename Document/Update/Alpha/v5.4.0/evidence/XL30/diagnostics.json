@@ -1,0 +1,3753 @@
+{
+ "schema": "v540-x30-diagnostics/1",
+ "producer": ".tmp_v540_x30/py/diagnostics.py",
+ "created_at": "2026-11-21T22:16:09+0800",
+ "prereg": "Document/Update/Alpha/v5.4.0/PREREGISTRATION_XLADDER_30S_001.md",
+ "no_inference": "raw counts and descriptive statistics only: no Fisher, no permutation, no confidence interval, no P1/P2/P3/P4 verdict",
+ "conventions": {
+  "unit": "decisions (2 frames each; the 900-decision cap = 1800 frames)",
+  "return_decisions": "number of surviving decisions; right-censored at 900",
+  "P2_at_600": "return_decisions >= 600, i.e. the v5.2.0 1,200-frame segment length was survived inside the new budget",
+  "P3_at_300": "return_decisions >= 300, i.e. the v4.4.0/v4.5.0 600-frame segment length was survived",
+  "P4_at_900": "return_decisions == 900, i.e. the full 1,800-frame segment was walked",
+  "quantiles": "tools/rl/v432_fork_arm.py::quantiles (statistics.quantiles, n=4, method=inclusive) — the runner's own arithmetic, imported not re-implemented; imported from the pinned frozen copy /mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/tools_frozen/v432_fork_arm.frozen.py so the reduction does not depend on the live file",
+  "cells": "each T / S (seed, window) cell is 300 episodes; the B arm has one file per window (300 episodes) and no policy seed",
+  "greedy": "S greedy is argmax and therefore deterministic per (seed, window): this round ran ONE episode per cell, so its n is 4 per seed, not 1,200"
+ },
+ "arms": {},
+ "cells": {
+  "B": {
+   "all/11": {
+    "arm": "B",
+    "seed": null,
+    "window": 11,
+    "n": 300,
+    "mean": 71.7467,
+    "median": 52.0,
+    "q1": 44.0,
+    "q3": 80.0,
+    "min": 30.0,
+    "max": 348.0,
+    "counts": {
+     "ge150": 21,
+     "ge300": 4,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 101,
+    "cap": 900
+   },
+   "all/12": {
+    "arm": "B",
+    "seed": null,
+    "window": 12,
+    "n": 300,
+    "mean": 76.5033,
+    "median": 66.0,
+    "q1": 34.0,
+    "q3": 88.0,
+    "min": 29.0,
+    "max": 338.0,
+    "counts": {
+     "ge150": 23,
+     "ge300": 3,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 110,
+    "cap": 900
+   },
+   "all/17": {
+    "arm": "B",
+    "seed": null,
+    "window": 17,
+    "n": 300,
+    "mean": 96.1367,
+    "median": 70.0,
+    "q1": 48.75,
+    "q3": 108.0,
+    "min": 31.0,
+    "max": 396.0,
+    "counts": {
+     "ge150": 51,
+     "ge300": 6,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 125,
+    "cap": 900
+   },
+   "all/18": {
+    "arm": "B",
+    "seed": null,
+    "window": 18,
+    "n": 300,
+    "mean": 55.0433,
+    "median": 42.0,
+    "q1": 34.0,
+    "q3": 58.5,
+    "min": 28.0,
+    "max": 486.0,
+    "counts": {
+     "ge150": 9,
+     "ge300": 2,
+     "ge450": 1,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 80,
+    "cap": 900
+   }
+  },
+  "T": {
+   "0/11": {
+    "arm": "T",
+    "seed": 0,
+    "window": 11,
+    "n": 300,
+    "mean": 84.0233,
+    "median": 70.0,
+    "q1": 35.0,
+    "q3": 88.0,
+    "min": 31.0,
+    "max": 362.0,
+    "counts": {
+     "ge150": 42,
+     "ge300": 4,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 87,
+    "cap": 900
+   },
+   "0/12": {
+    "arm": "T",
+    "seed": 0,
+    "window": 12,
+    "n": 300,
+    "mean": 123.42,
+    "median": 99.5,
+    "q1": 34.5,
+    "q3": 172.0,
+    "min": 29.0,
+    "max": 388.0,
+    "counts": {
+     "ge150": 82,
+     "ge300": 12,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 112,
+    "cap": 900
+   },
+   "0/17": {
+    "arm": "T",
+    "seed": 0,
+    "window": 17,
+    "n": 300,
+    "mean": 113.2433,
+    "median": 55.0,
+    "q1": 44.0,
+    "q3": 181.25,
+    "min": 37.0,
+    "max": 493.0,
+    "counts": {
+     "ge150": 82,
+     "ge300": 26,
+     "ge450": 1,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 104,
+    "cap": 900
+   },
+   "0/18": {
+    "arm": "T",
+    "seed": 0,
+    "window": 18,
+    "n": 300,
+    "mean": 57.66,
+    "median": 32.0,
+    "q1": 31.0,
+    "q3": 35.25,
+    "min": 29.0,
+    "max": 649.0,
+    "counts": {
+     "ge150": 22,
+     "ge300": 7,
+     "ge450": 1,
+     "ge600": 1,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 57,
+    "cap": 900
+   },
+   "1/11": {
+    "arm": "T",
+    "seed": 1,
+    "window": 11,
+    "n": 300,
+    "mean": 70.29,
+    "median": 45.0,
+    "q1": 38.75,
+    "q3": 60.0,
+    "min": 31.0,
+    "max": 400.0,
+    "counts": {
+     "ge150": 28,
+     "ge300": 11,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 67,
+    "cap": 900
+   },
+   "1/12": {
+    "arm": "T",
+    "seed": 1,
+    "window": 12,
+    "n": 300,
+    "mean": 124.45,
+    "median": 98.5,
+    "q1": 32.0,
+    "q3": 165.75,
+    "min": 29.0,
+    "max": 392.0,
+    "counts": {
+     "ge150": 76,
+     "ge300": 29,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 114,
+    "cap": 900
+   },
+   "1/17": {
+    "arm": "T",
+    "seed": 1,
+    "window": 17,
+    "n": 300,
+    "mean": 171.54,
+    "median": 186.5,
+    "q1": 77.0,
+    "q3": 246.0,
+    "min": 38.0,
+    "max": 378.0,
+    "counts": {
+     "ge150": 163,
+     "ge300": 34,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 128,
+    "cap": 900
+   },
+   "1/18": {
+    "arm": "T",
+    "seed": 1,
+    "window": 18,
+    "n": 300,
+    "mean": 54.4467,
+    "median": 32.0,
+    "q1": 31.0,
+    "q3": 39.0,
+    "min": 29.0,
+    "max": 392.0,
+    "counts": {
+     "ge150": 20,
+     "ge300": 9,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 53,
+    "cap": 900
+   },
+   "2/11": {
+    "arm": "T",
+    "seed": 2,
+    "window": 11,
+    "n": 300,
+    "mean": 56.1,
+    "median": 45.0,
+    "q1": 43.0,
+    "q3": 50.25,
+    "min": 36.0,
+    "max": 310.0,
+    "counts": {
+     "ge150": 13,
+     "ge300": 2,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 52,
+    "cap": 900
+   },
+   "2/12": {
+    "arm": "T",
+    "seed": 2,
+    "window": 12,
+    "n": 300,
+    "mean": 71.8933,
+    "median": 40.0,
+    "q1": 31.0,
+    "q3": 93.0,
+    "min": 29.0,
+    "max": 356.0,
+    "counts": {
+     "ge150": 32,
+     "ge300": 6,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 103,
+    "cap": 900
+   },
+   "2/17": {
+    "arm": "T",
+    "seed": 2,
+    "window": 17,
+    "n": 300,
+    "mean": 109.9167,
+    "median": 62.5,
+    "q1": 42.0,
+    "q3": 177.25,
+    "min": 33.0,
+    "max": 431.0,
+    "counts": {
+     "ge150": 91,
+     "ge300": 12,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 137,
+    "cap": 900
+   },
+   "2/18": {
+    "arm": "T",
+    "seed": 2,
+    "window": 18,
+    "n": 300,
+    "mean": 42.3867,
+    "median": 36.0,
+    "q1": 31.0,
+    "q3": 40.0,
+    "min": 28.0,
+    "max": 284.0,
+    "counts": {
+     "ge150": 9,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 42,
+    "cap": 900
+   }
+  },
+  "S_stochastic": {
+   "0/11": {
+    "arm": "S_stochastic",
+    "seed": 0,
+    "window": 11,
+    "n": 300,
+    "mean": 69.4967,
+    "median": 43.0,
+    "q1": 36.0,
+    "q3": 48.25,
+    "min": 31.0,
+    "max": 572.0,
+    "counts": {
+     "ge150": 26,
+     "ge300": 12,
+     "ge450": 5,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 71,
+    "cap": 900
+   },
+   "0/12": {
+    "arm": "S_stochastic",
+    "seed": 0,
+    "window": 12,
+    "n": 300,
+    "mean": 260.1067,
+    "median": 179.0,
+    "q1": 130.0,
+    "q3": 424.0,
+    "min": 30.0,
+    "max": 604.0,
+    "counts": {
+     "ge150": 191,
+     "ge300": 106,
+     "ge450": 46,
+     "ge600": 2,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 156,
+    "cap": 900
+   },
+   "0/17": {
+    "arm": "S_stochastic",
+    "seed": 0,
+    "window": 17,
+    "n": 300,
+    "mean": 195.0133,
+    "median": 121.5,
+    "q1": 62.0,
+    "q3": 358.0,
+    "min": 36.0,
+    "max": 572.0,
+    "counts": {
+     "ge150": 148,
+     "ge300": 108,
+     "ge450": 11,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 104,
+    "cap": 900
+   },
+   "0/18": {
+    "arm": "S_stochastic",
+    "seed": 0,
+    "window": 18,
+    "n": 300,
+    "mean": 55.5167,
+    "median": 34.0,
+    "q1": 32.0,
+    "q3": 40.0,
+    "min": 29.0,
+    "max": 574.0,
+    "counts": {
+     "ge150": 15,
+     "ge300": 9,
+     "ge450": 5,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 52,
+    "cap": 900
+   },
+   "1/11": {
+    "arm": "S_stochastic",
+    "seed": 1,
+    "window": 11,
+    "n": 300,
+    "mean": 63.2967,
+    "median": 48.0,
+    "q1": 43.0,
+    "q3": 54.0,
+    "min": 31.0,
+    "max": 474.0,
+    "counts": {
+     "ge150": 16,
+     "ge300": 5,
+     "ge450": 1,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 69,
+    "cap": 900
+   },
+   "1/12": {
+    "arm": "S_stochastic",
+    "seed": 1,
+    "window": 12,
+    "n": 300,
+    "mean": 143.0567,
+    "median": 104.5,
+    "q1": 36.0,
+    "q3": 161.25,
+    "min": 30.0,
+    "max": 577.0,
+    "counts": {
+     "ge150": 84,
+     "ge300": 41,
+     "ge450": 21,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 130,
+    "cap": 900
+   },
+   "1/17": {
+    "arm": "S_stochastic",
+    "seed": 1,
+    "window": 17,
+    "n": 300,
+    "mean": 188.4233,
+    "median": 108.5,
+    "q1": 52.0,
+    "q3": 354.0,
+    "min": 40.0,
+    "max": 601.0,
+    "counts": {
+     "ge150": 139,
+     "ge300": 92,
+     "ge450": 16,
+     "ge600": 1,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 117,
+    "cap": 900
+   },
+   "1/18": {
+    "arm": "S_stochastic",
+    "seed": 1,
+    "window": 18,
+    "n": 300,
+    "mean": 48.56,
+    "median": 34.0,
+    "q1": 31.0,
+    "q3": 40.0,
+    "min": 29.0,
+    "max": 517.0,
+    "counts": {
+     "ge150": 10,
+     "ge300": 6,
+     "ge450": 4,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 42,
+    "cap": 900
+   },
+   "2/11": {
+    "arm": "S_stochastic",
+    "seed": 2,
+    "window": 11,
+    "n": 300,
+    "mean": 59.6867,
+    "median": 37.0,
+    "q1": 32.0,
+    "q3": 45.0,
+    "min": 30.0,
+    "max": 486.0,
+    "counts": {
+     "ge150": 20,
+     "ge300": 12,
+     "ge450": 2,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 56,
+    "cap": 900
+   },
+   "2/12": {
+    "arm": "S_stochastic",
+    "seed": 2,
+    "window": 12,
+    "n": 300,
+    "mean": 177.9533,
+    "median": 148.0,
+    "q1": 125.0,
+    "q3": 208.0,
+    "min": 36.0,
+    "max": 584.0,
+    "counts": {
+     "ge150": 145,
+     "ge300": 21,
+     "ge450": 6,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 134,
+    "cap": 900
+   },
+   "2/17": {
+    "arm": "S_stochastic",
+    "seed": 2,
+    "window": 17,
+    "n": 300,
+    "mean": 174.5567,
+    "median": 118.5,
+    "q1": 51.0,
+    "q3": 246.25,
+    "min": 35.0,
+    "max": 602.0,
+    "counts": {
+     "ge150": 142,
+     "ge300": 71,
+     "ge450": 23,
+     "ge600": 1,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 132,
+    "cap": 900
+   },
+   "2/18": {
+    "arm": "S_stochastic",
+    "seed": 2,
+    "window": 18,
+    "n": 300,
+    "mean": 72.6667,
+    "median": 35.0,
+    "q1": 32.0,
+    "q3": 78.25,
+    "min": 29.0,
+    "max": 534.0,
+    "counts": {
+     "ge150": 33,
+     "ge300": 11,
+     "ge450": 1,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 77,
+    "cap": 900
+   }
+  },
+  "S_greedy": {
+   "0/11": {
+    "arm": "S_greedy",
+    "seed": 0,
+    "window": 11,
+    "n": 1,
+    "mean": 102.0,
+    "median": 102.0,
+    "q1": 102.0,
+    "q3": 102.0,
+    "min": 102.0,
+    "max": 102.0,
+    "counts": {
+     "ge150": 0,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "0/12": {
+    "arm": "S_greedy",
+    "seed": 0,
+    "window": 12,
+    "n": 1,
+    "mean": 397.0,
+    "median": 397.0,
+    "q1": 397.0,
+    "q3": 397.0,
+    "min": 397.0,
+    "max": 397.0,
+    "counts": {
+     "ge150": 1,
+     "ge300": 1,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "0/17": {
+    "arm": "S_greedy",
+    "seed": 0,
+    "window": 17,
+    "n": 1,
+    "mean": 366.0,
+    "median": 366.0,
+    "q1": 366.0,
+    "q3": 366.0,
+    "min": 366.0,
+    "max": 366.0,
+    "counts": {
+     "ge150": 1,
+     "ge300": 1,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "0/18": {
+    "arm": "S_greedy",
+    "seed": 0,
+    "window": 18,
+    "n": 1,
+    "mean": 32.0,
+    "median": 32.0,
+    "q1": 32.0,
+    "q3": 32.0,
+    "min": 32.0,
+    "max": 32.0,
+    "counts": {
+     "ge150": 0,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "1/11": {
+    "arm": "S_greedy",
+    "seed": 1,
+    "window": 11,
+    "n": 1,
+    "mean": 60.0,
+    "median": 60.0,
+    "q1": 60.0,
+    "q3": 60.0,
+    "min": 60.0,
+    "max": 60.0,
+    "counts": {
+     "ge150": 0,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "1/12": {
+    "arm": "S_greedy",
+    "seed": 1,
+    "window": 12,
+    "n": 1,
+    "mean": 279.0,
+    "median": 279.0,
+    "q1": 279.0,
+    "q3": 279.0,
+    "min": 279.0,
+    "max": 279.0,
+    "counts": {
+     "ge150": 1,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "1/17": {
+    "arm": "S_greedy",
+    "seed": 1,
+    "window": 17,
+    "n": 1,
+    "mean": 332.0,
+    "median": 332.0,
+    "q1": 332.0,
+    "q3": 332.0,
+    "min": 332.0,
+    "max": 332.0,
+    "counts": {
+     "ge150": 1,
+     "ge300": 1,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "1/18": {
+    "arm": "S_greedy",
+    "seed": 1,
+    "window": 18,
+    "n": 1,
+    "mean": 38.0,
+    "median": 38.0,
+    "q1": 38.0,
+    "q3": 38.0,
+    "min": 38.0,
+    "max": 38.0,
+    "counts": {
+     "ge150": 0,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "2/11": {
+    "arm": "S_greedy",
+    "seed": 2,
+    "window": 11,
+    "n": 1,
+    "mean": 31.0,
+    "median": 31.0,
+    "q1": 31.0,
+    "q3": 31.0,
+    "min": 31.0,
+    "max": 31.0,
+    "counts": {
+     "ge150": 0,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "2/12": {
+    "arm": "S_greedy",
+    "seed": 2,
+    "window": 12,
+    "n": 1,
+    "mean": 236.0,
+    "median": 236.0,
+    "q1": 236.0,
+    "q3": 236.0,
+    "min": 236.0,
+    "max": 236.0,
+    "counts": {
+     "ge150": 1,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "2/17": {
+    "arm": "S_greedy",
+    "seed": 2,
+    "window": 17,
+    "n": 1,
+    "mean": 59.0,
+    "median": 59.0,
+    "q1": 59.0,
+    "q3": 59.0,
+    "min": 59.0,
+    "max": 59.0,
+    "counts": {
+     "ge150": 0,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   },
+   "2/18": {
+    "arm": "S_greedy",
+    "seed": 2,
+    "window": 18,
+    "n": 1,
+    "mean": 222.0,
+    "median": 222.0,
+    "q1": 222.0,
+    "q3": 222.0,
+    "min": 222.0,
+    "max": 222.0,
+    "counts": {
+     "ge150": 1,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 1,
+    "cap": 900
+   }
+  }
+ },
+ "per_seed": {
+  "B": {
+   "None": {
+    "n": 1200,
+    "cell_n": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    },
+    "return_decisions": {
+     "n": 1200,
+     "mean": 74.8575,
+     "median": 54.0,
+     "q1": 40.0,
+     "q3": 87.0,
+     "min": 28.0,
+     "max": 486.0,
+     "counts": {
+      "ge150": 104,
+      "ge300": 15,
+      "ge450": 1,
+      "ge600": 0,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 195,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 300,
+      "mean": 71.7467,
+      "median": 52.0,
+      "q1": 44.0,
+      "q3": 80.0,
+      "min": 30.0,
+      "max": 348.0,
+      "counts": {
+       "ge150": 21,
+       "ge300": 4,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 101,
+      "cap": 900
+     },
+     "12": {
+      "n": 300,
+      "mean": 76.5033,
+      "median": 66.0,
+      "q1": 34.0,
+      "q3": 88.0,
+      "min": 29.0,
+      "max": 338.0,
+      "counts": {
+       "ge150": 23,
+       "ge300": 3,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 110,
+      "cap": 900
+     },
+     "17": {
+      "n": 300,
+      "mean": 96.1367,
+      "median": 70.0,
+      "q1": 48.75,
+      "q3": 108.0,
+      "min": 31.0,
+      "max": 396.0,
+      "counts": {
+       "ge150": 51,
+       "ge300": 6,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 125,
+      "cap": 900
+     },
+     "18": {
+      "n": 300,
+      "mean": 55.0433,
+      "median": 42.0,
+      "q1": 34.0,
+      "q3": 58.5,
+      "min": 28.0,
+      "max": 486.0,
+      "counts": {
+       "ge150": 9,
+       "ge300": 2,
+       "ge450": 1,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 80,
+      "cap": 900
+     }
+    }
+   }
+  },
+  "T": {
+   "0": {
+    "n": 1200,
+    "cell_n": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    },
+    "return_decisions": {
+     "n": 1200,
+     "mean": 94.5867,
+     "median": 56.0,
+     "q1": 33.0,
+     "q3": 113.0,
+     "min": 29.0,
+     "max": 649.0,
+     "counts": {
+      "ge150": 228,
+      "ge300": 49,
+      "ge450": 2,
+      "ge600": 1,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 226,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 300,
+      "mean": 84.0233,
+      "median": 70.0,
+      "q1": 35.0,
+      "q3": 88.0,
+      "min": 31.0,
+      "max": 362.0,
+      "counts": {
+       "ge150": 42,
+       "ge300": 4,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 87,
+      "cap": 900
+     },
+     "12": {
+      "n": 300,
+      "mean": 123.42,
+      "median": 99.5,
+      "q1": 34.5,
+      "q3": 172.0,
+      "min": 29.0,
+      "max": 388.0,
+      "counts": {
+       "ge150": 82,
+       "ge300": 12,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 112,
+      "cap": 900
+     },
+     "17": {
+      "n": 300,
+      "mean": 113.2433,
+      "median": 55.0,
+      "q1": 44.0,
+      "q3": 181.25,
+      "min": 37.0,
+      "max": 493.0,
+      "counts": {
+       "ge150": 82,
+       "ge300": 26,
+       "ge450": 1,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 104,
+      "cap": 900
+     },
+     "18": {
+      "n": 300,
+      "mean": 57.66,
+      "median": 32.0,
+      "q1": 31.0,
+      "q3": 35.25,
+      "min": 29.0,
+      "max": 649.0,
+      "counts": {
+       "ge150": 22,
+       "ge300": 7,
+       "ge450": 1,
+       "ge600": 1,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 57,
+      "cap": 900
+     }
+    }
+   },
+   "1": {
+    "n": 1200,
+    "cell_n": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    },
+    "return_decisions": {
+     "n": 1200,
+     "mean": 105.1817,
+     "median": 58.0,
+     "q1": 34.0,
+     "q3": 138.0,
+     "min": 29.0,
+     "max": 400.0,
+     "counts": {
+      "ge150": 287,
+      "ge300": 83,
+      "ge450": 0,
+      "ge600": 0,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 243,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 300,
+      "mean": 70.29,
+      "median": 45.0,
+      "q1": 38.75,
+      "q3": 60.0,
+      "min": 31.0,
+      "max": 400.0,
+      "counts": {
+       "ge150": 28,
+       "ge300": 11,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 67,
+      "cap": 900
+     },
+     "12": {
+      "n": 300,
+      "mean": 124.45,
+      "median": 98.5,
+      "q1": 32.0,
+      "q3": 165.75,
+      "min": 29.0,
+      "max": 392.0,
+      "counts": {
+       "ge150": 76,
+       "ge300": 29,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 114,
+      "cap": 900
+     },
+     "17": {
+      "n": 300,
+      "mean": 171.54,
+      "median": 186.5,
+      "q1": 77.0,
+      "q3": 246.0,
+      "min": 38.0,
+      "max": 378.0,
+      "counts": {
+       "ge150": 163,
+       "ge300": 34,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 128,
+      "cap": 900
+     },
+     "18": {
+      "n": 300,
+      "mean": 54.4467,
+      "median": 32.0,
+      "q1": 31.0,
+      "q3": 39.0,
+      "min": 29.0,
+      "max": 392.0,
+      "counts": {
+       "ge150": 20,
+       "ge300": 9,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 53,
+      "cap": 900
+     }
+    }
+   },
+   "2": {
+    "n": 1200,
+    "cell_n": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    },
+    "return_decisions": {
+     "n": 1200,
+     "mean": 70.0742,
+     "median": 44.0,
+     "q1": 35.0,
+     "q3": 61.0,
+     "min": 28.0,
+     "max": 431.0,
+     "counts": {
+      "ge150": 145,
+      "ge300": 20,
+      "ge450": 0,
+      "ge600": 0,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 203,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 300,
+      "mean": 56.1,
+      "median": 45.0,
+      "q1": 43.0,
+      "q3": 50.25,
+      "min": 36.0,
+      "max": 310.0,
+      "counts": {
+       "ge150": 13,
+       "ge300": 2,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 52,
+      "cap": 900
+     },
+     "12": {
+      "n": 300,
+      "mean": 71.8933,
+      "median": 40.0,
+      "q1": 31.0,
+      "q3": 93.0,
+      "min": 29.0,
+      "max": 356.0,
+      "counts": {
+       "ge150": 32,
+       "ge300": 6,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 103,
+      "cap": 900
+     },
+     "17": {
+      "n": 300,
+      "mean": 109.9167,
+      "median": 62.5,
+      "q1": 42.0,
+      "q3": 177.25,
+      "min": 33.0,
+      "max": 431.0,
+      "counts": {
+       "ge150": 91,
+       "ge300": 12,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 137,
+      "cap": 900
+     },
+     "18": {
+      "n": 300,
+      "mean": 42.3867,
+      "median": 36.0,
+      "q1": 31.0,
+      "q3": 40.0,
+      "min": 28.0,
+      "max": 284.0,
+      "counts": {
+       "ge150": 9,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 42,
+      "cap": 900
+     }
+    }
+   }
+  },
+  "S_stochastic": {
+   "0": {
+    "n": 1200,
+    "cell_n": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    },
+    "return_decisions": {
+     "n": 1200,
+     "mean": 145.0333,
+     "median": 62.0,
+     "q1": 37.0,
+     "q3": 185.25,
+     "min": 29.0,
+     "max": 604.0,
+     "counts": {
+      "ge150": 380,
+      "ge300": 235,
+      "ge450": 67,
+      "ge600": 2,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 290,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 300,
+      "mean": 69.4967,
+      "median": 43.0,
+      "q1": 36.0,
+      "q3": 48.25,
+      "min": 31.0,
+      "max": 572.0,
+      "counts": {
+       "ge150": 26,
+       "ge300": 12,
+       "ge450": 5,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 71,
+      "cap": 900
+     },
+     "12": {
+      "n": 300,
+      "mean": 260.1067,
+      "median": 179.0,
+      "q1": 130.0,
+      "q3": 424.0,
+      "min": 30.0,
+      "max": 604.0,
+      "counts": {
+       "ge150": 191,
+       "ge300": 106,
+       "ge450": 46,
+       "ge600": 2,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 156,
+      "cap": 900
+     },
+     "17": {
+      "n": 300,
+      "mean": 195.0133,
+      "median": 121.5,
+      "q1": 62.0,
+      "q3": 358.0,
+      "min": 36.0,
+      "max": 572.0,
+      "counts": {
+       "ge150": 148,
+       "ge300": 108,
+       "ge450": 11,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 104,
+      "cap": 900
+     },
+     "18": {
+      "n": 300,
+      "mean": 55.5167,
+      "median": 34.0,
+      "q1": 32.0,
+      "q3": 40.0,
+      "min": 29.0,
+      "max": 574.0,
+      "counts": {
+       "ge150": 15,
+       "ge300": 9,
+       "ge450": 5,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 52,
+      "cap": 900
+     }
+    }
+   },
+   "1": {
+    "n": 1200,
+    "cell_n": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    },
+    "return_decisions": {
+     "n": 1200,
+     "mean": 110.8342,
+     "median": 51.0,
+     "q1": 36.0,
+     "q3": 116.0,
+     "min": 29.0,
+     "max": 601.0,
+     "counts": {
+      "ge150": 249,
+      "ge300": 144,
+      "ge450": 42,
+      "ge600": 1,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 240,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 300,
+      "mean": 63.2967,
+      "median": 48.0,
+      "q1": 43.0,
+      "q3": 54.0,
+      "min": 31.0,
+      "max": 474.0,
+      "counts": {
+       "ge150": 16,
+       "ge300": 5,
+       "ge450": 1,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 69,
+      "cap": 900
+     },
+     "12": {
+      "n": 300,
+      "mean": 143.0567,
+      "median": 104.5,
+      "q1": 36.0,
+      "q3": 161.25,
+      "min": 30.0,
+      "max": 577.0,
+      "counts": {
+       "ge150": 84,
+       "ge300": 41,
+       "ge450": 21,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 130,
+      "cap": 900
+     },
+     "17": {
+      "n": 300,
+      "mean": 188.4233,
+      "median": 108.5,
+      "q1": 52.0,
+      "q3": 354.0,
+      "min": 40.0,
+      "max": 601.0,
+      "counts": {
+       "ge150": 139,
+       "ge300": 92,
+       "ge450": 16,
+       "ge600": 1,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 117,
+      "cap": 900
+     },
+     "18": {
+      "n": 300,
+      "mean": 48.56,
+      "median": 34.0,
+      "q1": 31.0,
+      "q3": 40.0,
+      "min": 29.0,
+      "max": 517.0,
+      "counts": {
+       "ge150": 10,
+       "ge300": 6,
+       "ge450": 4,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 42,
+      "cap": 900
+     }
+    }
+   },
+   "2": {
+    "n": 1200,
+    "cell_n": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    },
+    "return_decisions": {
+     "n": 1200,
+     "mean": 121.2158,
+     "median": 67.0,
+     "q1": 37.0,
+     "q3": 170.25,
+     "min": 29.0,
+     "max": 602.0,
+     "counts": {
+      "ge150": 340,
+      "ge300": 115,
+      "ge450": 32,
+      "ge600": 1,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 284,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 300,
+      "mean": 59.6867,
+      "median": 37.0,
+      "q1": 32.0,
+      "q3": 45.0,
+      "min": 30.0,
+      "max": 486.0,
+      "counts": {
+       "ge150": 20,
+       "ge300": 12,
+       "ge450": 2,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 56,
+      "cap": 900
+     },
+     "12": {
+      "n": 300,
+      "mean": 177.9533,
+      "median": 148.0,
+      "q1": 125.0,
+      "q3": 208.0,
+      "min": 36.0,
+      "max": 584.0,
+      "counts": {
+       "ge150": 145,
+       "ge300": 21,
+       "ge450": 6,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 134,
+      "cap": 900
+     },
+     "17": {
+      "n": 300,
+      "mean": 174.5567,
+      "median": 118.5,
+      "q1": 51.0,
+      "q3": 246.25,
+      "min": 35.0,
+      "max": 602.0,
+      "counts": {
+       "ge150": 142,
+       "ge300": 71,
+       "ge450": 23,
+       "ge600": 1,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 132,
+      "cap": 900
+     },
+     "18": {
+      "n": 300,
+      "mean": 72.6667,
+      "median": 35.0,
+      "q1": 32.0,
+      "q3": 78.25,
+      "min": 29.0,
+      "max": 534.0,
+      "counts": {
+       "ge150": 33,
+       "ge300": 11,
+       "ge450": 1,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 77,
+      "cap": 900
+     }
+    }
+   }
+  },
+  "S_greedy": {
+   "0": {
+    "n": 4,
+    "cell_n": {
+     "11": 1,
+     "12": 1,
+     "17": 1,
+     "18": 1
+    },
+    "return_decisions": {
+     "n": 4,
+     "mean": 224.25,
+     "median": 234.0,
+     "q1": 84.5,
+     "q3": 373.75,
+     "min": 32.0,
+     "max": 397.0,
+     "counts": {
+      "ge150": 2,
+      "ge300": 2,
+      "ge450": 0,
+      "ge600": 0,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 4,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 1,
+      "mean": 102.0,
+      "median": 102.0,
+      "q1": 102.0,
+      "q3": 102.0,
+      "min": 102.0,
+      "max": 102.0,
+      "counts": {
+       "ge150": 0,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     },
+     "12": {
+      "n": 1,
+      "mean": 397.0,
+      "median": 397.0,
+      "q1": 397.0,
+      "q3": 397.0,
+      "min": 397.0,
+      "max": 397.0,
+      "counts": {
+       "ge150": 1,
+       "ge300": 1,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     },
+     "17": {
+      "n": 1,
+      "mean": 366.0,
+      "median": 366.0,
+      "q1": 366.0,
+      "q3": 366.0,
+      "min": 366.0,
+      "max": 366.0,
+      "counts": {
+       "ge150": 1,
+       "ge300": 1,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     },
+     "18": {
+      "n": 1,
+      "mean": 32.0,
+      "median": 32.0,
+      "q1": 32.0,
+      "q3": 32.0,
+      "min": 32.0,
+      "max": 32.0,
+      "counts": {
+       "ge150": 0,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     }
+    }
+   },
+   "1": {
+    "n": 4,
+    "cell_n": {
+     "11": 1,
+     "12": 1,
+     "17": 1,
+     "18": 1
+    },
+    "return_decisions": {
+     "n": 4,
+     "mean": 177.25,
+     "median": 169.5,
+     "q1": 54.5,
+     "q3": 292.25,
+     "min": 38.0,
+     "max": 332.0,
+     "counts": {
+      "ge150": 2,
+      "ge300": 1,
+      "ge450": 0,
+      "ge600": 0,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 4,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 1,
+      "mean": 60.0,
+      "median": 60.0,
+      "q1": 60.0,
+      "q3": 60.0,
+      "min": 60.0,
+      "max": 60.0,
+      "counts": {
+       "ge150": 0,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     },
+     "12": {
+      "n": 1,
+      "mean": 279.0,
+      "median": 279.0,
+      "q1": 279.0,
+      "q3": 279.0,
+      "min": 279.0,
+      "max": 279.0,
+      "counts": {
+       "ge150": 1,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     },
+     "17": {
+      "n": 1,
+      "mean": 332.0,
+      "median": 332.0,
+      "q1": 332.0,
+      "q3": 332.0,
+      "min": 332.0,
+      "max": 332.0,
+      "counts": {
+       "ge150": 1,
+       "ge300": 1,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     },
+     "18": {
+      "n": 1,
+      "mean": 38.0,
+      "median": 38.0,
+      "q1": 38.0,
+      "q3": 38.0,
+      "min": 38.0,
+      "max": 38.0,
+      "counts": {
+       "ge150": 0,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     }
+    }
+   },
+   "2": {
+    "n": 4,
+    "cell_n": {
+     "11": 1,
+     "12": 1,
+     "17": 1,
+     "18": 1
+    },
+    "return_decisions": {
+     "n": 4,
+     "mean": 137.0,
+     "median": 140.5,
+     "q1": 52.0,
+     "q3": 225.5,
+     "min": 31.0,
+     "max": 236.0,
+     "counts": {
+      "ge150": 2,
+      "ge300": 0,
+      "ge450": 0,
+      "ge600": 0,
+      "ge750": 0,
+      "ge900": 0,
+      "eq900": 0,
+      "survived": 0
+     },
+     "count_eq_cap": 0,
+     "distinct": 4,
+     "cap": 900
+    },
+    "per_window": {
+     "11": {
+      "n": 1,
+      "mean": 31.0,
+      "median": 31.0,
+      "q1": 31.0,
+      "q3": 31.0,
+      "min": 31.0,
+      "max": 31.0,
+      "counts": {
+       "ge150": 0,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     },
+     "12": {
+      "n": 1,
+      "mean": 236.0,
+      "median": 236.0,
+      "q1": 236.0,
+      "q3": 236.0,
+      "min": 236.0,
+      "max": 236.0,
+      "counts": {
+       "ge150": 1,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     },
+     "17": {
+      "n": 1,
+      "mean": 59.0,
+      "median": 59.0,
+      "q1": 59.0,
+      "q3": 59.0,
+      "min": 59.0,
+      "max": 59.0,
+      "counts": {
+       "ge150": 0,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     },
+     "18": {
+      "n": 1,
+      "mean": 222.0,
+      "median": 222.0,
+      "q1": 222.0,
+      "q3": 222.0,
+      "min": 222.0,
+      "max": 222.0,
+      "counts": {
+       "ge150": 1,
+       "ge300": 0,
+       "ge450": 0,
+       "ge600": 0,
+       "ge750": 0,
+       "ge900": 0,
+       "eq900": 0,
+       "survived": 0
+      },
+      "count_eq_cap": 0,
+      "distinct": 1,
+      "cap": 900
+     }
+    }
+   }
+  }
+ },
+ "pooled": {
+  "B": {
+   "n": 1200,
+   "return_decisions": {
+    "n": 1200,
+    "mean": 74.8575,
+    "median": 54.0,
+    "q1": 40.0,
+    "q3": 87.0,
+    "min": 28.0,
+    "max": 486.0,
+    "counts": {
+     "ge150": 104,
+     "ge300": 15,
+     "ge450": 1,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 195,
+    "cap": 900,
+    "rates": {
+     "ge300": 0.0125,
+     "ge600": 0.0,
+     "ge900": 0.0
+    }
+   }
+  },
+  "T": {
+   "n": 3600,
+   "return_decisions": {
+    "n": 3600,
+    "mean": 89.9475,
+    "median": 46.0,
+    "q1": 34.0,
+    "q3": 107.0,
+    "min": 28.0,
+    "max": 649.0,
+    "counts": {
+     "ge150": 660,
+     "ge300": 152,
+     "ge450": 2,
+     "ge600": 1,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 326,
+    "cap": 900,
+    "rates": {
+     "ge300": 0.042222,
+     "ge600": 0.000278,
+     "ge900": 0.0
+    }
+   }
+  },
+  "S_stochastic": {
+   "n": 3600,
+   "return_decisions": {
+    "n": 3600,
+    "mean": 125.6944,
+    "median": 54.0,
+    "q1": 37.0,
+    "q3": 164.0,
+    "min": 29.0,
+    "max": 604.0,
+    "counts": {
+     "ge150": 969,
+     "ge300": 494,
+     "ge450": 141,
+     "ge600": 4,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 443,
+    "cap": 900,
+    "rates": {
+     "ge300": 0.137222,
+     "ge600": 0.001111,
+     "ge900": 0.0
+    }
+   }
+  },
+  "S_greedy": {
+   "n": 12,
+   "return_decisions": {
+    "n": 12,
+    "mean": 179.5,
+    "median": 162.0,
+    "q1": 53.75,
+    "q3": 292.25,
+    "min": 31.0,
+    "max": 397.0,
+    "counts": {
+     "ge150": 6,
+     "ge300": 3,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 12,
+    "cap": 900,
+    "rates": {
+     "ge300": 0.25,
+     "ge600": 0.0,
+     "ge900": 0.0
+    }
+   }
+  }
+ },
+ "per_window": {
+  "B": {
+   "11": {
+    "n": 300,
+    "mean": 71.7467,
+    "median": 52.0,
+    "q1": 44.0,
+    "q3": 80.0,
+    "min": 30.0,
+    "max": 348.0,
+    "counts": {
+     "ge150": 21,
+     "ge300": 4,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 101,
+    "cap": 900
+   },
+   "12": {
+    "n": 300,
+    "mean": 76.5033,
+    "median": 66.0,
+    "q1": 34.0,
+    "q3": 88.0,
+    "min": 29.0,
+    "max": 338.0,
+    "counts": {
+     "ge150": 23,
+     "ge300": 3,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 110,
+    "cap": 900
+   },
+   "17": {
+    "n": 300,
+    "mean": 96.1367,
+    "median": 70.0,
+    "q1": 48.75,
+    "q3": 108.0,
+    "min": 31.0,
+    "max": 396.0,
+    "counts": {
+     "ge150": 51,
+     "ge300": 6,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 125,
+    "cap": 900
+   },
+   "18": {
+    "n": 300,
+    "mean": 55.0433,
+    "median": 42.0,
+    "q1": 34.0,
+    "q3": 58.5,
+    "min": 28.0,
+    "max": 486.0,
+    "counts": {
+     "ge150": 9,
+     "ge300": 2,
+     "ge450": 1,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 80,
+    "cap": 900
+   }
+  },
+  "T": {
+   "11": {
+    "n": 900,
+    "mean": 70.1378,
+    "median": 45.0,
+    "q1": 40.0,
+    "q3": 72.0,
+    "min": 31.0,
+    "max": 400.0,
+    "counts": {
+     "ge150": 83,
+     "ge300": 17,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 148,
+    "cap": 900
+   },
+   "12": {
+    "n": 900,
+    "mean": 106.5878,
+    "median": 85.0,
+    "q1": 32.0,
+    "q3": 136.0,
+    "min": 29.0,
+    "max": 392.0,
+    "counts": {
+     "ge150": 190,
+     "ge300": 47,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 223,
+    "cap": 900
+   },
+   "17": {
+    "n": 900,
+    "mean": 131.5667,
+    "median": 78.0,
+    "q1": 50.0,
+    "q3": 218.25,
+    "min": 33.0,
+    "max": 493.0,
+    "counts": {
+     "ge150": 336,
+     "ge300": 72,
+     "ge450": 1,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 232,
+    "cap": 900
+   },
+   "18": {
+    "n": 900,
+    "mean": 51.4978,
+    "median": 33.0,
+    "q1": 31.0,
+    "q3": 40.0,
+    "min": 28.0,
+    "max": 649.0,
+    "counts": {
+     "ge150": 51,
+     "ge300": 16,
+     "ge450": 1,
+     "ge600": 1,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 111,
+    "cap": 900
+   }
+  },
+  "S_stochastic": {
+   "11": {
+    "n": 900,
+    "mean": 64.16,
+    "median": 43.0,
+    "q1": 36.0,
+    "q3": 52.0,
+    "min": 30.0,
+    "max": 572.0,
+    "counts": {
+     "ge150": 62,
+     "ge300": 29,
+     "ge450": 8,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 127,
+    "cap": 900
+   },
+   "12": {
+    "n": 900,
+    "mean": 193.7056,
+    "median": 142.0,
+    "q1": 116.0,
+    "q3": 239.0,
+    "min": 30.0,
+    "max": 604.0,
+    "counts": {
+     "ge150": 420,
+     "ge300": 168,
+     "ge450": 73,
+     "ge600": 2,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 287,
+    "cap": 900
+   },
+   "17": {
+    "n": 900,
+    "mean": 185.9978,
+    "median": 111.0,
+    "q1": 53.0,
+    "q3": 354.0,
+    "min": 35.0,
+    "max": 602.0,
+    "counts": {
+     "ge150": 429,
+     "ge300": 271,
+     "ge450": 50,
+     "ge600": 2,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 226,
+    "cap": 900
+   },
+   "18": {
+    "n": 900,
+    "mean": 58.9144,
+    "median": 35.0,
+    "q1": 32.0,
+    "q3": 42.25,
+    "min": 29.0,
+    "max": 574.0,
+    "counts": {
+     "ge150": 58,
+     "ge300": 26,
+     "ge450": 10,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 116,
+    "cap": 900
+   }
+  },
+  "S_greedy": {
+   "11": {
+    "n": 3,
+    "mean": 64.3333,
+    "median": 60.0,
+    "q1": 45.5,
+    "q3": 81.0,
+    "min": 31.0,
+    "max": 102.0,
+    "counts": {
+     "ge150": 0,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 3,
+    "cap": 900
+   },
+   "12": {
+    "n": 3,
+    "mean": 304.0,
+    "median": 279.0,
+    "q1": 257.5,
+    "q3": 338.0,
+    "min": 236.0,
+    "max": 397.0,
+    "counts": {
+     "ge150": 3,
+     "ge300": 1,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 3,
+    "cap": 900
+   },
+   "17": {
+    "n": 3,
+    "mean": 252.3333,
+    "median": 332.0,
+    "q1": 195.5,
+    "q3": 349.0,
+    "min": 59.0,
+    "max": 366.0,
+    "counts": {
+     "ge150": 2,
+     "ge300": 2,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 3,
+    "cap": 900
+   },
+   "18": {
+    "n": 3,
+    "mean": 97.3333,
+    "median": 38.0,
+    "q1": 35.0,
+    "q3": 130.0,
+    "min": 32.0,
+    "max": 222.0,
+    "counts": {
+     "ge150": 1,
+     "ge300": 0,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq900": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 3,
+    "cap": 900
+   }
+  }
+ },
+ "files": {
+  "B": [
+   {
+    "arm": "B",
+    "seed": null,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/cfair_1800.jsonl",
+    "sha256": "161566c796b06cd756e5cce7702b7fba91b784837f08b49bb14cf5c388d2b297",
+    "bytes": 1043501,
+    "rows": 1200,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     0
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [],
+    "ckpt_matches_assertion": null
+   }
+  ],
+  "T": [
+   {
+    "arm": "T",
+    "seed": 0,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_T_seed0.jsonl",
+    "sha256": "f18edee35a139c1ea2702687a9a8f994d1764817a0e20ae5157a436342c5fa5b",
+    "bytes": 1041434,
+    "rows": 1200,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     0
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [],
+    "ckpt_matches_assertion": null
+   },
+   {
+    "arm": "T",
+    "seed": 1,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_T_seed1.jsonl",
+    "sha256": "c2c0a3d50356ef7d0920085bbf827e775a01643821132e70665cf54c88f7d997",
+    "bytes": 1041670,
+    "rows": 1200,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     1
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [],
+    "ckpt_matches_assertion": null
+   },
+   {
+    "arm": "T",
+    "seed": 2,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_T_seed2.jsonl",
+    "sha256": "2185d3585a3def94c059765f26d5d5a456815057610aa7b24a210fc8bc004115",
+    "bytes": 1040467,
+    "rows": 1200,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     2
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [],
+    "ckpt_matches_assertion": null
+   }
+  ],
+  "S_stochastic": [
+   {
+    "arm": "S_stochastic",
+    "seed": 0,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_stochastic_seed0.jsonl",
+    "sha256": "923f885972b6abe0e7b0984fc73f1bd2d05f6fb9f87689d659537b46b06a206c",
+    "bytes": 863575,
+    "rows": 1200,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     0
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [
+     "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+    ],
+    "ckpt_matches_assertion": true
+   },
+   {
+    "arm": "S_stochastic",
+    "seed": 1,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_stochastic_seed1.jsonl",
+    "sha256": "c60ce918a11b5107d2bfbc27decd62a405274da93cca10c2530072f0ca7aa5e5",
+    "bytes": 863238,
+    "rows": 1200,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     1
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [
+     "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+    ],
+    "ckpt_matches_assertion": true
+   },
+   {
+    "arm": "S_stochastic",
+    "seed": 2,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_stochastic_seed2.jsonl",
+    "sha256": "467bce2d9966abd2a37f30c8b3c3ce77ae712ca30efa8ea2c0d8841bfdcb1f70",
+    "bytes": 863709,
+    "rows": 1200,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     2
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [
+     "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+    ],
+    "ckpt_matches_assertion": true
+   }
+  ],
+  "S_greedy": [
+   {
+    "arm": "S_greedy",
+    "seed": 0,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_greedy_seed0.jsonl",
+    "sha256": "0d6a5683f5fffa64e209f63670abf1619eecf4b52aafaa872c5b73158a4ef6ce",
+    "bytes": 2848,
+    "rows": 4,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     0
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [
+     "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+    ],
+    "ckpt_matches_assertion": true
+   },
+   {
+    "arm": "S_greedy",
+    "seed": 1,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_greedy_seed1.jsonl",
+    "sha256": "675c0a8f1a9a0b1f5d9fb34cf028fafde413834494c656a677abf4ccb1be094f",
+    "bytes": 2846,
+    "rows": 4,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     1
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [
+     "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+    ],
+    "ckpt_matches_assertion": true
+   },
+   {
+    "arm": "S_greedy",
+    "seed": 2,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_greedy_seed2.jsonl",
+    "sha256": "e47cf83e9da0c0b9649734dba9282807d88d0326133875c41a1316575313715d",
+    "bytes": 2846,
+    "rows": 4,
+    "invalid": 0,
+    "decisions_cap_set": [
+     900
+    ],
+    "seeds_in_rows": [
+     2
+    ],
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "ckpt_sha256_in_rows": [
+     "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+    ],
+    "ckpt_matches_assertion": true
+   }
+  ]
+ },
+ "integrity": {
+  "problems": []
+ },
+ "vs_baseline_900": {
+  "T": {
+   "n": 3600,
+   "counts": {
+    "ge150": 660,
+    "ge300": 152,
+    "ge450": 2,
+    "ge600": 1,
+    "ge750": 0,
+    "ge900": 0
+   },
+   "rates": {
+    "ge300": 0.042222,
+    "ge600": 0.000278,
+    "ge900": 0.0
+   },
+   "baseline_counts": {
+    "ge150": 104,
+    "ge300": 15,
+    "ge450": 1,
+    "ge600": 0,
+    "ge750": 0,
+    "ge900": 0
+   },
+   "baseline_rates": {
+    "ge300": 0.0125,
+    "ge600": 0.0,
+    "ge900": 0.0
+   },
+   "count_differences": {
+    "ge150": 556,
+    "ge300": 137,
+    "ge450": 1,
+    "ge600": 1,
+    "ge750": 0,
+    "ge900": 0
+   },
+   "count_differences_note": "raw integer difference (arm count minus this round's 900-decision baseline count); no test, no interval",
+   "descriptive_differences": {
+    "mean": 15.09,
+    "median": -8.0,
+    "q1": -6.0,
+    "q3": 20.0,
+    "max": 163.0
+   },
+   "descriptive_differences_note": "arithmetic difference of the two descriptive statistics inside the SAME budget; not a test statistic and not an effect size"
+  },
+  "S_stochastic": {
+   "n": 3600,
+   "counts": {
+    "ge150": 969,
+    "ge300": 494,
+    "ge450": 141,
+    "ge600": 4,
+    "ge750": 0,
+    "ge900": 0
+   },
+   "rates": {
+    "ge300": 0.137222,
+    "ge600": 0.001111,
+    "ge900": 0.0
+   },
+   "baseline_counts": {
+    "ge150": 104,
+    "ge300": 15,
+    "ge450": 1,
+    "ge600": 0,
+    "ge750": 0,
+    "ge900": 0
+   },
+   "baseline_rates": {
+    "ge300": 0.0125,
+    "ge600": 0.0,
+    "ge900": 0.0
+   },
+   "count_differences": {
+    "ge150": 865,
+    "ge300": 479,
+    "ge450": 140,
+    "ge600": 4,
+    "ge750": 0,
+    "ge900": 0
+   },
+   "count_differences_note": "raw integer difference (arm count minus this round's 900-decision baseline count); no test, no interval",
+   "descriptive_differences": {
+    "mean": 50.8369,
+    "median": 0.0,
+    "q1": -3.0,
+    "q3": 77.0,
+    "max": 118.0
+   },
+   "descriptive_differences_note": "arithmetic difference of the two descriptive statistics inside the SAME budget; not a test statistic and not an effect size"
+  },
+  "S_greedy": {
+   "n": 12,
+   "counts": {
+    "ge150": 6,
+    "ge300": 3,
+    "ge450": 0,
+    "ge600": 0,
+    "ge750": 0,
+    "ge900": 0
+   },
+   "rates": {
+    "ge300": 0.25,
+    "ge600": 0.0,
+    "ge900": 0.0
+   },
+   "baseline_counts": {
+    "ge150": 104,
+    "ge300": 15,
+    "ge450": 1,
+    "ge600": 0,
+    "ge750": 0,
+    "ge900": 0
+   },
+   "baseline_rates": {
+    "ge300": 0.0125,
+    "ge600": 0.0,
+    "ge900": 0.0
+   },
+   "count_differences": {
+    "ge150": -98,
+    "ge300": -12,
+    "ge450": -1,
+    "ge600": 0,
+    "ge750": 0,
+    "ge900": 0
+   },
+   "count_differences_note": "raw integer difference (arm count minus this round's 900-decision baseline count); no test, no interval",
+   "descriptive_differences": {
+    "mean": 104.6425,
+    "median": 108.0,
+    "q1": 13.75,
+    "q3": 205.25,
+    "max": -89.0
+   },
+   "descriptive_differences_note": "arithmetic difference of the two descriptive statistics inside the SAME budget; not a test statistic and not an effect size"
+  },
+  "note": "baseline B = this round's own --mode cfair at 900 decisions, n=1200 over the same four dev windows."
+ },
+ "reference_600_decisions_v520": {
+  "T": {
+   "source": [
+    "Document/Update/Alpha/v5.2.0/evidence/XLADDER/eval_T_seed0.jsonl",
+    "Document/Update/Alpha/v5.2.0/evidence/XLADDER/eval_T_seed1.jsonl",
+    "Document/Update/Alpha/v5.2.0/evidence/XLADDER/eval_T_seed2.jsonl"
+   ],
+   "sha256": [
+    "cece7c1e8d1e361be7526e7a4537a49d58c03690fafbc97d51be495a992b0674",
+    "571faf8173048aa8ba506dac2b9901726efc0a5f80f67ba5bfc4e21fd0a576e4",
+    "3ca30d4cd9a4c6f22290652251b7d06b0db573470c9b709935876aed8c528dba"
+   ],
+   "n": 3600,
+   "cap": 600,
+   "counts": {
+    "ge300": 153,
+    "ge600": 1
+   },
+   "rates_at_300_600": {
+    "ge300": 0.0425,
+    "ge600": 0.000278
+   },
+   "return_decisions": {
+    "n": 3600,
+    "mean": 90.1172,
+    "median": 46.0,
+    "q1": 34.0,
+    "q3": 107.0,
+    "min": 28.0,
+    "max": 600.0,
+    "counts": {
+     "ge150": 661,
+     "ge300": 153,
+     "ge450": 2,
+     "ge600": 1,
+     "ge750": 0,
+     "ge900": 0,
+     "eq600": 1,
+     "survived": 1
+    },
+    "count_eq_cap": 1,
+    "distinct": 330,
+    "cap": 600
+   }
+  },
+  "S_stochastic": {
+   "source": [
+    "Document/Update/Alpha/v5.2.0/evidence/XLADDER/eval_S_stochastic_seed0.jsonl",
+    "Document/Update/Alpha/v5.2.0/evidence/XLADDER/eval_S_stochastic_seed1.jsonl",
+    "Document/Update/Alpha/v5.2.0/evidence/XLADDER/eval_S_stochastic_seed2.jsonl"
+   ],
+   "sha256": [
+    "0983e4addbfeb08e426099ab4717434df4dbd08c0a0b98e63b416cd8ca525ea4",
+    "d6d1b24daf2f4923f70348f0cd8fb79450a11b58017d2185e56c93e036af8c5d",
+    "c88d5381704b9a7d175ed8b7d019be51fc7799f43578b7db52145bb92bbbffd5"
+   ],
+   "n": 3600,
+   "cap": 600,
+   "counts": {
+    "ge300": 504,
+    "ge600": 5
+   },
+   "rates_at_300_600": {
+    "ge300": 0.14,
+    "ge600": 0.001389
+   },
+   "return_decisions": {
+    "n": 3600,
+    "mean": 127.8628,
+    "median": 55.0,
+    "q1": 37.0,
+    "q3": 169.0,
+    "min": 29.0,
+    "max": 600.0,
+    "counts": {
+     "ge150": 982,
+     "ge300": 504,
+     "ge450": 157,
+     "ge600": 5,
+     "ge750": 0,
+     "ge900": 0,
+     "eq600": 5,
+     "survived": 5
+    },
+    "count_eq_cap": 5,
+    "distinct": 437,
+    "cap": 600
+   }
+  },
+  "S_greedy": {
+   "source": [
+    "Document/Update/Alpha/v5.2.0/evidence/XLADDER/eval_S_greedy_seed0.jsonl",
+    "Document/Update/Alpha/v5.2.0/evidence/XLADDER/eval_S_greedy_seed1.jsonl",
+    "Document/Update/Alpha/v5.2.0/evidence/XLADDER/eval_S_greedy_seed2.jsonl"
+   ],
+   "sha256": [
+    "3053d8305726911c27e7e96fffba4a4b3122e5fb5d953153c5cf45be9cd2c87a",
+    "a47596c0a32348b1eb72bbd4764783f51efe90bd22b1fcc9e7ad48e5f8bc1f44",
+    "ded7f31d38de59422a068482d8b8a5b293320ad0d279e692c81b3474221b4aa0"
+   ],
+   "n": 3600,
+   "cap": 600,
+   "counts": {
+    "ge300": 900,
+    "ge600": 0
+   },
+   "rates_at_300_600": {
+    "ge300": 0.25,
+    "ge600": 0.0
+   },
+   "return_decisions": {
+    "n": 3600,
+    "mean": 179.5,
+    "median": 162.0,
+    "q1": 53.75,
+    "q3": 292.25,
+    "min": 31.0,
+    "max": 397.0,
+    "counts": {
+     "ge150": 1800,
+     "ge300": 900,
+     "ge450": 0,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq600": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 12,
+    "cap": 600
+   }
+  },
+  "B": {
+   "source": "Document/Update/Alpha/v5.1.0/evidence/LADDER/cfair_1200.jsonl",
+   "sha256": [
+    "0f612abd620ef39759554d4a809de135d2e4ec070f3d1c12244d6cc5bf864632"
+   ],
+   "n": 1200,
+   "cap": 600,
+   "counts": {
+    "ge300": 15,
+    "ge600": 0
+   },
+   "rates_at_300_600": {
+    "ge300": 0.0125,
+    "ge600": 0.0
+   },
+   "return_decisions": {
+    "n": 1200,
+    "mean": 74.8575,
+    "median": 54.0,
+    "q1": 40.0,
+    "q3": 87.0,
+    "min": 28.0,
+    "max": 486.0,
+    "counts": {
+     "ge150": 104,
+     "ge300": 15,
+     "ge450": 1,
+     "ge600": 0,
+     "ge750": 0,
+     "ge900": 0,
+     "eq600": 0,
+     "survived": 0
+    },
+    "count_eq_cap": 0,
+    "distinct": 195,
+    "cap": 600
+   }
+  }
+ },
+ "reference_600_decisions_note": "the v5.2.0 1,200-frame (600-decision cap) numbers, recomputed from the PUBLISHED files; they are a different task length.  Only the same-threshold RATES (>=300, >=600 decisions) may be placed side by side with this round's rates.  Raw means/medians across the two budgets are NOT comparable (the censoring ceiling differs: 600 vs 900 decisions), and no such comparison is made here.",
+ "full_segment_900": {
+  "count": 0,
+  "by_arm": {
+   "B": 0,
+   "T": 0,
+   "S_stochastic": 0,
+   "S_greedy": 0
+  },
+  "rows": [],
+  "note": "every episode whose return_decisions == 900 (1,800 frames)"
+ },
+ "at_or_above_600": {
+  "count": 5,
+  "by_arm": {
+   "B": 0,
+   "T": 1,
+   "S_stochastic": 4,
+   "S_greedy": 0
+  },
+  "rows": [
+   {
+    "arm": "S_stochastic",
+    "seed": 0,
+    "window": 12,
+    "episode": 52,
+    "frames": 1202,
+    "decisions_executed": 600,
+    "return_decisions": 600.0,
+    "survived": false,
+    "terminal": "first_death",
+    "invalid": false,
+    "first_death_offset": 1201
+   },
+   {
+    "arm": "S_stochastic",
+    "seed": 0,
+    "window": 12,
+    "episode": 76,
+    "frames": 1209,
+    "decisions_executed": 604,
+    "return_decisions": 604.0,
+    "survived": false,
+    "terminal": "first_death",
+    "invalid": false,
+    "first_death_offset": 1208
+   },
+   {
+    "arm": "S_stochastic",
+    "seed": 1,
+    "window": 17,
+    "episode": 1,
+    "frames": 1203,
+    "decisions_executed": 601,
+    "return_decisions": 601.0,
+    "survived": false,
+    "terminal": "first_death",
+    "invalid": false,
+    "first_death_offset": 1202
+   },
+   {
+    "arm": "S_stochastic",
+    "seed": 2,
+    "window": 17,
+    "episode": 103,
+    "frames": 1205,
+    "decisions_executed": 602,
+    "return_decisions": 602.0,
+    "survived": false,
+    "terminal": "first_death",
+    "invalid": false,
+    "first_death_offset": 1204
+   },
+   {
+    "arm": "T",
+    "seed": 0,
+    "window": 18,
+    "episode": 699,
+    "frames": 1299,
+    "decisions_executed": 649,
+    "return_decisions": 649.0,
+    "survived": false,
+    "terminal": "first_death",
+    "invalid": false,
+    "first_death_offset": 1298
+   }
+  ],
+  "note": "every episode whose return_decisions >= 600 (the P2 numerator); the subset with exactly 900 is the full-segment list"
+ },
+ "ckpt_assertions": {
+  "all_match": true,
+  "verdict": "PASS: 6/6 checkpoints match the v5.2.0 registry and the upstream registries bit for bit",
+  "rows": [
+   {
+    "arm": "T",
+    "seed": 0,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/term_seed0.pt",
+    "v520_registry_sha256": "45915385dc6ea6bc1db3d66f8ab64817f2c34f7a016e09cce72b78a8a84ce195",
+    "v520_actual_sha256": "45915385dc6ea6bc1db3d66f8ab64817f2c34f7a016e09cce72b78a8a84ce195",
+    "v520_match": true,
+    "v520_source": "Document/Update/Alpha/v5.2.0/evidence/XLADDER/ckpt_assertions.json",
+    "upstream_sha256": "45915385dc6ea6bc1db3d66f8ab64817f2c34f7a016e09cce72b78a8a84ce195",
+    "upstream_source": "Document/Update/Alpha/v4.4.0/evidence/TERM/RUN.md §12",
+    "upstream_line": "| `/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/term_seed0.pt` | `45915385dc6ea6bc1db3d66f8ab64817f2c34f7a016e09cce72b78a8a84ce195` |",
+    "exists": true,
+    "actual_sha256": "45915385dc6ea6bc1db3d66f8ab64817f2c34f7a016e09cce72b78a8a84ce195",
+    "bytes": 34619,
+    "v520_agree": true,
+    "upstream_agree": true,
+    "v520_records_same_value": true,
+    "match": true
+   },
+   {
+    "arm": "T",
+    "seed": 1,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/term_seed1.pt",
+    "v520_registry_sha256": "5ddace76a5d3791c366308424694905b38cdeb5c3bd0b5a98700ba161436a191",
+    "v520_actual_sha256": "5ddace76a5d3791c366308424694905b38cdeb5c3bd0b5a98700ba161436a191",
+    "v520_match": true,
+    "v520_source": "Document/Update/Alpha/v5.2.0/evidence/XLADDER/ckpt_assertions.json",
+    "upstream_sha256": "5ddace76a5d3791c366308424694905b38cdeb5c3bd0b5a98700ba161436a191",
+    "upstream_source": "Document/Update/Alpha/v4.4.0/evidence/TERM/RUN.md §12",
+    "upstream_line": "| `/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/term_seed1.pt` | `5ddace76a5d3791c366308424694905b38cdeb5c3bd0b5a98700ba161436a191` |",
+    "exists": true,
+    "actual_sha256": "5ddace76a5d3791c366308424694905b38cdeb5c3bd0b5a98700ba161436a191",
+    "bytes": 34619,
+    "v520_agree": true,
+    "upstream_agree": true,
+    "v520_records_same_value": true,
+    "match": true
+   },
+   {
+    "arm": "T",
+    "seed": 2,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/term_seed2.pt",
+    "v520_registry_sha256": "dd2b54c5d751062d0917e0fcb9c3d16c935ae26caac74843ee64494d6eabf8c4",
+    "v520_actual_sha256": "dd2b54c5d751062d0917e0fcb9c3d16c935ae26caac74843ee64494d6eabf8c4",
+    "v520_match": true,
+    "v520_source": "Document/Update/Alpha/v5.2.0/evidence/XLADDER/ckpt_assertions.json",
+    "upstream_sha256": "dd2b54c5d751062d0917e0fcb9c3d16c935ae26caac74843ee64494d6eabf8c4",
+    "upstream_source": "Document/Update/Alpha/v4.4.0/evidence/TERM/RUN.md §12",
+    "upstream_line": "| `/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/term_seed2.pt` | `dd2b54c5d751062d0917e0fcb9c3d16c935ae26caac74843ee64494d6eabf8c4` |",
+    "exists": true,
+    "actual_sha256": "dd2b54c5d751062d0917e0fcb9c3d16c935ae26caac74843ee64494d6eabf8c4",
+    "bytes": 34619,
+    "v520_agree": true,
+    "upstream_agree": true,
+    "v520_records_same_value": true,
+    "match": true
+   },
+   {
+    "arm": "S",
+    "seed": 0,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+    "v520_registry_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "v520_actual_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "v520_match": true,
+    "v520_source": "Document/Update/Alpha/v5.2.0/evidence/XLADDER/ckpt_assertions.json",
+    "upstream_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "upstream_source": "Document/Update/Alpha/v4.5.0/evidence/CF/train_index.json runs.seed0_round2.ckpt.sha256",
+    "upstream_line": null,
+    "exists": true,
+    "actual_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "bytes": 34387,
+    "v520_agree": true,
+    "upstream_agree": true,
+    "v520_records_same_value": true,
+    "match": true
+   },
+   {
+    "arm": "S",
+    "seed": 1,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed1/round2.pt",
+    "v520_registry_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "v520_actual_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "v520_match": true,
+    "v520_source": "Document/Update/Alpha/v5.2.0/evidence/XLADDER/ckpt_assertions.json",
+    "upstream_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "upstream_source": "Document/Update/Alpha/v4.5.0/evidence/CF/train_index.json runs.seed1_round2.ckpt.sha256",
+    "upstream_line": null,
+    "exists": true,
+    "actual_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "bytes": 34387,
+    "v520_agree": true,
+    "upstream_agree": true,
+    "v520_records_same_value": true,
+    "match": true
+   },
+   {
+    "arm": "S",
+    "seed": 2,
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+    "v520_registry_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "v520_actual_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "v520_match": true,
+    "v520_source": "Document/Update/Alpha/v5.2.0/evidence/XLADDER/ckpt_assertions.json",
+    "upstream_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "upstream_source": "Document/Update/Alpha/v4.5.0/evidence/CF/train_index.json runs.seed2_round2.ckpt.sha256",
+    "upstream_line": null,
+    "exists": true,
+    "actual_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "bytes": 34387,
+    "v520_agree": true,
+    "upstream_agree": true,
+    "v520_records_same_value": true,
+    "match": true
+   }
+  ]
+ },
+ "runner_summaries": [
+  {
+   "arm": "B",
+   "seed": null,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/work/runs/v540-cfair/summary.json",
+   "exists": true,
+   "schema": "v432-fork-run/1",
+   "expected_schema": "v432-fork-run/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 1200,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 74.8575,
+   "mean_return_recomputed": 74.8575,
+   "mean_source": "summary.return_decisions.mean (the v432 runner writes a pooled mean)",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": null,
+   "ckpt_matches_assertion": null
+  },
+  {
+   "arm": "T",
+   "seed": 0,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/work/runs/v540-t-seed0/summary.json",
+   "exists": true,
+   "schema": "v432-fork-run/1",
+   "expected_schema": "v432-fork-run/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 1200,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 94.5867,
+   "mean_return_recomputed": 94.5867,
+   "mean_source": "summary.return_decisions.mean (the v432 runner writes a pooled mean)",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": "45915385dc6ea6bc1db3d66f8ab64817f2c34f7a016e09cce72b78a8a84ce195",
+   "ckpt_matches_assertion": true
+  },
+  {
+   "arm": "T",
+   "seed": 1,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/work/runs/v540-t-seed1/summary.json",
+   "exists": true,
+   "schema": "v432-fork-run/1",
+   "expected_schema": "v432-fork-run/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 1200,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 105.1817,
+   "mean_return_recomputed": 105.1817,
+   "mean_source": "summary.return_decisions.mean (the v432 runner writes a pooled mean)",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": "5ddace76a5d3791c366308424694905b38cdeb5c3bd0b5a98700ba161436a191",
+   "ckpt_matches_assertion": true
+  },
+  {
+   "arm": "T",
+   "seed": 2,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/work/runs/v540-t-seed2/summary.json",
+   "exists": true,
+   "schema": "v432-fork-run/1",
+   "expected_schema": "v432-fork-run/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 1200,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 70.0742,
+   "mean_return_recomputed": 70.0742,
+   "mean_source": "summary.return_decisions.mean (the v432 runner writes a pooled mean)",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": "dd2b54c5d751062d0917e0fcb9c3d16c935ae26caac74843ee64494d6eabf8c4",
+   "ckpt_matches_assertion": true
+  },
+  {
+   "arm": "S_stochastic",
+   "seed": 0,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_stochastic_seed0.summary.json",
+   "exists": true,
+   "schema": "v450-cf-eval-summary/1",
+   "expected_schema": "v450-cf-eval-summary/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 1200,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 145.0333,
+   "mean_return_recomputed": 145.0333,
+   "mean_source": "derived here as the mean of the summary's four per-window means; the v450 summary carries no pooled mean field, and each per-window mean is rounded to 4 decimals first, so this derived figure is only exact to ~1e-3",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+   "ckpt_matches_assertion": true
+  },
+  {
+   "arm": "S_stochastic",
+   "seed": 1,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_stochastic_seed1.summary.json",
+   "exists": true,
+   "schema": "v450-cf-eval-summary/1",
+   "expected_schema": "v450-cf-eval-summary/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 1200,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 110.8342,
+   "mean_return_recomputed": 110.8342,
+   "mean_source": "derived here as the mean of the summary's four per-window means; the v450 summary carries no pooled mean field, and each per-window mean is rounded to 4 decimals first, so this derived figure is only exact to ~1e-3",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+   "ckpt_matches_assertion": true
+  },
+  {
+   "arm": "S_stochastic",
+   "seed": 2,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_stochastic_seed2.summary.json",
+   "exists": true,
+   "schema": "v450-cf-eval-summary/1",
+   "expected_schema": "v450-cf-eval-summary/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 1200,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 121.2159,
+   "mean_return_recomputed": 121.2158,
+   "mean_source": "derived here as the mean of the summary's four per-window means; the v450 summary carries no pooled mean field, and each per-window mean is rounded to 4 decimals first, so this derived figure is only exact to ~1e-3",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "ckpt_matches_assertion": true
+  },
+  {
+   "arm": "S_greedy",
+   "seed": 0,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_greedy_seed0.summary.json",
+   "exists": true,
+   "schema": "v450-cf-eval-summary/1",
+   "expected_schema": "v450-cf-eval-summary/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 4,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 224.25,
+   "mean_return_recomputed": 224.25,
+   "mean_source": "derived here as the mean of the summary's four per-window means; the v450 summary carries no pooled mean field, and each per-window mean is rounded to 4 decimals first, so this derived figure is only exact to ~1e-3",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+   "ckpt_matches_assertion": true
+  },
+  {
+   "arm": "S_greedy",
+   "seed": 1,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_greedy_seed1.summary.json",
+   "exists": true,
+   "schema": "v450-cf-eval-summary/1",
+   "expected_schema": "v450-cf-eval-summary/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 4,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 177.25,
+   "mean_return_recomputed": 177.25,
+   "mean_source": "derived here as the mean of the summary's four per-window means; the v450 summary carries no pooled mean field, and each per-window mean is rounded to 4 decimals first, so this derived figure is only exact to ~1e-3",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+   "ckpt_matches_assertion": true
+  },
+  {
+   "arm": "S_greedy",
+   "seed": 2,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v540_x30/eval_S_greedy_seed2.summary.json",
+   "exists": true,
+   "schema": "v450-cf-eval-summary/1",
+   "expected_schema": "v450-cf-eval-summary/1",
+   "status": "complete",
+   "decisions_cap": 900,
+   "n": 4,
+   "invalid": 0,
+   "survived": 0,
+   "mean_return_summary": 137.0,
+   "mean_return_recomputed": 137.0,
+   "mean_source": "derived here as the mean of the summary's four per-window means; the v450 summary carries no pooled mean field, and each per-window mean is rounded to 4 decimals first, so this derived figure is only exact to ~1e-3",
+   "n_matches": true,
+   "mean_matches": true,
+   "survived_matches": true,
+   "cap_matches": true,
+   "ckpt_sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "ckpt_matches_assertion": true
+  }
+ ],
+ "runner_summaries_all_agree": true,
+ "greedy_determinism": {
+  "rows": 12,
+  "distinct_outcomes": 12,
+  "per_cell_distinct": {
+   "0/11": 1,
+   "0/12": 1,
+   "0/17": 1,
+   "0/18": 1,
+   "1/11": 1,
+   "1/12": 1,
+   "1/17": 1,
+   "1/18": 1,
+   "2/11": 1,
+   "2/12": 1,
+   "2/17": 1,
+   "2/18": 1
+  },
+  "cells": 12,
+  "episodes_per_cell": 1,
+  "note": "greedy is argmax on a deterministic engine from a fixed start state, so each (seed, window) cell is ONE trajectory.  This round ran exactly one episode per cell (v5.2.0 §8.2 showed the 300 repeats were identical), so the greedy numbers are 12 descriptions, not 12 samples."
+ }
+}

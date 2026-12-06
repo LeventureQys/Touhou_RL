@@ -1,0 +1,90 @@
+{
+ "schema": "v900.edge_window.config/1",
+ "batch": "V900-04/b8",
+ "purpose": "Finish the edge/1 and window/1 students on the frozen best recipe and answer, inside the training family, whether the DAgger student clearly beats BC-only and the fixed-action baselines.",
+ "tasks": {"edge": 1, "window": 1},
+ "measured_facts_from_prior_batches": {
+  "best_recipe": {
+   "pool": "one task, train family only",
+   "hidden": [256, 256],
+   "updates_per_fit": 2400,
+   "dagger_rounds": 3,
+   "rollout_roots_per_round": 6,
+   "inits": [0, 1, 2],
+   "source": "V900-02/b3+b4 and V900-04/b6+b7, verified four times"
+  },
+  "multi_task_mixing_is_negative": "V900-04/b4 and b6: mixing tasks (or mixing the two generation families) lowers both sides; this batch therefore trains one task at a time on roots 9000-9015 and never mixes",
+  "gates_from_b5": {
+   "edge": {"mean_active_bullets": 12.24, "share_states_over_12": 0.611, "coverage_multiple": 24.42, "independent_test": false},
+   "window": {"mean_active_bullets": [6.8, 8.5], "share_states_over_12": [0.0, 0.028], "coverage_multiple": 15.39, "independent_test": false},
+   "gate_control": {"coverage_multiple": 2.27, "independent_test": true},
+   "lure_control": {"coverage_multiple": 13.47, "independent_test": false}
+  },
+  "consequence": "holdout is out of distribution for both tasks, so every holdout number here is an out-of-domain test: it is reported, it is never read as generalisation evidence, and it never enters a pass/fail rule; the train family is the judged object"
+ },
+ "arms": {
+  "dagger": {"role": "the arm under test: frozen best recipe + the pre-flight winning teacher, 3 DAgger rounds", "inits": [0, 1, 2]},
+  "bc_only": {"role": "same width, same updates, same teacher labels, zero DAgger rounds: the learner-side baseline the strict gate is read against", "inits": [0, 1, 2]},
+  "dagger_alt": {"role": "diagnostic only: the identical recipe with the teacher that lost the pre-flight, so the teacher choice is auditable", "inits": [0]}
+ },
+ "arm_order": ["dagger", "bc_only", "dagger_alt"],
+ "reference_arms": ["geometry_no_goal", "geometry_full", "best_constant", "constant_0", "random"],
+ "teachers": {
+  "geometry_no_goal": "tools/rl/v900_dagger_arena.py::geometry_no_goal(NoGoalView): argmax over the 18 per-action projected clearances, no goal term",
+  "geometry_full": "touhou_rl.training_arena.geometry_action: the same clearance score plus the goal/remaining-distance term",
+  "why_both": "on lure the goal-free teacher sweeps 12/12+12/12 while the goal term costs it (10/12+11/12); on gate the goal term wins. The order is task-dependent, so both are measured closed-loop before any student is trained."
+ },
+ "teacher_selection": {
+  "measured_before_training": true,
+  "rule": ["train-family closed-loop successes (the judged family)", "holdout closed-loop successes", "geometry_no_goal on a tie (it is a function of the 74-dim state alone; the encoder carries no goal, so goal-driven labels are only partly recoverable)"],
+  "note": "the choice is derived from the pre-flight panel, never from a student's score"
+ },
+ "roots": {
+  "train": [9000, 9015],
+  "eval": [9100, 9111],
+  "forbidden_for_training": [9100, 9111],
+  "note": "one pool, no family matching: the 74-dim student trains on train-family roots only; the panel is never trained on"
+ },
+ "learner": {
+  "features": 74,
+  "lr": 0.003,
+  "batch": 128,
+  "optimizer": "Adam",
+  "loss": "cross_entropy",
+  "hidden": [256, 256],
+  "updates_per_fit": 2400,
+  "dagger_rounds": 3,
+  "rollout_roots_per_round": 6,
+  "inits": [0, 1, 2],
+  "torch_threads": 1
+ },
+ "class_views": {"views": [18, 17], "conclusion_uses": 17, "merged_action": 9,
+                 "merge_reason": "VELOCITIES[0] == VELOCITIES[9] == (0, 0)"},
+ "panel": {"eval_roots": [9100, 9111], "families": ["train", "holdout"]},
+ "preregistration": {
+  "frozen_before_evaluation": true,
+  "question": "inside the training family, does the DAgger student clearly beat BC-only and the fixed-action baselines on edge/1 and window/1?",
+  "primary_family": "train",
+  "holdout_status": "out of distribution (b5: 24.42x on edge, 15.39x on window); reported as an out-of-domain test only, never as generalisation evidence and never in a pass/fail rule",
+  "learner_side_criterion": "vs the same-init bc_only on the train family: root-level paired success difference, 95% percentile bootstrap lower bound > 0 (20,000 resamples) plus an exact sign test",
+  "baseline_criterion": "vs best_constant(5), constant_0 and random on the train family: the same bootstrap rule",
+  "ceiling_criterion": "vs geometry_no_goal on the train family: reported for context only; if that teacher is already 12/12 the gate is an unpassable construction and is labelled as such",
+  "P1_dagger_beats_bc_only": {"rule": "dagger train mean >= bc_only train mean + 1.0 and at least 2 of 3 inits pass the vs_bc_only train gate", "threshold": 1.0},
+  "P2_no_dagger_advantage": {"rule": "abs(dagger train mean - bc_only train mean) < 1.0", "threshold": 1.0},
+  "P3_dagger_beats_fixed_baselines": {"rule": "dagger train mean >= max(best_constant, constant_0, random) train mean + 1.0", "threshold": 1.0},
+  "not_reinterpreted_after_the_fact": true
+ },
+ "expected_references": {},
+ "expected_references_note": "edge/1 and window/1 have no earlier closed-loop reference in this project, so no expected value is asserted here; this batch is their first measurement",
+ "optional_arm_inits": {
+  "dagger_alt": [],
+  "reason": "dagger_alt (the losing-teacher diagnostic) is declared but not run in this delivery: wiring the tool cost eight booked smoke runs (56,447 decisions), and the 120,000-decision ceiling must carry both tasks' dagger and bc_only on all three inits plus the five references first. The pre-flight teacher comparison is still reported in full, so the choice stays auditable."
+ },
+ "budget": {
+  "limit_decisions": 120000,
+  "limit_cpu_minutes": 90,
+  "real_engine_episodes": 0,
+  "single_ledger": "pilot, delivery and any aborted run of this batch are booked through .tmp_v900_V900-04_b8/ledger.json and --carried-decisions into the same 120,000-decision ledger; they are never re-spent",
+  "priority": "both tasks' dagger and bc_only on all three inits land before dagger_alt, the truncation diagnostic or the coverage pool"
+ }
+}

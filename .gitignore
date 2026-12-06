@@ -86,6 +86,35 @@ Document/Update/Alpha/v3.6.1/data/probe/*/bullets/
 **/frames.npz
 
 # ---------------------------------------------------------------------------
+# Root-level agent scratch files.  `.tmp_*/` above only matches directories; the
+# 2026-11-12 cleanup still had to sweep ~160 stray `.tmp_*.{py,sh,json,md,txt}`
+# files off the repository root by hand.  Root-anchored so nothing under
+# `tools/`, `touhou_rl/` or `tests/` can be swallowed.
+# ---------------------------------------------------------------------------
+/.tmp_*
+
+# Interrupted atomic writes (`evidence/x.jsonl.partial`).  Never evidence.
+*.partial
+
+# Local tooling state: DSH sandbox-repair reports and Claude Code settings.
+/.dsh-acl-recovery/
+/.claude/
+
+# Downloaded literature.  Read-only reference papers with no deliverable role,
+# so they stay out of the repository like the other external assets.
+/refs/
+
+# ---------------------------------------------------------------------------
+# Per-run JSONL dumps under Document/Update/Alpha/.  Measured 2026-12-06: 786
+# files, 1.99 GB, largest single file 92.8 MB (v6.0.0 .. v9.0.0 decision-label
+# and evaluation logs).  These are datasets, not documents: same treatment as
+# the engine/dataset assets in AGENTS.md §8.1, and every one of them is already
+# registered file-by-file in ASSET_SYNC.sha256, so their identity is not lost.
+# Already-tracked .jsonl (e.g. v4.1.0/journal.jsonl) is unaffected by this rule.
+# ---------------------------------------------------------------------------
+Document/Update/Alpha/**/*.jsonl
+
+# ---------------------------------------------------------------------------
 # v4.0.0 training ground (P0).  The harness worktree is a *second* checkout of
 # the th08 submodule, cut from origin/port/portable-64bit so the fence-modified
 # main tree is left alone (10-P0 WP1).  Never commit it: it is a build tree and

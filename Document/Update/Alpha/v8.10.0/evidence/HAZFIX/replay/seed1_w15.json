@@ -1,0 +1,193 @@
+{
+ "schema": "v8a0-hazfix-replay-cell/1",
+ "producer": "tools/rl/v8a0_hazfix.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged, replayed to record the hazard fields v8.6.0 did not store)",
+ "created_at": "2026-11-22T12:01:01+0800",
+ "prereg": "Document/Update/Alpha/v8.10.0/PREREGISTRATION_HAZFIX_001.md",
+ "seed": 1,
+ "window": 15,
+ "quota": 420,
+ "decisions_cap": 300,
+ "max_episodes": 10,
+ "H": 120,
+ "replay_of": "tools/rl/v860_bombdag.py --mode collect --seed 1 --windows 15 --quota 420 --decisions 300",
+ "relabelled_actions": 0,
+ "behaviour": {
+  "policy": "v4.5.0 `S` (frozen DAgger student, round2.pt)",
+  "ckpt": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed1/round2.pt",
+  "ckpt_sha256": "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+  "kind": "stochastic",
+  "generator_seed": 1007,
+  "bomb_rule": "staged",
+  "thresholds_px": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "bomb_rule_gate": "nearest_all_px < threshold and bombs_remaining > 0",
+  "bomb_rule_source": "Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md 1 (tools/rl/v800_bomb.py::rule_gate / STAGED_THRESHOLDS)"
+ },
+ "pins": {
+  "pinned": {
+   "tools/rl/v450_cf_label.py": {
+    "sha256": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "expected": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "match": true
+   },
+   "tools/rl/v432_fork_arm.py": {
+    "sha256": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "expected": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "match": true
+   },
+   "tools/rl/v431_arm_a.py": {
+    "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "expected": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "match": true
+   },
+   "tools/rl/v431_dense_driver.py": {
+    "sha256": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "expected": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "match": true
+   },
+   "tools/rl/v800_bomb.py": {
+    "sha256": "5d85bcb016a0eebbfb0fd101b2406c1841d8481468e057104b67c57120c0d7bf",
+    "expected": "5d85bcb016a0eebbfb0fd101b2406c1841d8481468e057104b67c57120c0d7bf",
+    "match": true
+   },
+   "tools/rl/v830_bombpol.py": {
+    "sha256": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "expected": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "match": true
+   },
+   "touhou_rl/v420/contracts.py": {
+    "sha256": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "expected": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "match": true
+   },
+   "touhou_rl/v400/gym/actions.py": {
+    "sha256": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "expected": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "match": true
+   }
+  },
+  "all_match": true,
+  "prereg": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v8.6.0/PREREGISTRATION_BOMBDAGGER_001.md",
+   "exists": true,
+   "sha256": "2d10c50738cc1918ff60943cc42153293c59580b912653d1c9f2b178c54cb5b5",
+   "bytes": 5399
+  },
+  "self": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v860_bombdag.py",
+   "sha256": "3433ae743cc224cae436b6e2192654e30eabe5f05f9053218969e52bdc47cf8a",
+   "bytes": 126406
+  }
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "v860_bombdag_sha256": "3433ae743cc224cae436b6e2192654e30eabe5f05f9053218969e52bdc47cf8a",
+ "v860_labels_sha256": "e1f47805efdd37bb92d15c51898aacbef0ca13995a200d7d2e087cd919543c68",
+ "source": {
+  "masks": 13200,
+  "hashes": 3301
+ },
+ "out_path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8a0_hazfix/replay/seed1_w15.jsonl",
+ "status": "complete",
+ "error": null,
+ "episodes": [
+  {
+   "episode": 0,
+   "decisions": 300,
+   "frames": 600,
+   "died": false,
+   "terminal": null,
+   "bombs_start": 3,
+   "bombs_end": 1,
+   "bombs_used": 2,
+   "bomb_emits": 8,
+   "states_recorded": 300,
+   "prefix": null
+  },
+  {
+   "episode": 1,
+   "decisions": 120,
+   "frames": 240,
+   "died": false,
+   "terminal": null,
+   "bombs_start": 3,
+   "bombs_end": 2,
+   "bombs_used": 1,
+   "bomb_emits": 7,
+   "states_recorded": 120,
+   "prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "final_frame": 8663
+   }
+  }
+ ],
+ "states": 420,
+ "bombs_remaining_counts": {
+  "3": 2,
+  "2": 305,
+  "1": 113
+ },
+ "bomb_emits": 15,
+ "thresholds_used": {
+  "80": 2,
+  "60": 13
+ },
+ "decision_counts": {
+  "0-24": 50,
+  "25-49": 50,
+  "50-99": 100,
+  "100-149": 70,
+  "150-199": 50,
+  "200-249": 50,
+  "250-299": 50
+ },
+ "player_state_counts": {
+  "ALIVE": 120,
+  "INVULNERABLE": 300
+ },
+ "empty_bullet_states": 0,
+ "states_with_laser": 0,
+ "gate": {
+  "hello_role_shadow": true,
+  "park_ok": true,
+  "park_frame": "8663",
+  "threads_1": true,
+  "all_pass": true,
+  "prefix": {
+   "hash_checks": 2165,
+   "hash_mismatches": 0,
+   "final_frame": 8663,
+   "wall_s": 2.935
+  }
+ },
+ "cfg": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8a0_hazfix/data/v8a0-replay-s1-w15/w15/th08.cfg",
+  "sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+  "bytes": 60,
+  "fields": {
+   "musicMode": 0,
+   "playSounds": 0,
+   "musicVolume": 0,
+   "sfxVolume": 0
+  },
+  "problems": [],
+  "muted_four_zero": true
+ },
+ "wall_s": 8.598,
+ "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8a0_hazfix/data/v8a0-replay-s1-w15/w15",
+ "out_sha256": "46df57dfdce9b8b3c399bdf9bb34bb76a7fbc2822e45b0efb27a2da53b52e156",
+ "out_bytes": 1321798
+}

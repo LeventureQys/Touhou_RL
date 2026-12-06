@@ -1,0 +1,118 @@
+{
+ "schema": "v900.consequence_points/2",
+ "batch": "V900-03/b2",
+ "work_order": "V900-03",
+ "purpose": "Frozen consequence-typed point-selection rule for tools/rl/v900_consequence_arena.py batch b2. Written from b1's measured failure plus a screening calibration on root blocks that are disjoint from both the point pool and the evaluation panel; no branch of the point pool (9000-9015) was rolled out before this file was written.",
+ "frozen_before_consequences": true,
+ "why_b1_failed": {
+  "points": 16,
+  "branches_per_point": 19,
+  "pairs_tied_2448": "only 1121/2448 pairs (45.8%) had a strict preference under the common-window key",
+  "fully_tied_points": 4,
+  "truncated_branch_fraction": 0.704,
+  "mean_best_set_size_17": 9.0,
+  "note": "b1 selected risk extremes (gap8 minimum / maximum). The dangerous picks were the least informative: imminent hits saturate, so most actions die at the same frame."
+ },
+ "roots": {
+  "pool": [9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014, 9015, 9016, 9017, 9018, 9019, 9020, 9021, 9022, 9023, 9024, 9025, 9026, 9027, 9028, 9029, 9030, 9031],
+  "calibration": [9032, 9033, 9034, 9035, 9036, 9037, 9038, 9039, 9040, 9041, 9042, 9043, 9044, 9045, 9046, 9047],
+  "exploratory": [9016, 9017, 9018, 9019, 9020, 9021, 9022, 9023, 9024, 9025, 9026, 9027, 9028, 9029, 9030, 9031],
+  "eval_panel": [9100, 9101, 9102, 9103, 9104, 9105, 9106, 9107, 9108, 9109, 9110, 9111],
+  "rule": "pool = the frozen 9000-9015 training panel plus its immediate continuation 9016-9031; b1 proved the 16-root panel alone cannot supply 24 consequence-resolvable points within the decision budget. The screening constants were chosen on the exploratory block 9016-9031 and checked on the disjoint block 9032-9047, so 9016-9031 is inside the pool; the evaluation panel 9100-9111 is never used by selection and the decisive closed-loop comparison is fully out of sample."
+ },
+ "task": {
+  "name": "gate",
+  "difficulty": 1,
+  "family": "train",
+  "decision_frames": 2,
+  "duration_frames": 216,
+  "quota": 0
+ },
+ "continuation": {
+  "name": "geometry_no_goal",
+  "definition": "argmax(safety_scores(position, projectiles) * 4)",
+  "whitelist": "NoGoalView.__slots__ = ('position', 'projectiles')",
+  "must_reproduce": {"train": 4, "holdout": 2, "roots_per_family": 12}
+ },
+ "candidate_filter": {
+  "frame_min": 32,
+  "frame_max": 168,
+  "min_active_projectiles": 16,
+  "candidate_stride": 8,
+  "rationale": "state-only pre-filter, unchanged from b1; it only decides which ancestor states are ever considered, never which of them is kept."
+ },
+ "accept_filter": {
+  "min_survivors": 2,
+  "max_survivors": 16,
+  "min_distinct_hit_frames": 2,
+  "survivor_definition": "an action survives when its branch is right censored at the natural end (no hit); the gate quota is 0, so surviving means reaching frame 216",
+  "distinct_hit_frames_definition": "number of different first_hit_frame values among the hit branches",
+  "drops": {
+   "survivors < 2": "all-die saturation: the point is already lost, most actions share one death frame",
+   "survivors > 16": "all-survive saturation: the first action cannot change anything, every pair is censored",
+   "distinct_hit_frames < 2": "step-function point: every dying action dies on the same frame, so the pair carries no ordering"
+  },
+  "backfill": "rejected candidates are counted by reason and the next candidate of the same root is enumerated until the per-root point cap or the attempt cap is reached"
+ },
+ "prefilter": {
+  "margin_px": 10.0,
+  "immediate_death_frames": 8,
+  "probe_action": "when the continuation trajectory survives, the candidate is first rolled out on two state-only probe actions (standing still = action 0/9 and the action with the worst projected safety score); if both reach frame 216 the candidate is dropped without rolling out the other 15 actions",
+  "definition": "both thresholds read the continuation trajectory only: a candidate is skipped when (a) the trajectory survives to the natural end and its minimum static clearance over the remaining suffix is >= margin_px (a 2-frame displacement of at most 4.5 px cannot reorder it, hence all 18 actions survive), or (b) the trajectory dies within immediate_death_frames of the candidate frame (nothing can be dodged)",
+  "cost": "0 additional decisions for the trajectory prefilter (the panel runs the continuation anyway and the continuation-action branch is exactly that trajectory); the two probe actions are part of the 18 branches, so they cost nothing when the candidate survives them",
+  "measured_on_calibration": {
+   "candidates": 413,
+   "prefiltered": 119,
+   "note": "comfortable states (suffix clearance >= 10 px) were rejected by the accept filter in 51/55 cases on the exploratory block, and every candidate whose cheap escape and worst move both survived to 216 was either all-survive or worth at most one resolved pair"
+  }
+ },
+ "selection": {
+  "target_points": 24,
+  "points_per_root": 5,
+  "attempts_per_root": 8,
+  "separation_frames": 16,
+  "screening_cap_decisions": 40000,
+  "order": {
+   "primary": "continuation death distance d = death_frame - frame",
+   "band": [16, 48],
+   "centre": 30,
+   "rule": "band 0: 16 <= d < 48 ordered by |d - 30|; band 1: d >= 48 ordered by increasing d; band 2: 8 <= d < 16 ordered by |d - 30|; then frame ascending",
+   "why": "a decision 16-48 frames before the frozen continuation dies is where the consequence is still resolvable; farther deaths are dominated by all-survive saturation and closer deaths by all-die saturation"
+  }
+ },
+ "calibration": {
+  "measured_on": [9016, 9017, 9018, 9019, 9020, 9021, 9022, 9023, 9024, 9025, 9026, 9027, 9028, 9029, 9030, 9031, 9032, 9033, 9034, 9035, 9036, 9037, 9038, 9039, 9040, 9041, 9042, 9043, 9044, 9045, 9046, 9047],
+  "candidates_enumerated": 413,
+  "accept_filter_yield": {"block_a_9016_9031": 0.3696, "block_b_9032_9047": 0.1703},
+  "accept_per_death_band": {
+   "8-16": 0.125,
+   "16-24": 0.5,
+   "24-32": 0.778,
+   "32-48": 0.722,
+   "48-96": 0.205,
+   "96+": 0.25
+  },
+  "note": "block b is the harder block (64% all-survive); the band ordering is the only part of the rule that uses these numbers, and the artefact recomputes every consequence from scratch, so the evaluation panel stays untouched."
+ },
+ "consequence_metric": {
+  "name": "right_censored_first_hit_frame",
+  "definition": "each branch reports its own first_hit_frame; a branch that reaches the natural end is right censored at frame 216",
+  "pair_rules": {
+   "resolved": "both branches hit, so both consequences are uncensored",
+   "strict": "resolved pair with different first_hit_frame",
+   "censored_pairs": "at least one branch is censored; reported separately and excluded from the strict-preference denominator"
+  },
+  "secondary": "b1's common observation window (min survived_frames over the 19 branches) is still reported as a diagnostic but no longer decides anything"
+ },
+ "tie_break": {
+  "continuous_value": "clearance_margin = minimum static 8-frame clearance over the states the branch actually passes through, excluding the pre-step value of the fatal step for a hit branch",
+  "rank": "(consequence_frame, clearance_margin)",
+  "target": "pairwise Bradley-Terry ranking on the continuous rank (primary); resolved strict pairs only (secondary)",
+  "reported": "mean top tie-group size and mean number of distinguishable actions inside it before (1.0 by construction) and after"
+ },
+ "information_gate": {
+  "threshold": 0.5,
+  "metric": "strict resolved pairs / resolved pairs, 18-class view (b1-comparable); the 17-class view must also pass",
+  "action": "if the fraction is still below 50%, stop before training and hand back diagnostics only"
+ }
+}

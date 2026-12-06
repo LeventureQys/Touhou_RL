@@ -392,11 +392,34 @@ class FrameSample:
     timings_us: dict[str, float] = field(default_factory=dict)
     pixels: np.ndarray | None = None
     fence_pixels: np.ndarray | None = None
+    # The bullet field read *inside* the same hold.  It used to be dropped here,
+    # which forced callers to re-read it after the hold was released -- and that
+    # re-read is exactly the sampling error the fence exists to remove.
+    bullets: object | None = None
     note: str = ""
 
     @property
     def ok(self) -> bool:
         return all(self.checks.values())
+
+    @property
+    def problems(self) -> list[str]:
+        """Named reasons why this sample cannot back an ``exact`` claim."""
+        from .frame_proof import missing_or_failed_checks
+
+        missing, failed, _extra = missing_or_failed_checks(self.checks)
+        return [f"missing check {name}" for name in missing] + [
+            f"failed check {name}" for name in failed
+        ]
+
+    @property
+    def strict_ok(self) -> bool:
+        """All 13 checks present *and* strictly ``True``.
+
+        ``ok`` is not enough: an empty ``checks`` mapping is truthy under
+        ``all()``, which would turn a sampler bug into a false exact claim.
+        """
+        return not self.problems and self.ok
 
 
 class FenceFrameSampler:
@@ -405,6 +428,10 @@ class FenceFrameSampler:
     ``next()`` returns a sample only when the whole capture happened inside one
     hold window; otherwise it retries (a hold that expires mid-read is reported
     in ``note``).
+
+    Every failed attempt is recorded in ``failures``/``last_failure`` so a caller
+    that must stop on the first failure (``fail_fast=True``, used by the exact
+    capture path) can report *why* instead of just seeing ``None``.
     """
 
     def __init__(
@@ -417,6 +444,7 @@ class FenceFrameSampler:
         verify_pixels: bool = True,
         on_hold=None,
         accept_current: bool = False,
+        fail_fast: bool = False,
     ):
         self.session = session
         self.fence = fence
@@ -439,21 +467,40 @@ class FenceFrameSampler:
         # this sampler waits for a *newer* ticket.  `accept_current=True` consumes
         # the ticket that is holding right now instead, which removes that waste.
         self.accept_current = accept_current
+        # Exact capture must stop on the first failure instead of retrying until
+        # it happens to catch a good frame: "3000 valid, 0 discarded" is only
+        # meaningful if a failed attempt is fatal and visible.
+        self.fail_fast = bool(fail_fast)
         self.last_ticket = 0
         self.samples = 0
         self.retries = 0
         self.last_hold_us = 0
         self.on_hold_calls = 0
         self.on_hold_errors: list[str] = []
+        self.failures: list[str] = []
+        self.last_failure: str | None = None
+        self.attempts = 0
+
+    def _record_failure(self, reason: str) -> None:
+        self.retries += 1
+        self.last_failure = reason
+        self.failures.append(reason)
+        if len(self.failures) > 256:  # bounded: a long-running failure must not grow without limit
+            del self.failures[:-256]
 
     def _still_held(self, ticket: int) -> bool:
         return self.fence.ticket == ticket and self.fence.hold_phase == 1
 
-    def next(self, timeout: float = 2.0, attempts: int = 8) -> FrameSample | None:
-        for _ in range(attempts):
+    def next(self, timeout: float = 2.0, attempts: int = 8, fail_fast: bool | None = None) -> FrameSample | None:
+        fast = self.fail_fast if fail_fast is None else bool(fail_fast)
+        tries = 1 if fast else max(1, int(attempts))
+        for _ in range(tries):
+            self.attempts += 1
             sample = self._attempt(timeout)
             if sample is not None:
                 return sample
+            if fast:
+                return None
         return None
 
     def _attempt(self, timeout: float) -> FrameSample | None:
@@ -472,13 +519,17 @@ class FenceFrameSampler:
                     ticket = current
                     break
         if not ticket:
+            self._record_failure(f"no held ticket within {timeout:.3f}s")
             return None
 
         t0 = wait_started
         t_hold = time.perf_counter()
         telemetry = self.fence.telemetry()
         if telemetry.ticket != ticket or telemetry.hold_phase != 1:
-            self.retries += 1
+            self._record_failure(
+                f"telemetry does not belong to ticket {ticket} "
+                f"(telemetry ticket {telemetry.ticket}, hold_phase {telemetry.hold_phase})"
+            )
             return None
 
         if self.on_hold is not None:
@@ -494,11 +545,11 @@ class FenceFrameSampler:
         if self.verify_pixels:
             blit_a = np.ascontiguousarray(self.session.grab())
             if not self._still_held(ticket):
-                self.retries += 1
+                self._record_failure(f"hold expired before the first pixel read (ticket {ticket})")
                 return None
             blit_b = np.ascontiguousarray(self.session.grab())
             if not self._still_held(ticket):
-                self.retries += 1
+                self._record_failure(f"hold expired before the second pixel read (ticket {ticket})")
                 return None
         else:
             blit_a = blit_b = None
@@ -516,7 +567,7 @@ class FenceFrameSampler:
         if not self._still_held(ticket):
             # The hold budget expired while we were reading: the sample we just
             # took may straddle two presents, so it cannot be used.
-            self.retries += 1
+            self._record_failure(f"hold expired after the state read (ticket {ticket})")
             self.last_ticket = ticket
             self.fence.ack(ticket)
             return None
@@ -574,6 +625,7 @@ class FenceFrameSampler:
             },
             pixels=blit_a,
             fence_pixels=fence_pixels,
+            bullets=bullets,
         )
 
 

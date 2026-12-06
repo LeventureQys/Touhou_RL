@@ -1,0 +1,2380 @@
+{
+ "schema": "v8o0-ruletight-summary/1",
+ "producer": "tools/rl/v8o0_ruletight.py (live engine, HarnessClient role=shadow, episode loop = tools/rl/v830_bombpol.py::run_episode36)",
+ "created_at": "2026-11-22T16:57:10+0800",
+ "prereg": {
+  "path": "Document/Update/Alpha/v8.23.0/PREREGISTRATION_RULETIGHT_001.md",
+  "sha256": "36cf9cec19a52d93cbf1ff633feb8d8f1d9509a430d4b755aae82d1f07e57249"
+ },
+ "question": "v8.22.0 found a monotone relation (tighter -> higher) and scanned 10-65 px; does the monotonicity continue at 45/25/8, 40/20/5 and 35/15/3 at 900 decisions, and does the seed variance keep growing?",
+ "protocol": {
+  "candidate_head": "v8.6.0 bombdag.pt Policy(106,64,36), frozen; score[c] = max(logit[2c], logit[2c+1]); cand ~ softmax(score / 1.0), one draw per decision from torch.Generator(seed*1000+7)",
+  "bomb": "nearest_all_px < THRESHOLDS[bombs_remaining] and bombs_remaining > 0",
+  "arms": {
+   "T1": {
+    "name": "T1",
+    "label": "45/25/8",
+    "thresholds": {
+     "3": 45.0,
+     "2": 25.0,
+     "1": 8.0
+    }
+   },
+   "T2": {
+    "name": "T2",
+    "label": "40/20/5",
+    "thresholds": {
+     "3": 40.0,
+     "2": 20.0,
+     "1": 5.0
+    }
+   },
+   "T3": {
+    "name": "T3",
+    "label": "35/15/3",
+    "thresholds": {
+     "3": 35.0,
+     "2": 15.0,
+     "1": 3.0
+    }
+   }
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "windows": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "episodes_per_window": 20,
+  "budget_decisions": 900,
+  "decision_frames": 2,
+  "prefix_frame": 8663,
+  "frames_per_episode": 1800,
+  "loop": "for seed in (0,1,2): for window in (11,12,17,18): for episode in range(20): run_one_episode(budget_decisions=900)",
+  "episode_loop": "tools/rl/v830_bombpol.py::run_episode36 (imported)"
+ },
+ "reference": {
+  "B1_v822_F2_900_50_30_10": {
+   "metadata": {
+    "arm": "B1 = v8.22.0 F2 (50/30/10 px), same candidate head, same 12 cells",
+    "budget_decisions": 900,
+    "pooled": [
+     95,
+     240
+    ],
+    "per_window": {
+     "11": [
+      24,
+      60
+     ],
+     "12": [
+      26,
+      60
+     ],
+     "17": [
+      18,
+      60
+     ],
+     "18": [
+      27,
+      60
+     ]
+    },
+    "per_seed": {
+     "0": [
+      40,
+      80
+     ],
+     "1": [
+      35,
+      80
+     ],
+     "2": [
+      20,
+      80
+     ]
+    },
+    "source": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w{11,12,17,18}_seed{0,1,2}.jsonl (12 x 20 rows, re-derived here)",
+    "template": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w{window}_seed{seed}.jsonl",
+    "rerun_here": false
+   },
+   "scan": {
+    "available": true,
+    "rows": 240,
+    "full": 95,
+    "pooled": [
+     95,
+     240
+    ],
+    "rate": 0.395833,
+    "cp95": {
+     "n": 240,
+     "k": 95,
+     "point": 0.395833,
+     "low": 0.333512,
+     "high": 0.460761,
+     "confidence": 0.95
+    },
+    "per_window": {
+     "11": [
+      24,
+      60
+     ],
+     "12": [
+      26,
+      60
+     ],
+     "17": [
+      18,
+      60
+     ],
+     "18": [
+      27,
+      60
+     ]
+    },
+    "per_seed": {
+     "0": [
+      40,
+      80
+     ],
+     "1": [
+      35,
+      80
+     ],
+     "2": [
+      20,
+      80
+     ]
+    },
+    "files": {
+     "w11_seed0": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w11_seed0.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 11
+     },
+     "w12_seed0": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w12_seed0.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 10
+     },
+     "w17_seed0": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w17_seed0.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 8
+     },
+     "w18_seed0": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w18_seed0.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 11
+     },
+     "w11_seed1": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w11_seed1.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 8
+     },
+     "w12_seed1": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w12_seed1.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 9
+     },
+     "w17_seed1": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w17_seed1.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 7
+     },
+     "w18_seed1": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w18_seed1.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 11
+     },
+     "w11_seed2": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w11_seed2.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 5
+     },
+     "w12_seed2": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w12_seed2.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 7
+     },
+     "w17_seed2": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w17_seed2.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 3
+     },
+     "w18_seed2": {
+      "path": ".tmp_v8n0_rulefine/eval/eval_F2_d900_w18_seed2.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 5
+     }
+    }
+   },
+   "pooled_used": [
+    95,
+    240
+   ],
+   "rate_used": 0.395833,
+   "rate_pct_used": 39.5833,
+   "cp95": {
+    "n": 240,
+    "k": 95,
+    "point": 0.395833,
+    "low": 0.333512,
+    "high": 0.460761,
+    "confidence": 0.95
+   },
+   "per_seed_rate_pct": {
+    "0": 50.0,
+    "1": 43.75,
+    "2": 25.0
+   },
+   "per_window_table": [
+    {
+     "window": 11,
+     "full": 24,
+     "n": 60,
+     "rate": 0.4
+    },
+    {
+     "window": 12,
+     "full": 26,
+     "n": 60,
+     "rate": 0.433333
+    },
+    {
+     "window": 17,
+     "full": 18,
+     "n": 60,
+     "rate": 0.3
+    },
+    {
+     "window": 18,
+     "full": 27,
+     "n": 60,
+     "rate": 0.45
+    }
+   ]
+  },
+  "R0_v819_S1_900_60_40_20": {
+   "metadata": {
+    "arm": "R0 = v8.19.0 S1 (60/40/20 px), same candidate head, same 12 cells",
+    "budget_decisions": 900,
+    "pooled": [
+     58,
+     240
+    ],
+    "per_window": {
+     "11": [
+      16,
+      60
+     ],
+     "12": [
+      11,
+      60
+     ],
+     "17": [
+      11,
+      60
+     ],
+     "18": [
+      20,
+      60
+     ]
+    },
+    "per_seed": {
+     "0": [
+      20,
+      80
+     ],
+     "1": [
+      21,
+      80
+     ],
+     "2": [
+      17,
+      80
+     ]
+    },
+    "source": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w{11,12,17,18}_seed{0,1,2}.jsonl (12 x 20 rows, re-derived here)",
+    "template": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w{window}_seed{seed}.jsonl",
+    "rerun_here": false
+   },
+   "scan": {
+    "available": true,
+    "rows": 240,
+    "full": 58,
+    "pooled": [
+     58,
+     240
+    ],
+    "rate": 0.241667,
+    "cp95": {
+     "n": 240,
+     "k": 58,
+     "point": 0.241667,
+     "low": 0.188918,
+     "high": 0.300917,
+     "confidence": 0.95
+    },
+    "per_window": {
+     "11": [
+      16,
+      60
+     ],
+     "12": [
+      11,
+      60
+     ],
+     "17": [
+      11,
+      60
+     ],
+     "18": [
+      20,
+      60
+     ]
+    },
+    "per_seed": {
+     "0": [
+      20,
+      80
+     ],
+     "1": [
+      21,
+      80
+     ],
+     "2": [
+      17,
+      80
+     ]
+    },
+    "files": {
+     "w11_seed0": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w11_seed0.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 6
+     },
+     "w12_seed0": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w12_seed0.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 4
+     },
+     "w17_seed0": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w17_seed0.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 5
+     },
+     "w18_seed0": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w18_seed0.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 5
+     },
+     "w11_seed1": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w11_seed1.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 7
+     },
+     "w12_seed1": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w12_seed1.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 3
+     },
+     "w17_seed1": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w17_seed1.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 3
+     },
+     "w18_seed1": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w18_seed1.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 8
+     },
+     "w11_seed2": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w11_seed2.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 3
+     },
+     "w12_seed2": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w12_seed2.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 4
+     },
+     "w17_seed2": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w17_seed2.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 3
+     },
+     "w18_seed2": {
+      "path": ".tmp_v8k0_rulesweep30/eval/eval_S1_d900_w18_seed2.jsonl",
+      "exists": true,
+      "rows": 20,
+      "full": 7
+     }
+    }
+   },
+   "pooled_used": [
+    58,
+    240
+   ],
+   "rate_used": 0.241667,
+   "rate_pct_used": 24.1667,
+   "cp95": {
+    "n": 240,
+    "k": 58,
+    "point": 0.241667,
+    "low": 0.188918,
+    "high": 0.300917,
+    "confidence": 0.95
+   },
+   "per_seed_rate_pct": {
+    "0": 25.0,
+    "1": 26.25,
+    "2": 21.25
+   },
+   "per_window_table": [
+    {
+     "window": 11,
+     "full": 16,
+     "n": 60,
+     "rate": 0.266667
+    },
+    {
+     "window": 12,
+     "full": 11,
+     "n": 60,
+     "rate": 0.183333
+    },
+    {
+     "window": 17,
+     "full": 11,
+     "n": 60,
+     "rate": 0.183333
+    },
+    {
+     "window": 18,
+     "full": 20,
+     "n": 60,
+     "rate": 0.333333
+    }
+   ]
+  }
+ },
+ "arms": {
+  "T1": {
+   "arm": "T1",
+   "arm_label": "45/25/8",
+   "budget": 900,
+   "rule": {
+    "name": "T1",
+    "label": "45/25/8",
+    "thresholds": {
+     "3": 45.0,
+     "2": 25.0,
+     "1": 8.0
+    }
+   },
+   "thresholds_label": "45/25/8",
+   "files": {
+    "w11_seed0": {
+     "name": "eval_T1_d900_w11_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w11_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 12,
+     "sha256": "f683507a3044a8d36bdf90db3b28a208495bfa9c9771295171647b1f8b93833e",
+     "bytes": 114029
+    },
+    "w12_seed0": {
+     "name": "eval_T1_d900_w12_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w12_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 10,
+     "sha256": "ab8e0bb02225bfd90fa1309b0c3c4ee7522e10239a3c82132735460d9691586e",
+     "bytes": 113350
+    },
+    "w17_seed0": {
+     "name": "eval_T1_d900_w17_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w17_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 10,
+     "sha256": "669dd9deb1fe73dbc6250d85901ac38a1821759feb7b1c3f1c6d4056482da471",
+     "bytes": 109503
+    },
+    "w18_seed0": {
+     "name": "eval_T1_d900_w18_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w18_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 11,
+     "sha256": "2e58d11f61cf381a4349e30a100d8ae696d2bb722b5f41cac2c8b7dbe5400c5a",
+     "bytes": 112581
+    },
+    "w11_seed1": {
+     "name": "eval_T1_d900_w11_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w11_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 11,
+     "sha256": "8d49b219770614f071a1d4587103e1b8b48c950add2074a65f0f569ec691a723",
+     "bytes": 113547
+    },
+    "w12_seed1": {
+     "name": "eval_T1_d900_w12_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w12_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 9,
+     "sha256": "5b92fee3140d661a286d4e0bbba9a85d9b85eca63fcbc98519bdd5400233e5b6",
+     "bytes": 112119
+    },
+    "w17_seed1": {
+     "name": "eval_T1_d900_w17_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w17_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 6,
+     "sha256": "c35f5fd03a4d1d802f79fb172357842bd3111c6556ed3b50d7a4cf4a68c45e50",
+     "bytes": 106244
+    },
+    "w18_seed1": {
+     "name": "eval_T1_d900_w18_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w18_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 16,
+     "sha256": "153deb229bd66bdf2fa2767092ddf8f9fb01483f864a90931bb9d09be29aeb47",
+     "bytes": 115528
+    },
+    "w11_seed2": {
+     "name": "eval_T1_d900_w11_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w11_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 7,
+     "sha256": "3e48873bff4ddabdb7f84076541aaf805270dd6e39f6d8f24b08cdfc726c81a0",
+     "bytes": 113431
+    },
+    "w12_seed2": {
+     "name": "eval_T1_d900_w12_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w12_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 8,
+     "sha256": "090a8fcaa11e429659b6fde0e21701c87640197a298fe308837507df452ad3b0",
+     "bytes": 111749
+    },
+    "w17_seed2": {
+     "name": "eval_T1_d900_w17_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w17_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 4,
+     "sha256": "aebc25ee6bb93a1603f8ff68ba680bf09051a8f92233d7bd092f7ab97aef0f28",
+     "bytes": 104414
+    },
+    "w18_seed2": {
+     "name": "eval_T1_d900_w18_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T1_d900_w18_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 8,
+     "sha256": "902240c00dde0f1c67903bd0090369627854be5e014c7794c7a6e12a01d6e17f",
+     "bytes": 112991
+    }
+   },
+   "rows": 240,
+   "expected_rows": 240,
+   "complete": true,
+   "per_window_table": [
+    {
+     "window": 11,
+     "n": 60,
+     "full": 30,
+     "rate": 0.5,
+     "cp95": {
+      "n": 60,
+      "k": 30,
+      "point": 0.5,
+      "low": 0.368062,
+      "high": 0.631938,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 3.0,
+     "alive_frames_mean": 1709.2
+    },
+    {
+     "window": 12,
+     "n": 60,
+     "full": 27,
+     "rate": 0.45,
+     "cp95": {
+      "n": 60,
+      "k": 27,
+      "point": 0.45,
+      "low": 0.321222,
+      "high": 0.583881,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 3.0,
+     "alive_frames_mean": 1686.05
+    },
+    {
+     "window": 17,
+     "n": 60,
+     "full": 20,
+     "rate": 0.333333,
+     "cp95": {
+      "n": 60,
+      "k": 20,
+      "point": 0.333333,
+      "low": 0.216869,
+      "high": 0.466873,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 3.0,
+     "alive_frames_mean": 1608.4
+    },
+    {
+     "window": 18,
+     "n": 60,
+     "full": 35,
+     "rate": 0.583333,
+     "cp95": {
+      "n": 60,
+      "k": 35,
+      "point": 0.583333,
+      "low": 0.448838,
+      "high": 0.709319,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 3.0,
+     "alive_frames_mean": 1729.3
+    }
+   ],
+   "per_seed": {
+    "0": {
+     "n": 80,
+     "full": 43,
+     "rate": 0.5375,
+     "rate_pct": 53.75,
+     "cp95": {
+      "n": 80,
+      "k": 43,
+      "point": 0.5375,
+      "low": 0.422418,
+      "high": 0.649724,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 3.0
+    },
+    "1": {
+     "n": 80,
+     "full": 42,
+     "rate": 0.525,
+     "rate_pct": 52.5,
+     "cp95": {
+      "n": 80,
+      "k": 42,
+      "point": 0.525,
+      "low": 0.410228,
+      "high": 0.637866,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 3.0
+    },
+    "2": {
+     "n": 80,
+     "full": 27,
+     "rate": 0.3375,
+     "rate_pct": 33.75,
+     "cp95": {
+      "n": 80,
+      "k": 27,
+      "point": 0.3375,
+      "low": 0.235526,
+      "high": 0.451906,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 3.0
+    }
+   },
+   "per_seed_spread_pp": 20.0,
+   "per_cell": [
+    {
+     "window": 11,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 12,
+     "rate": 0.6
+    },
+    {
+     "window": 11,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 11,
+     "rate": 0.55
+    },
+    {
+     "window": 11,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 7,
+     "rate": 0.35
+    },
+    {
+     "window": 12,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 10,
+     "rate": 0.5
+    },
+    {
+     "window": 12,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 9,
+     "rate": 0.45
+    },
+    {
+     "window": 12,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 8,
+     "rate": 0.4
+    },
+    {
+     "window": 17,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 10,
+     "rate": 0.5
+    },
+    {
+     "window": 17,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 6,
+     "rate": 0.3
+    },
+    {
+     "window": 17,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 4,
+     "rate": 0.2
+    },
+    {
+     "window": 18,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 11,
+     "rate": 0.55
+    },
+    {
+     "window": 18,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 16,
+     "rate": 0.8
+    },
+    {
+     "window": 18,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 8,
+     "rate": 0.4
+    }
+   ],
+   "pooled": {
+    "n": 240,
+    "full": 112,
+    "rate": 0.466667,
+    "cp95": {
+     "n": 240,
+     "k": 112,
+     "point": 0.466667,
+     "low": 0.402225,
+     "high": 0.531942,
+     "confidence": 0.95
+    }
+   },
+   "bomb_usage": {
+    "episodes": 240,
+    "counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 240
+    },
+    "rate_by_count": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 1.0
+    },
+    "mean": 3.0,
+    "median": 3.0,
+    "stdev": 0.0,
+    "bombs_used_total": 720,
+    "episodes_exhausted": 240,
+    "episodes_never_bombed": 0,
+    "bomb_emits_total": 1703,
+    "first_bomb_decision": {
+     "n": 240,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "last_bomb_decision": {
+     "n": 240,
+     "mean": 576.6375,
+     "median": 559.5,
+     "q1": 509.75,
+     "q3": 648.75,
+     "min": 419.0,
+     "max": 864.0,
+     "stdev": 95.2665
+    },
+    "alive_frames": {
+     "n": 240,
+     "mean": 1683.2375,
+     "median": 1775.0,
+     "q1": 1570.0,
+     "q3": 1800.0,
+     "min": 1221.0,
+     "max": 1800.0,
+     "stdev": 150.8301
+    },
+    "min_nearest_px": {
+     "n": 240,
+     "mean": 2.8086,
+     "median": 2.5962,
+     "q1": 1.5999,
+     "q3": 3.8503,
+     "min": 0.1402,
+     "max": 7.9655,
+     "stdev": 1.7344
+    }
+   },
+   "invalid_rows": 0,
+   "wall_s_total": 920.954,
+   "cells_complete": 12
+  },
+  "T2": {
+   "arm": "T2",
+   "arm_label": "40/20/5",
+   "budget": 900,
+   "rule": {
+    "name": "T2",
+    "label": "40/20/5",
+    "thresholds": {
+     "3": 40.0,
+     "2": 20.0,
+     "1": 5.0
+    }
+   },
+   "thresholds_label": "40/20/5",
+   "files": {
+    "w11_seed0": {
+     "name": "eval_T2_d900_w11_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w11_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 13,
+     "sha256": "29ea44da013ee73021846020a35919fe75d0235f3e223ac57995f5a9a479f8fc",
+     "bytes": 113556
+    },
+    "w12_seed0": {
+     "name": "eval_T2_d900_w12_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w12_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 14,
+     "sha256": "793f1f76222a6ecb56d162050b15be19b856d39444ef1fb733ac9be611b57c7d",
+     "bytes": 112523
+    },
+    "w17_seed0": {
+     "name": "eval_T2_d900_w17_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w17_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 13,
+     "sha256": "94145a97fb14f5f1d2d46d22e773e7ddebe244703109851ff053f52c98413715",
+     "bytes": 109477
+    },
+    "w18_seed0": {
+     "name": "eval_T2_d900_w18_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w18_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 16,
+     "sha256": "5b9bdf19bc1bf39d034b417eccdbb48f8bdc6e8f97439d306c9f9749339b9509",
+     "bytes": 113969
+    },
+    "w11_seed1": {
+     "name": "eval_T2_d900_w11_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w11_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 14,
+     "sha256": "091b7b34a9dad86c5940c1411fd08e2244e8014893d50dc2ca8c24a7f15015a6",
+     "bytes": 113061
+    },
+    "w12_seed1": {
+     "name": "eval_T2_d900_w12_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w12_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 14,
+     "sha256": "70f58b7702452e21d4f0bcea3571b95f2e73db11e2a711c193d8e18c4748e1af",
+     "bytes": 113173
+    },
+    "w17_seed1": {
+     "name": "eval_T2_d900_w17_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w17_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 12,
+     "sha256": "fc8dfa8ce028955e6addc3ce9b1e923b66d7bb412d4c8161fce0dbb9018cf021",
+     "bytes": 111298
+    },
+    "w18_seed1": {
+     "name": "eval_T2_d900_w18_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w18_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 14,
+     "sha256": "2cced92c58c72da5ad0006ce791e75ed797eed75935afb6dc57d13ee1a0f7bae",
+     "bytes": 114091
+    },
+    "w11_seed2": {
+     "name": "eval_T2_d900_w11_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w11_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 13,
+     "sha256": "debc9a957597824ddf3d7d947bb6c8b017037281621b51ced6ba8ab833ce5e82",
+     "bytes": 115003
+    },
+    "w12_seed2": {
+     "name": "eval_T2_d900_w12_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w12_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 11,
+     "sha256": "a6d65558297bc1d0af758b930a7e63f566a0af9dbf028e3310a9b566c96972e2",
+     "bytes": 111951
+    },
+    "w17_seed2": {
+     "name": "eval_T2_d900_w17_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w17_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 1,
+     "sha256": "e1fe52a3211a673349a2ad3c421f6793a1d7f144b5a910980cb04902ab38e52d",
+     "bytes": 102042
+    },
+    "w18_seed2": {
+     "name": "eval_T2_d900_w18_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T2_d900_w18_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 6,
+     "sha256": "09029efcefb8bf3c22535b7b8462dbe0ff79daf5aca9dbf9daf1b027c6072ca4",
+     "bytes": 111912
+    }
+   },
+   "rows": 240,
+   "expected_rows": 240,
+   "complete": true,
+   "per_window_table": [
+    {
+     "window": 11,
+     "n": 60,
+     "full": 40,
+     "rate": 0.666667,
+     "cp95": {
+      "n": 60,
+      "k": 40,
+      "point": 0.666667,
+      "low": 0.533127,
+      "high": 0.783131,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.95,
+     "alive_frames_mean": 1747.45
+    },
+    {
+     "window": 12,
+     "n": 60,
+     "full": 39,
+     "rate": 0.65,
+     "cp95": {
+      "n": 60,
+      "k": 39,
+      "point": 0.65,
+      "low": 0.515972,
+      "high": 0.768674,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.9667,
+     "alive_frames_mean": 1734.3167
+    },
+    {
+     "window": 17,
+     "n": 60,
+     "full": 26,
+     "rate": 0.433333,
+     "cp95": {
+      "n": 60,
+      "k": 26,
+      "point": 0.433333,
+      "low": 0.305881,
+      "high": 0.56759,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.9667,
+     "alive_frames_mean": 1641.8833
+    },
+    {
+     "window": 18,
+     "n": 60,
+     "full": 36,
+     "rate": 0.6,
+     "cp95": {
+      "n": 60,
+      "k": 36,
+      "point": 0.6,
+      "low": 0.465405,
+      "high": 0.724378,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 3.0,
+     "alive_frames_mean": 1737.0
+    }
+   ],
+   "per_seed": {
+    "0": {
+     "n": 80,
+     "full": 56,
+     "rate": 0.7,
+     "rate_pct": 70.0,
+     "cp95": {
+      "n": 80,
+      "k": 56,
+      "point": 0.7,
+      "low": 0.587241,
+      "high": 0.797426,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.9625
+    },
+    "1": {
+     "n": 80,
+     "full": 54,
+     "rate": 0.675,
+     "rate_pct": 67.5,
+     "cp95": {
+      "n": 80,
+      "k": 54,
+      "point": 0.675,
+      "low": 0.561063,
+      "high": 0.77554,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.9625
+    },
+    "2": {
+     "n": 80,
+     "full": 31,
+     "rate": 0.3875,
+     "rate_pct": 38.75,
+     "cp95": {
+      "n": 80,
+      "k": 31,
+      "point": 0.3875,
+      "low": 0.280565,
+      "high": 0.503024,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.9875
+    }
+   },
+   "per_seed_spread_pp": 31.25,
+   "per_cell": [
+    {
+     "window": 11,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 13,
+     "rate": 0.65
+    },
+    {
+     "window": 11,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 14,
+     "rate": 0.7
+    },
+    {
+     "window": 11,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 13,
+     "rate": 0.65
+    },
+    {
+     "window": 12,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 14,
+     "rate": 0.7
+    },
+    {
+     "window": 12,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 14,
+     "rate": 0.7
+    },
+    {
+     "window": 12,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 11,
+     "rate": 0.55
+    },
+    {
+     "window": 17,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 13,
+     "rate": 0.65
+    },
+    {
+     "window": 17,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 12,
+     "rate": 0.6
+    },
+    {
+     "window": 17,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 1,
+     "rate": 0.05
+    },
+    {
+     "window": 18,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 16,
+     "rate": 0.8
+    },
+    {
+     "window": 18,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 14,
+     "rate": 0.7
+    },
+    {
+     "window": 18,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 6,
+     "rate": 0.3
+    }
+   ],
+   "pooled": {
+    "n": 240,
+    "full": 141,
+    "rate": 0.5875,
+    "cp95": {
+     "n": 240,
+     "k": 141,
+     "point": 0.5875,
+     "low": 0.522374,
+     "high": 0.650437,
+     "confidence": 0.95
+    }
+   },
+   "bomb_usage": {
+    "episodes": 240,
+    "counts": {
+     "0": 0,
+     "1": 0,
+     "2": 7,
+     "3": 233
+    },
+    "rate_by_count": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.029167,
+     "3": 0.970833
+    },
+    "mean": 2.9708,
+    "median": 3.0,
+    "stdev": 0.1686,
+    "bombs_used_total": 713,
+    "episodes_exhausted": 233,
+    "episodes_never_bombed": 0,
+    "bomb_emits_total": 1293,
+    "first_bomb_decision": {
+     "n": 240,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "last_bomb_decision": {
+     "n": 240,
+     "mean": 606.0292,
+     "median": 601.0,
+     "q1": 532.75,
+     "q3": 678.25,
+     "min": 130.0,
+     "max": 889.0,
+     "stdev": 118.0465
+    },
+    "alive_frames": {
+     "n": 240,
+     "mean": 1715.1625,
+     "median": 1800.0,
+     "q1": 1666.5,
+     "q3": 1800.0,
+     "min": 1089.0,
+     "max": 1800.0,
+     "stdev": 137.7153
+    },
+    "min_nearest_px": {
+     "n": 240,
+     "mean": 2.2401,
+     "median": 2.061,
+     "q1": 1.2875,
+     "q3": 2.9585,
+     "min": 0.2079,
+     "max": 5.9639,
+     "stdev": 1.2579
+    }
+   },
+   "invalid_rows": 0,
+   "wall_s_total": 938.873,
+   "cells_complete": 12
+  },
+  "T3": {
+   "arm": "T3",
+   "arm_label": "35/15/3",
+   "budget": 900,
+   "rule": {
+    "name": "T3",
+    "label": "35/15/3",
+    "thresholds": {
+     "3": 35.0,
+     "2": 15.0,
+     "1": 3.0
+    }
+   },
+   "thresholds_label": "35/15/3",
+   "files": {
+    "w11_seed0": {
+     "name": "eval_T3_d900_w11_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w11_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 11,
+     "sha256": "9820ca33c862d992aed5f30b1b4f441e6e524781f7d6baa806c43f55db3a96fc",
+     "bytes": 110041
+    },
+    "w12_seed0": {
+     "name": "eval_T3_d900_w12_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w12_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 10,
+     "sha256": "ca3e69beaa8132217fbc3d04cf280ead7f613a66203464b111e8fdd089a44a75",
+     "bytes": 109388
+    },
+    "w17_seed0": {
+     "name": "eval_T3_d900_w17_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w17_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 7,
+     "sha256": "7de1e9cab78f3c4be26b08f818d84506b0c655be6f1da98494a83416a8d7e0c6",
+     "bytes": 103024
+    },
+    "w18_seed0": {
+     "name": "eval_T3_d900_w18_seed0.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w18_seed0.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 10,
+     "sha256": "625b36bea4e4134ac75b9df6516125f179a51333c6cd604f6b961bdbca79ad79",
+     "bytes": 107438
+    },
+    "w11_seed1": {
+     "name": "eval_T3_d900_w11_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w11_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 11,
+     "sha256": "32d3f972b53b5389fd243f81076320a5dcbd0a411ef3e8c8fd0bd302c46491f0",
+     "bytes": 108182
+    },
+    "w12_seed1": {
+     "name": "eval_T3_d900_w12_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w12_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 11,
+     "sha256": "4cd1bfd9c54beed64e4784d1139949a527bf93adf4be136be69804c30a20bdca",
+     "bytes": 110725
+    },
+    "w17_seed1": {
+     "name": "eval_T3_d900_w17_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w17_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 8,
+     "sha256": "36ef56eb3d6b67fce50a54b6028ed8bd349421d5014306209b60d1994daa97e2",
+     "bytes": 102374
+    },
+    "w18_seed1": {
+     "name": "eval_T3_d900_w18_seed1.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w18_seed1.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 12,
+     "sha256": "e47e27d345f1ba0bdd88320a756986fa3fa52f164566d1203895f57a2f321bb3",
+     "bytes": 110323
+    },
+    "w11_seed2": {
+     "name": "eval_T3_d900_w11_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w11_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 10,
+     "sha256": "706bb782419ae9d1d8c4909d29260909a48ab297dca5156fd17df94a186d2d50",
+     "bytes": 109634
+    },
+    "w12_seed2": {
+     "name": "eval_T3_d900_w12_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w12_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 11,
+     "sha256": "fa5e68a157303211c95669a207c804d9516b9d7ee61fe7c3f89c84fb036b1b30",
+     "bytes": 108611
+    },
+    "w17_seed2": {
+     "name": "eval_T3_d900_w17_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w17_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 3,
+     "sha256": "676fd60a018237ce40f8437f11c9a64c3e1627b16bbe24ca41163be30803ad6e",
+     "bytes": 99071
+    },
+    "w18_seed2": {
+     "name": "eval_T3_d900_w18_seed2.jsonl",
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8o0_ruletight/eval/eval_T3_d900_w18_seed2.jsonl",
+     "exists": true,
+     "rows": 20,
+     "full": 13,
+     "sha256": "506b69823c4f440e06d9b054b50eeb0c54d2b4015cdd9b561a20f22ac5bcaf06",
+     "bytes": 109805
+    }
+   },
+   "rows": 240,
+   "expected_rows": 240,
+   "complete": true,
+   "per_window_table": [
+    {
+     "window": 11,
+     "n": 60,
+     "full": 32,
+     "rate": 0.533333,
+     "cp95": {
+      "n": 60,
+      "k": 32,
+      "point": 0.533333,
+      "low": 0.399965,
+      "high": 0.663301,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.6833,
+     "alive_frames_mean": 1651.2333
+    },
+    {
+     "window": 12,
+     "n": 60,
+     "full": 32,
+     "rate": 0.533333,
+     "cp95": {
+      "n": 60,
+      "k": 32,
+      "point": 0.533333,
+      "low": 0.399965,
+      "high": 0.663301,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.8,
+     "alive_frames_mean": 1667.4167
+    },
+    {
+     "window": 17,
+     "n": 60,
+     "full": 18,
+     "rate": 0.3,
+     "cp95": {
+      "n": 60,
+      "k": 18,
+      "point": 0.3,
+      "low": 0.188451,
+      "high": 0.432083,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.75,
+     "alive_frames_mean": 1482.6333
+    },
+    {
+     "window": 18,
+     "n": 60,
+     "full": 35,
+     "rate": 0.583333,
+     "cp95": {
+      "n": 60,
+      "k": 35,
+      "point": 0.583333,
+      "low": 0.448838,
+      "high": 0.709319,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.7333,
+     "alive_frames_mean": 1663.6
+    }
+   ],
+   "per_seed": {
+    "0": {
+     "n": 80,
+     "full": 38,
+     "rate": 0.475,
+     "rate_pct": 47.5,
+     "cp95": {
+      "n": 80,
+      "k": 38,
+      "point": 0.475,
+      "low": 0.362134,
+      "high": 0.589772,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.7375
+    },
+    "1": {
+     "n": 80,
+     "full": 42,
+     "rate": 0.525,
+     "rate_pct": 52.5,
+     "cp95": {
+      "n": 80,
+      "k": 42,
+      "point": 0.525,
+      "low": 0.410228,
+      "high": 0.637866,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.7125
+    },
+    "2": {
+     "n": 80,
+     "full": 37,
+     "rate": 0.4625,
+     "rate_pct": 46.25,
+     "cp95": {
+      "n": 80,
+      "k": 37,
+      "point": 0.4625,
+      "low": 0.350276,
+      "high": 0.577582,
+      "confidence": 0.95
+     },
+     "bombs_used_mean": 2.775
+    }
+   },
+   "per_seed_spread_pp": 6.25,
+   "per_cell": [
+    {
+     "window": 11,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 11,
+     "rate": 0.55
+    },
+    {
+     "window": 11,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 11,
+     "rate": 0.55
+    },
+    {
+     "window": 11,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 10,
+     "rate": 0.5
+    },
+    {
+     "window": 12,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 10,
+     "rate": 0.5
+    },
+    {
+     "window": 12,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 11,
+     "rate": 0.55
+    },
+    {
+     "window": 12,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 11,
+     "rate": 0.55
+    },
+    {
+     "window": 17,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 7,
+     "rate": 0.35
+    },
+    {
+     "window": 17,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 8,
+     "rate": 0.4
+    },
+    {
+     "window": 17,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 3,
+     "rate": 0.15
+    },
+    {
+     "window": 18,
+     "policy_seed": 0,
+     "n": 20,
+     "full": 10,
+     "rate": 0.5
+    },
+    {
+     "window": 18,
+     "policy_seed": 1,
+     "n": 20,
+     "full": 12,
+     "rate": 0.6
+    },
+    {
+     "window": 18,
+     "policy_seed": 2,
+     "n": 20,
+     "full": 13,
+     "rate": 0.65
+    }
+   ],
+   "pooled": {
+    "n": 240,
+    "full": 117,
+    "rate": 0.4875,
+    "cp95": {
+     "n": 240,
+     "k": 117,
+     "point": 0.4875,
+     "low": 0.422678,
+     "high": 0.552635,
+     "confidence": 0.95
+    }
+   },
+   "bomb_usage": {
+    "episodes": 240,
+    "counts": {
+     "0": 0,
+     "1": 0,
+     "2": 62,
+     "3": 178
+    },
+    "rate_by_count": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.258333,
+     "3": 0.741667
+    },
+    "mean": 2.7417,
+    "median": 3.0,
+    "stdev": 0.4386,
+    "bombs_used_total": 658,
+    "episodes_exhausted": 178,
+    "episodes_never_bombed": 0,
+    "bomb_emits_total": 935,
+    "first_bomb_decision": {
+     "n": 240,
+     "mean": 0.425,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.25,
+     "min": 0.0,
+     "max": 3.0,
+     "stdev": 0.7833
+    },
+    "last_bomb_decision": {
+     "n": 240,
+     "mean": 542.3292,
+     "median": 566.0,
+     "q1": 432.5,
+     "q3": 656.5,
+     "min": 128.0,
+     "max": 898.0,
+     "stdev": 179.096
+    },
+    "alive_frames": {
+     "n": 240,
+     "mean": 1616.2208,
+     "median": 1782.5,
+     "q1": 1484.75,
+     "q3": 1800.0,
+     "min": 830.0,
+     "max": 1800.0,
+     "stdev": 249.8755
+    },
+    "min_nearest_px": {
+     "n": 240,
+     "mean": 2.0959,
+     "median": 1.8198,
+     "q1": 1.2163,
+     "q3": 2.8736,
+     "min": 0.0313,
+     "max": 8.0822,
+     "stdev": 1.2497
+    }
+   },
+   "invalid_rows": 0,
+   "wall_s_total": 896.601,
+   "cells_complete": 12
+  }
+ },
+ "table": [
+  {
+   "arm": "T1",
+   "rule": "45/25/8",
+   "pooled_full": 112,
+   "pooled_n": 240,
+   "pooled_rate": 0.466667,
+   "pooled_rate_pct": 46.6667,
+   "cp95_low": 0.402225,
+   "cp95_high": 0.531942,
+   "bombs_mean": 3.0,
+   "bombs0": 0,
+   "bombs1": 0,
+   "bombs2": 0,
+   "bombs3": 240,
+   "seed_spread_pp": 20.0,
+   "fisher_p_vs_B1": 0.07011703922956397,
+   "fisher_p_vs_R0": 1.8021583718153234e-07,
+   "difference_pp_vs_B1": 7.0834,
+   "S_turn_below_B1": false,
+   "complete": true,
+   "w11": "30/60",
+   "w12": "27/60",
+   "w17": "20/60",
+   "w18": "35/60"
+  },
+  {
+   "arm": "T2",
+   "rule": "40/20/5",
+   "pooled_full": 141,
+   "pooled_n": 240,
+   "pooled_rate": 0.5875,
+   "pooled_rate_pct": 58.75,
+   "cp95_low": 0.522374,
+   "cp95_high": 0.650437,
+   "bombs_mean": 2.9708,
+   "bombs0": 0,
+   "bombs1": 0,
+   "bombs2": 7,
+   "bombs3": 233,
+   "seed_spread_pp": 31.25,
+   "fisher_p_vs_B1": 1.8946352413687477e-05,
+   "fisher_p_vs_R0": 7.595607911625873e-15,
+   "difference_pp_vs_B1": 19.1667,
+   "S_turn_below_B1": false,
+   "complete": true,
+   "w11": "40/60",
+   "w12": "39/60",
+   "w17": "26/60",
+   "w18": "36/60"
+  },
+  {
+   "arm": "T3",
+   "rule": "35/15/3",
+   "pooled_full": 117,
+   "pooled_n": 240,
+   "pooled_rate": 0.4875,
+   "pooled_rate_pct": 48.75,
+   "cp95_low": 0.422678,
+   "cp95_high": 0.552635,
+   "bombs_mean": 2.7417,
+   "bombs0": 0,
+   "bombs1": 0,
+   "bombs2": 62,
+   "bombs3": 178,
+   "seed_spread_pp": 6.25,
+   "fisher_p_vs_B1": 0.02673090680696684,
+   "fisher_p_vs_R0": 1.526423276773681e-08,
+   "difference_pp_vs_B1": 9.1667,
+   "S_turn_below_B1": false,
+   "complete": true,
+   "w11": "32/60",
+   "w12": "32/60",
+   "w17": "18/60",
+   "w18": "35/60"
+  }
+ ],
+ "verdict": {
+  "P1": {
+   "requirement": "some arm >= 45 % at 900 decisions AND one-sided Fisher p < 0.05 vs 50/30/10's 95/240 = 39.5833 %",
+   "threshold_rate": 0.45,
+   "alpha": 0.05,
+   "per_arm": {
+    "T1": {
+     "arm": "T1",
+     "arm_label": "45/25/8",
+     "requirement": "pooled 30 s survival >= 45 % AND one-sided Fisher p < 0.05 against 50/30/10's 95/240 = 39.5833 %",
+     "threshold_rate": 0.45,
+     "alpha": 0.05,
+     "baseline": {
+      "arm": "B1 = v8.22.0 F2 (50/30/10)",
+      "pooled": [
+       95,
+       240
+      ],
+      "rate": 0.395833
+     },
+     "observed": 0.466667,
+     "cp95": {
+      "n": 240,
+      "k": 112,
+      "point": 0.466667,
+      "low": 0.402225,
+      "high": 0.531942,
+      "confidence": 0.95
+     },
+     "rate_gate": true,
+     "fisher_greater_vs_B1": {
+      "table": [
+       [
+        112,
+        128
+       ],
+       [
+        95,
+        145
+       ]
+      ],
+      "arm": {
+       "full": 112,
+       "n": 240,
+       "rate": 0.466667
+      },
+      "ref": {
+       "full": 95,
+       "n": 240,
+       "rate": 0.395833
+      },
+      "difference_pp": 7.0833,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.07011703922956397,
+      "odds_ratio": 1.3355263157894737,
+      "odds_ratio_haldane": 1.333856214476338
+     },
+     "fisher_p": 0.07011703922956397,
+     "fisher_significant": false,
+     "passed": false,
+     "difference_pp_vs_B1": 7.0834,
+     "fisher_less_vs_B1": 0.9514889077841026,
+     "fisher_greater_vs_R0": {
+      "table": [
+       [
+        112,
+        128
+       ],
+       [
+        58,
+        182
+       ]
+      ],
+      "arm": {
+       "full": 112,
+       "n": 240,
+       "rate": 0.466667
+      },
+      "ref": {
+       "full": 58,
+       "n": 240,
+       "rate": 0.241667
+      },
+      "difference_pp": 22.5,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 1.8021583718153234e-07,
+      "odds_ratio": 2.7456896551724137,
+      "odds_ratio_haldane": 2.7312181981442682
+     },
+     "fisher_p_vs_R0": 1.8021583718153234e-07,
+     "difference_pp_vs_R0": 22.5,
+     "cp95_overlaps_B1": true,
+     "cp95_overlaps_R0": false,
+     "S_turn_below_B1": false,
+     "P2": {
+      "requirement": "three-seed range <= 20.0 pp",
+      "per_seed_rate_pct": {
+       "0": 53.75,
+       "1": 52.5,
+       "2": 33.75
+      },
+      "spread_pp": 20.0,
+      "passed": true
+     }
+    },
+    "T2": {
+     "arm": "T2",
+     "arm_label": "40/20/5",
+     "requirement": "pooled 30 s survival >= 45 % AND one-sided Fisher p < 0.05 against 50/30/10's 95/240 = 39.5833 %",
+     "threshold_rate": 0.45,
+     "alpha": 0.05,
+     "baseline": {
+      "arm": "B1 = v8.22.0 F2 (50/30/10)",
+      "pooled": [
+       95,
+       240
+      ],
+      "rate": 0.395833
+     },
+     "observed": 0.5875,
+     "cp95": {
+      "n": 240,
+      "k": 141,
+      "point": 0.5875,
+      "low": 0.522374,
+      "high": 0.650437,
+      "confidence": 0.95
+     },
+     "rate_gate": true,
+     "fisher_greater_vs_B1": {
+      "table": [
+       [
+        141,
+        99
+       ],
+       [
+        95,
+        145
+       ]
+      ],
+      "arm": {
+       "full": 141,
+       "n": 240,
+       "rate": 0.5875
+      },
+      "ref": {
+       "full": 95,
+       "n": 240,
+       "rate": 0.395833
+      },
+      "difference_pp": 19.1667,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 1.8946352413687477e-05,
+      "odds_ratio": 2.1738437001594897,
+      "odds_ratio_haldane": 2.1666710515930436
+     },
+     "fisher_p": 1.8946352413687477e-05,
+     "fisher_significant": true,
+     "passed": true,
+     "difference_pp_vs_B1": 19.1667,
+     "fisher_less_vs_B1": 0.999991622410782,
+     "fisher_greater_vs_R0": {
+      "table": [
+       [
+        141,
+        99
+       ],
+       [
+        58,
+        182
+       ]
+      ],
+      "arm": {
+       "full": 141,
+       "n": 240,
+       "rate": 0.5875
+      },
+      "ref": {
+       "full": 58,
+       "n": 240,
+       "rate": 0.241667
+      },
+      "difference_pp": 34.5833,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 7.595607911625873e-15,
+      "odds_ratio": 4.469174503657262,
+      "odds_ratio_haldane": 4.436498732981145
+     },
+     "fisher_p_vs_R0": 7.595607911625873e-15,
+     "difference_pp_vs_R0": 34.5833,
+     "cp95_overlaps_B1": false,
+     "cp95_overlaps_R0": false,
+     "S_turn_below_B1": false,
+     "P2": {
+      "requirement": "three-seed range <= 20.0 pp",
+      "per_seed_rate_pct": {
+       "0": 70.0,
+       "1": 67.5,
+       "2": 38.75
+      },
+      "spread_pp": 31.25,
+      "passed": false
+     }
+    },
+    "T3": {
+     "arm": "T3",
+     "arm_label": "35/15/3",
+     "requirement": "pooled 30 s survival >= 45 % AND one-sided Fisher p < 0.05 against 50/30/10's 95/240 = 39.5833 %",
+     "threshold_rate": 0.45,
+     "alpha": 0.05,
+     "baseline": {
+      "arm": "B1 = v8.22.0 F2 (50/30/10)",
+      "pooled": [
+       95,
+       240
+      ],
+      "rate": 0.395833
+     },
+     "observed": 0.4875,
+     "cp95": {
+      "n": 240,
+      "k": 117,
+      "point": 0.4875,
+      "low": 0.422678,
+      "high": 0.552635,
+      "confidence": 0.95
+     },
+     "rate_gate": true,
+     "fisher_greater_vs_B1": {
+      "table": [
+       [
+        117,
+        123
+       ],
+       [
+        95,
+        145
+       ]
+      ],
+      "arm": {
+       "full": 117,
+       "n": 240,
+       "rate": 0.4875
+      },
+      "ref": {
+       "full": 95,
+       "n": 240,
+       "rate": 0.395833
+      },
+      "difference_pp": 9.1667,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 0.02673090680696684,
+      "odds_ratio": 1.4518613607188704,
+      "odds_ratio_haldane": 1.4495410899378935
+     },
+     "fisher_p": 0.02673090680696684,
+     "fisher_significant": true,
+     "passed": true,
+     "difference_pp_vs_B1": 9.1667,
+     "fisher_less_vs_B1": 0.9828013251162184,
+     "fisher_greater_vs_R0": {
+      "table": [
+       [
+        117,
+        123
+       ],
+       [
+        58,
+        182
+       ]
+      ],
+      "arm": {
+       "full": 117,
+       "n": 240,
+       "rate": 0.4875
+      },
+      "ref": {
+       "full": 58,
+       "n": 240,
+       "rate": 0.241667
+      },
+      "difference_pp": 24.5833,
+      "alternative": "arm > ref (one-sided)",
+      "p_value": 1.526423276773681e-08,
+      "odds_ratio": 2.984861227922624,
+      "odds_ratio_haldane": 2.968095781860964
+     },
+     "fisher_p_vs_R0": 1.526423276773681e-08,
+     "difference_pp_vs_R0": 24.5833,
+     "cp95_overlaps_B1": true,
+     "cp95_overlaps_R0": false,
+     "S_turn_below_B1": false,
+     "P2": {
+      "requirement": "three-seed range <= 20.0 pp",
+      "per_seed_rate_pct": {
+       "0": 47.5,
+       "1": 52.5,
+       "2": 46.25
+      },
+      "spread_pp": 6.25,
+      "passed": true
+     }
+    }
+   },
+   "arms_passing": [
+    "T2",
+    "T3"
+   ],
+   "passed": true,
+   "best_arm": "T2"
+  },
+  "P2": {
+   "requirement": "that arm's three-seed range <= 20.0 pp",
+   "per_arm": {
+    "T1": {
+     "requirement": "three-seed range <= 20.0 pp",
+     "per_seed_rate_pct": {
+      "0": 53.75,
+      "1": 52.5,
+      "2": 33.75
+     },
+     "spread_pp": 20.0,
+     "passed": true
+    },
+    "T2": {
+     "requirement": "three-seed range <= 20.0 pp",
+     "per_seed_rate_pct": {
+      "0": 70.0,
+      "1": 67.5,
+      "2": 38.75
+     },
+     "spread_pp": 31.25,
+     "passed": false
+    },
+    "T3": {
+     "requirement": "three-seed range <= 20.0 pp",
+     "per_seed_rate_pct": {
+      "0": 47.5,
+      "1": 52.5,
+      "2": 46.25
+     },
+     "spread_pp": 6.25,
+     "passed": true
+    }
+   },
+   "held": true,
+   "held_by": [
+    "T3"
+   ],
+   "held_by_best_arm": false,
+   "failed_by": [
+    "T2"
+   ]
+  },
+  "P3": {
+   "requirement": "bomb-usage distribution reported (descriptive; the mean may fall below 3.00 this round)",
+   "expected_mean": 3.0,
+   "observed_mean": {
+    "T1": 3.0,
+    "T2": 2.9708,
+    "T3": 2.7417
+   },
+   "bomb_usage": {
+    "T1": {
+     "episodes": 240,
+     "counts": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 240
+     },
+     "rate_by_count": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 1.0
+     },
+     "mean": 3.0,
+     "median": 3.0,
+     "stdev": 0.0,
+     "bombs_used_total": 720,
+     "episodes_exhausted": 240,
+     "episodes_never_bombed": 0,
+     "bomb_emits_total": 1703,
+     "first_bomb_decision": {
+      "n": 240,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "last_bomb_decision": {
+      "n": 240,
+      "mean": 576.6375,
+      "median": 559.5,
+      "q1": 509.75,
+      "q3": 648.75,
+      "min": 419.0,
+      "max": 864.0,
+      "stdev": 95.2665
+     },
+     "alive_frames": {
+      "n": 240,
+      "mean": 1683.2375,
+      "median": 1775.0,
+      "q1": 1570.0,
+      "q3": 1800.0,
+      "min": 1221.0,
+      "max": 1800.0,
+      "stdev": 150.8301
+     },
+     "min_nearest_px": {
+      "n": 240,
+      "mean": 2.8086,
+      "median": 2.5962,
+      "q1": 1.5999,
+      "q3": 3.8503,
+      "min": 0.1402,
+      "max": 7.9655,
+      "stdev": 1.7344
+     }
+    },
+    "T2": {
+     "episodes": 240,
+     "counts": {
+      "0": 0,
+      "1": 0,
+      "2": 7,
+      "3": 233
+     },
+     "rate_by_count": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.029167,
+      "3": 0.970833
+     },
+     "mean": 2.9708,
+     "median": 3.0,
+     "stdev": 0.1686,
+     "bombs_used_total": 713,
+     "episodes_exhausted": 233,
+     "episodes_never_bombed": 0,
+     "bomb_emits_total": 1293,
+     "first_bomb_decision": {
+      "n": 240,
+      "mean": 0.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "stdev": 0.0
+     },
+     "last_bomb_decision": {
+      "n": 240,
+      "mean": 606.0292,
+      "median": 601.0,
+      "q1": 532.75,
+      "q3": 678.25,
+      "min": 130.0,
+      "max": 889.0,
+      "stdev": 118.0465
+     },
+     "alive_frames": {
+      "n": 240,
+      "mean": 1715.1625,
+      "median": 1800.0,
+      "q1": 1666.5,
+      "q3": 1800.0,
+      "min": 1089.0,
+      "max": 1800.0,
+      "stdev": 137.7153
+     },
+     "min_nearest_px": {
+      "n": 240,
+      "mean": 2.2401,
+      "median": 2.061,
+      "q1": 1.2875,
+      "q3": 2.9585,
+      "min": 0.2079,
+      "max": 5.9639,
+      "stdev": 1.2579
+     }
+    },
+    "T3": {
+     "episodes": 240,
+     "counts": {
+      "0": 0,
+      "1": 0,
+      "2": 62,
+      "3": 178
+     },
+     "rate_by_count": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.258333,
+      "3": 0.741667
+     },
+     "mean": 2.7417,
+     "median": 3.0,
+     "stdev": 0.4386,
+     "bombs_used_total": 658,
+     "episodes_exhausted": 178,
+     "episodes_never_bombed": 0,
+     "bomb_emits_total": 935,
+     "first_bomb_decision": {
+      "n": 240,
+      "mean": 0.425,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.25,
+      "min": 0.0,
+      "max": 3.0,
+      "stdev": 0.7833
+     },
+     "last_bomb_decision": {
+      "n": 240,
+      "mean": 542.3292,
+      "median": 566.0,
+      "q1": 432.5,
+      "q3": 656.5,
+      "min": 128.0,
+      "max": 898.0,
+      "stdev": 179.096
+     },
+     "alive_frames": {
+      "n": 240,
+      "mean": 1616.2208,
+      "median": 1782.5,
+      "q1": 1484.75,
+      "q3": 1800.0,
+      "min": 830.0,
+      "max": 1800.0,
+      "stdev": 249.8755
+     },
+     "min_nearest_px": {
+      "n": 240,
+      "mean": 2.0959,
+      "median": 1.8198,
+      "q1": 1.2163,
+      "q3": 2.8736,
+      "min": 0.0313,
+      "max": 8.0822,
+      "stdev": 1.2497
+     }
+    }
+   }
+  },
+  "stop_condition": "S-rise",
+  "stop_conditions_held": [
+   "S-rise",
+   "S-variance"
+  ],
+  "stop_text": "P1 and P2 both hold for T3 35/15/3 px 48.7500 % (seed spread 6.25 pp): tightening still works and it can still be stable, so the prereg's next step is 30 / 10 / 2 (not part of this round); S-variance ALSO holds for T2 40/20/5 px 58.7500 % (seed spread 31.25 pp) -- the higher expectation carries the wider seeds",
+  "S-rise": {
+   "condition": "P1 and P2 both hold",
+   "held": true,
+   "arms": [
+    "T3"
+   ],
+   "text": "T3 35/15/3 px 48.7500 % (seed spread 6.25 pp)"
+  },
+  "S-variance": {
+   "condition": "P1 holds but P2 fails",
+   "held": true,
+   "arms": [
+    "T2"
+   ],
+   "text": "T2 40/20/5 px 58.7500 % (seed spread 31.25 pp)"
+  },
+  "S-turn": {
+   "condition": "some arm < 50/30/10's 39.5833 %",
+   "held": false,
+   "arms_below_B1": []
+  },
+  "S-fork": {
+   "condition": "the D3 fidelity gate fails",
+   "held": false,
+   "d3_all_pass": true
+  }
+ },
+ "invalid_rows": 0,
+ "notes": [
+  "No training and no collection: this file only evaluates.",
+  "The candidate head is frozen; only the threshold triple moves.",
+  "B1 (50/30/10 = 95/240) and R0 (60/40/20 = 58/240) are NOT re-run: both are re-derived from their 240 raw rows on disk.",
+  "P1's Fisher test is one-sided (arm > B1); P2 is a per-seed range, not a test; S-turn is a descriptive comparison against B1.",
+  "The 12 (seed, window) cells are not independent samples; the pooled rate carries its exact (Clopper-Pearson) interval."
+ ]
+}

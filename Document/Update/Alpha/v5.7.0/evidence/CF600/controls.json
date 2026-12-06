@@ -1,0 +1,364 @@
+{
+ "schema": "v570-cf600-controls/1",
+ "producer": "tools/rl/v570_cf600.py (live engine, HarnessClient role=shadow)",
+ "created_at": "2026-11-22T00:07:53+0800",
+ "prereg": "Document/Update/Alpha/v5.7.0/PREREGISTRATION_CF600_001.md §1 ('两条内部对照 … 不进主判据')",
+ "purpose": "separate 'coverage expanded to 600 decisions' from 'the label horizon changed 120 -> 240': both controls see one pool only",
+ "train_only": true,
+ "controls": {
+  "base": {
+   "report": "train_control_base.json",
+   "rows_by_pool": {
+    "base": 5166,
+    "new": 0
+   },
+   "loss_first_epoch": 0.675622,
+   "loss_last_epoch": 0.3871,
+   "final_train_bce": 0.387439,
+   "train_accuracy": 0.816923,
+   "per_pool_metrics": {
+    "base": {
+     "rows": 5166,
+     "bce": 0.387439,
+     "accuracy": 0.816923,
+     "positive_rate": 0.545802
+    }
+   },
+   "ckpt_sha256": "becc496c3bf00bc673a238fbb7fb2734c3bed7eccc81e6db817eb6cb4f5abcf7",
+   "evaluated": "descriptive only",
+   "why_not_evaluated": "the checklist fixes the evaluation to the three main seeds x greedy/stochastic; the controls are train-only and therefore cannot separate coverage from horizon on the P1-P3 endpoints",
+   "evaluation": "same protocol as the main arm (dev 11/12/17/18, 300 episodes per cell, 600-decision cap, greedy + stochastic); added after the main evaluation, NOT part of P1-P4"
+  },
+  "new": {
+   "report": "train_control_new.json",
+   "rows_by_pool": {
+    "base": 0,
+    "new": 2400
+   },
+   "loss_first_epoch": 0.680445,
+   "loss_last_epoch": 0.449719,
+   "final_train_bce": 0.449316,
+   "train_accuracy": 0.783727,
+   "per_pool_metrics": {
+    "new": {
+     "rows": 2400,
+     "bce": 0.449316,
+     "accuracy": 0.783727,
+     "positive_rate": 0.38713
+    }
+   },
+   "ckpt_sha256": "e1794f5cac616576618397eb4900280086157d5e482e53a367e8967286022965",
+   "evaluated": "descriptive only",
+   "why_not_evaluated": "the checklist fixes the evaluation to the three main seeds x greedy/stochastic; the controls are train-only and therefore cannot separate coverage from horizon on the P1-P3 endpoints",
+   "evaluation": "same protocol as the main arm (dev 11/12/17/18, 300 episodes per cell, 600-decision cap, greedy + stochastic); added after the main evaluation, NOT part of P1-P4"
+  }
+ },
+ "main": {
+  "0": {
+   "report": "train_seed0.json",
+   "rows_by_pool": {
+    "base": 5166,
+    "new": 2400
+   },
+   "loss_first_epoch": 0.663712,
+   "loss_last_epoch": 0.389422,
+   "final_train_bce": 0.377883,
+   "train_accuracy": 0.820315,
+   "ckpt_sha256": "feb072a43df3984e9a08539b4efbb3481877c6fae67d026860bd83d673d147f6"
+  },
+  "1": {
+   "report": "train_seed1.json",
+   "rows_by_pool": {
+    "base": 5166,
+    "new": 2400
+   },
+   "loss_first_epoch": 0.664943,
+   "loss_last_epoch": 0.390826,
+   "final_train_bce": 0.379045,
+   "train_accuracy": 0.817612,
+   "ckpt_sha256": "4fd00dbda1f8174fbbdd2df8ce400f984b43bbe6bcb367bb574365382b0bab52"
+  },
+  "2": {
+   "report": "train_seed2.json",
+   "rows_by_pool": {
+    "base": 5166,
+    "new": 2400
+   },
+   "loss_first_epoch": 0.665009,
+   "loss_last_epoch": 0.395267,
+   "final_train_bce": 0.381593,
+   "train_accuracy": 0.817142,
+   "ckpt_sha256": "0d2d447a5e7030787bd97571c2514bdf06aec178463e10e4959eace9d1093a31"
+  }
+ },
+ "descriptive_eval": {
+  "schema": "v570-cf600-control-eval/1",
+  "note": "descriptive only; prereg §1 keeps both controls out of P1-P4.  Added after the main evaluation because the main arm's >=300 rate moved; it is not used in any verdict.",
+  "decisions_cap": 600,
+  "episodes_per_cell": 300,
+  "windows": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "arms": {
+   "base": {
+    "stochastic": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v570_cf600/control_eval/eval_stochastic_control_base.jsonl",
+     "sha256": "c16a27889e511502d4a643e8888d97084a95264d82793e31e1bd8e3386498bae",
+     "rows": 1200,
+     "pooled": {
+      "n": 1200,
+      "mean": 114.7133,
+      "median": 51.0,
+      "min": 29.0,
+      "max": 600.0,
+      "ge_300": 148,
+      "ge_300_rate": 0.123333,
+      "ge_600": 1,
+      "distinct_values": 267
+     },
+     "cells": {
+      "11": {
+       "n": 300,
+       "mean": 84.52,
+       "median": 51.0,
+       "min": 31.0,
+       "max": 519.0,
+       "ge_300": 15,
+       "ge_300_rate": 0.05,
+       "ge_600": 0,
+       "distinct_values": 93
+      },
+      "12": {
+       "n": 300,
+       "mean": 112.6,
+       "median": 52.5,
+       "min": 30.0,
+       "max": 510.0,
+       "ge_300": 29,
+       "ge_300_rate": 0.096667,
+       "ge_600": 0,
+       "distinct_values": 116
+      },
+      "17": {
+       "n": 300,
+       "mean": 205.81,
+       "median": 177.5,
+       "min": 36.0,
+       "max": 600.0,
+       "ge_300": 96,
+       "ge_300_rate": 0.32,
+       "ge_600": 1,
+       "distinct_values": 142
+      },
+      "18": {
+       "n": 300,
+       "mean": 55.9233,
+       "median": 37.0,
+       "min": 29.0,
+       "max": 509.0,
+       "ge_300": 8,
+       "ge_300_rate": 0.026667,
+       "ge_600": 0,
+       "distinct_values": 61
+      }
+     }
+    },
+    "greedy": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v570_cf600/control_eval/eval_greedy_control_base.jsonl",
+     "sha256": "219f58933f43380c106ea084b7916f7b0465259b319e35e63b64c05a7d1dd9fb",
+     "rows": 1200,
+     "pooled": {
+      "n": 1200,
+      "mean": 194.75,
+      "median": 123.0,
+      "min": 30.0,
+      "max": 503.0,
+      "ge_300": 300,
+      "ge_300_rate": 0.25,
+      "ge_600": 0,
+      "distinct_values": 4
+     },
+     "cells": {
+      "11": {
+       "n": 300,
+       "mean": 30.0,
+       "median": 30.0,
+       "min": 30.0,
+       "max": 30.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 1
+      },
+      "12": {
+       "n": 300,
+       "mean": 189.0,
+       "median": 189.0,
+       "min": 189.0,
+       "max": 189.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 1
+      },
+      "17": {
+       "n": 300,
+       "mean": 503.0,
+       "median": 503.0,
+       "min": 503.0,
+       "max": 503.0,
+       "ge_300": 300,
+       "ge_300_rate": 1.0,
+       "ge_600": 0,
+       "distinct_values": 1
+      },
+      "18": {
+       "n": 300,
+       "mean": 57.0,
+       "median": 57.0,
+       "min": 57.0,
+       "max": 57.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 1
+      }
+     }
+    }
+   },
+   "new": {
+    "stochastic": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v570_cf600/control_eval/eval_stochastic_control_new.jsonl",
+     "sha256": "c7e8e6f1f692a8f056f30924a395f7107409efe5ea3f919ccfea30f10019dcfb",
+     "rows": 1200,
+     "pooled": {
+      "n": 1200,
+      "mean": 134.7617,
+      "median": 136.0,
+      "min": 31.0,
+      "max": 270.0,
+      "ge_300": 0,
+      "ge_300_rate": 0.0,
+      "ge_600": 0,
+      "distinct_values": 61
+     },
+     "cells": {
+      "11": {
+       "n": 300,
+       "mean": 136.3633,
+       "median": 131.0,
+       "min": 127.0,
+       "max": 254.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 20
+      },
+      "12": {
+       "n": 300,
+       "mean": 161.75,
+       "median": 163.0,
+       "min": 157.0,
+       "max": 166.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 9
+      },
+      "17": {
+       "n": 300,
+       "mean": 174.0433,
+       "median": 218.0,
+       "min": 36.0,
+       "max": 270.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 12
+      },
+      "18": {
+       "n": 300,
+       "mean": 66.89,
+       "median": 32.0,
+       "min": 31.0,
+       "max": 261.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 34
+      }
+     }
+    },
+    "greedy": {
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v570_cf600/control_eval/eval_greedy_control_new.jsonl",
+     "sha256": "bee16068659be7cf11e7516aa364caf40a7710fbc3d276a48aa2ca5f56233946",
+     "rows": 1200,
+     "pooled": {
+      "n": 1200,
+      "mean": 96.75,
+      "median": 97.5,
+      "min": 31.0,
+      "max": 161.0,
+      "ge_300": 0,
+      "ge_300_rate": 0.0,
+      "ge_600": 0,
+      "distinct_values": 4
+     },
+     "cells": {
+      "11": {
+       "n": 300,
+       "mean": 159.0,
+       "median": 159.0,
+       "min": 159.0,
+       "max": 159.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 1
+      },
+      "12": {
+       "n": 300,
+       "mean": 161.0,
+       "median": 161.0,
+       "min": 161.0,
+       "max": 161.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 1
+      },
+      "17": {
+       "n": 300,
+       "mean": 36.0,
+       "median": 36.0,
+       "min": 36.0,
+       "max": 36.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 1
+      },
+      "18": {
+       "n": 300,
+       "mean": 31.0,
+       "median": 31.0,
+       "min": 31.0,
+       "max": 31.0,
+       "ge_300": 0,
+       "ge_300_rate": 0.0,
+       "ge_600": 0,
+       "distinct_values": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ "descriptive_eval_source": {
+  "path": ".tmp_v570_cf600/control_eval.json",
+  "sha256": "8b91f9bcaed1f2101c6151e2b68a925903b5b9811225dec4a5b2449fb8a3d0bb"
+ }
+}

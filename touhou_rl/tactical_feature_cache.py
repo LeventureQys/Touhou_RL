@@ -67,7 +67,7 @@ def build(manifest, baseline, out, *, device='cpu', batch_size=16):
     obj = validate_training_gate(manifest)
     audit = audit_manifest(manifest)
     manifest_sha = file_sha(manifest)
-    if not audit.get('passed') or audit.get('manifest_sha256') != manifest_sha:
+    if audit.get('passed') is not True or audit.get('manifest_sha256') != manifest_sha:
         raise ValueError('manifest audit rejected')
     events, assets = _events(manifest, obj)
     baseline_sha = file_sha(baseline)
@@ -135,6 +135,8 @@ def build(manifest, baseline, out, *, device='cpu', batch_size=16):
                   rows_per_second=rows/elapsed, events=summaries,
                   peak_allocated_bytes=torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None,
                   test_tensor_loaded=False, test_cache_created=False,
+                   objective='f2_behavior_cloning' if obj['schema'] == 'v376-f2-bc-events/1' else 'legacy_structural_research',
+                   original_G4=False, dataset_schema=obj['schema'], deployable=False,
                   real_image_source_independently_certified=False,
                   warning='Gates and hashes do not independently certify real-image capture, freshness or teacher quality.')
     report_path = out/'report.json'

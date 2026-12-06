@@ -1,0 +1,35 @@
+PASS base none: got=None want=None
+PASS base r40: got=40.0 want=40.0
+PASS base r60: got=60.0 want=60.0
+PASS base r80: got=80.0 want=80.0
+PASS base lethal3: got=3.0 want=3.0
+PASS base lethal5: got=5.0 want=5.0
+PASS arm r80 -> A3: got='A3' want='A3'
+PASS arm lethal3 -> L1: got='L1' want='L1'
+PASS ARMS[R0]: got='r80' want='r80'
+PASS ARMS[R1]: got='conserve' want='conserve'
+PASS ARMS[R2]: got='delay200' want='delay200'
+PASS ARMS[R3]: got='double60' want='double60'
+PASS ARMS[R4]: got='wall' want='wall'
+PASS ARMS[R5]: got='staged' want='staged'
+PASS R0 named explicitly: got='R0' want='R0'
+PASS old rules never use rule_gate: got=False want=False
+PASS R1 bombs=3 thr: got=80.0 want=80.0
+PASS R1 bombs=2 thr: got=80.0 want=80.0
+PASS R1 bombs=1 thr: got=120.0 want=120.0
+PASS R2 decision=0 allowed: got=False want=False
+PASS R2 decision=199 allowed: got=False want=False
+PASS R2 decision=200 allowed: got=True want=True
+PASS R2 thr 80: got=80.0 want=80.0
+PASS R3 thr 60: got=60.0 want=60.0
+PASS R4 x=20 ok: got=True want=True
+PASS R4 x=59 ok: got=True want=True
+PASS R4 x=60 off: got=False want=False
+PASS R4 x=341 ok: got=True want=True
+PASS R4 x=340 off: got=False want=False
+PASS R4 thr 80: got=80.0 want=80.0
+PASS R5 bombs=3 thr: got=80.0 want=80.0
+PASS R5 bombs=2 thr: got=60.0 want=60.0
+PASS R5 bombs=1 thr: got=40.0 want=40.0
+
+0 failure(s)

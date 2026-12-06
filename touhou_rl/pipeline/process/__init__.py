@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ... import obs
+from ... import frame_proof, obs
 from ..manifest import DatasetManifest, ManifestError, ShardRecord, file_digest
 
 REQUIRED_PRIVILEGED = {"self_feat", "bullets", "danger", "action", "meta"}
@@ -53,6 +53,11 @@ class ProcessSpec:
     verbose: bool = True
     teacher_name: str = "pilot"
     teacher_config: dict = field(default_factory=dict)
+    # v3.7.5 WP1.5: verify the frame proof before any label is produced.  A
+    # trial capture (``trialMode``) must not carry teacher labels; there is no
+    # switch that re-enables them.
+    require_exact: bool = False
+    deep_proof: bool = False
 
 
 def _discover(raw_dir: Path, modality: str | None) -> tuple[str, list[Path]]:
@@ -173,8 +178,69 @@ def _aggregate(rows: list[dict], modality: str) -> tuple[list[ShardRecord], dict
     return records, {**stats, "has_value": has_value}
 
 
+def _proof_gate(raw_dir: Path, spec: "ProcessSpec") -> tuple[dict, dict | None]:
+    """Audit the frame proof *before* labels are generated.
+
+    Returns ``(proof_summary_for_manifest, proof_manifest_or_None)``.  A dataset
+    without a proof manifest stays explicitly ``alignment_unknown``; it can never
+    become exact by processing it.
+    """
+    from ...exact_audit import audit_exact_dataset, load_proof_manifest
+
+    manifest, path = load_proof_manifest(raw_dir)
+    if manifest is None:
+        if spec.require_exact:
+            raise ManifestError(
+                f"{raw_dir} has no {frame_proof.PROOF_MANIFEST_NAME}; --require-exact datasets must "
+                "have one (legacy captures remain alignment_unknown)"
+            )
+        return (
+            {
+                "schema": frame_proof.PROOF_SCHEMA,
+                "frameProof": frame_proof.PROOF_UNKNOWN,
+                "source": "absent",
+                "exactValidFrames": 0,
+                "audited": {"deep": False, "frameProof": None},
+            },
+            None,
+        )
+    if spec.require_exact and manifest.get("frameProof") != frame_proof.PROOF_EXACT:
+        raise ManifestError(
+            f"{path} declares {manifest.get('frameProof')!r}; --require-exact needs an exact dataset"
+        )
+    summary = audit_exact_dataset(
+        raw_dir,
+        deep=bool(spec.deep_proof),
+        expect_exact=True if spec.require_exact else None,
+        require_proof=bool(spec.require_exact),
+    )
+    proof = {
+        "schema": manifest.get("schema"),
+        "frameProof": manifest.get("frameProof"),
+        "status": manifest.get("status"),
+        "frames": manifest.get("frames"),
+        "exactValidFrames": manifest.get("exactValidFrames"),
+        "discarded": manifest.get("discarded"),
+        "checkNames": list(manifest.get("checkNames") or []),
+        "checkCount": manifest.get("checkCount"),
+        "trialMode": bool(manifest.get("trialMode")),
+        "teacherLabels": manifest.get("teacherLabels"),
+        "build": dict(manifest.get("build") or {}),
+        "environment": dict(manifest.get("environment") or {}),
+        "path": frame_proof.PROOF_MANIFEST_NAME,
+        "sha256": file_digest(path),
+        "audited": {"deep": bool(spec.deep_proof), "frameProof": summary.get("frameProof")},
+    }
+    return proof, manifest
+
+
 def run_process(spec: ProcessSpec) -> dict:
     raw_dir = Path(spec.raw_dir)
+    # The proof gate runs first: a dataset carrying invalid_exact must be named as
+    # such instead of surfacing a downstream shard-shaped complaint, and no label
+    # may be produced from data whose proof has not re-derived.
+    proof, proof_manifest = _proof_gate(raw_dir, spec)
+    trial = bool(proof.get("trialMode"))
     modality, paths = _discover(raw_dir, spec.modality)
     rows: list[tuple[str, dict]] = []
     for path in paths:
@@ -188,7 +254,14 @@ def run_process(spec: ProcessSpec) -> dict:
 
     teacher = {"name": "", "config": {}}
     has_values = stats["has_value"]
-    if spec.compute_teacher and not has_values:
+    if trial:
+        # A trial capture exists to validate the data link, not to train a
+        # teacher: labels are explicitly disabled and recorded as such.
+        stats["teacher_labels"] = "disabled_trial_capture"
+        teacher = {"name": "", "config": {}, "disabled_reason": "trial_capture"}
+        if spec.verbose:
+            print("[process] trial capture: teacher labels disabled", flush=True)
+    elif spec.compute_teacher and not has_values:
         teacher = {"name": spec.teacher_name, "config": spec.teacher_config}
         cache = raw_dir.parent / f"{raw_dir.name}-teacher-values.npz"
         started = time.time()
@@ -233,6 +306,7 @@ def run_process(spec: ProcessSpec) -> dict:
         val_fraction=spec.val_fraction,
         stats={key: value for key, value in stats.items() if key != "has_value"},
         provenance=provenance,
+        proof=proof,
     )
     out_dir = Path(spec.out_dir) if spec.out_dir else raw_dir
     out_dir.mkdir(parents=True, exist_ok=True)

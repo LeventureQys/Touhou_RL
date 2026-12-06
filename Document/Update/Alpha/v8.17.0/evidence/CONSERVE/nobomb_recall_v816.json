@@ -1,0 +1,74 @@
+{
+ "schema": "v8170-conserve-recall-v816/1",
+ "producer": "tools/rl/v8i0_nobomb.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + **no bomb at all** (--bomb-rule none, bombs_remaining = 3 at every sampled state), 900-decision death-adjacent sampling: the last 20 decisions before the death, 36-way labels at H = 120/240/600)",
+ "created_at": "2026-11-22T14:28:54+0800",
+ "requirement": "the round's contrast: v8.16.0's death neighbourhood was collected with R5's staged 80/60/40 px rule and must measure P0a = 0 here, so that this round's P0a is attributed to the bomb rule and not to the sampling",
+ "source": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8g0_deathadj/labels_deathadj.jsonl",
+  "sha256": "2bffac3be71f8166f72afee0d47588b0ed03d30cb9226f5e56b6320f08bb252d",
+  "bytes": 23745483,
+  "rows": 2160
+ },
+ "reference": {
+  "round": "v8.16.0 DEATHADJ-001",
+  "measured": "bombs_at_death = {0: 3}",
+  "source": "Document/Update/Alpha/v8.16.0/evidence/DEATHADJ/RUN.md (this round's smoke)"
+ },
+ "definitions": {
+  "armed": "bombs_remaining > 0 (P0a)",
+  "diff": "max(alive_frames over the 18 bomb=1 branches) > max(alive_frames over the 18 bomb=0 branches)",
+  "p0a_armed_min": 0.5,
+  "p0b_diff_min": 0.2
+ },
+ "rows": 2160,
+ "by_H": {
+  "120": {
+   "H": 120,
+   "states": 720,
+   "bombs_remaining_counts": {
+    "0": 720
+   },
+   "armed": 0,
+   "armed_fraction": 0.0,
+   "p0a_met": false,
+   "diff_states_of_armed": 0,
+   "diff_fraction_of_armed": null,
+   "critical": 59,
+   "critical_fraction": 0.081944,
+   "diff_states_of_critical": 0,
+   "diff_fraction_of_critical": 0.0
+  },
+  "240": {
+   "H": 240,
+   "states": 720,
+   "bombs_remaining_counts": {
+    "0": 720
+   },
+   "armed": 0,
+   "armed_fraction": 0.0,
+   "p0a_met": false,
+   "diff_states_of_armed": 0,
+   "diff_fraction_of_armed": null,
+   "critical": 63,
+   "critical_fraction": 0.0875,
+   "diff_states_of_critical": 0,
+   "diff_fraction_of_critical": 0.0
+  },
+  "600": {
+   "H": 600,
+   "states": 720,
+   "bombs_remaining_counts": {
+    "0": 720
+   },
+   "armed": 0,
+   "armed_fraction": 0.0,
+   "p0a_met": false,
+   "diff_states_of_armed": 0,
+   "diff_fraction_of_armed": null,
+   "critical": 597,
+   "critical_fraction": 0.829167,
+   "diff_states_of_critical": 0,
+   "diff_fraction_of_critical": 0.0
+  }
+ }
+}

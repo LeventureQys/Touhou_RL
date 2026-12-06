@@ -1,0 +1,2749 @@
+{
+ "schema": "v432-fork-analysis/1",
+ "created_utc": "2026-11-21T07:02:26+00:00",
+ "scope": {
+  "engine_runs": 0,
+  "files_modified_outside_new_outputs": 0,
+  "read_only_inputs": true,
+  "note": "所有数字均从 evidence/FORK/*.jsonl 与 constants.json 重算；RUN.md 只作为对照，未取其任何数字作为结果。"
+ },
+ "inputs_sha256": {
+  "train_seed0.jsonl": "1b05c7e19a08648649eb898de3101b250c2482f38d6af70949378028ad466988",
+  "train_seed1.jsonl": "8a2840bd8dd8bb08fa3c0ee957b808fec48c5f5832dd2981b8c0073d019d3f98",
+  "train_seed2.jsonl": "f36ae3a68314f5ce925a2ae1a99239aad13952ba5147cd0cc4d1460b9992c7cb",
+  "eval_armA_seed0.jsonl": "c43926e067bef48ccc3b077ea8bb3aba771e5f85e29fe014e2f09b0165fcc961",
+  "eval_armA_seed1.jsonl": "2c90be5f556d108ac6b2ea1c6506b2e14307a03a456c01ac10814bc3f2992fa1",
+  "eval_armA_seed2.jsonl": "9af59ea5a56484cffa723ed11614023ea26e4f895b5268508f47b1944044df20",
+  "eval_cfair.jsonl": "1330fb1074622d435e048112e91d200163915c058e5f0a428698487cf84601fe",
+  "constants.json": "3313129d942ca199c6d5ba5abde76210230ab0f83c061d2a252346feac1a2890"
+ },
+ "input_sizes_bytes": {
+  "train_seed0.jsonl": 3326630,
+  "train_seed1.jsonl": 3473638,
+  "train_seed2.jsonl": 3492669,
+  "eval_armA_seed0.jsonl": 1041724,
+  "eval_armA_seed1.jsonl": 1043259,
+  "eval_armA_seed2.jsonl": 1043866,
+  "eval_cfair.jsonl": 1039718,
+  "constants.json": 60979
+ },
+ "prereg_sha256": "8b4b698e9fbc815c3540ee385d71330323231128187d13f1edafbe2dc2475594",
+ "prereg": {
+  "path": "Document/Update/Alpha/v4.3.2/PREREGISTRATION_FORK_001.md",
+  "sha256": "8b4b698e9fbc815c3540ee385d71330323231128187d13f1edafbe2dc2475594",
+  "bytes": 12689,
+  "frozen": "FROZEN（§4 判据在结果产生前冻结；附录 rev A 为文字/出处更正）"
+ },
+ "generator": {
+  "script": ".tmp_v432_analysis/analyze.py",
+  "script_sha256": "9b535ca333da3a5648d674ce62ea17ed522ac4ab3bdc4116e5cf1c4168e89a66",
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "diagnostics": {
+  "question": "对每个 (policy_seed, window) 统计不同 return_decisions 的个数与计数；若大量格子只有 1 个不同值，则 episode 级检验是伪重复。",
+  "dev_cells": [
+   {
+    "policy_seed": 0,
+    "window": 11,
+    "n": 300,
+    "distinct_return": 1,
+    "distinct_fingerprint": 1,
+    "mode_return": 31.0,
+    "mode_count": 300,
+    "mode_share": 1.0,
+    "value_counts": {
+     "31.0": 300
+    },
+    "second_return": null,
+    "second_count": null
+   },
+   {
+    "policy_seed": 0,
+    "window": 12,
+    "n": 300,
+    "distinct_return": 1,
+    "distinct_fingerprint": 1,
+    "mode_return": 143.0,
+    "mode_count": 300,
+    "mode_share": 1.0,
+    "value_counts": {
+     "143.0": 300
+    },
+    "second_return": null,
+    "second_count": null
+   },
+   {
+    "policy_seed": 0,
+    "window": 17,
+    "n": 300,
+    "distinct_return": 1,
+    "distinct_fingerprint": 1,
+    "mode_return": 81.0,
+    "mode_count": 300,
+    "mode_share": 1.0,
+    "value_counts": {
+     "81.0": 300
+    },
+    "second_return": null,
+    "second_count": null
+   },
+   {
+    "policy_seed": 0,
+    "window": 18,
+    "n": 300,
+    "distinct_return": 1,
+    "distinct_fingerprint": 1,
+    "mode_return": 113.0,
+    "mode_count": 300,
+    "mode_share": 1.0,
+    "value_counts": {
+     "113.0": 300
+    },
+    "second_return": null,
+    "second_count": null
+   },
+   {
+    "policy_seed": 1,
+    "window": 11,
+    "n": 300,
+    "distinct_return": 3,
+    "distinct_fingerprint": 4,
+    "mode_return": 258.0,
+    "mode_count": 297,
+    "mode_share": 0.99,
+    "value_counts": {
+     "105.0": 1,
+     "257.0": 2,
+     "258.0": 297
+    },
+    "second_return": 257.0,
+    "second_count": 2
+   },
+   {
+    "policy_seed": 1,
+    "window": 12,
+    "n": 300,
+    "distinct_return": 3,
+    "distinct_fingerprint": 4,
+    "mode_return": 180.0,
+    "mode_count": 297,
+    "mode_share": 0.99,
+    "value_counts": {
+     "180.0": 297,
+     "181.0": 2,
+     "190.0": 1
+    },
+    "second_return": 181.0,
+    "second_count": 2
+   },
+   {
+    "policy_seed": 1,
+    "window": 17,
+    "n": 300,
+    "distinct_return": 5,
+    "distinct_fingerprint": 5,
+    "mode_return": 221.0,
+    "mode_count": 288,
+    "mode_share": 0.96,
+    "value_counts": {
+     "75.0": 2,
+     "219.0": 2,
+     "220.0": 2,
+     "221.0": 288,
+     "222.0": 6
+    },
+    "second_return": 222.0,
+    "second_count": 6
+   },
+   {
+    "policy_seed": 1,
+    "window": 18,
+    "n": 300,
+    "distinct_return": 1,
+    "distinct_fingerprint": 1,
+    "mode_return": 30.0,
+    "mode_count": 300,
+    "mode_share": 1.0,
+    "value_counts": {
+     "30.0": 300
+    },
+    "second_return": null,
+    "second_count": null
+   },
+   {
+    "policy_seed": 2,
+    "window": 11,
+    "n": 300,
+    "distinct_return": 6,
+    "distinct_fingerprint": 7,
+    "mode_return": 166.0,
+    "mode_count": 295,
+    "mode_share": 0.9833333333,
+    "value_counts": {
+     "33.0": 1,
+     "47.0": 1,
+     "105.0": 1,
+     "161.0": 1,
+     "166.0": 295,
+     "167.0": 1
+    },
+    "second_return": 105.0,
+    "second_count": 1
+   },
+   {
+    "policy_seed": 2,
+    "window": 12,
+    "n": 300,
+    "distinct_return": 2,
+    "distinct_fingerprint": 2,
+    "mode_return": 153.0,
+    "mode_count": 298,
+    "mode_share": 0.9933333333,
+    "value_counts": {
+     "153.0": 298,
+     "154.0": 2
+    },
+    "second_return": 154.0,
+    "second_count": 2
+   },
+   {
+    "policy_seed": 2,
+    "window": 17,
+    "n": 300,
+    "distinct_return": 2,
+    "distinct_fingerprint": 3,
+    "mode_return": 189.0,
+    "mode_count": 298,
+    "mode_share": 0.9933333333,
+    "value_counts": {
+     "189.0": 298,
+     "190.0": 2
+    },
+    "second_return": 190.0,
+    "second_count": 2
+   },
+   {
+    "policy_seed": 2,
+    "window": 18,
+    "n": 300,
+    "distinct_return": 2,
+    "distinct_fingerprint": 2,
+    "mode_return": 31.0,
+    "mode_count": 299,
+    "mode_share": 0.9966666667,
+    "value_counts": {
+     "31.0": 299,
+     "62.0": 1
+    },
+    "second_return": 62.0,
+    "second_count": 1
+   }
+  ],
+  "per_seed": [
+   {
+    "policy_seed": 0,
+    "n": 1200,
+    "distinct_trajectories": 4,
+    "distinct_returns": 4,
+    "nominal_df_if_300_iid_per_cell": 1196,
+    "effective_df_distinct_trajectories": 0,
+    "df_overstatement": 1196,
+    "inflation_factor_n_over_effective_n": 300.0
+   },
+   {
+    "policy_seed": 1,
+    "n": 1200,
+    "distinct_trajectories": 14,
+    "distinct_returns": 12,
+    "nominal_df_if_300_iid_per_cell": 1196,
+    "effective_df_distinct_trajectories": 10,
+    "df_overstatement": 1186,
+    "inflation_factor_n_over_effective_n": 85.71428571
+   },
+   {
+    "policy_seed": 2,
+    "n": 1200,
+    "distinct_trajectories": 14,
+    "distinct_returns": 12,
+    "nominal_df_if_300_iid_per_cell": 1196,
+    "effective_df_distinct_trajectories": 10,
+    "df_overstatement": 1186,
+    "inflation_factor_n_over_effective_n": 85.71428571
+   }
+  ],
+  "pooled": {
+   "n": 3600,
+   "distinct_trajectories_sum_over_cells": 32,
+   "distinct_returns_pooled": 25,
+   "nominal_df": 3588,
+   "effective_df": 20,
+   "df_overstatement": 3568,
+   "statement": "把 3,600 条 episode 当成独立样本会声称 3,599 个观测、3,588 个格内自由度；实际只有 32 条不同轨迹、20 个格内自由度，高估 3,568 个自由度（约 112× 的信息量膨胀）。"
+  },
+  "cells_with_single_trajectory": 5,
+  "cells_total": 12,
+  "cfair": {
+   "n": 1200,
+   "distinct_returns": 178,
+   "per_window": [
+    {
+     "window": 11,
+     "n": 300,
+     "distinct_return": 92,
+     "mode_return": 49.0,
+     "mode_count": 15,
+     "mode_share": 0.05
+    },
+    {
+     "window": 12,
+     "n": 300,
+     "distinct_return": 108,
+     "mode_return": 31.0,
+     "mode_count": 16,
+     "mode_share": 0.05333333333
+    },
+    {
+     "window": 17,
+     "n": 300,
+     "distinct_return": 117,
+     "mode_return": 50.0,
+     "mode_count": 12,
+     "mode_share": 0.04
+    },
+    {
+     "window": 18,
+     "n": 300,
+     "distinct_return": 79,
+     "mode_return": 31.0,
+     "mode_count": 20,
+     "mode_share": 0.06666666667
+    }
+   ],
+   "note": "C-fair 每个窗口有 79–117 个不同取值，方差结构正常；臂 A 的对应数字是 1–7。"
+  },
+  "train_saturation": [
+   {
+    "policy_seed": 0,
+    "n": 4000,
+    "distinct_returns_all": 213,
+    "distinct_returns_last300": 5,
+    "distinct_returns_last100": 4,
+    "distinct_returns_per_window_last300": {
+     "13": [
+      34.0,
+      69.0
+     ],
+     "14": [
+      146.0
+     ],
+     "15": [
+      126.0
+     ],
+     "16": [
+      176.0
+     ]
+    },
+    "distinct_returns_per_window_all": {
+     "13": 79,
+     "14": 101,
+     "15": 100,
+     "16": 92
+    },
+    "last300_mode_share": 0.25
+   },
+   {
+    "policy_seed": 1,
+    "n": 4000,
+    "distinct_returns_all": 251,
+    "distinct_returns_last300": 6,
+    "distinct_returns_last100": 4,
+    "distinct_returns_per_window_last300": {
+     "13": [
+      37.0
+     ],
+     "14": [
+      216.0,
+      217.0
+     ],
+     "15": [
+      126.0,
+      274.0,
+      275.0
+     ],
+     "16": [
+      216.0
+     ]
+    },
+    "distinct_returns_per_window_all": {
+     "13": 108,
+     "14": 122,
+     "15": 139,
+     "16": 119
+    },
+    "last300_mode_share": 0.2533333333
+   },
+   {
+    "policy_seed": 2,
+    "n": 4000,
+    "distinct_returns_all": 90,
+    "distinct_returns_last300": 5,
+    "distinct_returns_last100": 4,
+    "distinct_returns_per_window_last300": {
+     "13": [
+      137.0
+     ],
+     "14": [
+      144.0
+     ],
+     "15": [
+      126.0,
+      140.0
+     ],
+     "16": [
+      120.0
+     ]
+    },
+    "distinct_returns_per_window_all": {
+     "13": 28,
+     "14": 27,
+     "15": 31,
+     "16": 27
+    },
+    "last300_mode_share": 0.25
+   }
+  ],
+  "unit_sensitivity": {
+   "label": "descriptive（非预注册、非替换检验）：同一均值差在两种重抽样单位下的 95% 区间",
+   "episode_unit": {
+    "n_boot": 20000,
+    "rng": "numpy.random.default_rng(20261121)",
+    "point": 60.51333333,
+    "sd": 1.967419003,
+    "ci95": [
+     56.60213194,
+     64.34393056
+    ],
+    "width": 7.741798611
+   },
+   "cell_unit": {
+    "n_boot": 20000,
+    "rng": "numpy.random.default_rng(20261121)",
+    "point": 60.51333333,
+    "sd": 22.3959615,
+    "ci95": [
+     16.58743056,
+     104.2295833
+    ],
+    "width": 87.64215278
+   },
+   "width_ratio": 11.32064488,
+   "a_cell_means": {
+    "0_w11": 31.0,
+    "0_w12": 143.0,
+    "0_w17": 81.0,
+    "0_w18": 113.0,
+    "1_w11": 257.4833333,
+    "1_w12": 180.04,
+    "1_w17": 220.0266667,
+    "1_w18": 30.0,
+    "2_w11": 164.9433333,
+    "2_w12": 153.0066667,
+    "2_w17": 189.0066667,
+    "2_w18": 31.10333333
+   },
+   "c_cell_means": {
+    "11": 66.46666667,
+    "12": 73.86333333,
+    "17": 93.68,
+    "18": 55.14
+   }
+  },
+  "verdict": {
+   "arm_a_degenerate": true,
+   "why": "12 个 (seed,window) 格中 5 格只有 1 条轨迹；臂 A 的 3,600 条 episode 只有 32 条不同轨迹（seed0=4、seed1=14、seed2=14），格内方差在 seed0 的 4 个格上严格为 0。episode 级置换/方差检验把同一轨迹的 300 次复制当成 300 个独立样本，零分布宽度只有单元级不确定性的约 1/9。",
+   "consequence": "H1 的 episode 级 p 值不可作为证据；可用的推断单位是 (policy_seed, window) 格（n=12）或窗口（n=4）/种子（n=3）。"
+  }
+ },
+ "constant_collapse": {
+  "question": "臂 A 在 dev 上的行为是否等价于某一个恒定动作？指纹 = (window, return_decisions, frames, first_death_offset)。",
+  "per_seed": [
+   {
+    "policy_seed": 0,
+    "n": 1200,
+    "matched_candidate": 4,
+    "matched_mask": 161,
+    "n_exact_modal": 1200,
+    "exact_rate": 1.0,
+    "n_not_matching_modal": 0,
+    "n_matching_another_candidate_exactly": 0,
+    "other_candidates_hit": {},
+    "n_matching_no_candidate": 0,
+    "n_within_abs2_decisions_of_modal": 0,
+    "n_far_absgt2_decisions": 0,
+    "far_groups": {},
+    "max_abs_delta_return": 0.0,
+    "nonexact_detail": [],
+    "a_mean": 92.0,
+    "cand_dev_mean": 92.0,
+    "a_mean_minus_cand_dev_mean": 0.0,
+    "cand_train_mean": 120.5,
+    "cand_train_rank": 7
+   },
+   {
+    "policy_seed": 1,
+    "n": 1200,
+    "matched_candidate": 12,
+    "matched_mask": 133,
+    "n_exact_modal": 1177,
+    "exact_rate": 0.9808333333,
+    "n_not_matching_modal": 23,
+    "n_matching_another_candidate_exactly": 2,
+    "other_candidates_hit": {
+     "9": 2
+    },
+    "n_matching_no_candidate": 21,
+    "n_within_abs2_decisions_of_modal": 19,
+    "n_far_absgt2_decisions": 4,
+    "far_groups": {
+     "w11_ret105_dret-153": 1,
+     "w17_ret75_dret-146": 2,
+     "w12_ret190_dret+10": 1
+    },
+    "max_abs_delta_return": 153.0,
+    "nonexact_detail": [
+     {
+      "window": 11,
+      "return": 258.0,
+      "frames": 518,
+      "offset": 517,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 0.0,
+      "delta_frames_vs_modal": 1
+     },
+     {
+      "window": 17,
+      "return": 220.0,
+      "frames": 442,
+      "offset": 441,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -1.0,
+      "delta_frames_vs_modal": -1
+     },
+     {
+      "window": 17,
+      "return": 222.0,
+      "frames": 445,
+      "offset": 444,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     },
+     {
+      "window": 11,
+      "return": 105.0,
+      "frames": 212,
+      "offset": 211,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -153.0,
+      "delta_frames_vs_modal": -305
+     },
+     {
+      "window": 11,
+      "return": 257.0,
+      "frames": 515,
+      "offset": 514,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -1.0,
+      "delta_frames_vs_modal": -2
+     },
+     {
+      "window": 17,
+      "return": 222.0,
+      "frames": 445,
+      "offset": 444,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     },
+     {
+      "window": 17,
+      "return": 219.0,
+      "frames": 440,
+      "offset": 439,
+      "matched_candidate": 9,
+      "delta_return_vs_modal": -2.0,
+      "delta_frames_vs_modal": -3
+     },
+     {
+      "window": 12,
+      "return": 180.0,
+      "frames": 361,
+      "offset": 360,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 0.0,
+      "delta_frames_vs_modal": -1
+     },
+     {
+      "window": 12,
+      "return": 181.0,
+      "frames": 364,
+      "offset": 363,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     },
+     {
+      "window": 17,
+      "return": 75.0,
+      "frames": 151,
+      "offset": 150,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -146.0,
+      "delta_frames_vs_modal": -292
+     },
+     {
+      "window": 17,
+      "return": 222.0,
+      "frames": 445,
+      "offset": 444,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     },
+     {
+      "window": 17,
+      "return": 75.0,
+      "frames": 151,
+      "offset": 150,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -146.0,
+      "delta_frames_vs_modal": -292
+     },
+     {
+      "window": 17,
+      "return": 222.0,
+      "frames": 445,
+      "offset": 444,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     },
+     {
+      "window": 11,
+      "return": 258.0,
+      "frames": 518,
+      "offset": 517,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 0.0,
+      "delta_frames_vs_modal": 1
+     },
+     {
+      "window": 12,
+      "return": 180.0,
+      "frames": 361,
+      "offset": 360,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 0.0,
+      "delta_frames_vs_modal": -1
+     },
+     {
+      "window": 17,
+      "return": 222.0,
+      "frames": 445,
+      "offset": 444,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     },
+     {
+      "window": 12,
+      "return": 190.0,
+      "frames": 382,
+      "offset": 381,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 10.0,
+      "delta_frames_vs_modal": 20
+     },
+     {
+      "window": 12,
+      "return": 180.0,
+      "frames": 361,
+      "offset": 360,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 0.0,
+      "delta_frames_vs_modal": -1
+     },
+     {
+      "window": 17,
+      "return": 222.0,
+      "frames": 445,
+      "offset": 444,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     },
+     {
+      "window": 17,
+      "return": 220.0,
+      "frames": 442,
+      "offset": 441,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -1.0,
+      "delta_frames_vs_modal": -1
+     },
+     {
+      "window": 11,
+      "return": 257.0,
+      "frames": 515,
+      "offset": 514,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -1.0,
+      "delta_frames_vs_modal": -2
+     },
+     {
+      "window": 17,
+      "return": 219.0,
+      "frames": 440,
+      "offset": 439,
+      "matched_candidate": 9,
+      "delta_return_vs_modal": -2.0,
+      "delta_frames_vs_modal": -3
+     },
+     {
+      "window": 12,
+      "return": 181.0,
+      "frames": 364,
+      "offset": 363,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     }
+    ],
+    "a_mean": 171.8875,
+    "cand_dev_mean": 172.25,
+    "a_mean_minus_cand_dev_mean": -0.3625,
+    "cand_train_mean": 186.25,
+    "cand_train_rank": 1
+   },
+   {
+    "policy_seed": 2,
+    "n": 1200,
+    "matched_candidate": 3,
+    "matched_mask": 129,
+    "n_exact_modal": 1189,
+    "exact_rate": 0.9908333333,
+    "n_not_matching_modal": 11,
+    "n_matching_another_candidate_exactly": 0,
+    "other_candidates_hit": {},
+    "n_matching_no_candidate": 11,
+    "n_within_abs2_decisions_of_modal": 6,
+    "n_far_absgt2_decisions": 5,
+    "far_groups": {
+     "w11_ret105_dret-61": 1,
+     "w11_ret161_dret-5": 1,
+     "w11_ret47_dret-119": 1,
+     "w11_ret33_dret-133": 1,
+     "w18_ret62_dret+31": 1
+    },
+    "max_abs_delta_return": 133.0,
+    "nonexact_detail": [
+     {
+      "window": 12,
+      "return": 154.0,
+      "frames": 309,
+      "offset": 308,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     },
+     {
+      "window": 11,
+      "return": 105.0,
+      "frames": 212,
+      "offset": 211,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -61.0,
+      "delta_frames_vs_modal": -121
+     },
+     {
+      "window": 17,
+      "return": 190.0,
+      "frames": 381,
+      "offset": 380,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 1
+     },
+     {
+      "window": 11,
+      "return": 166.0,
+      "frames": 334,
+      "offset": 333,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 0.0,
+      "delta_frames_vs_modal": 1
+     },
+     {
+      "window": 17,
+      "return": 190.0,
+      "frames": 382,
+      "offset": 381,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     },
+     {
+      "window": 11,
+      "return": 161.0,
+      "frames": 324,
+      "offset": 323,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -5.0,
+      "delta_frames_vs_modal": -9
+     },
+     {
+      "window": 11,
+      "return": 47.0,
+      "frames": 95,
+      "offset": 94,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -119.0,
+      "delta_frames_vs_modal": -238
+     },
+     {
+      "window": 11,
+      "return": 167.0,
+      "frames": 336,
+      "offset": 335,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 3
+     },
+     {
+      "window": 11,
+      "return": 33.0,
+      "frames": 68,
+      "offset": 67,
+      "matched_candidate": null,
+      "delta_return_vs_modal": -133.0,
+      "delta_frames_vs_modal": -265
+     },
+     {
+      "window": 18,
+      "return": 62.0,
+      "frames": 125,
+      "offset": 124,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 31.0,
+      "delta_frames_vs_modal": 62
+     },
+     {
+      "window": 12,
+      "return": 154.0,
+      "frames": 309,
+      "offset": 308,
+      "matched_candidate": null,
+      "delta_return_vs_modal": 1.0,
+      "delta_frames_vs_modal": 2
+     }
+    ],
+    "a_mean": 134.515,
+    "cand_dev_mean": 134.75,
+    "a_mean_minus_cand_dev_mean": -0.235,
+    "cand_train_mean": 135.25,
+    "cand_train_rank": 4
+   }
+  ],
+  "pooled": {
+   "a_pooled_mean": 132.8008333,
+   "mean_of_three_matched_candidates_dev_means": 133.0,
+   "difference": -0.1991666667,
+   "three_candidates": [
+    4,
+    12,
+    3
+   ],
+   "their_train_ranks": [
+    7,
+    1,
+    4
+   ],
+   "their_dev_means": [
+    92.0,
+    172.25,
+    134.75
+   ],
+   "n_matched_best_train_candidate": 1
+  },
+  "fact": "三个策略在 dev 上的行为全部等价于恒定动作：seed0 1,200/1,200 = cand 4，seed1 1,177/1,200 = cand 12，seed2 1,189/1,200 = cand 3；池化均值 132.80 与三个候选 dev 均值的平均 133.00 只差 -0.20。",
+  "implication": "臂 A 没有表现出逐决策的动作选择：它是一条恒定动作轨迹的重复。3 个种子里 1 个（seed1）恰好收敛到 train 最优的 cand 12，另 2 个收敛到 train 排名第 4（cand 3）与第 7（cand 4）的候选。因此 A 的池化表现低于『枚举 18 个候选并在 train 上选最优』的可部署基线（172.25）。",
+  "v431_hypothesis": "若 v4.3.1 的臂 A 当时尚未饱和，那么它的『上尾 6/80 存活』更可能是未饱和策略的随机上尾，而不是本次可复现的能力；本次 0/3,600 与该解释相容。但 v4.3.1 的策略状态无法从本次数据复核，所以这一句只是与本次结果相容的解释，不是本次数据能证明的结论。",
+  "survival_note": "144 个恒定动作格中 survived=0；A 的 3,600 条是这些格的重复，所以 0/3,600 次存活是结构性的，不是抽样波动。"
+ },
+ "A_h1": {
+  "criterion": "PREREG §4.1：dev 池化平均存活决策数 mean(A-v2) − mean(C-fair) > 0；单侧置换检验（episode 标签置换，20,000 次，种子 0），α=0.05；报均值差、95% 置换区间、p、两组 n 与各自中位数/Q1/Q3。",
+  "test": {
+   "n_perm": 20000,
+   "rng": "numpy.random.default_rng(0), 20000 row-wise uniform draws, argpartition to a random subset of size n_A",
+   "observed_diff": 60.51333333,
+   "n_A": 3600,
+   "n_C": 1200,
+   "n_perm_at_least_observed": 0,
+   "p_one_sided": 4.999750012e-05,
+   "p_floor": 4.999750012e-05,
+   "null_mean": -0.02216822222,
+   "null_sd": 2.463541129,
+   "null_q025": -4.79225,
+   "null_q975": 4.83375,
+   "null_min": -9.064444444,
+   "null_max": 9.755555556,
+   "z_observed_vs_null": 24.57255568
+  },
+  "groups": {
+   "A": {
+    "n": 3600,
+    "mean": 132.8008333,
+    "sd_pop": 73.47301885,
+    "min": 30.0,
+    "q1": 43.5,
+    "median": 143.0,
+    "q3": 180.25,
+    "max": 258.0
+   },
+   "C_fair": {
+    "n": 1200,
+    "mean": 72.2875,
+    "sd_pop": 52.81712011,
+    "min": 28.0,
+    "q1": 39.0,
+    "median": 53.0,
+    "q3": 83.0,
+    "max": 300.0
+   }
+  },
+  "per_seed_A": {
+   "0": {
+    "n": 1200,
+    "mean": 92.0,
+    "sd_pop": 41.48493703,
+    "min": 31.0,
+    "q1": 68.5,
+    "median": 97.0,
+    "q3": 120.5,
+    "max": 143.0
+   },
+   "1": {
+    "n": 1200,
+    "mean": 171.8875,
+    "sd_pop": 86.69179994,
+    "min": 30.0,
+    "q1": 63.75,
+    "median": 180.5,
+    "q3": 222.0,
+    "max": 258.0
+   },
+   "2": {
+    "n": 1200,
+    "mean": 134.515,
+    "sd_pop": 61.34306352,
+    "min": 31.0,
+    "q1": 43.5,
+    "median": 153.0,
+    "q3": 172.5,
+    "max": 190.0
+   }
+  },
+  "mean_diff": 60.51333333,
+  "median_diff": 90.0,
+  "q1_diff": 4.5,
+  "q3_diff": 97.25,
+  "mechanical_verdict": {
+   "alpha": 0.05,
+   "p_one_sided": 4.999750012e-05,
+   "reject_h0": true,
+   "note": "20,000 次置换中没有任何一次达到观测到的均值差，p 落在置换分辨率下限 1/(B+1)=5e-05；换种子不会改变这个结论（观测差 60.51 远超零分布上界 9.756）。"
+  },
+  "validity": {
+   "usable_as_evidence": false,
+   "verdict": "该 p 值不可作为证据。",
+   "reason_1": "伪重复：3,600 条 episode 只有 32 条不同轨迹，5/12 个格子只有 1 条轨迹、格内方差为 0；置换检验要求 4,800 个 episode 在零假设下可交换，而这里 300 条同格 episode 是同一确定的引擎轨迹的复制，标签并不携带独立信息。",
+   "reason_2": "方差结构不满足置换前提：episode 级置换零分布 SD=2.464，而把 (seed,window) 当单位的 bootstrap SD=22.40（比值为 9.1×）；同一均值差的 95% 区间在 episode 单位下宽 7.74、在单元单位下宽 87.64。也就是说 p=5e-05 来自一个宽度只有单元级 1/9.1 的零分布。",
+   "reason_3": "这个 p 值对重复实验没有抽样解释：同样的 3 个策略种子 × 4 个固定窗口会重现同样的 32 条轨迹，因此重复运行得到同一个 p（条件方差为 0）。",
+   "what_survives": "方向性描述仍然成立且在 4/4 窗口、3/3 种子上同号；但任何以 episode 为单位的 p 值/CI 都不是有效的推断。"
+  }
+ },
+ "B_descriptive": {
+  "label": "descriptive（预注册 §7：窗口级只作描述；本节不替换 H1）",
+  "window_level": [
+   {
+    "window": 11,
+    "A_seed_means": [
+     31.0,
+     257.4833333,
+     164.9433333
+    ],
+    "A_mean_of_three_seeds": 151.1422222,
+    "C_fair_mean": 66.46666667,
+    "diff": 84.67555556,
+    "sign": "+",
+    "A_survived": 0,
+    "C_survived": 3
+   },
+   {
+    "window": 12,
+    "A_seed_means": [
+     143.0,
+     180.04,
+     153.0066667
+    ],
+    "A_mean_of_three_seeds": 158.6822222,
+    "C_fair_mean": 73.86333333,
+    "diff": 84.81888889,
+    "sign": "+",
+    "A_survived": 0,
+    "C_survived": 0
+   },
+   {
+    "window": 17,
+    "A_seed_means": [
+     81.0,
+     220.0266667,
+     189.0066667
+    ],
+    "A_mean_of_three_seeds": 163.3444444,
+    "C_fair_mean": 93.68,
+    "diff": 69.66444444,
+    "sign": "+",
+    "A_survived": 0,
+    "C_survived": 9
+   },
+   {
+    "window": 18,
+    "A_seed_means": [
+     113.0,
+     30.0,
+     31.10333333
+    ],
+    "A_mean_of_three_seeds": 58.03444444,
+    "C_fair_mean": 55.14,
+    "diff": 2.894444444,
+    "sign": "+",
+    "A_survived": 0,
+    "C_survived": 2
+   }
+  ],
+  "window_sign_test": {
+   "k": 4,
+   "n": 4,
+   "one_sided": 0.0625,
+   "two_sided": 0.125,
+   "min_attainable_one_sided": 0.0625,
+   "min_attainable_two_sided": 0.125,
+   "windows_positive": 4,
+   "note": "n=4 的二项符号检验：最小可达单侧 p=0.0625（4/4 同号），不可能到 0.05。因此窗口级结果只能读作方向一致性，不能读作显著。"
+  },
+  "window_permutation_supplementary": {
+   "label": "supplementary / descriptive，非预注册、不作为结论",
+   "n_units": 8,
+   "split": "4 vs 4",
+   "n_splits": 70,
+   "observed_diff": 60.51333333,
+   "p_one_sided": 0.07042253521,
+   "min_attainable_p_one_sided": 0.01428571429,
+   "note": "8 个窗口均值的完全随机化检验，最小可达 p=1/70=0.0143，因此它原则上可以低于 0.05；但窗口不是随机抽取的（4 个 dev 窗口是冻结给定的），交换性不成立，故只作描述。这也说明预注册 §7『窗口级检验在 n=4 时不可能达到 0.05』只对符号检验成立，对 4-vs-4 随机化检验不成立。"
+  },
+  "seed_level": [
+   {
+    "policy_seed": 0,
+    "n": 1200,
+    "mean": 92.0,
+    "C_fair_mean": 72.2875,
+    "diff": 19.7125
+   },
+   {
+    "policy_seed": 1,
+    "n": 1200,
+    "mean": 171.8875,
+    "C_fair_mean": 72.2875,
+    "diff": 99.6
+   },
+   {
+    "policy_seed": 2,
+    "n": 1200,
+    "mean": 134.515,
+    "C_fair_mean": 72.2875,
+    "diff": 62.2275
+   }
+  ],
+  "seed_level_summary": {
+   "means": [
+    92.0,
+    171.8875,
+    134.515
+   ],
+   "range": 79.8875,
+   "sd_pop": 32.6364514,
+   "min": 92.0,
+   "max": 171.8875,
+   "n_positive": 3,
+   "sign_test": {
+    "k": 3,
+    "n": 3,
+    "one_sided": 0.125,
+    "two_sided": 0.25,
+    "min_attainable_one_sided": 0.125,
+    "min_attainable_two_sided": 0.25
+   },
+   "note": "种子间极差 79.887（92.00 … 171.89）；3/3 种子高于 C-fair，但 n=3 的最小单侧 p=0.125。"
+  },
+  "quantiles": {
+   "A_pooled_3600": {
+    "n": 3600,
+    "mean": 132.8008333,
+    "sd_pop": 73.47301885,
+    "min": 30.0,
+    "q1": 43.5,
+    "median": 143.0,
+    "q3": 180.25,
+    "max": 258.0
+   },
+   "C_fair_1200": {
+    "n": 1200,
+    "mean": 72.2875,
+    "sd_pop": 52.81712011,
+    "min": 28.0,
+    "q1": 39.0,
+    "median": 53.0,
+    "q3": 83.0,
+    "max": 300.0
+   },
+   "quantile_method": "numpy.percentile, method='linear'",
+   "note": "均值与中位数同向（A 132.80 / 143.0 vs C 72.29 / 53.0），但 A 的 Q1 只有 43.5（C 39.0），说明 A 的低分位来自 w18 的 30–31。"
+  },
+  "verdict": {
+   "result": "descriptive_only",
+   "wording": "方向一致：4/4 窗口、3/3 种子、均值/中位数/Q3 全部同号；但唯一能算的窗口级 exact sign test 在 n=4 时最小 p=0.0625，4-vs-4 随机化检验 p=0.0704，都到不了 0.05。所以本节只能支持『方向一致』，不能支持『显著』。"
+  }
+ },
+ "C_h2": {
+  "criterion": "PREREG §4.2：dev 存活率（走满 300 决策且未死）rate(A-v2) > rate(C-fair)，单侧 Fisher 精确检验；与 H1 一起做 Holm（α=0.05）。另须报该检验在实测速率下的零假设拒绝率与 n/门槛。",
+  "counts": {
+   "A_survived": 0,
+   "A_n": 3600,
+   "A_rate": 0.0,
+   "C_survived": 14,
+   "C_n": 1200,
+   "C_rate": 0.01166666667,
+   "A_decisions_max": 258.0,
+   "C_decisions_max": 300.0,
+   "rate_ratio": 0.0,
+   "rate_difference": -0.01166666667
+  },
+  "fisher": {
+   "table": [
+    [
+     0,
+     3600
+    ],
+    [
+     14,
+     1186
+    ]
+   ],
+   "table_order": "[[A_survived, A_died], [C_survived, C_died]]",
+   "p_one_sided_A_gt_C": 1.0,
+   "p_one_sided_A_lt_C": 3.518383307e-09,
+   "p_two_sided": 3.518383307e-09,
+   "note": "单侧 A>C 的 p=1.0 是定义的必然结果：A 的存活数为 0 时，『A 的存活数 > C 的存活数』在观测方向上不可能发生。双侧 p=3.52e-09 在数值上很小，但它同样建立在『A 的 3,600 条是独立样本』这一错误前提上（见 C.validity），因此不能反读为『A 的存活率显著更低』。"
+  },
+  "holm": {
+   "input": {
+    "H1": 4.999750012e-05,
+    "H2": 1.0
+   },
+   "adjusted": {
+    "H1": 9.999500025e-05,
+    "H2": 1.0
+   },
+   "alpha": 0.05,
+   "reject": {
+    "H1": true,
+    "H2": false
+   },
+   "note": "按预注册机械执行：H1 调整后 p=0.0001 < 0.05（但该 p 不可用，见 A.validity），H2 调整后 p=1.0 未通过。S-a 条件（两者都未通过）按字面未触发。"
+  },
+  "per_cell_max": [
+   {
+    "policy_seed": 0,
+    "window": 11,
+    "n": 300,
+    "max_return": 31.0,
+    "min_return": 31.0,
+    "max_frames": 64,
+    "survived": 0
+   },
+   {
+    "policy_seed": 0,
+    "window": 12,
+    "n": 300,
+    "max_return": 143.0,
+    "min_return": 143.0,
+    "max_frames": 287,
+    "survived": 0
+   },
+   {
+    "policy_seed": 0,
+    "window": 17,
+    "n": 300,
+    "max_return": 81.0,
+    "min_return": 81.0,
+    "max_frames": 164,
+    "survived": 0
+   },
+   {
+    "policy_seed": 0,
+    "window": 18,
+    "n": 300,
+    "max_return": 113.0,
+    "min_return": 113.0,
+    "max_frames": 227,
+    "survived": 0
+   },
+   {
+    "policy_seed": 1,
+    "window": 11,
+    "n": 300,
+    "max_return": 258.0,
+    "min_return": 105.0,
+    "max_frames": 518,
+    "survived": 0
+   },
+   {
+    "policy_seed": 1,
+    "window": 12,
+    "n": 300,
+    "max_return": 190.0,
+    "min_return": 180.0,
+    "max_frames": 382,
+    "survived": 0
+   },
+   {
+    "policy_seed": 1,
+    "window": 17,
+    "n": 300,
+    "max_return": 222.0,
+    "min_return": 75.0,
+    "max_frames": 445,
+    "survived": 0
+   },
+   {
+    "policy_seed": 1,
+    "window": 18,
+    "n": 300,
+    "max_return": 30.0,
+    "min_return": 30.0,
+    "max_frames": 61,
+    "survived": 0
+   },
+   {
+    "policy_seed": 2,
+    "window": 11,
+    "n": 300,
+    "max_return": 167.0,
+    "min_return": 33.0,
+    "max_frames": 336,
+    "survived": 0
+   },
+   {
+    "policy_seed": 2,
+    "window": 12,
+    "n": 300,
+    "max_return": 154.0,
+    "min_return": 153.0,
+    "max_frames": 309,
+    "survived": 0
+   },
+   {
+    "policy_seed": 2,
+    "window": 17,
+    "n": 300,
+    "max_return": 190.0,
+    "min_return": 189.0,
+    "max_frames": 382,
+    "survived": 0
+   },
+   {
+    "policy_seed": 2,
+    "window": 18,
+    "n": 300,
+    "max_return": 62.0,
+    "min_return": 31.0,
+    "max_frames": 125,
+    "survived": 0
+   }
+  ],
+  "per_cell_max_overall": 258.0,
+  "per_cell_max_argmax": [
+   "seed1/w11"
+  ],
+  "clopper_pearson": {
+   "A_0_of_3600": {
+    "interval_two_sided_95": [
+     0.0,
+     0.001024163923
+    ],
+    "upper_one_sided_95": 0.0008318017148,
+    "warning": "若把 3,600 条当独立样本，这个区间是无意义的：它们是 32 条轨迹的复制。"
+   },
+   "A_0_of_12_cells": {
+    "interval_two_sided_95": [
+     0.0,
+     0.2646484694
+    ],
+    "upper_one_sided_95": 0.2209221919
+   },
+   "A_0_of_4_windows": {
+    "interval_two_sided_95": [
+     0.0,
+     0.6023646356
+    ],
+    "upper_one_sided_95": 0.5271291955
+   },
+   "C_14_of_1200": {
+    "interval_two_sided_95": [
+     0.006392547797,
+     0.01949727936
+    ],
+    "upper_one_sided_95": null
+   }
+  },
+  "validity": {
+   "usable_as_evidence": false,
+   "verdict": "H2 未通过（p=1.0），但『未通过』同样不能读作『A 的存活率更低』。",
+   "reason_1": "A 的有效样本不是 3,600 而是 12 个 (seed,window) 格（甚至 4 个窗口）：每格都是一条确定性恒定动作轨迹，存活计数恒为 0。",
+   "reason_2": "0/3,600 与 C-fair 的 14/1,200（1.167%）不是同一单位的比较：0/4 窗口的 Clopper-Pearson 95% 上界是 0.527（单侧）/0.602（双侧），0/12 格的上界是 0.221/0.265，都远高于 1.167%。",
+   "reason_3": "A 侧最大 return 只有 258.0（seed1/w11），没有一个格接近 300；144 个恒定动作格里 survived=0，所以 0/3,600 是结构的必然，不是『差一点』。",
+   "what_survives": "能说的只有：在本次 4 个 dev 窗口上，A 所收敛到的恒定动作全部在 300 决策内死亡，单次最长 258 决策（seed1/w11）。"
+  }
+ },
+ "D_s2": {
+  "rule": "PREREG §3.4 第 2 条 + §4.3 S2：先在 4 个 train 窗口上对每个候选求均值，取最大（并列取编号最小），再取其 4 个 dev 窗口均值作为可部署基线；若 mean(A-v2) ≤ 该值则 S2 触发。",
+  "candidates": [
+   {
+    "cand": 0,
+    "mask": 1,
+    "train_windows": [
+     85.0,
+     100.0,
+     83.0,
+     67.0
+    ],
+    "train_mean": 83.75,
+    "dev_windows": [
+     49.0,
+     97.0,
+     205.0,
+     63.0
+    ],
+    "dev_mean": 103.5,
+    "train_rank": 13
+   },
+   {
+    "cand": 1,
+    "mask": 17,
+    "train_windows": [
+     47.0,
+     39.0,
+     42.0,
+     42.0
+    ],
+    "train_mean": 42.5,
+    "dev_windows": [
+     49.0,
+     62.0,
+     56.0,
+     35.0
+    ],
+    "dev_mean": 50.5,
+    "train_rank": 18
+   },
+   {
+    "cand": 2,
+    "mask": 145,
+    "train_windows": [
+     138.0,
+     78.0,
+     50.0,
+     103.0
+    ],
+    "train_mean": 92.25,
+    "dev_windows": [
+     32.0,
+     29.0,
+     85.0,
+     28.0
+    ],
+    "dev_mean": 43.5,
+    "train_rank": 8
+   },
+   {
+    "cand": 3,
+    "mask": 129,
+    "train_windows": [
+     137.0,
+     144.0,
+     140.0,
+     120.0
+    ],
+    "train_mean": 135.25,
+    "dev_windows": [
+     166.0,
+     153.0,
+     189.0,
+     31.0
+    ],
+    "dev_mean": 134.75,
+    "train_rank": 4
+   },
+   {
+    "cand": 4,
+    "mask": 161,
+    "train_windows": [
+     34.0,
+     146.0,
+     126.0,
+     176.0
+    ],
+    "train_mean": 120.5,
+    "dev_windows": [
+     31.0,
+     143.0,
+     81.0,
+     113.0
+    ],
+    "dev_mean": 92.0,
+    "train_rank": 7
+   },
+   {
+    "cand": 5,
+    "mask": 33,
+    "train_windows": [
+     89.0,
+     102.0,
+     84.0,
+     72.0
+    ],
+    "train_mean": 86.75,
+    "dev_windows": [
+     57.0,
+     100.0,
+     209.0,
+     71.0
+    ],
+    "dev_mean": 109.25,
+    "train_rank": 10
+   },
+   {
+    "cand": 6,
+    "mask": 97,
+    "train_windows": [
+     45.0,
+     30.0,
+     30.0,
+     164.0
+    ],
+    "train_mean": 67.25,
+    "dev_windows": [
+     131.0,
+     157.0,
+     218.0,
+     231.0
+    ],
+    "dev_mean": 184.25,
+    "train_rank": 16
+   },
+   {
+    "cand": 7,
+    "mask": 65,
+    "train_windows": [
+     35.0,
+     144.0,
+     29.0,
+     131.0
+    ],
+    "train_mean": 84.75,
+    "dev_windows": [
+     125.0,
+     155.0,
+     36.0,
+     31.0
+    ],
+    "dev_mean": 86.75,
+    "train_rank": 12
+   },
+   {
+    "cand": 8,
+    "mask": 81,
+    "train_windows": [
+     29.0,
+     31.0,
+     122.0,
+     88.0
+    ],
+    "train_mean": 67.5,
+    "dev_windows": [
+     71.0,
+     88.0,
+     44.0,
+     108.0
+    ],
+    "dev_mean": 77.75,
+    "train_rank": 15
+   },
+   {
+    "cand": 9,
+    "mask": 5,
+    "train_windows": [
+     85.0,
+     105.0,
+     83.0,
+     67.0
+    ],
+    "train_mean": 85.0,
+    "dev_windows": [
+     49.0,
+     128.0,
+     219.0,
+     63.0
+    ],
+    "dev_mean": 114.75,
+    "train_rank": 11
+   },
+   {
+    "cand": 10,
+    "mask": 21,
+    "train_windows": [
+     53.0,
+     51.0,
+     60.0,
+     49.0
+    ],
+    "train_mean": 53.25,
+    "dev_windows": [
+     88.0,
+     59.0,
+     80.0,
+     40.0
+    ],
+    "dev_mean": 66.75,
+    "train_rank": 17
+   },
+   {
+    "cand": 11,
+    "mask": 149,
+    "train_windows": [
+     100.0,
+     247.0,
+     83.0,
+     134.0
+    ],
+    "train_mean": 141.0,
+    "dev_windows": [
+     57.0,
+     30.0,
+     245.0,
+     29.0
+    ],
+    "dev_mean": 90.25,
+    "train_rank": 3
+   },
+   {
+    "cand": 12,
+    "mask": 133,
+    "train_windows": [
+     37.0,
+     217.0,
+     275.0,
+     216.0
+    ],
+    "train_mean": 186.25,
+    "dev_windows": [
+     258.0,
+     180.0,
+     221.0,
+     30.0
+    ],
+    "dev_mean": 172.25,
+    "train_rank": 1
+   },
+   {
+    "cand": 13,
+    "mask": 165,
+    "train_windows": [
+     44.0,
+     176.0,
+     126.0,
+     224.0
+    ],
+    "train_mean": 142.5,
+    "dev_windows": [
+     113.0,
+     143.0,
+     55.0,
+     113.0
+    ],
+    "dev_mean": 106.0,
+    "train_rank": 2
+   },
+   {
+    "cand": 14,
+    "mask": 37,
+    "train_windows": [
+     89.0,
+     109.0,
+     84.0,
+     72.0
+    ],
+    "train_mean": 88.5,
+    "dev_windows": [
+     57.0,
+     134.0,
+     225.0,
+     71.0
+    ],
+    "dev_mean": 121.75,
+    "train_rank": 9
+   },
+   {
+    "cand": 15,
+    "mask": 101,
+    "train_windows": [
+     52.0,
+     242.0,
+     33.0,
+     204.0
+    ],
+    "train_mean": 132.75,
+    "dev_windows": [
+     272.0,
+     260.0,
+     45.0,
+     257.0
+    ],
+    "dev_mean": 208.5,
+    "train_rank": 5
+   },
+   {
+    "cand": 16,
+    "mask": 69,
+    "train_windows": [
+     259.0,
+     36.0,
+     32.0,
+     196.0
+    ],
+    "train_mean": 130.75,
+    "dev_windows": [
+     266.0,
+     195.0,
+     40.0,
+     126.0
+    ],
+    "dev_mean": 156.75,
+    "train_rank": 6
+   },
+   {
+    "cand": 17,
+    "mask": 85,
+    "train_windows": [
+     31.0,
+     32.0,
+     37.0,
+     213.0
+    ],
+    "train_mean": 78.25,
+    "dev_windows": [
+     31.0,
+     152.0,
+     43.0,
+     123.0
+    ],
+    "dev_mean": 87.25,
+    "train_rank": 14
+   }
+  ],
+  "deployable": {
+   "cand": 12,
+   "mask": 133,
+   "train_mean": 186.25,
+   "train_by_window": {
+    "13": 37.0,
+    "14": 217.0,
+    "15": 275.0,
+    "16": 216.0
+   },
+   "dev_mean": 172.25,
+   "dev_by_window": {
+    "11": 258.0,
+    "12": 180.0,
+    "17": 221.0,
+    "18": 30.0
+   },
+   "tie_at_max": [
+    12
+   ],
+   "tie_rule_applied": false,
+   "second_best": [
+    142.5,
+    13
+   ]
+  },
+  "arm_a_pooled_mean": 132.8008333,
+  "s2": {
+   "threshold_deployable_dev_mean": 172.25,
+   "arm_a_pooled_mean": 132.8008333,
+   "triggered": true,
+   "gap": 39.44916667,
+   "action": "停：不启动任何像素臂工作，报告写「状态臂不优于可部署恒定动作」",
+   "per_seed_vs_deployable": {
+    "0": -80.25,
+    "1": -0.3625,
+    "2": -37.735
+   },
+   "note": "连最好的种子（seed1 171.89）也低于可部署基线 172.25（差 -0.36）。"
+  },
+  "pool_means": {
+   "train_all_18_candidates": 101.0416667,
+   "dev_all_18_candidates": 111.4722222,
+   "dev_all_72_cells": 111.4722222,
+   "note": "18 个候选在 dev 上的池均值 111.4722 = 『均匀随机挑一个恒定动作一直用』的水平。"
+  },
+  "oracle": {
+   "per_window": [
+    {
+     "window": 11,
+     "cand": 15,
+     "return_decisions": 272.0
+    },
+    {
+     "window": 12,
+     "cand": 15,
+     "return_decisions": 260.0
+    },
+    {
+     "window": 17,
+     "cand": 11,
+     "return_decisions": 245.0
+    },
+    {
+     "window": 18,
+     "cand": 15,
+     "return_decisions": 257.0
+    }
+   ],
+   "dev_mean_of_oracle_choices": 258.5,
+   "note": "逐窗口挑最大，需要知道窗口身份与该窗口全部 18 个动作的结果，不可部署；只用于标定上界。"
+  }
+ },
+ "E_crosscheck": {
+  "question": "用本次 (v4.3.2) 数据重算 R51 的三个基线，与 R51 记录对照。",
+  "r51_source": {
+   "path": "Document/Update/Alpha/v4.3.1/evidence/R51/baseline_ladder.json",
+   "sha256": "d74782daa3dce83b03445a73c5160d1fa759a48c1807e8bafdde9590f6dccb02"
+  },
+  "r51_recorded": {
+   "deployable": 172.4,
+   "deployable_cand": 12,
+   "pool_mean_dev": 111.7,
+   "oracle": 258.8,
+   "per_window_dev": {
+    "11": 258.0,
+    "12": 180.5,
+    "17": 221.0,
+    "18": 30.0
+   },
+   "oracle_per_window": {
+    "11": 272.0,
+    "12": 260.0,
+    "17": 245.5,
+    "18": 257.5
+   },
+   "note": "R51 是 v4.3.1 的一次离线重算（9 个窗口），不是 v4.3.2 的产物。"
+  },
+  "recomputed": {
+   "deployable": 172.25,
+   "deployable_cand": 12,
+   "pool_mean_dev": 111.4722222,
+   "oracle": 258.5,
+   "oracle_per_window": {
+    "11": 272.0,
+    "12": 260.0,
+    "17": 245.0,
+    "18": 257.0
+   }
+  },
+  "comparison": {
+   "deployable_diff": -0.15,
+   "pool_diff": -0.2277777778,
+   "oracle_diff": -0.3,
+   "cand_match": true,
+   "ordering_match": true,
+   "consistent_within_0_5": true
+  },
+  "explanation": {
+   "half_step_signature": "R51 的逐窗口值含 0.5 半步：cand12 dev = 258.0 / 180.5 / 221.0 / 30.0（均值 172.375→172.4），oracle w17 = 245.5（均值 258.75→258.8）。",
+   "why": "0.5 只能来自 2 次 episode 取平均（v4.3.1 的恒定动作网格），而 v4.3.2 的 constants.json 是每格 1 次确定性运行，逐窗口值全是整数（258 / 180 / 221 / 30；oracle 245）。",
+   "conclusion": "三个锚点数值上差 -0.15 / -0.23 / -0.30，档位与选择（cand 12）一致，但 R51 的 172.4 / 111.7 / 258.8 不能从 v4.3.2 数据复现到逐位；把它们当『同一次测量的对照值』是不成立的。"
+  },
+  "verdict": {
+   "result": "ladder_consistent_not_bit_identical",
+   "same_candidate": true,
+   "same_ordering": true,
+   "max_abs_diff": 0.3,
+   "wording": "三条基线的档位与候选选择一致，但数值差 0.15–0.30；差异可由 R51 的 0.5 半步（2 episode/格）解释。"
+  }
+ },
+ "F_power": {
+  "criterion": "PREREG §4.2 要求报该检验在实测速率下的零假设拒绝率（照 R75 方法）、n 与门槛（照 R49 纪律）。",
+  "design": {
+   "test": "one-sided Fisher exact, A > C",
+   "alpha": 0.05,
+   "n_A": 3600,
+   "n_C": 1200,
+   "p0_measured_from_C_fair": 0.01166666667,
+   "mc_reps": 20000,
+   "mc_seed": 0,
+   "generator": "binomial(n_A,p0), binomial(n_C,p0); scipy.stats.fisher_exact"
+  },
+  "null_rejection_rate": {
+   "estimate": 0.03455,
+   "mc_se": 0.001291439071,
+   "mc_ci95": [
+    0.03201877942,
+    0.03708122058
+   ],
+   "nominal": 0.05,
+   "is_5pct_test": false
+  },
+  "granularity": {
+   "threshold_a_given_c14": {
+    "a_survivals_in_A": 70,
+    "p_at_threshold": 0.04495603145,
+    "implied_A_rate": 0.01944444444
+   },
+   "p_at_observed": 1.0,
+   "min_p_at_observed_margins": {
+    "total_successes_S": 14,
+    "most_extreme_table": [
+     [
+      14,
+      3586
+     ],
+     [
+      0,
+      1200
+     ]
+    ],
+    "p": 0.01770545815,
+    "note": "在观测到的总存活数 S=14 下，最极端的分割（14/0）给出的 p 约 0.0177，意味着该检验在本次边际下并非『粒度不够』；它失败是因为 A 侧计数恒为 0。"
+   },
+   "min_p_over_whole_sample_space": {
+    "table": [
+     [
+      3600,
+      0
+     ],
+     [
+      0,
+      1200
+     ]
+    ],
+    "log10_p": -1170.375198,
+    "note": "样本空间里的最小可达单侧 p 由 1/C(4800,1200) 决定，约 1e-1170；所以『最小可达 p』这个口径本身不构成对本次结果的限制，有意义的粒度是固定 C 的观测计数后 A 需要多少个存活。"
+   },
+   "p_ladder_given_c14": [
+    {
+     "a": 0,
+     "p": 1.0
+    },
+    {
+     "a": 1,
+     "p": 0.9999999991
+    },
+    {
+     "a": 5,
+     "p": 0.9999988232
+    },
+    {
+     "a": 10,
+     "p": 0.999892993
+    },
+    {
+     "a": 20,
+     "p": 0.9885986414
+    },
+    {
+     "a": 40,
+     "p": 0.6326576127
+    },
+    {
+     "a": 60,
+     "p": 0.1384865801
+    },
+    {
+     "a": 80,
+     "p": 0.01203876656
+    }
+   ]
+  },
+  "power_grid_supplementary": {
+   "label": "supplementary：若 A 的 episode 真是 iid、存活率为 A_rate （C 固定为实测 14/1200），该检验的拒绝率",
+   "rows": [
+    {
+     "A_rate": 0.015,
+     "power": 0.173,
+     "reps": 10000
+    },
+    {
+     "A_rate": 0.02,
+     "power": 0.5716,
+     "reps": 10000
+    },
+    {
+     "A_rate": 0.03,
+     "power": 0.9859,
+     "reps": 10000
+    },
+    {
+     "A_rate": 0.05,
+     "power": 1.0,
+     "reps": 10000
+    },
+    {
+     "A_rate": 0.075,
+     "power": 1.0,
+     "reps": 10000
+    }
+   ],
+   "reading": "在这个 n 下，若 A 真有 5%–7.5% 的存活率，检验几乎必然拒绝；所以 H2 未通过不是因为样本量，而是因为 A 的 3,600 条不是独立观测。"
+  },
+  "meaning_under_degeneracy": {
+   "point_1": "F.null_rejection_rate 是『3,600 条 iid Bernoulli』下的水平（约 3.5%）；本次 A 是 12 个确定性 (seed,window) 格，实际水平不可由该 Monte Carlo 给出。",
+   "point_2": "A 的存活计数恒为 0，因此单侧 p 在重复运行中恒为 1.0（方差 0）：这个 p 值不随数据变化，不能用于区分『真不能存活』与『只跑了一条恒定轨迹』。",
+   "point_3": "反过来，若 A 的 episode 真是独立且存活率 7.5%（v4.3.1 的上尾值），同一检验的拒绝率接近 100%——所以『n=3,600 还不够』不是本次的症结。"
+  },
+  "verdict": {
+   "result": "size_conservative_zero_power_in_realized_design",
+   "mc_size": 0.03455,
+   "wording": "该检验在 n_A=3,600 / n_C=1,200、p0=1.167% 下的实际拒绝率约 3.45%（名义 5%），仍偏保守但已比 v4.3.1 的 n=80 高一个量级以上；然而本次 A 的计数恒为 0，检验在实现设计中的功效为 0，『未通过』因此不携带关于效应的信息。"
+  }
+ },
+ "G_integrity": {
+  "files": [
+   {
+    "file": "train_seed0.jsonl",
+    "mode": "train",
+    "policy_seed": 0,
+    "n": 4000,
+    "bytes": 3326630,
+    "sha256": "1b05c7e19a08648649eb898de3101b250c2482f38d6af70949378028ad466988",
+    "invalid": 0,
+    "error_not_null": 0,
+    "survived": 593,
+    "survived_rate": 0.14825,
+    "return": {
+     "n": 4000,
+     "mean": 158.49175,
+     "sd_pop": 82.59072849,
+     "min": 32.0,
+     "q1": 102.0,
+     "median": 146.0,
+     "q3": 205.0,
+     "max": 300.0
+    },
+    "wall_s": {
+     "sum": 1104.271,
+     "mean": 0.27606775,
+     "median": 0.2709,
+     "min": 0.0597,
+     "max": 0.6288
+    },
+    "frames": {
+     "sum": 1273566.0,
+     "mean": 318.3915,
+     "median": 294.0,
+     "min": 65.0,
+     "max": 600.0
+    },
+    "terminals": {
+     "None": 593,
+     "first_death": 3407
+    },
+    "window_counts": {
+     "13": 1000,
+     "14": 1000,
+     "15": 1000,
+     "16": 1000
+    }
+   },
+   {
+    "file": "train_seed1.jsonl",
+    "mode": "train",
+    "policy_seed": 1,
+    "n": 4000,
+    "bytes": 3473638,
+    "sha256": "8a2840bd8dd8bb08fa3c0ee957b808fec48c5f5832dd2981b8c0073d019d3f98",
+    "invalid": 0,
+    "error_not_null": 0,
+    "survived": 58,
+    "survived_rate": 0.0145,
+    "return": {
+     "n": 4000,
+     "mean": 173.3135,
+     "sd_pop": 85.35357765,
+     "min": 29.0,
+     "q1": 84.0,
+     "median": 216.0,
+     "q3": 218.0,
+     "max": 300.0
+    },
+    "wall_s": {
+     "sum": 1183.207,
+     "mean": 0.29580175,
+     "median": 0.3627,
+     "min": 0.0566,
+     "max": 0.5225
+    },
+    "frames": {
+     "sum": 1393125.0,
+     "mean": 348.28125,
+     "median": 433.0,
+     "min": 60.0,
+     "max": 600.0
+    },
+    "terminals": {
+     "None": 58,
+     "first_death": 3942
+    },
+    "window_counts": {
+     "13": 1000,
+     "14": 1000,
+     "15": 1000,
+     "16": 1000
+    }
+   },
+   {
+    "file": "train_seed2.jsonl",
+    "mode": "train",
+    "policy_seed": 2,
+    "n": 4000,
+    "bytes": 3492669,
+    "sha256": "f36ae3a68314f5ce925a2ae1a99239aad13952ba5147cd0cc4d1460b9992c7cb",
+    "invalid": 0,
+    "error_not_null": 0,
+    "survived": 0,
+    "survived_rate": 0.0,
+    "return": {
+     "n": 4000,
+     "mean": 134.98625,
+     "sd_pop": 14.05073169,
+     "min": 33.0,
+     "q1": 122.0,
+     "median": 137.0,
+     "q3": 144.0,
+     "max": 293.0
+    },
+    "wall_s": {
+     "sum": 909.2634,
+     "mean": 0.22731585,
+     "median": 0.2218,
+     "min": 0.0559,
+     "max": 0.4914
+    },
+    "frames": {
+     "sum": 1085944.0,
+     "mean": 271.486,
+     "median": 276.0,
+     "min": 67.0,
+     "max": 587.0
+    },
+    "terminals": {
+     "first_death": 4000
+    },
+    "window_counts": {
+     "13": 1000,
+     "14": 1000,
+     "15": 1000,
+     "16": 1000
+    }
+   },
+   {
+    "file": "eval_armA_seed0.jsonl",
+    "mode": "eval",
+    "policy_seed": 0,
+    "n": 1200,
+    "bytes": 1041724,
+    "sha256": "c43926e067bef48ccc3b077ea8bb3aba771e5f85e29fe014e2f09b0165fcc961",
+    "invalid": 0,
+    "error_not_null": 0,
+    "survived": 0,
+    "survived_rate": 0.0,
+    "return": {
+     "n": 1200,
+     "mean": 92.0,
+     "sd_pop": 41.48493703,
+     "min": 31.0,
+     "q1": 68.5,
+     "median": 97.0,
+     "q3": 120.5,
+     "max": 143.0
+    },
+    "wall_s": {
+     "sum": 189.3278,
+     "mean": 0.1577731667,
+     "median": 0.1654,
+     "min": 0.055,
+     "max": 0.2955
+    },
+    "frames": {
+     "sum": 222600.0,
+     "mean": 185.5,
+     "median": 195.5,
+     "min": 64.0,
+     "max": 287.0
+    },
+    "terminals": {
+     "first_death": 1200
+    },
+    "window_counts": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    }
+   },
+   {
+    "file": "eval_armA_seed1.jsonl",
+    "mode": "eval",
+    "policy_seed": 1,
+    "n": 1200,
+    "bytes": 1043259,
+    "sha256": "2c90be5f556d108ac6b2ea1c6506b2e14307a03a456c01ac10814bc3f2992fa1",
+    "invalid": 0,
+    "error_not_null": 0,
+    "survived": 0,
+    "survived_rate": 0.0,
+    "return": {
+     "n": 1200,
+     "mean": 171.8875,
+     "sd_pop": 86.69179994,
+     "min": 30.0,
+     "q1": 63.75,
+     "median": 180.5,
+     "q3": 222.0,
+     "max": 258.0
+    },
+    "wall_s": {
+     "sum": 323.1043,
+     "mean": 0.2692535833,
+     "median": 0.3145,
+     "min": 0.0506,
+     "max": 0.5411
+    },
+    "frames": {
+     "sum": 414034.0,
+     "mean": 345.0283333,
+     "median": 363.0,
+     "min": 61.0,
+     "max": 518.0
+    },
+    "terminals": {
+     "first_death": 1200
+    },
+    "window_counts": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    }
+   },
+   {
+    "file": "eval_armA_seed2.jsonl",
+    "mode": "eval",
+    "policy_seed": 2,
+    "n": 1200,
+    "bytes": 1043866,
+    "sha256": "9af59ea5a56484cffa723ed11614023ea26e4f895b5268508f47b1944044df20",
+    "invalid": 0,
+    "error_not_null": 0,
+    "survived": 0,
+    "survived_rate": 0.0,
+    "return": {
+     "n": 1200,
+     "mean": 134.515,
+     "sd_pop": 61.34306352,
+     "min": 31.0,
+     "q1": 43.5,
+     "median": 153.0,
+     "q3": 172.5,
+     "max": 190.0
+    },
+    "wall_s": {
+     "sum": 258.9416,
+     "mean": 0.2157846667,
+     "median": 0.2588,
+     "min": 0.0529,
+     "max": 0.3289
+    },
+    "frames": {
+     "sum": 324340.0,
+     "mean": 270.2833333,
+     "median": 307.0,
+     "min": 63.0,
+     "max": 382.0
+    },
+    "terminals": {
+     "first_death": 1200
+    },
+    "window_counts": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    }
+   },
+   {
+    "file": "eval_cfair.jsonl",
+    "mode": "cfair",
+    "policy_seed": 0,
+    "n": 1200,
+    "bytes": 1039718,
+    "sha256": "1330fb1074622d435e048112e91d200163915c058e5f0a428698487cf84601fe",
+    "invalid": 0,
+    "error_not_null": 0,
+    "survived": 14,
+    "survived_rate": 0.01166666667,
+    "return": {
+     "n": 1200,
+     "mean": 72.2875,
+     "sd_pop": 52.81712011,
+     "min": 28.0,
+     "q1": 39.0,
+     "median": 53.0,
+     "q3": 83.0,
+     "max": 300.0
+    },
+    "wall_s": {
+     "sum": 54.4709,
+     "mean": 0.04539241667,
+     "median": 0.0338,
+     "min": 0.0172,
+     "max": 0.195
+    },
+    "frames": {
+     "sum": 175234.0,
+     "mean": 146.0283333,
+     "median": 108.0,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "terminals": {
+     "None": 14,
+     "first_death": 1186
+    },
+    "window_counts": {
+     "11": 300,
+     "12": 300,
+     "17": 300,
+     "18": 300
+    }
+   }
+  ],
+  "constants": {
+   "file": "constants.json",
+   "sha256": "3313129d942ca199c6d5ba5abde76210230ab0f83c061d2a252346feac1a2890",
+   "cells": 144,
+   "expected_cells": 144,
+   "invalid_cells": 0,
+   "all_deterministic_one_episode": true,
+   "survived_cells": 0,
+   "return_min": 28.0,
+   "return_max": 275.0,
+   "by_cand_recomputed_matches_stored": true,
+   "deployable_stored_matches_recomputed": true,
+   "oracle_stored_matches_recomputed": true
+  },
+  "consistency": [
+   {
+    "file": "train_seed0.jsonl",
+    "episode_index_contiguous": true,
+    "policy_seed_constant": true,
+    "decisions_cap_all_300": true,
+    "decision_frames_all_2": true,
+    "n_return300_and_not_survived": 0,
+    "n_survived_and_return_lt_300": 0,
+    "n_frames_rule_violations": 0,
+    "frames_minus_2x_decisions_death": {
+     "1": 1182,
+     "2": 2225
+    },
+    "frames_minus_2x_decisions_survived": {
+     "0": 593
+    },
+    "windows": [
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "file": "train_seed1.jsonl",
+    "episode_index_contiguous": true,
+    "policy_seed_constant": true,
+    "decisions_cap_all_300": true,
+    "decision_frames_all_2": true,
+    "n_return300_and_not_survived": 0,
+    "n_survived_and_return_lt_300": 0,
+    "n_frames_rule_violations": 0,
+    "frames_minus_2x_decisions_death": {
+     "1": 1267,
+     "2": 2675
+    },
+    "frames_minus_2x_decisions_survived": {
+     "0": 58
+    },
+    "windows": [
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "file": "train_seed2.jsonl",
+    "episode_index_contiguous": true,
+    "policy_seed_constant": true,
+    "decisions_cap_all_300": true,
+    "decision_frames_all_2": true,
+    "n_return300_and_not_survived": 0,
+    "n_survived_and_return_lt_300": 0,
+    "n_frames_rule_violations": 0,
+    "frames_minus_2x_decisions_death": {
+     "1": 1946,
+     "2": 2054
+    },
+    "frames_minus_2x_decisions_survived": {},
+    "windows": [
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "file": "eval_armA_seed0.jsonl",
+    "episode_index_contiguous": true,
+    "policy_seed_constant": true,
+    "decisions_cap_all_300": true,
+    "decision_frames_all_2": true,
+    "n_return300_and_not_survived": 0,
+    "n_survived_and_return_lt_300": 0,
+    "n_frames_rule_violations": 0,
+    "frames_minus_2x_decisions_death": {
+     "1": 600,
+     "2": 600
+    },
+    "frames_minus_2x_decisions_survived": {},
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ]
+   },
+   {
+    "file": "eval_armA_seed1.jsonl",
+    "episode_index_contiguous": true,
+    "policy_seed_constant": true,
+    "decisions_cap_all_300": true,
+    "decision_frames_all_2": true,
+    "n_return300_and_not_survived": 0,
+    "n_survived_and_return_lt_300": 0,
+    "n_frames_rule_violations": 0,
+    "frames_minus_2x_decisions_death": {
+     "1": 896,
+     "2": 304
+    },
+    "frames_minus_2x_decisions_survived": {},
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ]
+   },
+   {
+    "file": "eval_armA_seed2.jsonl",
+    "episode_index_contiguous": true,
+    "policy_seed_constant": true,
+    "decisions_cap_all_300": true,
+    "decision_frames_all_2": true,
+    "n_return300_and_not_survived": 0,
+    "n_survived_and_return_lt_300": 0,
+    "n_frames_rule_violations": 0,
+    "frames_minus_2x_decisions_death": {
+     "1": 896,
+     "2": 304
+    },
+    "frames_minus_2x_decisions_survived": {},
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ]
+   },
+   {
+    "file": "eval_cfair.jsonl",
+    "episode_index_contiguous": true,
+    "policy_seed_constant": true,
+    "decisions_cap_all_300": true,
+    "decision_frames_all_2": true,
+    "n_return300_and_not_survived": 0,
+    "n_survived_and_return_lt_300": 0,
+    "n_frames_rule_violations": 0,
+    "frames_minus_2x_decisions_death": {
+     "1": 628,
+     "2": 558
+    },
+    "frames_minus_2x_decisions_survived": {
+     "0": 14
+    },
+    "windows": [
+     11,
+     12,
+     17,
+     18
+    ]
+   }
+  ],
+  "train_curve": [
+   {
+    "policy_seed": 0,
+    "n": 4000,
+    "n_per_third": 1333,
+    "first_third_mean": 185.4253563,
+    "last_third_mean": 120.7779445,
+    "delta_last_minus_first": -64.64741185,
+    "last100_mean": 120.5,
+    "last1": 176.0,
+    "per_window_mean": {
+     "13": 110.014,
+     "14": 172.906,
+     "15": 153.188,
+     "16": 197.859
+    },
+    "per_window_survived": {
+     "13": 164,
+     "14": 136,
+     "15": 156,
+     "16": 137
+    }
+   },
+   {
+    "policy_seed": 1,
+    "n": 4000,
+    "n_per_third": 1333,
+    "first_third_mean": 152.3548387,
+    "last_third_mean": 186.0487622,
+    "delta_last_minus_first": 33.69392348,
+    "last100_mean": 186.25,
+    "last1": 216.0,
+    "per_window_mean": {
+     "13": 59.876,
+     "14": 200.019,
+     "15": 222.307,
+     "16": 211.052
+    },
+    "per_window_survived": {
+     "13": 5,
+     "14": 18,
+     "15": 9,
+     "16": 26
+    }
+   },
+   {
+    "policy_seed": 2,
+    "n": 4000,
+    "n_per_third": 1333,
+    "first_third_mean": 134.5828957,
+    "last_third_mean": 135.1957989,
+    "delta_last_minus_first": 0.6129032258,
+    "last100_mean": 135.25,
+    "last1": 120.0,
+    "per_window_mean": {
+     "13": 135.416,
+     "14": 144.371,
+     "15": 138.28,
+     "16": 121.878
+    },
+    "per_window_survived": {
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0
+    }
+   }
+  ],
+  "totals": {
+   "records": 16944,
+   "episode_records": 16800,
+   "constant_cells": 144,
+   "invalid": 0,
+   "note": "16,800 条 episode + 144 格 = 16,944 条记录；invalid 全为 0。"
+  },
+  "verdict": {
+   "result": "all_valid",
+   "wording": "8 个输入文件共 16,800 条 episode + 144 格 = 16,944 条记录，invalid 全为 0、error 全为 null、episode 索引连续、窗口未串；8 个文件的 sha256 与 RUN.md §11.1 记录逐字相同（独立重算后比对）。"
+  }
+ },
+ "verdicts": {
+  "H1_preregistered": {
+   "result": "mechanical_pass",
+   "p_one_sided": 4.999750012e-05,
+   "mean_diff": 60.51333333,
+   "holm_adjusted": 9.999500025e-05,
+   "wording": "p=5e-05 < 0.05（Holm 后 0.0001），按预注册字面拒绝 H0。"
+  },
+  "H1_validity": {
+   "result": "invalid_as_evidence",
+   "wording": "该 p 值不可作为证据：伪重复（3,600 条只有 32 条轨迹、5/12 格方差为 0），置换零分布 SD=2.464 只相当于单元级不确定性的约 1/9。"
+  },
+  "H2": {
+   "result": "not_passed",
+   "A_survived": 0,
+   "A_n": 3600,
+   "C_survived": 14,
+   "C_n": 1200,
+   "p_one_sided": 1.0,
+   "holm_adjusted": 1.0,
+   "wording": "0/3,600 vs 14/1,200，单侧 Fisher（A>C）p=1.0，Holm 后 p=1.0，未通过；但 A 侧有效样本只有 12 格，0/4 窗口的 CP 95% 上界 0.527/0.602，因此不能读作 A 的存活率更低。"
+  },
+  "S2": {
+   "result": "triggered",
+   "arm_a_pooled_mean": 132.8008333,
+   "deployable_dev_mean": 172.25,
+   "deployable_cand": 12,
+   "wording": "mean(A-v2)=132.80 ≤ 可部署恒定动作 172.25 → S2 触发；按 §4.3 不得启动任何像素臂工作。"
+  },
+  "S_a": {
+   "result": "not_triggered_literally",
+   "wording": "S-a 要求 H1 与 H2 都未通过（Holm 后）；H1 机械上通过了，所以 S-a 按字面未触发——但 H1 的通过依赖一个不可用的 p 值，不能据此声称『有信号』。"
+  },
+  "one_line": "预注册 H1 机械通过（Δ=+60.51，单侧置换 p=5.00e-05，Holm 后 1.00e-04），但该 p 值不可作为证据（3,600 条臂 A episode 只有 32 条不同轨迹、5/12 格方差为 0，属伪重复）；H2 未通过（0/3,600 vs 14/1,200，单侧 Fisher p=1.0；A 侧有效样本 12 格、0/4 窗口 CP 95% 上界 0.527/0.602）；S2 触发（132.80 ≤ 172.25），故不得启动像素臂。"
+ },
+ "criteria_audit": [
+  {
+   "id": "PREREG §4.1 H1",
+   "requirement": "mean(A)-mean(C-fair) > 0；单侧置换 20,000 次、种子 0、α=0.05；报均值差、95% 置换区间、p、两组 n、中位数/Q1/Q3",
+   "computed": {
+    "mean_diff": 60.51333333,
+    "p": 4.999750012e-05,
+    "perm_null_interval": [
+     -4.79225,
+     4.83375
+    ],
+    "n": [
+     3600,
+     1200
+    ],
+    "median": [
+     143.0,
+     53.0
+    ],
+    "q1": [
+     43.5,
+     39.0
+    ],
+    "q3": [
+     180.25,
+     83.0
+    ]
+   },
+   "verdict": "全部按要求算出；但有效性判定为不成立（见 A.validity）"
+  },
+  {
+   "id": "PREREG §4.2 H2",
+   "requirement": "rate(A) > rate(C-fair)，单侧 Fisher；与 H1 做 Holm；须报实测速率下的零假设拒绝率、n 与门槛",
+   "computed": {
+    "table": [
+     [
+      0,
+      3600
+     ],
+     [
+      14,
+      1186
+     ]
+    ],
+    "p_one_sided": 1.0,
+    "p_two_sided": 3.518383307e-09,
+    "holm": {
+     "H1": 9.999500025e-05,
+     "H2": 1.0
+    },
+    "null_rejection_rate": 0.03455,
+    "threshold": {
+     "a_survivals_in_A": 70,
+     "p_at_threshold": 0.04495603145,
+     "implied_A_rate": 0.01944444444
+    }
+   },
+   "verdict": "未通过；有效性判定同样不成立（A 退化）"
+  },
+  {
+   "id": "PREREG §4.3 S2",
+   "requirement": "mean(A-v2) ≤ deployable 恒定动作的 dev 均值 → 停",
+   "computed": {
+    "arm_a": 132.8008333,
+    "deployable": 172.25,
+    "triggered": true
+   },
+   "verdict": "触发"
+  },
+  {
+   "id": "PREREG §4.3 S-a",
+   "requirement": "H1 与 H2 都未通过（Holm 后）→ 报告写未通过判据并同时报功效/水平",
+   "computed": {
+    "H1_reject": true,
+    "H2_reject": false
+   },
+   "verdict": "按字面未触发（H1 机械通过）"
+  },
+  {
+   "id": "PREREG §4.4（禁止事项）",
+   "requirement": "不换终点/检验/窗口/段长；3 个种子全部计入；dev 不参与训练；不同样本量不得混用而不标注",
+   "computed": {
+    "seeds_pooled": [
+     1200,
+     1200,
+     1200
+    ],
+    "train_windows": [
+     13,
+     14,
+     15,
+     16
+    ],
+    "dev_windows": [
+     11,
+     12,
+     17,
+     18
+    ],
+    "n_labeled": "A=3,600 / C=1,200 / 恒定动作=4 dev 格，全文标注"
+   },
+   "verdict": "满足；本次分析未改任何判据"
+  },
+  {
+   "id": "PREREG §7（不能声称）",
+   "requirement": "不得声称躲弹幕能力/像素臂结论/跨磁带之外的东西；窗口级只作描述；fork 保真只在本机本二进制",
+   "computed": {
+    "window_sign_test_p": 0.0625
+   },
+   "verdict": "遵守；见 §3 清单"
+  }
+ ],
+ "can_claim": [
+  "可以声称：在 4 个 dev 窗口、300 决策段、3 个策略种子上，臂 A 的池化平均存活决策数 132.80（n=3,600）比 C-fair 的 72.29（n=1,200）高 60.51，且该方向在 4/4 窗口、3/3 种子上一致（window sign test 单侧 p=0.0625，n=4 的最小可达值）。",
+  "可以声称：臂 A 在本次 dev 上等价于恒定动作策略——seed0 的 1,200/1,200 条与 cand 4 指纹完全相同，seed1 1,177/1,200 命中 cand 12，seed2 1,189/1,200 命中 cand 3。",
+  "可以声称：在冻结的更新规则与 4,000 episode 预算下，臂 A 收敛为恒定动作策略——3 个种子里 1 个（seed1）恰好收敛到 train 最优候选 cand 12（train 均值 186.25），另 2 个收敛到 train 排名第 4（cand 3）与第 7（cand 4）的候选——因此其 pooled 均值 132.80 低于『枚举 18 个候选再选最优』的可部署基线 172.25（差 -39.45）。",
+  "可以声称：0/3,600 次存活是结构性的——144 个恒定动作格的 survived 全为 0，而 A 的每一条 episode 都是其中某一格的重复；A 的单次最长存活是 258 决策（seed1/w11）。",
+  "可以声称：S2 触发（132.80 ≤ 172.25），按预注册 §4.3 不得启动任何像素臂工作。",
+  "可以声称：在 C-fair 实测速率 1.167% 下，n_A=3,600 / n_C=1,200 的单侧 Fisher 的零假设拒绝率约 3.45%（名义 5%），比 v4.3.1 在 n=80 时的 0.126% 高一个量级以上——所以『样本量不够』不是本次 H2 未通过的原因，伪重复才是。",
+  "可以声称：R51 的三个锚点（172.4 / 111.7 / 258.8）与本次重算（172.25 / 111.47 / 258.50）差 -0.15 / -0.23 / -0.30，档位与候选选择（cand 12）一致，但不能逐位复现。"
+ ],
+ "cannot_claim": [
+  "不能声称：H1 的 p=5.00e-05 是有效证据——它是伪重复的产物（3,600 条只有 32 条轨迹，5/12 格方差为 0，置换零分布 SD=2.464）。",
+  "不能声称：臂 A 学会了逐决策的躲弹幕动作——3,600 条里 3,566 条精确等于 3 个恒定动作格（cand 4 / 12 / 3），没有任何跨决策的动作选择证据。",
+  "不能声称：0/3,600 的存活率低于 C-fair 的 14/1,200（1.167%）——A 的有效样本是 12 格，0/4 窗口的 CP 95% 上界是 0.527（单侧）/0.602（双侧），远高于 1.167%。",
+  "不能声称：H2 未通过意味着『状态臂没有存活能力』——A 的存活计数恒为 0，单侧 A>C 的 p 在重复运行中恒为 1.0（方差 0），该检验在 A=0 时没有区分能力。",
+  "不能声称：窗口级 4/4 同号是显著优势——n=4 的符号检验最小单侧 p=0.0625，在 0.05 水平上不可能拒绝。",
+  "不能声称：本次 0/3,600 与 v4.3.1 `R38` 的 6/80 vs 1/80 可直接比较——存活定义不同（严格『走满 300 且未死』vs `len(rewards)>=300`），且 n、策略、运行都不同。",
+  "不能声称：任何像素臂（B/C）的结论——本次像素臂 episode 数为 0，只覆盖状态臂。",
+  "不能声称：fork 路径在别的机器或别的二进制上同样保真——只在本机 `rl_v3` `691bfd77…` 上验证过。"
+ ],
+ "survival_definition": {
+  "v431_definition": "len(rewards) >= 300（把『最后一决策死亡』也算存活）",
+  "v432_definition": "走满 300 决策且未死（survived=true 且 return_decisions=300）",
+  "this_dataset": {
+   "n_records_return_ge_300_but_not_survived": 0,
+   "n_survived_but_return_lt_300": 0
+  },
+  "statement": "在本次数据里两种定义给出相同计数（0 条反例），但定义差异仍然存在：若某策略恰好在第 300 个决策上死亡，旧定义会把它计为存活、新定义不会。因此本次计数不能与 R38 的 6/80 vs 1/80 直接比较——除了定义，n（3,600/1,200 vs 80）、策略状态（恒定动作 vs 未饱和策略）和运行都不同。"
+ },
+ "doc_inconsistencies": [
+  {
+   "id": "I-1",
+   "where": "R51 (v4.3.1) vs 本次重算",
+   "fact": "R51 的 172.4 / 111.7 / 258.8 不能从 v4.3.2 constants.json 复现：本次是 172.25 / 111.47 / 258.50（差 -0.15 / -0.23 / -0.30）。",
+   "explanation": "R51 的逐窗口值含 0.5 半步（cand12: 180.5；oracle w17: 245.5），只能来自 2 episode/格的平均；v4.3.2 是 1 次确定性/格。",
+   "impact": "R51 只能当量级/档位对照，不能当同一次测量的逐位对照。"
+  },
+  {
+   "id": "I-2",
+   "where": "PREREG §7 第二条",
+   "fact": "原文『窗口级检验在 n=4 时不可能达到 0.05』只对符号检验成立；4-vs-4 的窗口级完全随机化检验有 70 种分割，最小 p=1/70=0.0143。",
+   "explanation": "该句把『n=4 的符号检验』说成了『窗口级检验』的通称。",
+   "impact": "不改变任何判据；本次仍按预注册只把窗口级当描述（且窗口非随机抽取，交换性不成立）。"
+  },
+  {
+   "id": "I-3",
+   "where": "PREREG §4.1 vs 实际数据",
+   "fact": "预注册假定 episode 是独立单位；实测 3,600 条臂 A episode 只有 32 条不同轨迹，5/12 格方差为 0。",
+   "explanation": "冻结更新规则（无熵项、loss=−mean(logp)·adv）在 4,000 episode 内把策略压成确定性恒定动作，预注册没有预见到这种退化。",
+   "impact": "H1 的 p 与 H2 的 Fisher 都不能按预注册的解释使用。"
+  },
+  {
+   "id": "I-4",
+   "where": "PREREG §4.2 与 R75/R76 的关系",
+   "fact": "预注册要求报实测速率下的零假设拒绝率；本次 n 放大到 3,600/1,200 后，该拒绝率从 v4.3.1（n=80）的 0.126% 升到约 3.45%，即 v4.3.1『判据几乎不可能拒绝』的论证不能原样搬到本次。",
+   "explanation": "v4.3.1 的低拒绝率是 n=80 的离散性造成的；n 放大后水平回到名义值附近。",
+   "impact": "本次 H2 的『未通过』不能借用 R75/R76 的『判据无功效』来辩解；它未通过是因为 A 侧计数恒为 0。"
+  },
+  {
+   "id": "I-5",
+   "where": "PREREG §6 文件清单 vs 实际产物",
+   "fact": "§6 只列 `eval_armA.jsonl` 一个文件，实际是 `eval_armA_seed{0,1,2}.jsonl` 三个（RUN.md N-2 已登记）。",
+   "explanation": "§3.3 要求 3 个策略种子分别评测，命名与单文件清单不一致。",
+   "impact": "合并时以每行的 policy_seed 为准；本次已按此合并为 3,600 条。"
+  },
+  {
+   "id": "I-6",
+   "where": "RUN.md §9.1 的『众数指纹命中』措辞",
+   "fact": "RUN.md 说 seed1/seed2 是『逐窗口众数命中』；独立复算显示这是『整份文件对同一候选的精确指纹命中』：seed1 = 1,177 条完全等于 cand 12 的格，另 2 条恰好等于 cand 9 的 w17 格，其余 21 条中 17 条是 ±1–2 决策的近邻、4 条远离（105、75×2、190）；seed2 = 1,189 条等于 cand 3，其余 11 条中 6 条近邻、5 条远离。",
+   "explanation": "『众数』与『精确指纹命中』在 seed0 上等价（唯一取值），在 seed1/seed2 上只是近似。",
+   "impact": "结论（A 等价于恒定动作）不变，但命中率应按精确指纹计。"
+  }
+ ],
+ "reproduce": {
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp_v432_analysis\\run_all.ps1",
+  "steps": [
+   "python .tmp_v432_analysis/analyze.py  -> analysis.json",
+   "python .tmp_v432_analysis/render_md.py -> ANALYSIS.md"
+  ],
+  "determinism": "置换/MC 的 RNG 固定（perm seed=0, bootstrap seed=20261121, MC seed=0），重跑得到相同数字；只有 created_utc 会变。",
+  "environment": "Python 3.12 / numpy 2.5.4 / scipy 1.18.1（Windows）"
+ },
+ "deviations": [
+  "本次为纯离线分析：未启动引擎、未改任何既有文件、未 git add/commit。",
+  "H1 的置换检验按预注册用 numpy.random.default_rng(0) 实现（预注册只规定『种子固定 0』，未规定 PRNG）；B=20,000，p 落在 1/(B+1) 下限。",
+  "H2 的 Fisher 用 scipy.stats.fisher_exact（two-sided 采用 scipy 的『概率序』定义）。",
+  "网格功效（F.power_grid_supplementary）用 10,000 次 MC（非预注册项，标 supplementary）。",
+  "单元敏感性（diagnostics.unit_sensitivity）与窗口级 4-vs-4 随机化检验（B.window_permutation_supplementary）为描述性补充，不替换任何预注册检验。"
+ ]
+}

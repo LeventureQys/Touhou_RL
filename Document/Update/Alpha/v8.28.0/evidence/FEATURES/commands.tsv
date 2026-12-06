@@ -1,0 +1,27 @@
+phase	command	exit
+gates	assert-ckpt --phase start	0
+gates	d3 --tag v8u0-d3	0
+bc	pretrain --policy-seed 0 --tag v8u0-bc-s0	0
+bc	pretrain --policy-seed 1 --tag v8u0-bc-s1	0
+bc	pretrain --policy-seed 2 --tag v8u0-bc-s2	0
+smoke	train-smoke --policy-seed 0 --tag v8u0-smoke-s0	0
+train	train --policy-seed 0 --episodes 300 --tag v8u0-train-s0	0
+train	train --policy-seed 1 --episodes 300 --tag v8u0-train-s1	0
+train	train --policy-seed 2 --episodes 300 --tag v8u0-train-s2	0
+eval	eval --policy-seed 0 --decisions 900 --episodes 150 --windows 11 --tag v8u0-eval-s0-w11	0
+eval	eval --policy-seed 0 --decisions 900 --episodes 150 --windows 12 --tag v8u0-eval-s0-w12	0
+eval	eval --policy-seed 0 --decisions 900 --episodes 150 --windows 17 --tag v8u0-eval-s0-w17	0
+eval	eval --policy-seed 0 --decisions 900 --episodes 150 --windows 18 --tag v8u0-eval-s0-w18	0
+eval	eval --policy-seed 1 --decisions 900 --episodes 150 --windows 11 --tag v8u0-eval-s1-w11	0
+eval	eval --policy-seed 1 --decisions 900 --episodes 150 --windows 12 --tag v8u0-eval-s1-w12	0
+eval	eval --policy-seed 1 --decisions 900 --episodes 150 --windows 17 --tag v8u0-eval-s1-w17	0
+eval	eval --policy-seed 1 --decisions 900 --episodes 150 --windows 18 --tag v8u0-eval-s1-w18	0
+eval	eval --policy-seed 2 --decisions 900 --episodes 150 --windows 11 --tag v8u0-eval-s2-w11	0
+eval	eval --policy-seed 2 --decisions 900 --episodes 150 --windows 12 --tag v8u0-eval-s2-w12	0
+eval	eval --policy-seed 2 --decisions 900 --episodes 150 --windows 17 --tag v8u0-eval-s2-w17	0
+eval	eval --policy-seed 2 --decisions 900 --episodes 150 --windows 18 --tag v8u0-eval-s2-w18	0
+verdict	verdict --budgets 900	0
+audit	audio-audit	0
+audit	process-audit	0
+gates	assert-ckpt --phase final	0
+publish	publish	0

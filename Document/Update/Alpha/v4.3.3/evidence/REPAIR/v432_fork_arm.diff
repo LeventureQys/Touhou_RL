@@ -1,0 +1,301 @@
+diff --git a/.tmp_v433_repair/v432_fork_arm.before.py b/tools/rl/v432_fork_arm.py
+index 9f00680..3d6f397 100755
+--- a/.tmp_v433_repair/v432_fork_arm.before.py
++++ b/tools/rl/v432_fork_arm.py
+@@ -24,6 +24,19 @@ Modes
+ ``--mode constant``                one fixed candidate for all 300 decisions.
+ =================================  ==================================================
+ 
++``--learner`` (v4.3.3 REPAIR-001, added 2026-11-22)
++---------------------------------------------------
++``frozen`` (default) is v4.3.2's update rule, **verbatim and numerically
++untouched**: a single episode return, ``adv = (ret - baseline) / decisions``,
++the 0.95/0.05 EMA baseline, ``loss = -(mean(logp) * adv)``.  ``repair`` is the
++single factor ``PREREGISTRATION_REPAIR_001.md`` §2 changes: per-decision rewards
++(1 alive / 0 on the death decision), returns-to-go with ``gamma = 0.99``,
++per-episode standardisation ``(G - mean(G)) / (std(G) + 1e-8)``, entropy bonus
++``beta = 0.01`` and **no** EMA baseline.  Nothing else moves: same observation,
++model, 18 candidates, 2 frames per decision, 300-decision cap, windows and gate.
++``frozen`` is the default, so every command written for v4.3.2 reproduces its
++``return_decisions`` / ``frames`` / ``first_death_offset`` bit for bit.
++
+ Red lines this file keeps (all frozen elsewhere, imported, never re-implemented)
+ -------------------------------------------------------------------------------
+ * observation ``tools/rl/v431_arm_a.py::build_features`` (106 dims) — imported;
+@@ -64,6 +77,7 @@ import argparse
+ import hashlib
+ import importlib.util
+ import json
++import math
+ import os
+ import pathlib
+ import random
+@@ -116,6 +130,13 @@ BASELINE_DECAY = 0.95
+ CLIP = 1.0
+ MAX_PARENTS = 4               # §3.1 has four train windows; also the hard cap
+ 
++# -- v4.3.3 REPAIR-001 §2: the single factor, and only under --learner repair
++LEARNERS = ("frozen", "repair")
++GAMMA = 0.99                  # §2 returns-to-go discount
++ENTROPY_BETA = 0.01           # §2 entropy bonus
++GNORM_EPS = 1e-8              # §2 (G - mean) / (std + 1e-8)
++GNORM_STD_UNBIASED = True     # torch.std default (correction=1); recorded per run
++
+ DEFAULT_TIMEOUT = 300.0
+ 
+ 
+@@ -828,7 +849,10 @@ def run_gate(args: argparse.Namespace, *, data_dir: pathlib.Path,
+ # one episode
+ # --------------------------------------------------------------------------- #
+ Decide = Callable[[dict[str, Any], Any, int], tuple[int, Any]]
+-Learn = Callable[[list[Any], float, int, int], None]
++# ``rewards`` is the per-decision reward list of §2 (1 alive, 0 on the death
++# decision).  The frozen learner ignores it — its argument list is otherwise
++# identical to v4.3.2's, so its arithmetic cannot move.
++Learn = Callable[[list[Any], float, int, int, list[float]], None]
+ 
+ 
+ def run_episode(parent: ForkParent, *, mode: str, episode: int, policy_seed: int,
+@@ -932,7 +956,7 @@ def run_episode(parent: ForkParent, *, mode: str, episode: int, policy_seed: int
+                                        else PREFIX_FRAMES + int(died_at))
+         record["terminal"] = terminal
+         if learn is not None:
+-            learn(logps, ret, int(decisions), int(episode))
++            learn(logps, ret, int(decisions), int(episode), rewards)
+     except Exception as exc:                                          # noqa: BLE001
+         record["invalid"] = True
+         record["error"] = f"{type(exc).__name__}: {exc}"
+@@ -947,16 +971,97 @@ def run_episode(parent: ForkParent, *, mode: str, episode: int, policy_seed: int
+ # --------------------------------------------------------------------------- #
+ # arms
+ # --------------------------------------------------------------------------- #
++def returns_to_go(rewards: Sequence[float], gamma: float = GAMMA) -> list[float]:
++    """``G_t = sum_{k=t}^{T} gamma^(k-t) * r_k`` (v4.3.3 REPAIR-001 §2).
++
++    ``T`` is the last decision of the episode: the death decision when the child
++    died (its reward is 0), otherwise decision ``300-1`` (all rewards 1).
++    """
++
++    g = [0.0] * len(rewards)
++    running = 0.0
++    for t in range(len(rewards) - 1, -1, -1):
++        running = float(rewards[t]) + float(gamma) * running
++        g[t] = running
++    return g
++
++
++def normalise_returns(g: Sequence[float], *,
++                      unbiased: bool = GNORM_STD_UNBIASED,
++                      eps: float = GNORM_EPS) -> dict[str, Any]:
++    """``(G_t - mean(G)) / (std(G) + eps)`` (§2), with the std bias made explicit.
++
++    ``std`` is the **unbiased** sample standard deviation (``correction=1``, the
++    ``torch.std`` default, ``numpy.std(ddof=1)``), because §2 says ``std(G)``
++    without qualification and the update block is torch.  ``n == 1`` (a child
++    that died on its very first decision) has no unbiased std — ``torch.std``
++    would return NaN there — so ``std`` is taken as 0 and the episode's single
++    ``G`` becomes ``0 / (0 + 1e-8) = 0``, i.e. no advantage signal.  Episodes
++    this short do not occur in v4.3.2/v4.3.3 (minimum first death is 58
++    decisions over the 18 constant candidates) but the guard is explicit so the
++    loss can never be NaN.
++    """
++
++    n = len(g)
++    if n == 0:
++        raise ForkError("cannot normalise an empty returns-to-go sequence")
++    mean = sum(float(x) for x in g) / n
++    if n > 1:
++        divisor = (n - 1) if unbiased else n
++        var = sum((float(x) - mean) ** 2 for x in g) / divisor
++        std = math.sqrt(var)
++    else:
++        std = 0.0
++    normed = [(float(x) - mean) / (std + eps) for x in g]
++    return {"mean": mean, "std": std, "std_unbiased": bool(unbiased), "n": n,
++            "eps": eps, "normed": normed}
++
++
++def learner_config(learner: str) -> dict[str, Any] | None:
++    """The exact arithmetic of ``--learner repair`` (v4.3.3 REPAIR-001 §2).
++
++    Recorded verbatim into every run summary so a result file can never be read
++    against the wrong update rule.
++    """
++
++    if learner != "repair":
++        return None
++    return {
++        "prereg": "Document/Update/Alpha/v4.3.3/PREREGISTRATION_REPAIR_001.md §2",
++        "reward": "r_t = 1 for every decision that survived, r_T = 0 on the "
++                  "decision that died (identical to v4.3.2's per-decision reward)",
++        "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last decision",
++        "gamma": GAMMA,
++        "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
++        "normalisation_std_unbiased": GNORM_STD_UNBIASED,
++        "normalisation_std_call": "unbiased sample std (correction=1, "
++                                  "numpy ddof=1, torch.std default); std=0 when "
++                                  "the episode has a single decision",
++        "normalisation_eps": GNORM_EPS,
++        "entropy_beta": ENTROPY_BETA,
++        "entropy": "mean of torch.distributions.Categorical(logits).entropy() "
++                   "over the episode's decisions",
++        "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
++        "optimizer": {"name": "Adam", "lr": LR, "clip_grad_norm": CLIP},
++        "ema_baseline": None,
++        "unchanged": "observation, model, 18 candidates, 2 frames per decision, "
++                     "300-decision cap, windows, gate, reward",
++    }
++
++
+ def make_arm(args: argparse.Namespace) -> dict[str, Any]:
+     """Build the per-decision action source for the requested mode.
+ 
+     ``train``/``eval`` load ``tools/rl/v431_arm_a.py`` and use its ``Policy`` +
+-    ``build_features`` unchanged.  The update is the frozen block from
+-    ``v431_arm_a.main``:257-302 (mean logp, ``adv=(ret-baseline)/decisions``,
+-    EMA 0.95/0.05, Adam lr, clip 1.0) with lr = §3.2's 3e-3.
++    ``build_features`` unchanged.  ``--learner frozen`` (the default) is the
++    frozen block from ``v431_arm_a.main``:257-302 (mean logp,
++    ``adv=(ret-baseline)/decisions``, EMA 0.95/0.05, Adam lr, clip 1.0) with
++    lr = §3.2's 3e-3, byte for byte; ``--learner repair`` is §2 of
++    ``PREREGISTRATION_REPAIR_001.md`` and nothing else.
+     """
+ 
+     mode = args.mode
++    learner = str(args.learner)
+     if mode in ("cfair", "constant"):
+         rng = random.Random(int(args.policy_seed))
+         fixed = [int(args.deterministic_constant)
+@@ -974,6 +1079,9 @@ def make_arm(args: argparse.Namespace) -> dict[str, Any]:
+         return {"kind": mode, "decide": decide, "learn": None, "policy": None,
+                 "stats": {"updates": 0}, "loaded": None,
+                 "set_constant": set_constant if mode == "constant" else None,
++                "learner": None,          # no weights are learned in this mode
++                "learner_flag": learner,
++                "learner_config": None,
+                 "rng": {"kind": "random.Random", "seed": int(args.policy_seed)}
+                 if mode == "cfair" else {"kind": "fixed", "cand": fixed[0]}}
+ 
+@@ -995,6 +1103,11 @@ def make_arm(args: argparse.Namespace) -> dict[str, Any]:
+     baseline = [0.0]
+     stats: dict[str, Any] = {"updates": 0, "loss_last": None,
+                              "baseline_last": 0.0, "grad_norm_last": None}
++    training = not args.eval_only
++    # ``--learner repair`` only: the decision-time entropies of the episode being
++    # built.  Cleared at decision 0 and consumed by ``learn``, so it never holds
++    # more than one episode's graph.  Empty (and unused) under ``frozen``.
++    entropies: list[Any] = []
+ 
+     def decide(state: dict[str, Any], hazards: Any,
+                decision: int) -> tuple[int, Any]:
+@@ -1003,10 +1116,16 @@ def make_arm(args: argparse.Namespace) -> dict[str, Any]:
+         logits = policy(torch.from_numpy(feats).unsqueeze(0))[0]
+         dist = torch.distributions.Categorical(logits=logits)
+         cand = int(dist.sample())
+-        return cand, dist.log_prob(torch.tensor(cand))
+-
+-    def learn(logps: list[Any], ret: float, decisions: int,
+-              episode: int) -> None:
++        logp = dist.log_prob(torch.tensor(cand))
++        if learner == "repair":
++            if decision == 0:
++                entropies.clear()
++            if training:
++                entropies.append(dist.entropy())
++        return cand, logp
++
++    def learn_frozen(logps: list[Any], ret: float, decisions: int,
++                     episode: int, rewards: list[float]) -> None:
+         # ---- verbatim from tools/rl/v431_arm_a.py:290-302 (frozen §3.2) ----
+         adv = (ret - baseline[0]) / float(max(int(decisions), 1))
+         baseline[0] = ret if episode == 0 else BASELINE_DECAY * baseline[0] \
+@@ -1022,10 +1141,55 @@ def make_arm(args: argparse.Namespace) -> dict[str, Any]:
+         stats["baseline_last"] = float(baseline[0])
+         stats["grad_norm_last"] = float(norm)
+ 
++    def learn_repair(logps: list[Any], ret: float, decisions: int,
++                     episode: int, rewards: list[float]) -> None:
++        """v4.3.3 REPAIR-001 §2, literally: returns-to-go, standardise, entropy.
++
++        The EMA baseline of §3.2 is **removed** (``baseline`` stays 0 and is
++        never read); returns-to-go plus per-episode standardisation are the
++        baseline instead, exactly as §2's table says.
++        """
++
++        n = len(logps)
++        if n != len(rewards):
++            raise ForkError(f"repair: {n} log-probs but {len(rewards)} rewards")
++        if len(entropies) != n:
++            raise ForkError(f"repair: {n} log-probs but {len(entropies)} entropies")
++        # r_t: 1 per surviving decision, 0 on the death decision.
++        g = returns_to_go(rewards)                          # §2, gamma = 0.99
++        norm = normalise_returns(g)                         # §2, unbiased std
++        mean_g, std_g = float(norm["mean"]), float(norm["std"])
++        gnorm = torch.tensor(norm["normed"], dtype=torch.float32)
++        logp_t = torch.stack(logps)
++        entropy_t = torch.stack(list(entropies))
++        entropies.clear()
++        h_mean = entropy_t.mean()
++        loss = -(logp_t * gnorm).mean() - ENTROPY_BETA * h_mean
++        opt.zero_grad()
++        loss.backward()
++        norm_clip = torch.nn.utils.clip_grad_norm_(policy.parameters(), CLIP)
++        opt.step()
++        stats["updates"] += 1
++        stats["loss_last"] = float(loss.detach())
++        stats["policy_loss_last"] = float(-(logp_t * gnorm).mean().detach())
++        stats["entropy_mean_last"] = float(h_mean.detach())
++        stats["g_mean_last"] = mean_g
++        stats["g_std_last"] = std_g
++        stats["g_max_last"] = float(max(g))
++        stats["decisions_last"] = int(n)
++        stats["baseline_last"] = None            # no EMA baseline under §2
++        stats["grad_norm_last"] = float(norm_clip)
++
++    learn = learn_repair if learner == "repair" else learn_frozen
++
+     return {"kind": mode, "decide": decide,
+-            "learn": None if args.eval_only else learn, "policy": policy,
++            "learn": learn if training else None, "policy": policy,
+             "optimizer": opt, "stats": stats, "loaded": loaded,
+             "feature_dim": dim, "baseline": baseline,
++            "learner": learner, "learner_config": learner_config(learner),
++            # the live per-episode entropy buffer (repair only; empty and unused
++            # under frozen), exposed so it can be inspected/unit-tested
++            "entropies": entropies,
+             "arm_a_module": str(REPO / "tools" / "rl" / "v431_arm_a.py")}
+ 
+ 
+@@ -1201,6 +1365,12 @@ def main(argv: list[str] | None = None) -> int:
+                              "18 processes each paying its own gate and prefix")
+     parser.add_argument("--lr", type=float, default=LR,
+                         help=f"Adam lr (prereg §3.2 freezes {LR:g})")
++    parser.add_argument("--learner", default="frozen", choices=LEARNERS,
++                        help="update rule for --mode train/eval.  'frozen' (default) "
++                             "is v4.3.2's verbatim REINFORCE block and reproduces its "
++                             "episode records bit for bit; 'repair' is v4.3.3 "
++                             "REPAIR-001 §2 (returns-to-go gamma=0.99, per-episode "
++                             "standardisation, entropy beta=0.01, no EMA baseline)")
+     parser.add_argument("--eval-only", action="store_true",
+                         help="run episodes without updating")
+     parser.add_argument("--engine", default=ENGINE_DEFAULT)
+@@ -1247,7 +1417,8 @@ def main(argv: list[str] | None = None) -> int:
+     out_path.parent.mkdir(parents=True, exist_ok=True)
+ 
+     log(f"mode={args.mode} seeds={seeds} policy_seed={args.policy_seed} "
+-        f"episodes={args.episodes} decisions={args.decisions} out={out_path}")
++        f"learner={args.learner} episodes={args.episodes} "
++        f"decisions={args.decisions} out={out_path}")
+     log(f"engine={args.engine} data_source={args.data_source} run_dir={run_dir}")
+ 
+     started = time.perf_counter()
+@@ -1395,6 +1566,9 @@ def main(argv: list[str] | None = None) -> int:
+                 "init_seed": int(args.policy_seed),
+                 "updates": (arm.get("stats") or {}).get("updates"),
+                 "baseline_last": (arm.get("stats") or {}).get("baseline_last"),
++                "learner": arm.get("learner"),
++                "learner_flag": arm.get("learner_flag"),
++                "learner_config": arm.get("learner_config"),
+                 "rng": arm.get("rng")},
+         "parents": {str(window): {"pid": parent.pid,
+                                   "commands": parent.commands,

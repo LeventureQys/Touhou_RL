@@ -1,0 +1,105 @@
+# v4.6.0 MA-001 — RUN.md consistency check
+# .tmp_v460_ma/scripts/verify_run_md.py re-derives every count in RUN.md from the
+# published raw files (labels_stats.json, collect_outcomes.json, train_index.json,
+# eval_*_summary.json, compare_v450.json, audio_audit.json, fidelity_d3.json,
+# labeller_selfcheck.json, manifest.json) and compares it numerically with the very
+# table row it claims to be in; the final 'FAILS:' line below is the summary.
+# checks=90 failures=0
+
+PASS R0 cell row w13_a7000
+PASS R0 cell row w13_a8000
+PASS R0 cell row w13_a8663
+PASS R0 cell row w14_a7000
+PASS R0 cell row w14_a8000
+PASS R0 cell row w14_a8663
+PASS R0 cell row w15_a7000
+PASS R0 cell row w15_a8000
+PASS R0 cell row w15_a8663
+PASS R0 cell row w16_a7000
+PASS R0 cell row w16_a8000
+PASS R0 cell row w16_a8663
+PASS R1 cell row w13_a7000
+PASS R1 cell row w13_a8000
+PASS R1 cell row w13_a8663
+PASS R1 cell row w14_a7000
+PASS R1 cell row w14_a8000
+PASS R1 cell row w14_a8663
+PASS R1 cell row w15_a7000
+PASS R1 cell row w15_a8000
+PASS R1 cell row w15_a8663
+PASS R1 cell row w16_a7000
+PASS R1 cell row w16_a8000
+PASS R1 cell row w16_a8663
+
+PASS label totals row
+PASS greedy pooled line
+PASS greedy window 11
+PASS greedy window 12
+PASS greedy window 17
+PASS greedy window 18
+PASS greedy seed 0 row
+PASS greedy seed 1 row
+PASS greedy seed 2 row
+PASS greedy seed 3 row
+PASS greedy seed 4 row
+PASS stochastic pooled line
+PASS stochastic window 11
+PASS stochastic window 12
+PASS stochastic window 17
+PASS stochastic window 18
+PASS stochastic seed 0 row
+PASS stochastic seed 1 row
+PASS stochastic seed 2 row
+PASS stochastic seed 3 row
+PASS stochastic seed 4 row
+
+PASS train-window greedy pooled line
+PASS train-window w13
+PASS train-window w14
+PASS train-window w15
+PASS train-window w16
+PASS train-window seed 0 row
+PASS train-window seed 1 row
+PASS train-window seed 2 row
+PASS train-window seed 3 row
+PASS train-window seed 4 row
+
+PASS train row seed0 round0
+PASS train row seed0 round1
+PASS train row seed1 round0
+PASS train row seed1 round1
+PASS train row seed2 round0
+PASS train row seed2 round1
+PASS train row seed3 round0
+PASS train row seed3 round1
+PASS train row seed4 round0
+PASS train row seed4 round1
+
+PASS audio 86/86 muted
+PASS D3 5/5
+PASS selfcheck 18/18 offset row
+PASS compare greedy seed 0
+PASS compare greedy seed 1
+PASS compare greedy seed 2
+PASS compare stochastic seed 0
+PASS compare stochastic seed 1
+PASS compare stochastic seed 2
+
+PASS artifact row fidelity_d3.json
+PASS artifact row labeller_selfcheck.json
+PASS artifact row audio_audit.json
+PASS artifact row labels_round0.jsonl
+PASS artifact row labels_round1.jsonl
+PASS artifact row labels_stats.json
+PASS artifact row train_index.json
+PASS artifact row collect_outcomes.json
+PASS artifact row eval_greedy.jsonl
+PASS artifact row eval_greedy_summary.json
+PASS artifact row eval_stochastic.jsonl
+PASS artifact row eval_stochastic_summary.json
+PASS artifact row eval_greedy_train.jsonl
+PASS artifact row eval_greedy_train_summary.json
+PASS artifact row compare_v450.json
+PASS artifact row env.json
+
+FAILS: 0 []

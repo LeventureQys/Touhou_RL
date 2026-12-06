@@ -1,0 +1,17 @@
+mode	command	exit
+preflight	cd /mnt/d/WorkShop/Touhou_RL && SDL_AUDIODRIVER=dummy PYTHONPATH=/mnt/d/WorkShop/Touhou_RL /root/v400-venv/bin/python tools/rl/v8j0_earlybomb.py --mode preflight	0
+smoke-first	... --mode smoke --seed 0 --windows 11 --window auto	(killed: the death at decision 45 made the window degenerate, decisions 0..15)
+smoke-tight	... --mode smoke --seed 0 --windows 12 --window tight --min-death-decision 300	4
+collect	... --mode collect --seed S --windows W --window tight --min-death-decision 300 --quota 75 --max-episodes 60 --tag v8j0-collect-sS-wW (12 cells, bash .tmp_v8j0_earlybomb/run_collect.sh)	0
+collect-min120	... --mode collect --seed S --windows W --window tight --min-death-decision 120 --quota 75 --max-episodes 30 --tag v8j0-collect-sS-wW (the 7 cells the 300 guard emptied; bash .tmp_v8j0_earlybomb/run_collect_min120.sh)	0
+assert-ckpt	... --mode assert-ckpt --phase start	0
+assert-ckpt-final	... --mode assert-ckpt --phase final	0
+fidelity	... --mode fidelity	0
+stats	... --mode stats	0
+train	... --mode train --arm A --seed S (and B)	0
+train-summary	... --mode train-summary	0
+eval	... --mode eval --arm A|B --decisions 300|600|900 --policy-seed 0|1|2 --episodes 300 --windows 11,12,17,18 --tag v8j0-eval-A-d300-s0 (18 groups, bash .tmp_v8j0_earlybomb/run_eval.sh)	0
+diagnostics	... --mode diagnostics	0
+audio-audit	... --mode audio-audit	0
+process-audit	... --mode process-audit --data-dir-filter .tmp_v8j0_earlybomb	0
+publish	... --mode publish	0

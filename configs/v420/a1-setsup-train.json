@@ -1,0 +1,119 @@
+{
+  "schema": "v420-a1-setsup-train/1",
+  "wp": "WP420-02",
+  "task": "T08",
+  "version": "4.2.0",
+  "purpose": "first set-supervision training run: start from the frozen A0 student and train on the A1 engine-truth safe sets with L_set = -log sum_{a in S} pi(a|s), then let the new instrument (tools/rl/v420_eval_shoot.py) report the first development measurement that can actually say 'stage_clear'. Labels only in A1; this is the training + evaluation consumer.",
+  "owner": "T08 writes and runs this config; every value below was frozen before the training run",
+  "frozen_before_run": true,
+
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/setsup-eval-data",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "data_dir_note": "private cp -a copy of .tmp_v420_data/T06/engine-data-gamesrc; /root/v400-data/** is never written by this task",
+  "local_config_note": "configs/v420/local.json is deliberately NOT declared: it points data_dir at /root/v400-data/game, which a real-engine run must never use as its working directory",
+
+  "a1_corpus": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.2.0/evidence/T08/a1_safe_set_full.json",
+  "a1_corpus_sha256": "d6da8ea80eab2a2bc967c7802a6aa4d47a590fc500afa4f02b575351e7c482ef",
+  "a1_corpus_note": "the A1 full evidence JSON (200 states x 18 arms); the .tmp_v420_data/T08/full copy is byte-identical (same sha256)",
+
+  "captures": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/setsup/obs",
+  "captures_note": "one .npz per proper state: the obs-v3 planes the frozen A0 student consumes there (play 4x112x96, hud 56x160, act_hist 8x18, uint8), produced by .tmp_v420_setsup/capture.py replaying the recorded A0 prefix in an env-role engine and re-deriving the student's argmax (must equal the A1 record's student_cand_at_state)",
+
+  "init_checkpoint": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+  "init_checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+  "init_checkpoint_note": "A0 = the frozen v4.2.0 two-frame BC arm (arm B0, ProbeNet, 731,802 parameters) from T04; training starts from these weights, loaded through the frozen v4.1.0 loader which re-checks the digest",
+  "checkpoint_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/setsup/checkpoints",
+
+  "filter": {
+    "keep": "2 <= |S| <= 17 and all 18 arms valid",
+    "exclude": {
+      "|S| = 0": "no candidate survived H=120; there is no safe set to put mass on",
+      "|S| = 1": "no set structure: -log sum_{a in S} pi degenerates to the single-action CE A0/A0v already use",
+      "|S| = 18": "no constraint: every candidate survived only because H=120 is a truncation window ending 30-120 frames before the recorded death"
+    },
+    "no_padding": "an excluded state is reported with its index, seed, frame and |S|; none is replaced, filled or re-weighted"
+  },
+
+  "protocol": {
+    "seed": 0,
+    "steps": 5000,
+    "batch_size": 128,
+    "optimiser": "adam",
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "grad_clip": 0.5,
+    "device": "cuda",
+    "deterministic": true,
+    "curve_every": 100,
+    "eval_batch_size": 128,
+    "protocol_note": "the T04 A0 protocol, unchanged in every value (seed 0 / 5,000 steps / batch 128 / Adam / lr 1e-4 / wd 0 / clip 0.5 / cuda / torch.use_deterministic_algorithms(True) strict); only the loss target changes",
+    "forbidden": [
+      "a second factor: no reward change, no budget change, no PPO coefficient (incl. whitening), no gamma/tau/lr/temperature change",
+      "1M or 5M steps",
+      "tuning L_set (it is pre-registered: -log sum_{a in S} pi(a|s))"
+    ]
+  },
+
+  "loss": {
+    "main": "L_set = -log sum_{a in S} pi(a|s)",
+    "optimised": "L_set only (batch mean)",
+    "diagnostic": "L_unsafe = -log (1 - sum_{a not in S} pi(a|s)), computed under torch.no_grad, never optimised",
+    "diagnostic_note": "algebraically 1 - sum_{a not in S} pi = sum_{a in S} pi, so L_unsafe must reproduce L_set up to float rounding; it is a numerical cross-check through the complement",
+    "why_not_single_action_ce": "A0/A0v minimise -log pi(a*|s) on one chosen action per slot; the A1 safe sets have 2-17 verified members and the corpus' chosen action is one arbitrary member, so a single-action CE would throw the set away"
+  },
+
+  "split": {
+    "by": "ancestor (state level, ancestor disjoint)",
+    "holdout_modulus": 5,
+    "holdout_remainder": 4,
+    "rule": "every state of seed s goes to holdout iff s % 5 == 4, otherwise to train",
+    "holdout_note": "a split of the 178 A1 states; it is not a development or confirmation split, and the A1 labels themselves come from A0's TRAIN trajectories",
+    "no_leakage": "no state is on both sides and no seed is on both sides; recomputed from the two sides by touhou_rl/v420/setsup.py::check_split_leakage"
+  },
+
+  "evaluation": {
+    "instrument": "tools/rl/v420_eval_shoot.py",
+    "instrument_note": "the NEW instrument: it releases SHOOT for one frame every --shoot-pulse-period decisions, which is the only way the engine can leave an end-of-stage wait and report stage_clear; the old instruments (tools/rl/v410_student_eval.py, v400) structurally cannot report a clear (T08 CLEAR_REACHABILITY.md)",
+    "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009,
+              1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+    "seed_partition": "dev",
+    "episodes_per_arm": 40,
+    "rulers": {
+      "diag": {"stop_on_death": true, "description": "DIAG-FIRST-DEATH: stop at the first death"},
+      "s1n": {"stop_on_death": false, "description": "standard S1N: a death is survivable, run to game_over / stage_clear / the frame cap"}
+    },
+    "stage": 0,
+    "difficulty": "normal",
+    "max_frames": 19887,
+    "shoot_pulse_period": 48,
+    "obs_window": "consecutive",
+    "device": "cpu",
+    "timeout": 240.0,
+    "xvfb": true,
+    "baseline": "R0 = the same A0 checkpoint (init_checkpoint) run through the same instrument, same seeds, same two rulers"
+  },
+
+  "decision_rule": {
+    "pre_registered": true,
+    "capability": "stage_clear >= 1 over the 40 episodes (both rulers together)",
+    "primary": "diag mean frames >= 1636.8 AND s1n mean frames >= 3011.5",
+    "thresholds_note": "diag 1636.8 and s1n 3011.5 are the frozen R0/T04 reference frames named in the task; they are compared, never re-derived",
+    "branches": {
+      "both_hold": "first capability evidence (single seed, n=20 per ruler, no interval)",
+      "primary_only": "frames improved, no clear",
+      "capability_only": "a clear was reported for the first time, the mean did not improve",
+      "neither": "set supervision is not enough at this scale"
+    }
+  },
+
+  "limits": [
+    "this is NOT R1: R1 is the v4.1.0 WP02 curve this project never ran; this is a T08 continuation of WP420-02",
+    "single training seed (0), n=20 dev episodes per ruler, no confidence interval: a clear rate of 1/40 is a description, not a rate estimate",
+    "no confirm seeds (61000-61499) and no legacy 60000-60199 are read",
+    "the A1 states sit on A0's TRAIN trajectories (seeds 3042-3091), so they are a diagnostic localisation, not a dev or generalisation corpus",
+    "the old instrument cannot report stage_clear at all, so no old number can be compared with the new numbers"
+  ]
+}

@@ -1,0 +1,342 @@
+{
+ "schema": "v890-ruledist-rule-target-stats/1",
+ "producer": "tools/rl/v890_ruledist.py (live engine for eval; HarnessClient role=shadow)",
+ "created_at": "2026-11-22T11:52:48+0800",
+ "prereg": "Document/Update/Alpha/v8.9.0/PREREGISTRATION_RULEDIST2_001.md",
+ "rule": {
+  "name": "R5 (staged, v8.4.0)",
+  "source": "Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md §1 (R5)",
+  "thresholds_px": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "zero_bombs": "never",
+  "distance_test": "nearest_all_px < threshold (strict)",
+  "nearest_all_px": "R5's own input: the minimum distance over **all** live bullets.  v8.6.0's collector records it per row in row['behaviour']['nearest_all_px'] at the state where the action was taken, so the rule target is recoverable offline from that field alone",
+  "nearest_obs_px": "the minimum over the bullets stored in obs['hazards'] ['bullets'].  Both compact observations on this project keep **lethal bullets only** (v450_cf_label.compact_observation: `live = [b for b in hazards.bullets if b.lethal]`), v4.5.0 keeps 12 of them and v6.0.0 keeps 64, so this is the nearest **lethal** bullet, not the nearest bullet, and it cannot exceed -- and can overstate -- nearest_all_px"
+ },
+ "source": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v860_bombdag/labels_bombdag.jsonl",
+  "sha256": "e1f47805efdd37bb92d15c51898aacbef0ca13995a200d7d2e087cd919543c68",
+  "expected": "e1f47805efdd37bb92d15c51898aacbef0ca13995a200d7d2e087cd919543c68",
+  "bytes": 35189092,
+  "states": 5040,
+  "read_only": true
+ },
+ "p0": {
+  "requirement": "prereg §2 P0: each of bombs_remaining 3/2/1 must carry >= 50 positive AND >= 50 negative rule targets",
+  "definition_used": "rule_bomb from nearest_all_px (the distance R5 actually tested, recorded per row by v8.6.0)",
+  "also_reported": "rule_bomb_obs from the stored (lethal-only) bullets; strictly an upper bound on nearest_all_px, so its positives are a subset",
+  "min_positives": 50,
+  "min_negatives": 50,
+  "segments": {
+   "3": {
+    "bombs_remaining": 3,
+    "threshold_px": 80.0,
+    "states": 624,
+    "rule_pos": 24,
+    "rule_neg": 600,
+    "positive_rate": 0.038462,
+    "rule_pos_obs_based": 24,
+    "rule_neg_obs_based": 600,
+    "empty_bullets_states": 0,
+    "nearest_all_px": {
+     "n": 624,
+     "mean": 147.9903,
+     "median": 154.2923,
+     "q1": 132.0202,
+     "q3": 182.0697,
+     "min": 22.4827,
+     "max": 195.0316,
+     "stdev": 37.3593
+    },
+    "nearest_obs_px": {
+     "n": 624,
+     "mean": 147.9903,
+     "median": 154.2923,
+     "q1": 132.0202,
+     "q3": 182.0697,
+     "min": 22.4827,
+     "max": 195.0316,
+     "stdev": 37.3593
+    },
+    "meets_positives": false,
+    "meets_negatives": true,
+    "pass": false
+   },
+   "2": {
+    "bombs_remaining": 2,
+    "threshold_px": 60.0,
+    "states": 3378,
+    "rule_pos": 118,
+    "rule_neg": 3260,
+    "positive_rate": 0.034932,
+    "rule_pos_obs_based": 10,
+    "rule_neg_obs_based": 3368,
+    "empty_bullets_states": 372,
+    "nearest_all_px": {
+     "n": 3378,
+     "mean": 225.5968,
+     "median": 245.7441,
+     "q1": 150.2069,
+     "q3": 291.4143,
+     "min": 12.1391,
+     "max": 564.2277,
+     "stdev": 94.5182
+    },
+    "nearest_obs_px": {
+     "n": 3006,
+     "mean": 242.2997,
+     "median": 245.3571,
+     "q1": 160.3975,
+     "q3": 307.4343,
+     "min": 56.5905,
+     "max": 459.4291,
+     "stdev": 102.1949
+    },
+    "meets_positives": true,
+    "meets_negatives": true,
+    "pass": true
+   },
+   "1": {
+    "bombs_remaining": 1,
+    "threshold_px": 40.0,
+    "states": 1038,
+    "rule_pos": 11,
+    "rule_neg": 1027,
+    "positive_rate": 0.010597,
+    "rule_pos_obs_based": 0,
+    "rule_neg_obs_based": 1038,
+    "empty_bullets_states": 513,
+    "nearest_all_px": {
+     "n": 1038,
+     "mean": 283.7982,
+     "median": 239.2149,
+     "q1": 146.0968,
+     "q3": 412.4425,
+     "min": 4.6041,
+     "max": 572.7128,
+     "stdev": 171.8117
+    },
+    "nearest_obs_px": {
+     "n": 525,
+     "mean": 225.0614,
+     "median": 201.5215,
+     "q1": 139.3623,
+     "q3": 289.0732,
+     "min": 78.4251,
+     "max": 478.2786,
+     "stdev": 98.4487
+    },
+    "meets_positives": false,
+    "meets_negatives": true,
+    "pass": false
+   }
+  },
+  "all_pass": false,
+  "decision": "S-data (publish targets only)"
+ },
+ "feature_reproduction": {
+  "rows": 5040,
+  "feature_dim": 106,
+  "actions": 36,
+  "feature_sha256_reproduced": 5040,
+  "label_vectors_valid": 5040,
+  "positive_rate": 0.975364,
+  "positive_rate_bomb0": 0.951543,
+  "positive_rate_bomb1": 0.999184
+ },
+ "states": 5040,
+ "status": "s_data",
+ "error": null,
+ "all_pass": true,
+ "wall_s": 2.159,
+ "targets_path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v890_ruledist/rule_targets_v86.jsonl",
+ "targets_sha256": "c013133c000c066aeecc9b97420d3022a6ce71630794e0037095adc51b4ccbae",
+ "targets_bytes": 2543921,
+ "rule_bomb_1": 153,
+ "rule_bomb_1_fraction": 0.030357,
+ "rule_bomb_0_fraction": 0.969643,
+ "rule_bomb_1_obs_based": 34,
+ "rule_bomb_1_fraction_obs_based": 0.006746,
+ "by_bombs_remaining": {
+  "3": {
+   "bombs_remaining": 3,
+   "states": 624,
+   "rule_bomb_1": 24,
+   "rule_bomb_1_obs": 24,
+   "nearest_all_px": {
+    "n": 624,
+    "mean": 147.9903,
+    "median": 154.2923,
+    "q1": 132.0202,
+    "q3": 182.0697,
+    "min": 22.4827,
+    "max": 195.0316,
+    "stdev": 37.3593
+   },
+   "nearest_obs_px": {
+    "n": 624,
+    "mean": 147.9903,
+    "median": 154.2923,
+    "q1": 132.0202,
+    "q3": 182.0697,
+    "min": 22.4827,
+    "max": 195.0316,
+    "stdev": 37.3593
+   },
+   "rule_bomb_1_fraction": 0.038462,
+   "rule_bomb_1_fraction_obs": 0.038462
+  },
+  "2": {
+   "bombs_remaining": 2,
+   "states": 3378,
+   "rule_bomb_1": 118,
+   "rule_bomb_1_obs": 10,
+   "nearest_all_px": {
+    "n": 3378,
+    "mean": 225.5968,
+    "median": 245.7441,
+    "q1": 150.2069,
+    "q3": 291.4143,
+    "min": 12.1391,
+    "max": 564.2277,
+    "stdev": 94.5182
+   },
+   "nearest_obs_px": {
+    "n": 3006,
+    "mean": 242.2997,
+    "median": 245.3571,
+    "q1": 160.3975,
+    "q3": 307.4343,
+    "min": 56.5905,
+    "max": 459.4291,
+    "stdev": 102.1949
+   },
+   "rule_bomb_1_fraction": 0.034932,
+   "rule_bomb_1_fraction_obs": 0.00296
+  },
+  "1": {
+   "bombs_remaining": 1,
+   "states": 1038,
+   "rule_bomb_1": 11,
+   "rule_bomb_1_obs": 0,
+   "nearest_all_px": {
+    "n": 1038,
+    "mean": 283.7982,
+    "median": 239.2149,
+    "q1": 146.0968,
+    "q3": 412.4425,
+    "min": 4.6041,
+    "max": 572.7128,
+    "stdev": 171.8117
+   },
+   "nearest_obs_px": {
+    "n": 525,
+    "mean": 225.0614,
+    "median": 201.5215,
+    "q1": 139.3623,
+    "q3": 289.0732,
+    "min": 78.4251,
+    "max": 478.2786,
+    "stdev": 98.4487
+   },
+   "rule_bomb_1_fraction": 0.010597,
+   "rule_bomb_1_fraction_obs": 0.0
+  }
+ },
+ "nearest_all_px": {
+  "n": 5040,
+  "mean": 227.9751,
+  "median": 220.0422,
+  "q1": 143.7987,
+  "q3": 289.3535,
+  "min": 4.6041,
+  "max": 572.7128,
+  "stdev": 116.9296
+ },
+ "nearest_all_px_histogram": {
+  "<1": 0,
+  "<5": 1,
+  "<10": 1,
+  "<20": 9,
+  "<40": 124,
+  "<60": 208,
+  "<80": 365,
+  "<120": 902,
+  "<200": 2280,
+  "<300": 4004,
+  ">=300": 1036
+ },
+ "nearest_obs_px": {
+  "n": 4155,
+  "mean": 225.9581,
+  "median": 205.7532,
+  "q1": 147.9108,
+  "q3": 287.0021,
+  "min": 22.4827,
+  "max": 478.2786,
+  "stdev": 100.4662
+ },
+ "nearest_obs_px_histogram": {
+  "<1": 0,
+  "<5": 0,
+  "<10": 0,
+  "<20": 0,
+  "<40": 18,
+  "<60": 28,
+  "<80": 140,
+  "<120": 560,
+  "<200": 1987,
+  "<300": 3256,
+  ">=300": 899
+ },
+ "observations": {
+  "states": 5040,
+  "bullets_stored_histogram": {
+   "0": 885,
+   "1": 114,
+   "2": 51,
+   "3": 50,
+   "4": 49,
+   "5": 21,
+   "6": 37,
+   "7": 56,
+   "8": 12,
+   "9": 2,
+   "10": 188,
+   "11": 43,
+   "12": 3532
+  },
+  "bullets_stored_max": 12,
+  "selection_histogram": {
+   "{\"bullets_stored\": 0, \"enemies_stored\": 2, \"laser_stored\": 0}": 885,
+   "{\"bullets_stored\": 1, \"enemies_stored\": 2, \"laser_stored\": 0}": 114,
+   "{\"bullets_stored\": 10, \"enemies_stored\": 2, \"laser_stored\": 0}": 188,
+   "{\"bullets_stored\": 11, \"enemies_stored\": 2, \"laser_stored\": 0}": 43,
+   "{\"bullets_stored\": 12, \"enemies_stored\": 2, \"laser_stored\": 0}": 3532,
+   "{\"bullets_stored\": 2, \"enemies_stored\": 2, \"laser_stored\": 0}": 51,
+   "{\"bullets_stored\": 3, \"enemies_stored\": 2, \"laser_stored\": 0}": 50,
+   "{\"bullets_stored\": 4, \"enemies_stored\": 2, \"laser_stored\": 0}": 49,
+   "{\"bullets_stored\": 5, \"enemies_stored\": 2, \"laser_stored\": 0}": 21,
+   "{\"bullets_stored\": 6, \"enemies_stored\": 2, \"laser_stored\": 0}": 37,
+   "{\"bullets_stored\": 7, \"enemies_stored\": 2, \"laser_stored\": 0}": 56,
+   "{\"bullets_stored\": 8, \"enemies_stored\": 2, \"laser_stored\": 0}": 12,
+   "{\"bullets_stored\": 9, \"enemies_stored\": 2, \"laser_stored\": 0}": 2
+  },
+  "states_with_no_stored_bullet": 885,
+  "states_with_no_stored_bullet_fraction": 0.175595,
+  "stored_min_equals_recorded_nearest_lethal": 4155,
+  "stored_min_equals_recorded_nearest_all": 2312,
+  "compared_nonempty_rows": 4155,
+  "stores_lethal_bullets_only": "v450_cf_label.compact_observation keeps `[b for b in hazards.bullets if b.lethal]`; v8.6.0 uses the v4.5.0 cap (12), v8.3.0's obs came from v6.0.0's 64-bullet compact observation (same lethal filter)"
+ },
+ "provenance": {
+  "nearest_is_first": 4155,
+  "sorted_by_distance": 5040,
+  "sorted_by_distance_fraction": 1.0,
+  "unsorted_rows_by_bombs_remaining": {},
+  "why_obs_distance_is_not_the_rule_input": "the stored list is lethal-only, so its minimum is nearest_lethal_px; R5 tests nearest_all_px (all bullets).  The two differ whenever a non-lethal bullet is closer, which is why the rule target is taken from the recorded behaviour.nearest_all_px and the obs-based count is reported only as a bound"
+ }
+}

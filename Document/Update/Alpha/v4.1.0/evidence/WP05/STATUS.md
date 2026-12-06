@@ -138,6 +138,16 @@
 - 对比 5k none（1,689.1/62.84%）：mean +4.2、idle −3.07pp；仍 0 过关。
 - 结论：idle 先验是因素之一，但单纯 loss 降权不足以改变闭环；需 tie-break/等价集合或新数据分布。
 
+## 1.13 WP05.13 tie-break 重标注 20 局（完成，打破 idle 但仍 0/20）
+
+证据：[`train_tiebreak.json`](train_tiebreak.json)、[`EVAL_TIEBREAK.md`](EVAL_TIEBREAK.md)。
+
+- 34,732/52,500（66.16%，全部 idle 行）改标为并列的非 idle 动作；idle target share 0%；确定性轮换。
+- 训练 label noise：改标行条件熵下限 **2.6313**；训练 top1 0.3554/loss 2.0346（不可与 chosen 比）。
+- 20 dev：**0/20**、mean **1,721.3**、median **1,592**、min 1,163、max **3,063**、idle **18.50%**、unique **14.7**。
+- 对比 5k none（1,689.1/62.84%）：idle 大幅下降、动作多样性上升、mean 略升，但**仍 0 过关**。
+- 结论：tie-break/idle 是重要因素（打破 collapse），但不是充分条件；仍需教师状态覆盖/闭环 RL/表征。探索性标签，不是 G410-2。
+
 ## 2. 下一阶段（WP05.1）
 
 - 首轮 50k 正式完成：**16 episodes / 56,000 decisions / 112,000 frames**；HASH **112,000/112,000 equal**、注入 1.0、agreement 68.83%、disagreement 31.17%。

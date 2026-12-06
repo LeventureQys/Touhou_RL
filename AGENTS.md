@@ -8,6 +8,10 @@
 > `AGENTS.local.md` / `CLAUDE.local.md` 作本地叠加层。
 > **`AGENT.md`（单数）不会被加载**，不要把本文件改回该名字。
 
+> **全局硬约束，先读 §9：不管在做什么任务，游戏音频必须始终关闭。**
+
+> **后续训练以 §10 的无渲染真实关卡逻辑版本为基础，默认使用 `LogicEnv` / `LogicVector`。**
+
 ---
 
 ## 1. 角色分工
@@ -264,3 +268,118 @@ python -m compileall -q touhou_rl
 - 暂停时 round3 已完成 15 shards / 50,787 decisions（seeds 2040–2054）；不要删除，也不要在未 resume 时继续训练。
 - `state.json`/journal 是暂停快照；round3 完成与 tie-break 结果的证据已落盘，resume 时再同步 state/journal。
 - G410-0 **passed**；G410-1 teacher 100/100 但 8px/数据腿未结；G410-2…G410-7 未通过。
+
+---
+
+## 9. 游戏进程与声音：默认且始终静音（全局硬约束）
+
+**不管在做什么任务，游戏音频都必须始终关闭。** 不区分任务类型、不区分采集/训练/评测/调试/演示，也不存在"这次只跑一下"的例外。
+
+### 9.1 为什么必须显式关，而不是"应该没声"
+
+- 引擎 `th08-modern` **没有**音频开关：`third_party/th08-rl/src/rlharness/rlharness.cpp` 只解析 `--rl-control` / `--rl-role` / `--data-dir`。
+- 所以音频只能通过 `th08.cfg` 关，而 `th08.cfg` **不是文本**：它是固定 **60 字节（0x3C）** 的 `GameConfiguration` 结构体，写 `key=value` 会被游戏**静默丢弃**（见 [`tools/rl/v400_make_cfg.py`](tools/rl/v400_make_cfg.py) 文档）。
+- 相关字节（`Supervisor.hpp` 布局）：
+
+  | 偏移 | 字段 | 静音取值 |
+  | --- | --- | --- |
+  | `0x1F` | `musicMode` | `0` |
+  | `0x20` | `playSounds` | `0` |
+  | `0x27` | `musicVolume` (i8) | `0` |
+  | `0x28` | `sfxVolume` (i8) | `0` |
+
+- **不得把"WSL 没有声卡"当成保证**：那只是当前环境属性。换机器、装了 pulse/pipewire、或改了 `SDL_AUDIODRIVER`，声音就会出来。
+
+### 9.2 现状（2026-11-15 实测，这是一处真实缺口）
+
+`tools\rl\v431_audio_cfg_audit.py` 扫描本机数据目录里的 `th08.cfg`：
+
+- 找到并解码 **105 个**，全部 60 字节合法；
+- **静音 0 个，可出声 105 个** —— 一律 `musicMode=1, playSounds=1, musicVolume=39, sfxVolume=36`；
+- 分布：`.tmp_v420_data` 71、`.tmp_v410_wp05_round1` 32、`.tmp_v430_o2` 2。
+
+即：`v400_make_cfg.py` 生成的模板**本身是静音的**（`musicMode=0, playSounds=0, 两个音量=0`），
+但模板没有落到这些私有 data 目录里；引擎退出时把自己的 cfg 写了回去，
+而 A1/扩容启动器（`.tmp_v420_expand/a1_expand.py`）**没有**设置 `SDL_AUDIODRIVER`。
+
+**根因已定位到单个文件**：`a1_expand.py` 通过 `shutil.copytree(source_env_dir, data_dir)` 建私有目录，
+而 `source_env_dir` = `.tmp_v420_data/<pass>/data/template-env`，
+它的 `th08.dat`/`thbgm.dat` 是指向 `/root/v400-data/game/` 的软链、`th08.cfg` 是从那里复制来的。
+`/root/v400-data/game/th08.cfg` 本身解码就是 `musicMode=1, playSounds=1, musicVolume=39, sfxVolume=36`
+——**这 105 个可出声的 cfg 都是从这一个文件衍生出来的**。
+所以最省事的正确做法是：**把 `/root/v400-data/game/th08.cfg` 换成静音模板**（它是只读源，
+换之前先确认 `th08.cfg.orig`/`th08.cfg.dirty-*` 已留底），再按 §9.3 处理各次运行的模板副本。
+
+**静音是否影响可复现性：已实测为哈希中性（单状态证据）**。
+`R18` 在 `playSounds=0` + `SDL_AUDIODRIVER=dummy` 下重跑了 A1 的 state 0 全部 18 个首动作，
+36,180 次逐帧前缀哈希 **0 不匹配**，18/18 判定与**每个 `first_death_frame`**都与冻结表逐位相同。
+这证明静音不会改变游戏逻辑；但它只覆盖 1 个状态，不能外推为"所有状态都中性"。
+
+**所以这条规则目前只靠"没有声卡"侥幸成立，并没有被确保。** 新开的运行不得再增加 `audible` 计数。
+
+### 9.3 每次启动引擎前必须做的三件事
+
+1. **给该次运行的私有 data 目录放静音 cfg**（不要手写文本）：
+
+   ```powershell
+   python tools\rl\v400_make_cfg.py --out "<data-dir>\th08.cfg"
+   python tools\rl\v400_make_cfg.py --inspect "<data-dir>\th08.cfg" --json   # 必须 musicMode/playSounds/musicVolume/sfxVolume 全 0
+   ```
+
+2. **启动环境显式设 `SDL_AUDIODRIVER=dummy`**。`touhou_rl` 里已有多个 v4.0 脚本这么做
+   （`v400_geometry_agreement.py`、`v400_human_reference_autoplay.py`、`v400_linux_frame_capture.py`、
+   `v400_p1_laser_gate.py`、`v400_p2_labels.py`、`v400_render_pixel_consistency.py`）；
+   **不要**把这些设置删掉或绕过。
+
+3. **启动后核验，再跑实验**：
+
+   ```powershell
+   python tools\rl\v431_audio_cfg_audit.py
+   ```
+
+   目标目录必须落在 `muted` 里。若落在 `audible`，先关声再继续，不得"先跑起来再说"。
+
+### 9.4 禁止事项
+
+- 禁止为了确认"是不是在打 Boss / 有没有过面"而开声音——用画面、状态读数或已落盘的 PNG 蒙太奇判断。
+- 禁止为了让音频"能工作"而把 `playSounds`/音量改成非 0；那属于独立任务，需用户明确要求。
+- 禁止用"这次是短跑"、"反正 WSL 没声卡"、"只是本地测试"作为不关声的理由。
+- 关声操作**不得**改动 `state.json`/`journal.jsonl`/`budget.jsonl`、既有证据或 §8.2 列出的资产。
+- 子代理派发时，若任务涉及启动引擎，**必须**把本节三项动作写进提示词的"必须遵守"里。
+
+---
+
+## 10. 训练基础采用无渲染真实关卡逻辑版本
+
+用户已指定，后续训练以本项目已实现的无渲染逻辑模拟器为基础。交互采样、强化学习及并行训练默认直接加载实际游戏逻辑与本机数据，使用独立 `th08-sim` 进程推进关卡。
+
+- **运行程序**采用 `.tmp_v903_simulator_release_20261129/bin/th08-sim`，游戏数据由调用者显式传入，本机 WSL 数据目录为 `/root/v400-data/game`。资产身份和位置见 `ASSET_SYNC.md` §108。
+- **训练接口**采用 `touhou_rl/training_arena/logic.py` 中的 `LogicEnv` 或 `LogicVector`。在线策略通过 `step` 接收当前状态、决定动作并继续推进，共享内存接口支持多个实例并行。`sequence` / `sequences` 用于已有输入序列的批量重放和分支验算。
+- **关卡行为**沿用真实脚本、敌机、弹体、碰撞、射击、Bomb、掉落、自然资源变化和过关流程。训练成效以实际关卡结束及过关结果验收。
+- **观测方式**根据训练目标选择。逻辑状态可用于状态策略、教师标签和奖励计算，报告中注明使用口径。视觉模型需要画面时可按需生成观测，环境转移仍由同一逻辑版本推进。
+- **版本验证**沿用 `tools/simulator/verify.py` 和 `tools/simulator/exercise.py`。更换模拟器二进制或修改逻辑后，重新检查逐帧状态、危险物导出、在线交互和实例隔离。
+- **静音要求**继续执行 §9。每个实例使用私有静音配置，显式设置 `SDL_AUDIODRIVER=dummy`，并核验配置。
+
+调用与构建方法见 [无渲染模拟器说明](tools/simulator/README.md)，当前验证范围见 [逻辑模拟器报告](Document/Update/Alpha/v9.0.0/LOGIC_SIMULATOR_2026_11_29.md)。
+
+---
+
+## 11. 当前能力目标：连续通过完整 Normal 主线
+
+**第一期当前验收目标已经由用户确认提升为稳定通关：同一冻结策略在两批各 32 个全新种子中，总计至少 61/64 完整 Normal 无续关通关；每批至少 30/32。目标保持进行中，不能凭个别成功或开发面板收束。** 协议见 `configs/normal/stability_protocol.json`。最终种子不得用于训练或开发；失败的最终面板退为诊断，下一候选使用新种子。
+
+最新本机证据见 [稳定 Normal 训练记录](Document/Update/Alpha/v9.0.0/NORMAL_STABILITY_2026_11_30.md) 与 `ASSET_SYNC.md` §118：新结构固定32根开发为26/32，全部神经动作、原生标志及前三关行为已复核，但尚未达到95%最终门。首次最终面板19/25后提前判失败，全部64个分配根（含未跑的39个）退役。历史4/20不代表最新候选；旧WP05仍独立暂停。不得将不同模型、训练数据、重复开发或失败最终面板混成新候选的独立成功率。
+
+当前较强候选的持续训练使用独立只读派生引擎 `.tmp_v1004_phase_release_20261130/th08-sim`（SHA `e941a00379c4cb784afdd3337a8505208221bf49a454c3f1b65e82f2c3c8e3c9`）与继承`LogicEnv`的`PhaseLogicEnv`。其前394维沿用冻结Native394-V1，附加当前计时输入在较强模型中屏蔽。更换后端不得默认观测数值相同；最终验收须冻结模型、对应原生编码器、源码及游戏资产身份。`tools/rl/v1010_native_acceptance.py`为新后端验收入口，正向64根验收尚未通过；弱初值的负向门检查不算能力证明。
+
+允许训练时用实际输入原生重放得到的前缀缓存加速，必须逐项验证状态、观测及自然资源，不得改写状态或补资源；最终验收仍从自然开局完整在线运行。旧评测根若转为训练，须明确重分类，不能继续作为新模型的独立留出。
+
+用户在 2026-11-30 明确要求训练目标为 Normal 全流程。**第一关过关、抵达 6B 或进入结局状态本身，都不能替代完整通关。** 当前角色为 team 0，实际主线为 1→2→3→4B→5→6B。最终验收使用同一冻结策略自然开局连续推进，生命、Bomb、火力和时间自然继承；默认无续关，不在关间 reset，不写入游戏状态。
+
+- 完整成功同时要求原生 `gameCleared=1`、Supervisor Ending 状态 9、完整主线路径、练习标志 0、`numRetries=0`。失败结局和帧数截断另报。
+- **跨关整局训练**使用 `.tmp_v920_campaign_runtime_20261130/headless/th08-sim`，SHA-256 为 `9a3d4f9e7c3c499fd556f02e0284b5ba9109953f667d368d14e853ebf7f13497`。该版本在 shadow 模式对原加载线程做协作调度，解决旧异步引擎跨关时点漂移；保留自然物理与资源。§10 的旧发布包保留作历史第一关基线。
+- 同调度绘制链参考位于 `.tmp_v920_campaign_runtime_20261130/draw_reference/th08-sim`。当前整局一致性证明对应这两种构建，不得扩大为零售二进制或原异步引擎的全部场景等价。
+- 当前已验证控制器配置为 `configs/normal/campaign_temporal.json`，调用入口 `tools/rl/v935_normal_policy.py`。它使用当前状态的几何风险特征及网络输出，推理不调用原生未来分支。原生分支教师和规划控制器成绩单列。
+- 已训练策略在三批不同新种子上完整 Normal 为 **4/20**，能力存在但不稳定。第三批为动作函数严格等价的 PPO 零残差初值，等价证明已落盘；两轮实际 PPO 未提升开发结果，保留已验证策略。不要声称 100% 通关，也不要把此前第一关 96/96 搬作整局成绩。
+
+模型、训练、重放、逐帧哈希及局限详见 [Normal 整局报告](Document/Update/Alpha/v9.0.0/NORMAL_CAMPAIGN_2026_11_30.md) 与 `ASSET_SYNC.md` §111。旧 WP05 的暂停状态继续独立保留。

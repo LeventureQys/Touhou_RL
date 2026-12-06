@@ -1,0 +1,339 @@
+{
+ "schema": "v600-obsp-collect/1",
+ "producer": "tools/rl/v600_obs_pipe.py (live engine, HarnessClient role=shadow)",
+ "created_at": "2026-11-22T00:27:29+0800",
+ "prereg": "Document/Update/Alpha/v6.0.0/PREREGISTRATION_OBS_PIPE_001.md",
+ "round": 1,
+ "seed": 1,
+ "behavior": "policy_greedy_k12_round0",
+ "behavior_policy_ckpt": {
+  "path": ".tmp_v600_obsp/ckpt/k12/seed1/round0.pt",
+  "sha256": "aef780ca89c98d170bd7adbac1dacd2ba77ae9554d7c4efe9f499ae97370c814"
+ },
+ "daggers": "rounds 1/2 roll out the previous round's K=12 greedy policy; the K=48 arm reuses these identical rows",
+ "H": 120,
+ "decisions_cap": 300,
+ "decision_frames": 2,
+ "windows": [
+  13,
+  14,
+  15,
+  16
+ ],
+ "raw_observation": {
+  "max_bullets_stored": 64,
+  "sort": "distance from the player, ascending",
+  "also_stored": [
+   "state",
+   "enemies",
+   "laser",
+   "bullet_count",
+   "laser_count",
+   "enemy_count"
+  ]
+ },
+ "k_sweep": [
+  12,
+  48
+ ],
+ "feature_dims": {
+  "12": 106,
+  "48": 322
+ },
+ "pins": {
+  "pinned": {
+   "tools/rl/v450_cf_label.py": {
+    "sha256": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420",
+    "expected": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420",
+    "match": true
+   },
+   "tools/rl/v432_fork_arm.py": {
+    "sha256": "c018758b0ecdb8510067bcedb2d0dd543d0e89cf19476d560dfbd3fedb1fb10d",
+    "expected": "c018758b0ecdb8510067bcedb2d0dd543d0e89cf19476d560dfbd3fedb1fb10d",
+    "match": true
+   },
+   "tools/rl/v431_arm_a.py": {
+    "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "expected": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "match": true
+   },
+   "tools/rl/v431_dense_driver.py": {
+    "sha256": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "expected": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "match": true
+   }
+  },
+  "all_match": true
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "labels_path": ".tmp_v600_obsp/labels/seed1/labels_round1.jsonl",
+ "rng": {
+  "kind": "random.Random",
+  "seed": 1,
+  "use": "round-0 behaviour actions only (v4.5.0 §2.2)"
+ },
+ "status": "complete",
+ "error": null,
+ "windows_detail": [
+  {
+   "window": 13,
+   "traj_index": 0,
+   "cfg": {
+    "path": ".tmp_v600_obsp/data/v600-collect-s1-r1/w13/th08.cfg",
+    "sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+    "bytes": 60,
+    "fields": {
+     "musicMode": 0,
+     "playSounds": 0,
+     "musicVolume": 0,
+     "sfxVolume": 0
+    },
+    "problems": [],
+    "muted_four_zero": true
+   },
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   },
+   "gate_prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "first_mismatch": null,
+    "final_frame": 8663,
+    "final_step_hash": "23fe23b0d69b5a49",
+    "reset_hash": "fed791a690b9b75a",
+    "reset_hash_expected": "fed791a690b9b75a",
+    "wall_s": 2.098
+   },
+   "data_dir": ".tmp_v600_obsp/data/v600-collect-s1-r1/w13",
+   "states": 201,
+   "decisions_executed": 201,
+   "survived": false,
+   "first_death_offset": 401,
+   "first_death_frame": 9065,
+   "terminal": "first_death",
+   "frames_executed": 402,
+   "safe_rate": 0.605307,
+   "bullets_stored": {
+    "n": 201,
+    "mean": 64.0,
+    "median": 64.0,
+    "min": 64.0,
+    "max": 64.0
+   },
+   "mean_state_cost_s": 0.8087,
+   "state_cost_s": {
+    "n": 201,
+    "mean": 0.8087,
+    "median": 0.8995,
+    "min": 0.0705,
+    "max": 1.1359
+   }
+  },
+  {
+   "window": 14,
+   "traj_index": 1,
+   "cfg": {
+    "path": ".tmp_v600_obsp/data/v600-collect-s1-r1/w14/th08.cfg",
+    "sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+    "bytes": 60,
+    "fields": {
+     "musicMode": 0,
+     "playSounds": 0,
+     "musicVolume": 0,
+     "sfxVolume": 0
+    },
+    "problems": [],
+    "muted_four_zero": true
+   },
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   },
+   "gate_prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "first_mismatch": null,
+    "final_frame": 8663,
+    "final_step_hash": "10958eefc07d02d5",
+    "reset_hash": "6a0eac46936355e7",
+    "reset_hash_expected": "6a0eac46936355e7",
+    "wall_s": 2.238
+   },
+   "data_dir": ".tmp_v600_obsp/data/v600-collect-s1-r1/w14",
+   "states": 177,
+   "decisions_executed": 177,
+   "survived": false,
+   "first_death_offset": 353,
+   "first_death_frame": 9017,
+   "terminal": "first_death",
+   "frames_executed": 354,
+   "safe_rate": 0.538293,
+   "bullets_stored": {
+    "n": 177,
+    "mean": 64.0,
+    "median": 64.0,
+    "min": 64.0,
+    "max": 64.0
+   },
+   "mean_state_cost_s": 0.7624,
+   "state_cost_s": {
+    "n": 177,
+    "mean": 0.7624,
+    "median": 0.8538,
+    "min": 0.0633,
+    "max": 1.0848
+   }
+  },
+  {
+   "window": 15,
+   "traj_index": 2,
+   "cfg": {
+    "path": ".tmp_v600_obsp/data/v600-collect-s1-r1/w15/th08.cfg",
+    "sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+    "bytes": 60,
+    "fields": {
+     "musicMode": 0,
+     "playSounds": 0,
+     "musicVolume": 0,
+     "sfxVolume": 0
+    },
+    "problems": [],
+    "muted_four_zero": true
+   },
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   },
+   "gate_prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "first_mismatch": null,
+    "final_frame": 8663,
+    "final_step_hash": "9e8ca2f67ffec5b1",
+    "reset_hash": "863212b903563a98",
+    "reset_hash_expected": "863212b903563a98",
+    "wall_s": 2.102
+   },
+   "data_dir": ".tmp_v600_obsp/data/v600-collect-s1-r1/w15",
+   "states": 247,
+   "decisions_executed": 247,
+   "survived": false,
+   "first_death_offset": 493,
+   "first_death_frame": 9157,
+   "terminal": "first_death",
+   "frames_executed": 494,
+   "safe_rate": 0.621907,
+   "bullets_stored": {
+    "n": 247,
+    "mean": 64.0,
+    "median": 64.0,
+    "min": 64.0,
+    "max": 64.0
+   },
+   "mean_state_cost_s": 0.779,
+   "state_cost_s": {
+    "n": 247,
+    "mean": 0.779,
+    "median": 0.8475,
+    "min": 0.0706,
+    "max": 1.1316
+   }
+  },
+  {
+   "window": 16,
+   "traj_index": 3,
+   "cfg": {
+    "path": ".tmp_v600_obsp/data/v600-collect-s1-r1/w16/th08.cfg",
+    "sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+    "bytes": 60,
+    "fields": {
+     "musicMode": 0,
+     "playSounds": 0,
+     "musicVolume": 0,
+     "sfxVolume": 0
+    },
+    "problems": [],
+    "muted_four_zero": true
+   },
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   },
+   "gate_prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "first_mismatch": null,
+    "final_frame": 8663,
+    "final_step_hash": "e156678c9fc8486f",
+    "reset_hash": "0613312e8c8eec42",
+    "reset_hash_expected": "0613312e8c8eec42",
+    "wall_s": 2.231
+   },
+   "data_dir": ".tmp_v600_obsp/data/v600-collect-s1-r1/w16",
+   "states": 293,
+   "decisions_executed": 293,
+   "survived": false,
+   "first_death_offset": 585,
+   "first_death_frame": 9249,
+   "terminal": "first_death",
+   "frames_executed": 586,
+   "safe_rate": 0.616989,
+   "bullets_stored": {
+    "n": 293,
+    "mean": 63.9932,
+    "median": 64.0,
+    "min": 63.0,
+    "max": 64.0
+   },
+   "mean_state_cost_s": 0.7797,
+   "state_cost_s": {
+    "n": 293,
+    "mean": 0.7797,
+    "median": 0.8552,
+    "min": 0.0567,
+    "max": 1.1707
+   }
+  }
+ ],
+ "rows_written": 918,
+ "survived": 0,
+ "states_all_safe": 14,
+ "states_all_unsafe": 109,
+ "limit_states": 0,
+ "wall_s": 734.466,
+ "states": 918,
+ "state_cost": {
+  "n": 918,
+  "mean": 0.7825,
+  "median": 0.858,
+  "min": 0.0567,
+  "max": 1.1707
+ },
+ "states_all_unsafe_fraction": 0.1187,
+ "states_all_safe_fraction": 0.0153,
+ "labels_sha256": "397898bc894acf2f20b7c46705354f8c7819817359db229fbc0dd5dc78ed3c04",
+ "labels_bytes": 7345499
+}

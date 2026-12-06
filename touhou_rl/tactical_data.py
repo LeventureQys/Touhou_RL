@@ -66,6 +66,9 @@ def audit_event(event):
 def audit_manifest(path):
     path=Path(path)
     obj=json.loads(path.read_text(encoding='utf-8'))
+    if obj.get('schema') == 'v376-f2-bc-events/1':
+        from .f2_dataset import audit_dataset
+        return audit_dataset(path)
     errors=[]
     if obj.get('schema')!=SCHEMA:
         errors.append('schema mismatch')

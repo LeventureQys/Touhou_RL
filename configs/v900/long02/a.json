@@ -1,0 +1,87 @@
+{
+ "schema": "v900.long02.batch/1",
+ "ticket": "LONG-02",
+ "batch": "a",
+ "title": "failure decomposition, goal-field observability and the b8 baseline reproduction",
+ "task": "window",
+ "difficulty": 1,
+ "quota": 39,
+ "goal_dims": 3,
+ "famibilies_note": "families are train and holdout; the holdout rule changes the window phase (+9), the goal amplitude (32 vs 26) and adds a side bullet on even waves",
+ "families": ["train", "holdout"],
+ "arms": {
+  "base74w": {"kind": "current", "features": 74, "hidden": [256, 256], "updates_per_fit": 2400},
+  "goal_zero": {"kind": "zero_padding", "features": 77, "hidden": [256, 256], "updates_per_fit": 2400},
+  "goal_rel": {"kind": "goal_offset", "features": 77, "hidden": [256, 256], "updates_per_fit": 2400}
+ },
+ "arm_order": ["base74w", "goal_zero", "goal_rel"],
+ "learner": {
+  "inits": [0, 1, 2],
+  "lr": 0.003,
+  "batch": 128,
+  "dagger_rounds": 3,
+  "rollout_roots_per_round": 6,
+  "train_family": "train",
+  "teacher": "geometry_full"
+ },
+ "roots": {
+  "train": [9000, 9015],
+  "holdout_pool": [9032, 9099],
+  "diag": [9100, 9111],
+  "dev_a2": [9300, 9331],
+  "dev_b2": [9332, 9363]
+ },
+ "lineage": {
+  "reserved_for_this_ticket": [[9300, 9363]],
+  "never_opened_in_this_batch": [[9300, 9363]],
+  "prior_uses": {
+   "9000-9015": "V900-02/03/04 frozen training roots; b8 also trained window here",
+   "9032-9099": "V900-04/b6 family-matched holdout pool; never used by LONG-02",
+   "9100-9111": "frozen evaluation panel since V900-02 (diagnostic on this ticket)",
+   "9200-9263": "LONG-01 reserved development roots; MUST NOT be reused by LONG-02"
+  }
+ },
+ "evaluation": {
+  "roots": "diag",
+  "families": ["train", "holdout"],
+  "arms": ["base74w"],
+  "inits": [0, 1, 2],
+  "references": ["geometry_full", "geometry_no_goal"]
+ },
+ "observability_audit": {
+  "roots": [9000, 9100],
+  "families": ["train", "holdout"]
+ },
+ "budget": {"limit_decisions": 40000, "batch_cap_decisions": 40000, "cpu_minutes": 90, "real_engine_episodes": 0,
+            "note": "batch A is decomposition plus reproduction; the paired arms of the pre-registration arrive in batch B"},
+ "gate": {"adjudicate": false,
+          "reason": "batch A has no capability gate; H1/H2 are adjudicated on dev_b2 in batch C2"},
+ "expected": {
+  "base74w_reproduction": {
+   "source": ".tmp_v900_V900-04_b8/window_dagger.json",
+   "note": "b8's window_dagger used teacher geometry_full on the same 16 training roots with the same 3x6 rollout schedule; base74w must replay its weight chain bit for bit",
+   "per_init": {
+    "0": {
+     "pool_rows": [1728, 2286, 2862, 3510],
+     "digests": ["2126a6a6c45120ec0833a49f2fee4376505fd9ca5abb4e7439712f789d8bf40c", "193a89742b24506f37af7bdb60ffa92921f68c7dcf1fd9aaf6a768299cde4632", "f5623c2b3e2b148bfd15143ce347e6110df8691338539eec2f5554cac25819bc", "93e66d4dc9491f144dbbbbdd0d8ebc2a4fe35b2bf0a855fd9ddeecfc861cd892"],
+     "successes": {"train": 12, "holdout": 0}
+    },
+    "1": {
+     "pool_rows": [1728, 2302, 2949, 3597],
+     "digests": ["ffe53ee78aaf9b9c314a92316d5607df4fab20946cb465c8685235de8e410393", "49e381b0bdb9d80230b38e8eaf908e38be9dc5145fe7c1fdbca092ef7965fad3", "107970d3254f9a02a9432a0bfc7f0238168d249d744b1b42332f2e8a56445a9e", "3d42a4ce807e99fe3deb2be38e814a157459294bbf5295dc1a30c7cdc29d17c5"],
+     "successes": {"train": 8, "holdout": 2}
+    },
+    "2": {
+     "pool_rows": [1728, 2260, 2852, 3468],
+     "digests": ["5fbe1ec128553e4643a4f0895130c5fb7478a5737a59d5fed7dd0af9f10be65d", "9c14c21f3e46dd6735bada4736a0d6a98cd1d31e3e020899ca0ce846204bcd99", "cdfa1cb9e0735a14e542991f2717af62cf1487116f8504ef26ea69646deb182d", "0f9b0088ad3ef45cc2db15fea54458402d77c82bbc154518f1e441ddd9b2c16e"],
+     "successes": {"train": 9, "holdout": 0}
+    }
+   }
+  },
+  "old_panel_reference": {
+   "geometry_no_goal": {"train": 1, "holdout": 1},
+   "geometry_full": {"train": 12, "holdout": 10},
+   "source": "TRAINING_HOST_REPLY_09 section 1, window/1"
+  }
+ }
+}

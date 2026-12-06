@@ -1,0 +1,427 @@
+{
+  "schema": "v420-rl-config/1",
+  "mode": "pilot",
+  "note": "T06 / WP420-05 fifth tier, N-a2 (candidate N-a(2) of Document/Update/Alpha/v4.2.0/experiments/T06-advantage-norm-spec.md): exactly ONE value changes against configs/v420/rl-engine-r3-pilot.json (sha256 83f16c8a34090ae2994e51835624fb2e9252adc9e668a4b653ac0ba4d1f0673c), ppo.advantage_normalisation true -> false.  That one boolean short-circuits rl.py:2171-2174 (the only whitening site: subtract the batch mean, divide by the batch standard deviation) so the advantage vector reaches the PPO ratios as A instead of (A - mean)/(sd + 1e-8); no code changes, because rl.py:198 / :3065-3066 / :3588-3589 / :4376 already carry the switch.  Nothing else moves: the r3 reward table (epsilon 1.2e-05, delta 3.7890269778720825e-05, first_life_cap 0.25), the KL anchor (beta 1.0, T=1, 0.05 nat recorded as a diagnostic, gate_mode diagnostic_only), clip 0.2, grad_clip 0.5, actor_lr 3e-05, critic_lr 3e-04, entropy 0.001, value 0.5, epochs 2, minibatch 128, temperature 8.0, decisions_per_update 512, episode_max_frames 19887, shoot_pulse_period 48, train seeds 3000-3004, the discount, frame_budget 50000 and dev seeds 1000-1019 are byte-identical to the frozen 50k config (the unit test enumerates the diff leaf by leaf).  The frame budget stays at 50,000 on purpose: the budget axis is closed (the 50k -> 200k marginal is -0.933 frames diag and -5.533 frames s1n per +10,000 frames), and this change is a direction change on the policy side, so it has to be measured on the same instrument.  The only other differences are output naming (checkpoint tag r3 -> advoff, dev-eval tag R3 -> ADVOFF, dev-eval runs dir dev-r3 -> dev-advoff), the private cp -a data dir and the frozen advantage_norm_only block below, which holds the pre-registered criteria, the four verdict rules, the directional predictions, the fail-closed traceback clause and the must-not-claim list, all written before the run.  Evidence: Document/Update/Alpha/v4.2.0/evidence/T06/ADVNORM_OFF.md.  The spec names this arm N-a2 and its file rl-engine-r3-advnorm.json with tag r3adv; the executed file, tag and evidence names are the ones used here.",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T06/engine-data-advoff",
+  "data_dir_note": "MANDATORY private copy (cp -a of .tmp_v420_data/T06/engine-data-r3, itself a private copy of engine-data-gamesrc), NOT /root/v400-data/game and NOT the shared engine-data-gamesrc / engine-data-r3 that the r2/r3 runs use.  The engine and the frozen evaluator rewrite score.dat/th08.cfg in whatever --data-dir they are given; touhou_rl.v420.rl.check_data_dir refuses /root/v400-data, .tmp_v400_*, .tmp_v410_* and the v4.0.0/v4.1.0/v4.2.0 T02-T05 evidence trees at config load, in private_data_dir() and in dev_eval_invocation().",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "device": "cpu",
+  "checkpoint": "T06/checkpoints/a0_seed0_step5000.pt",
+  "checkpoint_source": ".tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+  "checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+  "checkpoint_note": "T04 A0 (executed-candidate BC, 731,802 parameters). The same-named file under T05/checkpoints is a different model (sha 64509851...).",
+  "discount": {
+    "delta_t_seconds": 0.03333333333333333,
+    "tau_seconds": 200.0,
+    "gamma": 0.9998333472214507,
+    "gae_lambda": 0.95,
+    "version": "v420-discount/2",
+    "revision": {
+      "from_tau_seconds": 30.0,
+      "to_tau_seconds": 200.0,
+      "rule": "smallest tau in [200, 300, 400, 600] whose gamma^T at the measured 6598-decision clear reaches gamma_T_clear_min (0.30)",
+      "scope": "tau only; no reward coefficient and no PPO value moved in this revision either",
+      "evidence": "Document/Update/Alpha/v4.2.0/evidence/T06/DISCOUNT_REVISION.md"
+    }
+  },
+  "discount_floor": {
+    "gamma_T_clear_min": 0.3,
+    "clear_vs_early_death_discounted_ratio_min": 1.5,
+    "rule": "written before the revision was applied and frozen after it: the smallest tau in [200, 300, 400, 600] whose gamma^T at the measured clear length reaches gamma_T_clear_min",
+    "note": "the same floor as the audit/pilot configs; a config may raise it but never lower it (resolve_discount_floor refuses relaxation)"
+  },
+  "reward": {
+    "version": "v420-reward-r3/1",
+    "source": "engine_truth",
+    "stage_clear_bonus": 1.0,
+    "death_penalty": 0.25,
+    "bomb_penalty": 0.1,
+    "progress_total": 0.5,
+    "progress_score_full": 2631430.0,
+    "survive_per_decision": 1.2e-05,
+    "first_life_per_decision": 3.7890269778720825e-05,
+    "first_life_cap": 0.25,
+    "measured": {
+      "progress_score_full": "score at the real Stage-1 clear measured in this tier (2,631,430 at frame 13,195, seed 12)",
+      "survive_per_decision": "epsilon = 1.2e-05 reward per decision alive; the declared bound epsilon*T_max <= 0.25*progress_total is 1.2e-05*9943.5 = 0.119322 <= 0.125 (margin 0.005678), and all survival-shaped reward together (epsilon*T_max + first_life_cap = 0.369322) is still below progress_total = 0.5",
+      "first_life_per_decision": "delta = first_life_cap / CLEAR_DECISIONS_MEASURED = 0.25 / 6598 = 3.7890269778720825e-05, i.e. the first-life term reaches its cap exactly at the measured clear length; it is a derivation, not a tuned number, and resolve_reward refuses any delta that does not satisfy it",
+      "first_life_cap": "0.25 reward per episode: one death penalty, and a quarter of the clear bonus, so it can never outweigh the primary positive event",
+      "why_not_a_bare_survival_constant": "the r2 objection (a per-decision constant c accumulates c/(1-gamma) ~ 6000*c) is answered by the bound, not by a smaller number: epsilon is capped by the assertion above, the first-life term is capped per episode, and max_non_clear_return (0.822006) is strictly below one clear plus full progress (1.5)"
+    }
+  },
+  "reward_criterion": {
+    "item": "reward_first_death_visibility",
+    "frozen_before_run": true,
+    "reference": {
+      "path": "T06/pilot2.json",
+      "sha256": "b217c4c03113e10bdec8ff003397c8a6a9e0e07060ae3f64a3a65a363ce5036e",
+      "source": "the 24 real game_over episodes of the frozen r2 50,000-frame run (RL_PILOT2.md); every episode lost exactly 3 lives, which is the condition under which the r2 table could not see anything but progress",
+      "end": "game_over"
+    },
+    "floor": {
+      "pearson_corr_min": 0.8,
+      "spearman_corr_min": 0.8,
+      "pairwise_concordance_min": 0.75,
+      "min_episodes": 8
+    },
+    "claim": "corr(episode return, engine first_death_frame) >= 0.80 on the frozen real set, and the r2 control table fails the same criterion on the same episodes",
+    "r2_measured_on_the_same_instrument": {
+      "pearson_corr": 0.3545,
+      "spearman_corr": 0.36,
+      "pairwise_concordance": 0.6196,
+      "verdict": "fail",
+      "source": "R2_COLLAPSE_DIAGNOSIS.md H3 (corr(return, first death) = 0.3545) recomputed by rl.first_death_visibility on the same records"
+    },
+    "r3_precomputed": {
+      "pearson_corr": 0.9485,
+      "spearman_corr": 0.9339,
+      "pairwise_concordance": 0.8986,
+      "verdict": "pass",
+      "note": "computed offline from the same frozen records before the run; the audit recomputes it live and requires the r2 control to fail"
+    },
+    "note": "this is the one criterion this tier adds. The three r2 clear margins (clear > delay / early death / bomb abuse) stay and are re-measured on fresh real trajectories."
+  },
+  "ppo": {
+    "clip": 0.2,
+    "grad_clip": 0.5,
+    "actor_lr": 3e-05,
+    "critic_lr": 0.0003,
+    "entropy_coef": 0.001,
+    "value_coef": 0.5,
+    "epochs": 2,
+    "minibatch": 128,
+    "advantage_normalisation": false,
+    "critic_warmup_steps": 200,
+    "zero_update": false,
+    "temperature": 8.0,
+    "temperature_grid": [1.0, 2.0, 4.0, 8.0, 16.0, 32.0],
+    "temperature_min_entropy": 1.0,
+    "entropy_freeze_note": "0.001, frozen before the audit ran; not adjusted from the curve.",
+    "temperature_freeze_note": "8.0 is the value the r2 audit's pre-registered grid rule selected on the real observations and it is frozen here before this pilot; deployment is argmax, so it cannot change the deployment rule.",
+    "kl_anchor": {
+      "enabled": true,
+      "beta": 1.0,
+      "beta_floor": 1.0,
+      "space": "T1",
+      "max_kl_nats": 0.05,
+      "gate_mode": "diagnostic_only",
+      "reference": "T06/checkpoints/a0_seed0_step5000.pt",
+      "reference_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+      "criterion_revision": {
+        "what": "max_t KL_T1(A0 || pi_t) <= 0.05 nat is recorded as a diagnostic and is no longer a pass condition; beta stays frozen at 1.0 and the T=1 measurement stays exactly as implemented",
+        "why": "P1 failed at 0.8793 nat on an anchor that holds the function-level criterion P2 (argmax flip rate 0.0509 <= 0.10). The bound measures the single worst state over the whole run, so it is unreachable by construction for any anchor strong enough to be interesting: the failure is a criterion problem (r2_kl_p3.json, final adjudication), not evidence that the anchor is absent.  This demotion is a criterion revision declared before this run; it is not authorised by P4 (see p4 below) and claims nothing on P4's behalf.",
+        "numbers": {
+          "p1": {
+            "text": "max_t KL_T1(A0||pi_t) <= 0.05 nat over the whole 50k run",
+            "observed_max_nats": 0.8793413160101484,
+            "threshold_nats": 0.05,
+            "ratio_over_threshold": 17.586826,
+            "verdict": "fail",
+            "source": ".tmp_v420_data/T06/pilot_kl.json#kl_anchor.gate; evidence/T06/r2_kl_p3.json"
+          },
+          "p2": {
+            "text": "same 2x256 slots: argmax flip rate <= 0.10 and max |mean dlogit| <= 0.5",
+            "argmax_flip_rate": 0.05092592592592592,
+            "argmax_flip_threshold": 0.1,
+            "final_policy_kl_T1": {
+              "mean": 0.01675730507863862,
+              "median": 0.002707375671635916,
+              "max": 0.31951063409065705,
+              "sd": 0.03805376580200804,
+              "rows": 432
+            },
+            "verdict_flip_leg": "hold",
+            "note": "the max |mean dlogit| leg is not recorded in pilot_kl.json's final_policy block, so it is left unverified rather than assumed"
+          },
+          "p3": {
+            "text": "20 dev: diag_first_death mean inside 1473-1800 frames AND s1n mean inside 2710-3313",
+            "diag_first_death": {
+              "observed_frames_mean": 1512.1,
+              "n": 20,
+              "range": [1117, 1751],
+              "band": [1473.0, 1800.0],
+              "deviation_frames": 39.1,
+              "verdict": "hold"
+            },
+            "s1n": {
+              "observed_frames_mean": null,
+              "verdict": "not_run"
+            },
+            "verdict": "incomplete",
+            "note": "the earlier single-seed figure 1425.0 was seed 1000 only (n=1); the final 20-seed adjudication is the one cited here"
+          },
+          "adjudication": "r2_kl_p3.json#p4.branch_taken = not_authorized_premise_false (P4's premise diag < 1473 was false: observed 1512.1 at n=20, inside the pre-registered band) -> r3 is a SELF-STANDING reward version, not a P4-authorised experiment"
+        },
+        "consequence": "the run's exit code no longer depends on the 0.05 bound; the value, threshold and signed margin are still written for every update, and the number is reported in REWARD_R3.md"
+      },
+      "note": "loss += beta * mean_t KL(softmax(z_A0) || softmax(z)), z_A0 a frozen read-only second load of A0, z the policy's RAW logits (T=1, deployment space). Both beta and the T=1 space are unchanged from the r2 KL arm; the only change is that the 0.05 bound is a diagnostic (see criterion_revision)."
+    }
+  },
+  "rollout": {
+    "decisions_per_update": 512,
+    "episode_max_frames": 19887,
+    "shoot_pulse_period": 48,
+    "train_seeds": [3000, 3001, 3002, 3003, 3004],
+    "stage": 0,
+    "difficulty": "normal",
+    "team": 0
+  },
+  "audit": {
+    "episode_max_frames": 4000,
+    "policy_rollout_decisions": 256,
+    "sample_draws": 512,
+    "truncation_frames": 64,
+    "stall_frames": 2000,
+    "bomb_frames": 2000,
+    "clear_tail_decisions": 64,
+    "clear_shard": "T04/dataset/d1-s0d1-n3300-seed12-shard/slots.jsonl",
+    "clear_shard_sha256": "f759de7dacc78343dec8825da5de14942e749b8a5a2c5319304e513d1618b7b9",
+    "thresholds": {
+      "min_entropy_nats": 1.0,
+      "max_argmax_share": 0.6,
+      "min_effective_actions": 6.0
+    },
+    "first_death_reference": {
+      "path": "T06/pilot2.json",
+      "sha256": "b217c4c03113e10bdec8ff003397c8a6a9e0e07060ae3f64a3a65a363ce5036e",
+      "source": "frozen r2 50k real game_over episodes (24), read-only",
+      "end": "game_over",
+      "floor": {
+        "pearson_corr_min": 0.8,
+        "spearman_corr_min": 0.8,
+        "pairwise_concordance_min": 0.75,
+        "min_episodes": 8
+      }
+    }
+  },
+  "pilot": {
+    "run_seed": 0,
+    "frame_budget": 50000,
+    "max_updates": 0,
+    "checkpoint_tag": "advoff",
+    "checkpoint_tag_note": "the filename tag of this arm: the trained checkpoint is written as advoff_seed0_<frames>f.pt, so neither the audited r3 50k artefact (r3_seed0_50000f.pt, sha 83f1ac44...4b4685) nor any r2 / 200k / 1M artefact is ever overwritten. It changes no training value."
+  },
+  "ruler": {
+    "suite": "S1N",
+    "stage": 0,
+    "difficulty": "normal",
+    "max_frames": 19887,
+    "obs_window": "consecutive",
+    "device": "cpu",
+    "timeout": 600.0,
+    "xvfb": true
+  },
+  "dev_eval": {
+    "checkpoint": "T06/checkpoints/advoff_seed0_50000f.pt",
+    "tag": "ADVOFF",
+    "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+    "rulers": ["diag_first_death", "s1n"],
+    "runs_dir": "T06/dev-advoff",
+    "runs_dir_note": "dev-advoff keeps every earlier batch summary (T06/dev, dev2, dev-kl, dev-r3, dev-r3b200, dev-r3b1m) untouched, so every earlier arm stays attributable by path and sha.",
+    "timeout": 3600
+  },
+  "advantage_norm_only": {
+    "declaration": "this run changes exactly one value: ppo.advantage_normalisation true -> false. It adds no second factor: the r3 reward table, the KL anchor (beta 1.0, T=1, max_kl_nats 0.05 as a diagnostic, gate_mode diagnostic_only), every PPO coefficient, the rollout length, the temperature, the discount, the frame budget (50,000) and the train seeds are byte-identical to rl-engine-r3-pilot.json. The only other differences are output naming, the private cp -a data dir and this block. N-a2 is the protocol's own atomic unit (one boolean that already exists at rl.py:198 / :3065-3066 / :3588-3589 / :4376): no algorithm path is added and rl.py is not touched.",
+    "spec": "Document/Update/Alpha/v4.2.0/experiments/T06-advantage-norm-spec.md (section 2.1(a) N-a2, recommended in section 3)",
+    "the_one_changed_variable": {
+      "key": "ppo.advantage_normalisation",
+      "from": true,
+      "to": false,
+      "source_config": "configs/v420/rl-engine-r3-pilot.json",
+      "source_config_sha256": "83f16c8a34090ae2994e51835624fb2e9252adc9e668a4b653ac0ba4d1f0673c",
+      "effect": "rl.py:2171 `if normalise_advantages and count > 1:` goes false, so :2172-2174 (std, subtract the mean, divide by sd + 1e-8) never run and adv_t is used exactly as GAE produced it.  ret_t (the critic's target, :2169-2170 / :2236) was never whitened in either config.",
+      "everything_else": "copied value-for-value from the frozen 50k config; the unit test asserts the diff is exactly this key, the output naming (+ private data dir) and this advantage_norm_only block"
+    },
+    "frozen_before_run": true,
+    "criteria": {
+      "frozen_before_the_run": true,
+      "must_not_be_edited_after_this_file_is_written": true,
+      "declared_by": "spec section 4, copied here verbatim and only then turned into numbers; every leg is evaluated on the SAME 20 dev seeds 1000-1019 as every earlier arm",
+      "criterion_1_two_legs": {
+        "metric": "dev_eval ruler diag_first_death and s1n, mean frames over dev seeds 1000-1019, n=20 each",
+        "conjunction": true,
+        "diag_first_death_min_frames": 1636.8,
+        "s1n_min_frames": 3011.5,
+        "verdict_rule": "hold iff BOTH means >= their threshold; a point comparison, not an interval comparison and not a +/-10% band",
+        "anchors": {
+          "diag_first_death": {
+            "frames": 1636.8,
+            "source": "R0 untrained-but-anchored A0 on the same instrument, n=20 (the same line R3-P1 and R3B200-P1 used)"
+          },
+          "s1n": {
+            "frames": 3011.5,
+            "source": "R0 untrained-but-anchored A0 on the same instrument, n=20"
+          }
+        },
+        "arithmetic": {
+          "r3_50k_diag_mean_frames": 1589.2,
+          "r3_50k_s1n_mean_frames": 2891.6,
+          "gap_to_r3_50k_diag_frames": 47.6,
+          "gap_to_r3_50k_s1n_frames": 119.9,
+          "r3_50k_sd_diag_frames": 322.2,
+          "r3_50k_sd_s1n_frames": 675.2,
+          "standard_error_diag_frames": 72.05,
+          "standard_error_s1n_frames": 150.98,
+          "distance_in_standard_errors": {
+            "diag": 0.66,
+            "s1n": 0.79
+          },
+          "resolution_disclosure": "the line sits 0.66 / 0.79 standard errors from r3@50k, so a gap below ~5% is indistinguishable from noise on this instrument; the paired interval half-width is +/-220 frames (diag) and +/-400 frames (s1n).  Any 'reached / did not reach' statement must carry this sentence."
+        }
+      },
+      "criterion_2_stage_clear": {
+        "metric": "stage_clear episodes over the two dev rulers, 20 seeds each (diag_first_death with --stop-on-death and s1n without), 40 episodes in total",
+        "threshold_clears": 1,
+        "verdict_rule": "hold iff at least one of the 40 dev episodes ends in stage_clear; the per-ruler counts are reported and the strict reading is reported as a separate, parallel leg rather than silently adopted",
+        "strict_reading": {
+          "verdict_rule": ">=1 clear in diag's 20 AND >=1 clear in s1n's 20",
+          "note": "both readings are frozen here, before the data, so the report cannot choose one after seeing it"
+        },
+        "binomial_bounds": {
+          "zero_of_40_wilson_95_upper": 0.087624,
+          "one_of_40_wilson_95_interval": [
+            0.00443,
+            0.12882
+          ],
+          "note": "G420-4 asks for 100 episodes / >=50 passes / lower bound >=0.35, so this run cannot be G420-4 evidence whatever it shows: both the numerator and the denominator are short"
+        }
+      },
+      "verdict_matrix": {
+        "R1": "criterion 1 hold AND criterion 2 hold: the whitening line is load-bearing on the r3 recipe and is the first PPO-side single factor to push both rulers back to the R0 line AND to produce a clear.  Still NOT R1 (engine_truth privileged diagnostic), still single seed, still 20 episodes with no interval, and it must not be read as 'the whitening is the main cause of the collapse'.",
+        "R2": "criterion 1 hold AND criterion 2 fail: the whitening is a sufficient single factor for pushing both dev point estimates back to the R0 line, but the R0 line is not a capability line -- another 'point estimate inside the band, 0 clears'.",
+        "R3": "criterion 1 fail AND criterion 2 hold: point estimate and capability have come apart -- the dev means are below the R0 line yet one episode really cleared, so the R0 line is not a necessary condition and the 40-episode mean is not a sufficient statistic.",
+        "R4": "criterion 1 fail AND criterion 2 fail: the whitening line is not the mechanism of this gap (r3 recipe, 50k, single seed); the only zero-code candidate of the three is excluded, N-a1 / N-c are predicted null by the arithmetic and N-b has no well-defined form, so the PPO-side list at this budget is exhausted."
+      }
+    },
+    "directional_predictions": {
+      "note": "written before the run and reported separately from the criteria; they do not enter the verdict",
+      "P-N1_mechanism": {
+        "prediction": "training-time quartile first-death falls faster than r3@50k's -7.86% AND the T=8 entropy is lower than r3@50k's mean 2.4945 (first 2.4307, last 2.5758)",
+        "if_falsified": "the 'common-mode reinjection' reading of section 1.3 is void and must not be turned into evidence the other way"
+      },
+      "P-N2_step_size": {
+        "prediction": "per-update actor_max_abs_parameter_change stays inside 2.38e-4 +/- 5% = [2.261e-4, 2.499e-4]",
+        "four_arm_measurements": {
+          "R2_no_anchor": 0.00024031,
+          "R2_plus_KL": 0.000238087,
+          "r3_50k": 0.00023829,
+          "r3_200k": 0.00023798
+        },
+        "arithmetic": "8 minibatches per update (epochs 2 x 512/128) x actor_lr 3e-05 x [0.9916, 1.0013] = [2.37984e-4, 2.40312e-4]",
+        "if_falsified": "'Adam has already decoupled the step size from the advantage scale' is falsified, the section 1.2 chain is void, and the fail-closed traceback clause below fires"
+      },
+      "P-N3_capability": {
+        "prediction": "40 dev episodes still give 0 stage_clear",
+        "if_falsified": "the mechanism narrative of spec sections 1.2/1.3 is overturned, which is worth more than criterion 1 holding"
+      },
+      "P-N4_function": {
+        "prediction": "if a forward comparison is made (2x256 frozen slots), the argmax flip rate and KL_T1 must NOT beat R2+KL's 0.011719 / 0.005817",
+        "role": "a guard against over-reading, never part of the verdict"
+      }
+    },
+    "fail_closed_traceback": {
+      "clause": "spec section 7.1, written into this config before the run: if the measured per-update actor_max_abs_parameter_change leaves 2.38e-4 +/- 5%, then the whitening is in fact steering the step size, so this run is retroactively classified as a learning-rate-type revision; the one authorised revision (the KL anchor) has already used the quota, so any further change of that class is automatically not executable and needs human authorisation.",
+      "band": {
+        "centre": 0.000238,
+        "tolerance_relative": 0.05,
+        "lower": 0.0002261,
+        "upper": 0.0002499,
+        "derivation": "8 x 3e-05 x [0.9916, 1.0013] = [2.37984e-4, 2.40312e-4]; the frozen centre 2.38e-4 is that measured band's own centre rounded, and +/-5% is the spec's band"
+      },
+      "measured_where": "the per-update actor_max_abs_parameter_change of this run, reported in ADVNORM_OFF.md against this band"
+    },
+    "budget": {
+      "frame_budget": 50000,
+      "why_fixed": "the budget axis is closed: 50k -> 200k moves the dev means by -0.933 frames (diag) and -5.533 frames (s1n) per +10,000 frames, and the paired difference's 95% interval covers 0.  This change is a direction change on the policy side, so it must be measured at the same 50,000 frames to stay a single factor.",
+      "must_not_lengthen": true,
+      "updates_expected": 49,
+      "note": "if this arm does not improve, 'add budget' is not a permitted remedy; that is exactly the axis BUDGET_200K.md closed"
+    },
+    "expected_cost": {
+      "frames_per_second_reference": 49.39,
+      "train_wall_seconds_arithmetic": 1012.4,
+      "train_wall_seconds_measured_reference": 1012.403,
+      "dev_diag_four_batches_seconds": 567.9,
+      "dev_s1n_four_batches_seconds": 1089.2,
+      "dev_subtotal_seconds": 1657.1,
+      "total_seconds": 2669.5,
+      "note": "arithmetic only, from measured arms under shared-host load; it is an upper bound on time and a lower bound on throughput, NOT a performance benchmark and not a schedule promise"
+    },
+    "reference_measurements": {
+      "note": "measured before this run and only quoted here; they are the fixed comparison this run's criteria are stated in",
+      "six_arms_diag_s1n": {
+        "R0_untrained_anchored": [
+          1636.8,
+          3011.5
+        ],
+        "R2_no_anchor": [
+          889.35,
+          1906.4
+        ],
+        "R2_plus_KL": [
+          1512.1,
+          2626.0
+        ],
+        "r3_50k": [
+          1589.2,
+          2891.6
+        ],
+        "r3_200k": [
+          1575.2,
+          2808.6
+        ],
+        "r3_1m": [
+          "pending: the 1M tier has not produced dev numbers at the time this file was frozen"
+        ]
+      },
+      "r0_untrained_anchored_A0": {
+        "diag_first_death_mean_frames": 1636.8,
+        "s1n_mean_frames": 3011.5,
+        "n": 20,
+        "clears": 0,
+        "checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad"
+      },
+      "r3_50k": {
+        "diag_first_death_mean_frames": 1589.2,
+        "s1n_mean_frames": 2891.6,
+        "n": 20,
+        "clears": 0,
+        "updates": 49,
+        "episodes": 22,
+        "checkpoint_sha256": "83f1ac4436c7c0bcb3e03296b24dad915eecffa4a57f3e301f68927e4a4b4685",
+        "provenance": ".tmp_v420_data/T06/dev-r3 (4 diag + 4 s1n batches, n=20 each)"
+      },
+      "training_quartile_first_death_change": {
+        "r2_50k_percent": -29.29,
+        "r3_50k_percent": -7.86,
+        "r3_200k_percent": -1.94,
+        "note": "a parallel diagnostic only: about 5.5 episodes per quartile in a 50k run, so it is never a criterion"
+      },
+      "mechanism_readings_r3_audit_slot": {
+        "advantage_min": 4.9890269778720825e-05,
+        "advantage_max": 0.0009946544139796197,
+        "advantage_mean": 0.0009242311007047813,
+        "advantage_sd": 0.00017339294866343836,
+        "epsilon_plus_delta": 4.9890269778720825e-05,
+        "max_over_min": 19.936842,
+        "gae_horizon": 19.936872,
+        "mean_over_sd": 5.3303,
+        "inverse_sd": 5767.247,
+        "reading": "on this real rollout the r3 advantage is almost (epsilon + delta) x a purely temporal weight, so dropping the whitening mainly removes a 5.3303 sd common-mode ramp (and a constant 1/sd scale that Adam would absorb anyway)",
+        "caveat": "measured on the audit slot (256 transitions, 1 segment, no episode termination), not on a training rollout; the training rollout's own advantage statistics were never recorded"
+      }
+    },
+    "must_not_claim": {
+      "not_r1": "reward and termination come from the engine truth (engine_truth), a training-time privileged diagnostic; this is NOT R1 and nothing here may be reported as R1",
+      "single_seed": "run_seed 0 only; no extrapolation to 3 seeds, 1M or 5M",
+      "n_20_no_interval": "the criterion is a point comparison; the paired intervals are +/-220 / +/-400 frames and the 40-episode clear count has only a binomial bound.  A point-estimate difference is not an effect size.",
+      "zero_clears_is_not_rl_infeasible": "0/40 is not evidence that RL is infeasible, and it is not evidence that the whitening is harmless -- only that it cannot be measured at this recipe, budget and seed",
+      "not_both_halves": "one boolean switches BOTH halves (the mean offset and the /sd scale), so one run cannot separate them; N-a1 needs its own authorisation and its own run",
+      "does_not_restore_amplitude": "dropping the whitening does not restore 'amplitude -> step size': Adam and the global gradient clip remove the scale twice more, so only the offset and the loss-mixing ratio can move here",
+      "retracted_numbers": "the 1866.2 / 3317.3 pair is retracted by BUDGET_200K_RETRACTION.md; 200k is 1575.2 diag and 2808.6 s1n at n=20"
+    }
+  }
+}

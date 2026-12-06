@@ -1,0 +1,1331 @@
+{
+ "schema": "v8180-earlybomb-summary/1",
+ "producer": "tools/rl/v8j0_earlybomb.py (work-dir summary)",
+ "created_at": "2026-11-22T16:07:13+0800",
+ "prereg": "Document/Update/Alpha/v8.18.0/PREREGISTRATION_EARLYBOMB_001.md",
+ "preflight_all_pass": true,
+ "ckpt_assertions_all_pass": true,
+ "d3_fidelity": {
+  "all_pass": true,
+  "five_assertions": true,
+  "assertions": {
+   "1_hello_role_shadow": {
+    "requirement": "§2.1 HELLO replies role=shadow",
+    "passed": true
+   },
+   "2_debug_threads_1": {
+    "requirement": "§2.2 DEBUG replies threads=1, before and after PARK",
+    "passed": true
+   },
+   "3_prefix_2165_checkpoints": {
+    "requirement": "§2.3 walking to frame 8663 matches the S1c recording at all 2165 checkpoints",
+    "passed": true
+   },
+   "4_r24_18_constants": {
+    "requirement": "§2.4 the 18 constant candidates reproduce R24's first_death_offset 18/18",
+    "passed": true
+   },
+   "5_park_frame_8663": {
+    "requirement": "§2.5 PARK replies OK park=1 … frame=8663",
+    "passed": true
+   }
+  },
+  "wall_s": 17.713
+ },
+ "smoke": {
+  "window": "tight",
+  "states": 21,
+  "death_detection_lag": {
+   "death_decision": 125,
+   "trace_decisions": 126,
+   "probe": {
+    "last_non_dying_decision": 98,
+    "last_non_dying_player_state": 0,
+    "last_non_dying_name": [
+     "ALIVE",
+     "DYING"
+    ]
+   },
+   "last_ALIVE_decision": 98,
+   "frames_of_DYING_before_detection": 27,
+   "note": "frames_of_DYING_before_detection = death_decision - last decision whose player_state was ALIVE (decisions), i.e. the death-detection lag the prereg §2.1 S-dead asks to record"
+  },
+  "p0": {
+   "state_level": {
+    "states": 21,
+    "p0a": {
+     "alive": 14,
+     "fraction": 0.666667,
+     "gate": 0.9,
+     "met": false,
+     "player_state_counts": {
+      "ALIVE": 14,
+      "DYING": 7
+     }
+    },
+    "p0b": {
+     "armed": 21,
+     "fraction": 1.0,
+     "gate": 0.5,
+     "met": true,
+     "bombs_remaining_counts": {
+      "3": 21
+     }
+    },
+    "p0c": {
+     "bomb1_branches": 378,
+     "bomb1_honoured": 378,
+     "bomb1_spent_amount_counts": {
+      "1": 252,
+      "2": 126
+     },
+     "bomb1_spent_one": 252,
+     "bomb1_spent_two_or_more": 126,
+     "bomb1_noop_due_to_invuln": 0,
+     "honoured_spent1_fraction": 0.666667,
+     "gate": 0.9,
+     "met": false
+    }
+   },
+   "by_H": {
+    "120": {
+     "H": 120,
+     "states": 21,
+     "diff_states": 8,
+     "fraction": 0.380952,
+     "gate": 0.2,
+     "met": true,
+     "equal_states": 13,
+     "worse_states": 0,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "delta_quantiles": {
+      "n": 21,
+      "mean": 27.8095,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 70.0,
+      "min": 0.0,
+      "max": 80.0,
+      "stdev": 36.4412
+     },
+     "best_bomb0_quantiles": {
+      "n": 21,
+      "mean": 92.1905,
+      "median": 120.0,
+      "q1": 50.0,
+      "q3": 120.0,
+      "min": 40.0,
+      "max": 120.0,
+      "stdev": 36.4412
+     },
+     "best_bomb1_quantiles": {
+      "n": 21,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "mean_alive_over_36": 120.0
+    },
+    "240": {
+     "H": 240,
+     "states": 21,
+     "diff_states": 8,
+     "fraction": 0.380952,
+     "gate": 0.2,
+     "met": true,
+     "equal_states": 13,
+     "worse_states": 0,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "delta_quantiles": {
+      "n": 21,
+      "mean": 73.5238,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 190.0,
+      "min": 0.0,
+      "max": 200.0,
+      "stdev": 96.0831
+     },
+     "best_bomb0_quantiles": {
+      "n": 21,
+      "mean": 166.4762,
+      "median": 240.0,
+      "q1": 50.0,
+      "q3": 240.0,
+      "min": 40.0,
+      "max": 240.0,
+      "stdev": 96.0831
+     },
+     "best_bomb1_quantiles": {
+      "n": 21,
+      "mean": 240.0,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 240.0,
+      "max": 240.0,
+      "stdev": 0.0
+     },
+     "mean_alive_over_36": 240.0
+    },
+    "600": {
+     "H": 600,
+     "states": 21,
+     "diff_states": 21,
+     "fraction": 1.0,
+     "gate": 0.2,
+     "met": true,
+     "equal_states": 0,
+     "worse_states": 0,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "delta_quantiles": {
+      "n": 21,
+      "mean": 333.7619,
+      "median": 199.0,
+      "q1": 187.0,
+      "q3": 550.0,
+      "min": 176.0,
+      "max": 560.0,
+      "stdev": 178.5259
+     },
+     "best_bomb0_quantiles": {
+      "n": 21,
+      "mean": 266.2381,
+      "median": 401.0,
+      "q1": 50.0,
+      "q3": 413.0,
+      "min": 40.0,
+      "max": 424.0,
+      "stdev": 178.5259
+     },
+     "best_bomb1_quantiles": {
+      "n": 21,
+      "mean": 600.0,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 600.0,
+      "max": 600.0,
+      "stdev": 0.0
+     },
+     "mean_alive_over_36": 600.0
+    }
+   },
+   "p0a_met": false,
+   "p0b_met": true,
+   "p0c_met": false,
+   "p0d_met_any": true,
+   "p0d_horizons_met": [
+    120,
+    240,
+    600
+   ],
+   "all_four_met": false
+  },
+  "verdict": {
+   "name": "S-dead",
+   "rule": "P0a < 90 % ALIVE: the window is still inside the death animation; re-collect with the next rung of the ladder (early -> late -> deep)",
+   "train_horizon": null,
+   "p0d_horizons_met": [
+    120,
+    240,
+    600
+   ]
+  },
+  "decisions_before_death_range": {
+   "n": 21,
+   "decisions_before_death_min": 20,
+   "decisions_before_death_max": 40,
+   "decisions_before_death_quantiles": {
+    "n": 21,
+    "mean": 30.0,
+    "median": 30.0,
+    "q1": 25.0,
+    "q3": 35.0,
+    "min": 20.0,
+    "max": 40.0,
+    "stdev": 6.2048
+   },
+   "frames_before_death_min": 40,
+   "frames_before_death_max": 80,
+   "sampled_decisions_min": 510,
+   "sampled_decisions_max": 530,
+   "death_decisions": [
+    125,
+    550
+   ],
+   "episodes_run": 2,
+   "episodes_rejected_early_death": 1,
+   "min_death_decision": 300
+  }
+ },
+ "collection": {
+  "states": 447,
+  "label_rows": 1341,
+  "cells": 12,
+  "cells_with_states": 8,
+  "windows": [
+   "tight"
+  ],
+  "min_death_decisions_used": [
+   120,
+   300
+  ],
+  "early_death_episodes": 131,
+  "filter": {
+   "name": "ALIVE",
+   "definition": "player_state == ALIVE (prereg §2.1 S-2bomb)",
+   "reason": "P0a/P0c fail on the whole window: the lower rungs are inside the death animation, where a press costs two bombs (prereg §2.1 S-2bomb)",
+   "states_all": 447,
+   "states_alive": 314,
+   "alive_fraction": 0.702461,
+   "chosen_states": 314
+  },
+  "player_state_counts": {
+   "ALIVE": 314,
+   "DYING": 133
+  },
+  "bombs_remaining_counts": {
+   "3": 447
+  }
+ },
+ "p0": {
+  "chosen": {
+   "state_level": {
+    "states": 314,
+    "p0a": {
+     "alive": 314,
+     "fraction": 1.0,
+     "gate": 0.9,
+     "met": true,
+     "player_state_counts": {
+      "ALIVE": 314
+     }
+    },
+    "p0b": {
+     "armed": 314,
+     "fraction": 1.0,
+     "gate": 0.5,
+     "met": true,
+     "bombs_remaining_counts": {
+      "3": 314
+     }
+    },
+    "p0c": {
+     "bomb1_branches": 5652,
+     "bomb1_honoured": 5652,
+     "bomb1_spent_amount_counts": {
+      "1": 5652
+     },
+     "bomb1_spent_one": 5652,
+     "bomb1_spent_two_or_more": 0,
+     "bomb1_noop_due_to_invuln": 0,
+     "honoured_spent1_fraction": 1.0,
+     "gate": 0.9,
+     "met": true
+    }
+   },
+   "by_H": {
+    "120": {
+     "H": 120,
+     "states": 314,
+     "diff_states": 18,
+     "fraction": 0.057325,
+     "gate": 0.2,
+     "met": false,
+     "equal_states": 296,
+     "worse_states": 0,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "delta_quantiles": {
+      "n": 314,
+      "mean": 2.707,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 66.0,
+      "stdev": 12.2882
+     },
+     "best_bomb0_quantiles": {
+      "n": 314,
+      "mean": 117.293,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 54.0,
+      "max": 120.0,
+      "stdev": 12.2882
+     },
+     "best_bomb1_quantiles": {
+      "n": 314,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "mean_alive_over_36": 120.0
+    },
+    "240": {
+     "H": 240,
+     "states": 314,
+     "diff_states": 50,
+     "fraction": 0.159236,
+     "gate": 0.2,
+     "met": false,
+     "equal_states": 264,
+     "worse_states": 0,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "delta_quantiles": {
+      "n": 314,
+      "mean": 15.949,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 186.0,
+      "stdev": 43.5715
+     },
+     "best_bomb0_quantiles": {
+      "n": 314,
+      "mean": 224.051,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 54.0,
+      "max": 240.0,
+      "stdev": 43.5715
+     },
+     "best_bomb1_quantiles": {
+      "n": 314,
+      "mean": 240.0,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 240.0,
+      "max": 240.0,
+      "stdev": 0.0
+     },
+     "mean_alive_over_36": 240.0
+    },
+    "600": {
+     "H": 600,
+     "states": 314,
+     "diff_states": 227,
+     "fraction": 0.72293,
+     "gate": 0.2,
+     "met": true,
+     "equal_states": 42,
+     "worse_states": 45,
+     "critical": 63,
+     "critical_fraction": 0.200637,
+     "delta_quantiles": {
+      "n": 314,
+      "mean": 153.0064,
+      "median": 151.5,
+      "q1": 0.0,
+      "q3": 264.0,
+      "min": -228.0,
+      "max": 546.0,
+      "stdev": 184.5905
+     },
+     "best_bomb0_quantiles": {
+      "n": 314,
+      "mean": 408.7516,
+      "median": 413.5,
+      "q1": 304.0,
+      "q3": 545.5,
+      "min": 54.0,
+      "max": 600.0,
+      "stdev": 156.6458
+     },
+     "best_bomb1_quantiles": {
+      "n": 314,
+      "mean": 561.758,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 323.0,
+      "max": 600.0,
+      "stdev": 84.3893
+     },
+     "mean_alive_over_36": 577.8121
+    }
+   },
+   "p0a_met": true,
+   "p0b_met": true,
+   "p0c_met": true,
+   "p0d_met_any": true,
+   "p0d_horizons_met": [
+    600
+   ],
+   "all_four_met": true
+  },
+  "all": {
+   "state_level": {
+    "states": 447,
+    "p0a": {
+     "alive": 314,
+     "fraction": 0.702461,
+     "gate": 0.9,
+     "met": false,
+     "player_state_counts": {
+      "ALIVE": 314,
+      "DYING": 133
+     }
+    },
+    "p0b": {
+     "armed": 447,
+     "fraction": 1.0,
+     "gate": 0.5,
+     "met": true,
+     "bombs_remaining_counts": {
+      "3": 447
+     }
+    },
+    "p0c": {
+     "bomb1_branches": 8046,
+     "bomb1_honoured": 8046,
+     "bomb1_spent_amount_counts": {
+      "1": 5652,
+      "2": 2394
+     },
+     "bomb1_spent_one": 5652,
+     "bomb1_spent_two_or_more": 2394,
+     "bomb1_noop_due_to_invuln": 0,
+     "honoured_spent1_fraction": 0.702461,
+     "gate": 0.9,
+     "met": false
+    }
+   },
+   "by_H": {
+    "120": {
+     "H": 120,
+     "states": 447,
+     "diff_states": 151,
+     "fraction": 0.337808,
+     "gate": 0.2,
+     "met": true,
+     "equal_states": 296,
+     "worse_states": 0,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "delta_quantiles": {
+      "n": 447,
+      "mean": 23.7472,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 69.0,
+      "min": 0.0,
+      "max": 80.0,
+      "stdev": 34.0339
+     },
+     "best_bomb0_quantiles": {
+      "n": 447,
+      "mean": 96.2528,
+      "median": 120.0,
+      "q1": 51.0,
+      "q3": 120.0,
+      "min": 40.0,
+      "max": 120.0,
+      "stdev": 34.0339
+     },
+     "best_bomb1_quantiles": {
+      "n": 447,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "mean_alive_over_36": 120.0
+    },
+    "240": {
+     "H": 240,
+     "states": 447,
+     "diff_states": 183,
+     "fraction": 0.409396,
+     "gate": 0.2,
+     "met": true,
+     "equal_states": 264,
+     "worse_states": 0,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "delta_quantiles": {
+      "n": 447,
+      "mean": 68.7539,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 189.0,
+      "min": 0.0,
+      "max": 200.0,
+      "stdev": 89.0785
+     },
+     "best_bomb0_quantiles": {
+      "n": 447,
+      "mean": 171.2461,
+      "median": 240.0,
+      "q1": 51.0,
+      "q3": 240.0,
+      "min": 40.0,
+      "max": 240.0,
+      "stdev": 89.0785
+     },
+     "best_bomb1_quantiles": {
+      "n": 447,
+      "mean": 240.0,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 240.0,
+      "max": 240.0,
+      "stdev": 0.0
+     },
+     "mean_alive_over_36": 240.0
+    },
+    "600": {
+     "H": 600,
+     "states": 447,
+     "diff_states": 360,
+     "fraction": 0.805369,
+     "gate": 0.2,
+     "met": true,
+     "equal_states": 42,
+     "worse_states": 45,
+     "critical": 84,
+     "critical_fraction": 0.187919,
+     "delta_quantiles": {
+      "n": 447,
+      "mean": 269.3557,
+      "median": 252.0,
+      "q1": 48.5,
+      "q3": 546.5,
+      "min": -228.0,
+      "max": 560.0,
+      "stdev": 236.8514
+     },
+     "best_bomb0_quantiles": {
+      "n": 447,
+      "mean": 300.9911,
+      "median": 341.0,
+      "q1": 51.0,
+      "q3": 502.0,
+      "min": 40.0,
+      "max": 600.0,
+      "stdev": 211.4296
+     },
+     "best_bomb1_quantiles": {
+      "n": 447,
+      "mean": 570.3468,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 323.0,
+      "max": 600.0,
+      "stdev": 72.9414
+     },
+     "mean_alive_over_36": 581.6242
+    }
+   },
+   "p0a_met": false,
+   "p0b_met": true,
+   "p0c_met": false,
+   "p0d_met_any": true,
+   "p0d_horizons_met": [
+    120,
+    240,
+    600
+   ],
+   "all_four_met": false
+  },
+  "alive": {
+   "state_level": {
+    "states": 314,
+    "p0a": {
+     "alive": 314,
+     "fraction": 1.0,
+     "gate": 0.9,
+     "met": true,
+     "player_state_counts": {
+      "ALIVE": 314
+     }
+    },
+    "p0b": {
+     "armed": 314,
+     "fraction": 1.0,
+     "gate": 0.5,
+     "met": true,
+     "bombs_remaining_counts": {
+      "3": 314
+     }
+    },
+    "p0c": {
+     "bomb1_branches": 5652,
+     "bomb1_honoured": 5652,
+     "bomb1_spent_amount_counts": {
+      "1": 5652
+     },
+     "bomb1_spent_one": 5652,
+     "bomb1_spent_two_or_more": 0,
+     "bomb1_noop_due_to_invuln": 0,
+     "honoured_spent1_fraction": 1.0,
+     "gate": 0.9,
+     "met": true
+    }
+   },
+   "by_H": {
+    "120": {
+     "H": 120,
+     "states": 314,
+     "diff_states": 18,
+     "fraction": 0.057325,
+     "gate": 0.2,
+     "met": false,
+     "equal_states": 296,
+     "worse_states": 0,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "delta_quantiles": {
+      "n": 314,
+      "mean": 2.707,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 66.0,
+      "stdev": 12.2882
+     },
+     "best_bomb0_quantiles": {
+      "n": 314,
+      "mean": 117.293,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 54.0,
+      "max": 120.0,
+      "stdev": 12.2882
+     },
+     "best_bomb1_quantiles": {
+      "n": 314,
+      "mean": 120.0,
+      "median": 120.0,
+      "q1": 120.0,
+      "q3": 120.0,
+      "min": 120.0,
+      "max": 120.0,
+      "stdev": 0.0
+     },
+     "mean_alive_over_36": 120.0
+    },
+    "240": {
+     "H": 240,
+     "states": 314,
+     "diff_states": 50,
+     "fraction": 0.159236,
+     "gate": 0.2,
+     "met": false,
+     "equal_states": 264,
+     "worse_states": 0,
+     "critical": 0,
+     "critical_fraction": 0.0,
+     "delta_quantiles": {
+      "n": 314,
+      "mean": 15.949,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "min": 0.0,
+      "max": 186.0,
+      "stdev": 43.5715
+     },
+     "best_bomb0_quantiles": {
+      "n": 314,
+      "mean": 224.051,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 54.0,
+      "max": 240.0,
+      "stdev": 43.5715
+     },
+     "best_bomb1_quantiles": {
+      "n": 314,
+      "mean": 240.0,
+      "median": 240.0,
+      "q1": 240.0,
+      "q3": 240.0,
+      "min": 240.0,
+      "max": 240.0,
+      "stdev": 0.0
+     },
+     "mean_alive_over_36": 240.0
+    },
+    "600": {
+     "H": 600,
+     "states": 314,
+     "diff_states": 227,
+     "fraction": 0.72293,
+     "gate": 0.2,
+     "met": true,
+     "equal_states": 42,
+     "worse_states": 45,
+     "critical": 63,
+     "critical_fraction": 0.200637,
+     "delta_quantiles": {
+      "n": 314,
+      "mean": 153.0064,
+      "median": 151.5,
+      "q1": 0.0,
+      "q3": 264.0,
+      "min": -228.0,
+      "max": 546.0,
+      "stdev": 184.5905
+     },
+     "best_bomb0_quantiles": {
+      "n": 314,
+      "mean": 408.7516,
+      "median": 413.5,
+      "q1": 304.0,
+      "q3": 545.5,
+      "min": 54.0,
+      "max": 600.0,
+      "stdev": 156.6458
+     },
+     "best_bomb1_quantiles": {
+      "n": 314,
+      "mean": 561.758,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 323.0,
+      "max": 600.0,
+      "stdev": 84.3893
+     },
+     "mean_alive_over_36": 577.8121
+    }
+   },
+   "p0a_met": true,
+   "p0b_met": true,
+   "p0c_met": true,
+   "p0d_met_any": true,
+   "p0d_horizons_met": [
+    600
+   ],
+   "all_four_met": true
+  }
+ },
+ "verdict": {
+  "name": "train",
+  "rule": "the smallest horizon reaching the P0d gate is the one to train with",
+  "train_horizon": 600,
+  "p0d_horizons_met": [
+   600
+  ],
+  "filter": "ALIVE",
+  "filter_reason": "P0a/P0c fail on the whole window: the lower rungs are inside the death animation, where a press costs two bombs (prereg §2.1 S-2bomb)"
+ },
+ "training": {
+  "schema": "v8180-earlybomb-train-summary/1",
+  "producer": "tools/rl/v8j0_earlybomb.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + **no bomb at all**, 900-decision death stop, sampling window `decisions_before_death` in [30, 60] = 60-120 frames before the death, 36-way labels at H = 120/240/600)",
+  "created_at": "2026-11-22T15:28:28+0800",
+  "prereg": "Document/Update/Alpha/v8.18.0/PREREGISTRATION_EARLYBOMB_001.md",
+  "arms": {
+   "A": {
+    "0": {
+     "states": 314,
+     "arm": "A",
+     "H": 600,
+     "loss_first_epoch": 1.047352,
+     "loss_last_epoch": 0.324906,
+     "final_train_bce": 0.219553,
+     "final_train_aux_bce": 0.21278,
+     "train_accuracy": 0.906051,
+     "aux_bomb_agreement": {
+      "accuracy": 0.882166,
+      "predicted_positive": 291,
+      "true_positive": 258,
+      "rule_positive": 262,
+      "rule": "best_bomb_argmax"
+     },
+     "wall_s": 51.669,
+     "ckpt": {
+      "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/ckpt/A/seed0/earlybomb.pt",
+      "sha256": "4d96a536448aa9e80c72c610c38e4796371768cd94b9ffeb1c47034a7b5394ce",
+      "bytes": 39281
+     }
+    },
+    "1": {
+     "states": 314,
+     "arm": "A",
+     "H": 600,
+     "loss_first_epoch": 1.04267,
+     "loss_last_epoch": 0.325922,
+     "final_train_bce": 0.220798,
+     "final_train_aux_bce": 0.208831,
+     "train_accuracy": 0.905609,
+     "aux_bomb_agreement": {
+      "accuracy": 0.89172,
+      "predicted_positive": 288,
+      "true_positive": 258,
+      "rule_positive": 262,
+      "rule": "best_bomb_argmax"
+     },
+     "wall_s": 44.866,
+     "ckpt": {
+      "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/ckpt/A/seed1/earlybomb.pt",
+      "sha256": "b4675badee558b04cb9afc6025deb34e7e5a36628a3fbbeb10df0aae250c31cb",
+      "bytes": 39281
+     }
+    },
+    "2": {
+     "states": 314,
+     "arm": "A",
+     "H": 600,
+     "loss_first_epoch": 1.067092,
+     "loss_last_epoch": 0.32925,
+     "final_train_bce": 0.224351,
+     "final_train_aux_bce": 0.208815,
+     "train_accuracy": 0.903751,
+     "aux_bomb_agreement": {
+      "accuracy": 0.88535,
+      "predicted_positive": 276,
+      "true_positive": 251,
+      "rule_positive": 262,
+      "rule": "best_bomb_argmax"
+     },
+     "wall_s": 40.955,
+     "ckpt": {
+      "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/ckpt/A/seed2/earlybomb.pt",
+      "sha256": "df676ef4bdb8617771aa5bed27620b0daaba819092af9b0e3ec5ace1c91aa02f",
+      "bytes": 39281
+     }
+    }
+   },
+   "B": {
+    "0": {
+     "states": 314,
+     "arm": "B",
+     "H": 600,
+     "loss_first_epoch": 0.698004,
+     "loss_last_epoch": 0.212331,
+     "final_train_bce": 0.212176,
+     "final_train_aux_bce": null,
+     "train_accuracy": 0.914013,
+     "aux_bomb_agreement": {
+      "accuracy": 0.834395,
+      "predicted_positive": 314,
+      "true_positive": 262,
+      "rule_positive": 262,
+      "rule": "best_bomb_argmax"
+     },
+     "wall_s": 11.774,
+     "ckpt": {
+      "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/ckpt/B/seed0/earlybomb.pt",
+      "sha256": "d6b0681e4cd7214d90eda6c5128feab643178746afd99cebe37034a990c758ca",
+      "bytes": 39281
+     }
+    },
+    "1": {
+     "states": 314,
+     "arm": "B",
+     "H": 600,
+     "loss_first_epoch": 0.703729,
+     "loss_last_epoch": 0.210712,
+     "final_train_bce": 0.210473,
+     "final_train_aux_bce": null,
+     "train_accuracy": 0.913924,
+     "aux_bomb_agreement": {
+      "accuracy": 0.834395,
+      "predicted_positive": 314,
+      "true_positive": 262,
+      "rule_positive": 262,
+      "rule": "best_bomb_argmax"
+     },
+     "wall_s": 2.872,
+     "ckpt": {
+      "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/ckpt/B/seed1/earlybomb.pt",
+      "sha256": "44ea6ac1ba554b0946fe669ce7ab5346de27c18e1b9448e4f97baef4ad676b84",
+      "bytes": 39281
+     }
+    },
+    "2": {
+     "states": 314,
+     "arm": "B",
+     "H": 600,
+     "loss_first_epoch": 0.712472,
+     "loss_last_epoch": 0.209624,
+     "final_train_bce": 0.20942,
+     "final_train_aux_bce": null,
+     "train_accuracy": 0.91534,
+     "aux_bomb_agreement": {
+      "accuracy": 0.834395,
+      "predicted_positive": 314,
+      "true_positive": 262,
+      "rule_positive": 262,
+      "rule": "best_bomb_argmax"
+     },
+     "wall_s": 2.794,
+     "ckpt": {
+      "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/ckpt/B/seed2/earlybomb.pt",
+      "sha256": "8bc5b1a9bd4c2981cfa14d10e9ba35fb9f8c3b1ce2db86cb42d230d686ea8499",
+      "bytes": 39281
+     }
+    }
+   }
+  }
+ },
+ "eval": {
+  "A": {
+   "d300": {
+    "episodes": 3600,
+    "survived": 3592,
+    "survived_fraction": 0.997778,
+    "bombs_used_total": 10800,
+    "bombs_used_mean": 3.0,
+    "bombs_used_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 3600
+    },
+    "per_window": {
+     "11": {
+      "episodes": 900,
+      "survived": 899
+     },
+     "12": {
+      "episodes": 900,
+      "survived": 894
+     },
+     "17": {
+      "episodes": 900,
+      "survived": 900
+     },
+     "18": {
+      "episodes": 900,
+      "survived": 899
+     }
+    },
+    "per_seed": {
+     "0": {
+      "episodes": 1200,
+      "survived": 1200
+     },
+     "1": {
+      "episodes": 1200,
+      "survived": 1193
+     },
+     "2": {
+      "episodes": 1200,
+      "survived": 1199
+     }
+    }
+   },
+   "d600": {
+    "episodes": 3600,
+    "survived": 1042,
+    "survived_fraction": 0.289444,
+    "bombs_used_total": 10800,
+    "bombs_used_mean": 3.0,
+    "bombs_used_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 3600
+    },
+    "per_window": {
+     "11": {
+      "episodes": 900,
+      "survived": 274
+     },
+     "12": {
+      "episodes": 900,
+      "survived": 167
+     },
+     "17": {
+      "episodes": 900,
+      "survived": 323
+     },
+     "18": {
+      "episodes": 900,
+      "survived": 278
+     }
+    },
+    "per_seed": {
+     "0": {
+      "episodes": 1200,
+      "survived": 331
+     },
+     "1": {
+      "episodes": 1200,
+      "survived": 354
+     },
+     "2": {
+      "episodes": 1200,
+      "survived": 357
+     }
+    }
+   },
+   "d900": {
+    "episodes": 3600,
+    "survived": 151,
+    "survived_fraction": 0.041944,
+    "bombs_used_total": 10800,
+    "bombs_used_mean": 3.0,
+    "bombs_used_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 3600
+    },
+    "per_window": {
+     "11": {
+      "episodes": 900,
+      "survived": 27
+     },
+     "12": {
+      "episodes": 900,
+      "survived": 31
+     },
+     "17": {
+      "episodes": 900,
+      "survived": 49
+     },
+     "18": {
+      "episodes": 900,
+      "survived": 44
+     }
+    },
+    "per_seed": {
+     "0": {
+      "episodes": 1200,
+      "survived": 42
+     },
+     "1": {
+      "episodes": 1200,
+      "survived": 51
+     },
+     "2": {
+      "episodes": 1200,
+      "survived": 58
+     }
+    }
+   }
+  },
+  "B": {
+   "d300": {
+    "episodes": 3600,
+    "survived": 3596,
+    "survived_fraction": 0.998889,
+    "bombs_used_total": 10800,
+    "bombs_used_mean": 3.0,
+    "bombs_used_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 3600
+    },
+    "per_window": {
+     "11": {
+      "episodes": 900,
+      "survived": 899
+     },
+     "12": {
+      "episodes": 900,
+      "survived": 897
+     },
+     "17": {
+      "episodes": 900,
+      "survived": 900
+     },
+     "18": {
+      "episodes": 900,
+      "survived": 900
+     }
+    },
+    "per_seed": {
+     "0": {
+      "episodes": 1200,
+      "survived": 1199
+     },
+     "1": {
+      "episodes": 1200,
+      "survived": 1198
+     },
+     "2": {
+      "episodes": 1200,
+      "survived": 1199
+     }
+    }
+   },
+   "d600": {
+    "episodes": 3600,
+    "survived": 1120,
+    "survived_fraction": 0.311111,
+    "bombs_used_total": 10800,
+    "bombs_used_mean": 3.0,
+    "bombs_used_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 3600
+    },
+    "per_window": {
+     "11": {
+      "episodes": 900,
+      "survived": 274
+     },
+     "12": {
+      "episodes": 900,
+      "survived": 240
+     },
+     "17": {
+      "episodes": 900,
+      "survived": 313
+     },
+     "18": {
+      "episodes": 900,
+      "survived": 293
+     }
+    },
+    "per_seed": {
+     "0": {
+      "episodes": 1200,
+      "survived": 383
+     },
+     "1": {
+      "episodes": 1200,
+      "survived": 372
+     },
+     "2": {
+      "episodes": 1200,
+      "survived": 365
+     }
+    }
+   },
+   "d900": {
+    "episodes": 3600,
+    "survived": 180,
+    "survived_fraction": 0.05,
+    "bombs_used_total": 10800,
+    "bombs_used_mean": 3.0,
+    "bombs_used_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 3600
+    },
+    "per_window": {
+     "11": {
+      "episodes": 900,
+      "survived": 29
+     },
+     "12": {
+      "episodes": 900,
+      "survived": 48
+     },
+     "17": {
+      "episodes": 900,
+      "survived": 63
+     },
+     "18": {
+      "episodes": 900,
+      "survived": 40
+     }
+    },
+    "per_seed": {
+     "0": {
+      "episodes": 1200,
+      "survived": 58
+     },
+     "1": {
+      "episodes": 1200,
+      "survived": 60
+     },
+     "2": {
+      "episodes": 1200,
+      "survived": 62
+     }
+    }
+   }
+  }
+ },
+ "references": {
+  "arm": "v8.17.0 CONSERVE-001 — death-adjacent (last 20 decisions) + none",
+  "rate_20s": 0.141,
+  "states_all_dying": true,
+  "bombs_per_press": 2,
+  "source": "prereg v8.18.0 §0 (20 s 14.1 %)",
+  "own_stats": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8i0_nobomb/nobomb_stats.json",
+   "sha256": "a4eae4ae859ca66830f0b4af8428ad9b97e66c1a0cae37b32a742d92fd56c7dc"
+  }
+ },
+ "artifacts": {
+  "earlybomb_stats.json": {
+   "sha256": "171d887f6d808c1e7a53474ae05fe3b5e165dedfaae8afb00ce4abba717f4184",
+   "bytes": 40967
+  },
+  "labels_earlybomb.jsonl": {
+   "sha256": "2e8cd349f0eb56d7990328e638f56af8f95147ea30a0ba963beb548b5cf01871",
+   "bytes": 12462772
+  },
+  "labels_earlybomb_alive.jsonl": {
+   "sha256": "305639df0bfabc895c639113a368bbb7be42a5490719b36aae31a1087cbe393b",
+   "bytes": 8762992
+  },
+  "smoke.json": {
+   "sha256": "e4791f72477738a4d10ed801e9f9b96955d8ab8e0a0527ab150720bc32371003",
+   "bytes": 9007
+  },
+  "preflight.json": {
+   "sha256": "7503a398407e795943dee505167fab4607544ef4ee307ec4fdefae258b9912ac",
+   "bytes": 9153
+  },
+  "ckpt_assertions.json": {
+   "sha256": "3c3260cb67cab5d70ead8f5f21b758df51b0559efe0767f0605080de75c18252",
+   "bytes": 3735
+  },
+  "fidelity_d3.json": {
+   "sha256": "e1b3654bea50a844b6b6792790b1c6718bd28979db1a4e046a15c9497e18e03b",
+   "bytes": 26740
+  },
+  "fidelity_d3_wrapper.json": {
+   "sha256": "b13badc8b53963a2975f1e4b5505f0660a96f1dbfc6ad59bc7fe54f37bc0a456",
+   "bytes": 5781
+  },
+  "train_summary.json": {
+   "sha256": "769bdb71093febd5b1d8b4d9556c40c4a42ce0b99e09bae9e27b9ca884feb117",
+   "bytes": 4363
+  },
+  "diagnostics.json": {
+   "sha256": "a74f9b29c2cd683bd10eeeca2740675c4bb42e608eeefb3fd03c1507f78b51e2",
+   "bytes": 36333
+  },
+  "bomb_usage.json": {
+   "sha256": "a7de5ea2f9174bd3c2004eb4beeea0ece166493701c971bf754ec4b7012bd21b",
+   "bytes": 4478
+  },
+  "RUN.md": {
+   "sha256": "8350732ca9a048625b611c8d2dae19c6494aa1b50b0f199822201aa3153a26c1",
+   "bytes": 19557
+  },
+  "commands.tsv": {
+   "sha256": "f8c39fb3ebbc0335cfb1204300574cd4907d83610a338bd9f7e356a81da00ac5",
+   "bytes": 1487
+  }
+ }
+}

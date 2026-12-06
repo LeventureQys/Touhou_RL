@@ -2049,7 +2049,7 @@ def mode_train(args: argparse.Namespace) -> int:
     log(f"train seed={seed}: loss {report['loss_first_epoch']:.4f} -> "
         f"{report['loss_last_epoch']:.4f} (36-way BCE {final_short:.4f}, bomb head "
         f"{final_bomb:.4f} {target_kind}, agree={agree:.4f}) wall={wall}s -> {ckpt} "
-        f"sha256={report['ckpt']['sha256'][:16]}鈥?)
+        f"sha256={report['ckpt']['sha256'][:16]}")
     return 0
 
 
@@ -2162,7 +2162,7 @@ def mode_eval(args: argparse.Namespace) -> int:
                 data_root, window, args.data_source)
             log(f"d{budget} s{seed} w{window}: cfg muted="
                 f"{data_info['cfg']['muted_four_zero']} "
-                f"sha256={data_info['cfg']['sha256'][:16]}鈥?)
+                f"sha256={data_info['cfg']['sha256'][:16]}")
             parent, gate = start_parent(slot=slot, window=window,
                                         engine=args.engine, data_dir=data_dir,
                                         log_dir=run_dir)

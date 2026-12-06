@@ -1,0 +1,540 @@
+{
+ "schema": "v440-term-math-selfcheck/1",
+ "runner": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+ "note": "offline: pure functions + synthetic torch updates; no engine, no episode data, no statistics",
+ "checks_total": 82,
+ "checks_passed": 82,
+ "checks_failed": [],
+ "dispatch": {
+  "frozen": "learn_frozen",
+  "repair": "learn_repair",
+  "terminal": "learn_terminal"
+ },
+ "checks": [
+  {
+   "name": "learners_are_frozen_repair_terminal",
+   "passed": true,
+   "detail": [
+    "frozen",
+    "repair",
+    "terminal"
+   ]
+  },
+  {
+   "name": "gamma_is_0.99",
+   "passed": true,
+   "detail": 0.99
+  },
+  {
+   "name": "ema_span_is_200",
+   "passed": true,
+   "detail": 200
+  },
+  {
+   "name": "ema_alpha_is_2_over_201",
+   "passed": true,
+   "detail": 0.009950248756218905
+  },
+  {
+   "name": "ema_init_is_0.5",
+   "passed": true,
+   "detail": 0.5
+  },
+  {
+   "name": "degenerate_std_is_1e-8",
+   "passed": true,
+   "detail": 1e-08
+  },
+  {
+   "name": "success_detected_full_segment",
+   "passed": true,
+   "detail": true
+  },
+  {
+   "name": "success_rewards_all_zero_except_last",
+   "passed": true,
+   "detail": {
+    "len": 300,
+    "last": 1.0,
+    "sum": 1.0
+   }
+  },
+  {
+   "name": "success_reward_sum_is_1",
+   "passed": true,
+   "detail": 1.0
+  },
+  {
+   "name": "death_detected",
+   "passed": true,
+   "detail": false
+  },
+  {
+   "name": "death_rewards_all_zero",
+   "passed": true,
+   "detail": [
+    0.0
+   ]
+  },
+  {
+   "name": "death_reward_len_is_decisions_executed",
+   "passed": true,
+   "detail": 76
+  },
+  {
+   "name": "death_on_the_last_decision_is_a_failure",
+   "passed": true,
+   "detail": {
+    "len": 300,
+    "last": 0.0
+   }
+  },
+  {
+   "name": "rejects_len_0",
+   "passed": true,
+   "detail": "cannot build a terminal reward for an empty episode"
+  },
+  {
+   "name": "rejects_len_301",
+   "passed": true,
+   "detail": "terminal: 301 decision rewards exceeds the 300-decision cap"
+  },
+  {
+   "name": "success_G_matches_gamma_closed_form",
+   "passed": true,
+   "detail": 1.6653345369377348e-16
+  },
+  {
+   "name": "success_G0_is_gamma_pow_299",
+   "passed": true,
+   "detail": {
+    "g0": 0.04953625663766238,
+    "gamma^299": 0.04953625663766235
+   }
+  },
+  {
+   "name": "success_G_last_is_1",
+   "passed": true,
+   "detail": 1.0
+  },
+  {
+   "name": "success_G_is_not_constant",
+   "passed": true,
+   "detail": {
+    "min": 0.04953625663766238,
+    "max": 1.0
+   }
+  },
+  {
+   "name": "failure_G_is_all_zero",
+   "passed": true,
+   "detail": [
+    0.0
+   ]
+  },
+  {
+   "name": "success_std_positive",
+   "passed": true,
+   "detail": 0.2585416663050745
+  },
+  {
+   "name": "success_std_ge_degenerate_threshold",
+   "passed": true,
+   "detail": 0.2585416663050745
+  },
+  {
+   "name": "success_std_is_unbiased",
+   "passed": true,
+   "detail": true
+  },
+  {
+   "name": "success_std_matches_numpy_ddof1",
+   "passed": true,
+   "detail": {
+    "impl": 0.2585416663050745,
+    "hand": 0.2585416663050745
+   }
+  },
+  {
+   "name": "success_normed_mean_is_zero",
+   "passed": true,
+   "detail": 6.838973831690964e-16
+  },
+  {
+   "name": "success_normed_t0_matches_formula",
+   "passed": true,
+   "detail": {
+    "impl": -1.0344564784582568,
+    "hand": -1.0344564784582568
+   }
+  },
+  {
+   "name": "success_normed_t1_matches_formula",
+   "passed": true,
+   "detail": {
+    "impl": -1.0325211377587835,
+    "hand": -1.0325211377587835
+   }
+  },
+  {
+   "name": "success_normed_t150_matches_formula",
+   "passed": true,
+   "detail": {
+    "impl": -0.3608613357722926,
+    "hand": -0.3608613357722926
+   }
+  },
+  {
+   "name": "success_normed_t299_matches_formula",
+   "passed": true,
+   "detail": {
+    "impl": 2.6417931573676032,
+    "hand": 2.6417931573676032
+   }
+  },
+  {
+   "name": "failure_std_is_zero",
+   "passed": true,
+   "detail": 0.0
+  },
+  {
+   "name": "failure_triggers_degenerate_rule",
+   "passed": true,
+   "detail": 0.0
+  },
+  {
+   "name": "failure_per_episode_normed_is_all_zero",
+   "passed": true,
+   "detail": [
+    0.0
+   ]
+  },
+  {
+   "name": "ema_norm_b0.0_matches_formula",
+   "passed": true,
+   "detail": {
+    "denominator": 1e-08,
+    "hand_denominator": 1e-08
+   }
+  },
+  {
+   "name": "ema_norm_b0.005_matches_formula",
+   "passed": true,
+   "detail": {
+    "denominator": 0.00497501,
+    "hand_denominator": 0.00497501
+   }
+  },
+  {
+   "name": "ema_norm_b0.05_matches_formula",
+   "passed": true,
+   "detail": {
+    "denominator": 0.04750001,
+    "hand_denominator": 0.04750001
+   }
+  },
+  {
+   "name": "ema_norm_b0.5_matches_formula",
+   "passed": true,
+   "detail": {
+    "denominator": 0.25000001,
+    "hand_denominator": 0.25000001
+   }
+  },
+  {
+   "name": "ema_norm_b0.99_matches_formula",
+   "passed": true,
+   "detail": {
+    "denominator": 0.00990001000000001,
+    "hand_denominator": 0.00990001000000001
+   }
+  },
+  {
+   "name": "ema_norm_failure_advantage_is_about_minus_1",
+   "passed": true,
+   "detail": [
+    -1.0526313573407668,
+    -1.0526313573407668
+   ]
+  },
+  {
+   "name": "ema_norm_success_advantage_matches_formula",
+   "passed": true,
+   "detail": 1.9999999200000032
+  },
+  {
+   "name": "ema_norm_zero_b_gives_zero_advantage",
+   "passed": true,
+   "detail": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "ema_after_1_failures_is_0.5*(1-alpha)^1",
+   "passed": true,
+   "detail": {
+    "impl": 0.49502487562189057,
+    "hand": 0.49502487562189057
+   }
+  },
+  {
+   "name": "ema_after_2_failures_is_0.5*(1-alpha)^2",
+   "passed": true,
+   "detail": {
+    "impl": 0.49009925496893647,
+    "hand": 0.49009925496893647
+   }
+  },
+  {
+   "name": "ema_after_3_failures_is_0.5*(1-alpha)^3",
+   "passed": true,
+   "detail": {
+    "impl": 0.48522264546675803,
+    "hand": 0.48522264546675803
+   }
+  },
+  {
+   "name": "ema_after_4_failures_is_0.5*(1-alpha)^4",
+   "passed": true,
+   "detail": {
+    "impl": 0.4803945594422132,
+    "hand": 0.48039455944221315
+   }
+  },
+  {
+   "name": "ema_after_5_failures_is_0.5*(1-alpha)^5",
+   "passed": true,
+   "detail": {
+    "impl": 0.475614514074629,
+    "hand": 0.47561451407462896
+   }
+  },
+  {
+   "name": "ema_all_successes_rises",
+   "passed": true,
+   "detail": 0.514777354533242
+  },
+  {
+   "name": "ema_success_stays_below_1",
+   "passed": true,
+   "detail": 0.514777354533242
+  },
+  {
+   "name": "terminal_config_present",
+   "passed": true,
+   "detail": [
+    "prereg",
+    "reward",
+    "returns_to_go",
+    "gamma",
+    "normalisation",
+    "normalisation_std_unbiased"
+   ]
+  },
+  {
+   "name": "terminal_config_gamma",
+   "passed": true,
+   "detail": 0.99
+  },
+  {
+   "name": "terminal_config_beta",
+   "passed": true,
+   "detail": 0.01
+  },
+  {
+   "name": "terminal_config_optimizer",
+   "passed": true,
+   "detail": {
+    "name": "Adam",
+    "lr": 0.003,
+    "clip_grad_norm": 1.0
+   }
+  },
+  {
+   "name": "terminal_config_no_ema_reward_baseline",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "terminal_config_ema_alpha_recorded",
+   "passed": true,
+   "detail": 0.009950248756218905
+  },
+  {
+   "name": "frozen_config_is_none",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "repair_config_unchanged_reward_1_per_decision",
+   "passed": true,
+   "detail": "r_t = 1 for every decision that survived, r_T = 0 on the decision that died (identical to v4.3.2's per-decision reward)"
+  },
+  {
+   "name": "dispatch_frozen_selects_its_own_update",
+   "passed": true,
+   "detail": "learn_frozen"
+  },
+  {
+   "name": "dispatch_frozen_config_matches",
+   "passed": true,
+   "detail": false
+  },
+  {
+   "name": "dispatch_repair_selects_its_own_update",
+   "passed": true,
+   "detail": "learn_repair"
+  },
+  {
+   "name": "dispatch_repair_config_matches",
+   "passed": true,
+   "detail": true
+  },
+  {
+   "name": "dispatch_terminal_selects_its_own_update",
+   "passed": true,
+   "detail": "learn_terminal"
+  },
+  {
+   "name": "dispatch_terminal_config_matches",
+   "passed": true,
+   "detail": true
+  },
+  {
+   "name": "terminal_failure_counted",
+   "passed": true,
+   "detail": 1
+  },
+  {
+   "name": "terminal_failure_used_ema",
+   "passed": true,
+   "detail": 1
+  },
+  {
+   "name": "terminal_failure_normalisation_recorded",
+   "passed": true,
+   "detail": "ema_baseline"
+  },
+  {
+   "name": "terminal_failure_weights_moved",
+   "passed": true,
+   "detail": "weights changed"
+  },
+  {
+   "name": "terminal_failure_b_is_the_init",
+   "passed": true,
+   "detail": 0.5
+  },
+  {
+   "name": "terminal_failure_gnorm_is_constant_hand_value",
+   "passed": true,
+   "detail": {
+    "impl": 1.9999999200000032,
+    "hand": 1.9999999200000032
+   }
+  },
+  {
+   "name": "terminal_failure_loss_matches_hand_formula",
+   "passed": true,
+   "detail": {
+    "impl": -5.620856761932373,
+    "hand": -5.6208569968504625
+   }
+  },
+  {
+   "name": "terminal_success_counted",
+   "passed": true,
+   "detail": 1
+  },
+  {
+   "name": "terminal_success_not_degenerate",
+   "passed": true,
+   "detail": 1
+  },
+  {
+   "name": "terminal_success_normalisation_recorded",
+   "passed": true,
+   "detail": "episode_std"
+  },
+  {
+   "name": "terminal_success_b_not_used",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "terminal_success_weights_moved",
+   "passed": true,
+   "detail": "weights changed"
+  },
+  {
+   "name": "terminal_success_std_matches_returnsofgo",
+   "passed": true,
+   "detail": 0.2585416663050745
+  },
+  {
+   "name": "terminal_success_loss_matches_hand_formula",
+   "passed": true,
+   "detail": {
+    "impl": -0.02538989670574665,
+    "hand": -0.02538988751808795
+   }
+  },
+  {
+   "name": "terminal_ema_moved_up_after_success",
+   "passed": true,
+   "detail": 0.5000495037251553
+  },
+  {
+   "name": "terminal_successes_plus_failures",
+   "passed": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "terminal_degenerate_fraction_recorded",
+   "passed": true,
+   "detail": 0.5
+  },
+  {
+   "name": "frozen_has_no_terminal_stats",
+   "passed": true,
+   "detail": [
+    "updates",
+    "loss_last",
+    "baseline_last",
+    "grad_norm_last"
+   ]
+  },
+  {
+   "name": "frozen_weights_moved",
+   "passed": true,
+   "detail": "weights changed"
+  },
+  {
+   "name": "frozen_baseline_is_initialised_to_first_return",
+   "passed": true,
+   "detail": 75.0
+  },
+  {
+   "name": "frozen_loss_matches_v432_formula",
+   "passed": true,
+   "detail": {
+    "impl": 0.694634199142456,
+    "hand": 0.6946342156121605
+   }
+  }
+ ],
+ "closed_form_values": {
+  "gamma": 0.99,
+  "decisions": 300,
+  "g0_success": 0.04953625663766235,
+  "g_last_success": 1.0,
+  "success_std": 0.2585416663050745,
+  "success_mean": 0.3169863686429043,
+  "ema_alpha": 0.009950248756218905
+ },
+ "verdict": "PASS"
+}

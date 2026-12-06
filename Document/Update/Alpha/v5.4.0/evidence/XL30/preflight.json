@@ -1,0 +1,129 @@
+{
+ "schema": "v540-x30-preflight/1",
+ "producer": ".tmp_v540_x30/py/preflight.py",
+ "created_at": "2026-11-21T22:01:44+0800",
+ "prereg": "Document/Update/Alpha/v5.4.0/PREREGISTRATION_XLADDER_30S_001.md",
+ "repo": "/mnt/d/WorkShop/Touhou_RL",
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "python": {
+  "executable": "/root/v400-venv/bin/python",
+  "version": "3.10.12",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.2.6"
+ },
+ "files": {
+  "v432_fork_arm": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+   "exists": true,
+   "sha256": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+   "bytes": 89218
+  },
+  "v450_cf_label": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v450_cf_label.py",
+   "exists": true,
+   "sha256": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420",
+   "bytes": 65319
+  },
+  "v400_make_cfg": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v400_make_cfg.py",
+   "exists": true,
+   "sha256": "a8c2aabcdda5e5ad1d77e1df6b95d83ff7cab5243d1e757556903d83f1306817",
+   "bytes": 9906
+  },
+  "v431_audio_cfg_audit": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v431_audio_cfg_audit.py",
+   "exists": true,
+   "sha256": "a1c8e4306805b34afd1119c2a3c4883bf43c48a7e0795048decf11751083befa",
+   "bytes": 4198
+  }
+ },
+ "runner_unchanged_vs_v520": {
+  "v432_fork_arm": {
+   "recorded": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+   "actual": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+   "match": true
+  },
+  "v450_cf_label": {
+   "recorded": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420",
+   "actual": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420",
+   "match": true
+  }
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "engine_expected_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+ "data_source": "/root/v400-data/game",
+ "data_source_is_dir": true,
+ "git_head": "7ec767473a72651959e756dfe00c36ac61938be4",
+ "frozen_constants": {
+  "v432_DEFAULT_DECISIONS": 300,
+  "v432_DEFAULT_DECISIONS_expected": 300,
+  "v432_PREFIX_FRAMES": 8663,
+  "v432_PREFIX_FRAMES_expected": 8663,
+  "v432_TARGET_FRAME": 8664,
+  "v432_TARGET_FRAME_expected": 8664,
+  "v432_CHECKPOINTS_IN_PREFIX": 2165,
+  "v432_CHECKPOINTS_IN_PREFIX_expected": 2165,
+  "v432_N_CAND": 18,
+  "v432_N_CAND_expected": 18,
+  "v432_DECISION_FRAMES": 2,
+  "v432_DECISION_FRAMES_expected": 2,
+  "v432_HIDDEN": 64,
+  "v432_DEV_WINDOWS": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "v450_DECISIONS": 300,
+  "v450_DECISIONS_expected": 300,
+  "v450_TEMPERATURE": 1.0,
+  "v450_DEV_WINDOWS": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "v450_has_decisions_switch": true,
+  "v450_has_decisions_switch_expected": true
+ },
+ "frozen_constants_all_expected": true,
+ "round": {
+  "arms": {
+   "B": "--mode cfair (v432 runner; uniform draw over the 18 candidates, 4 windows x 300 episodes)",
+   "T": "--learner terminal --mode eval (v432 runner; the policy's own Categorical sampling, exactly as the v4.4.0 dev eval)",
+   "S": "v450_cf_label.py --mode eval --mode-kind {stochastic,greedy} (the v4.5.0 eval subcommand)"
+  },
+  "budget_decisions": 900,
+  "budget_frames": 1800,
+  "episodes_per_seed": 1200,
+  "episodes_per_cell": 300,
+  "policy_seeds": [
+   0,
+   1,
+   2
+  ],
+  "windows": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "start_frame": 8663,
+  "training_episodes": 0
+ },
+ "processes_before": {
+  "total": 0,
+  "mine": 0,
+  "mine_lines": [],
+  "match_rule": "pgrep -af th08-modern | grep -F --data-dir .../.tmp_v540_x30"
+ }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "v420-protocol/1",
+  "purpose": "the action-v420-2f / obs-v420-2f constants, mirrored from touhou_rl/v420/contracts.py; tests/test_v420_contracts.py asserts the two agree",
+  "contract_version": "v420-contract/1",
+  "obs_contract": "obs-v420-2f",
+  "action_contract": "action-v420-2f",
+  "decision_frames": 2,
+  "frame_stack": 4,
+  "n_move_focus": 18,
+  "bomb_binary": 2,
+  "action_history": 8,
+  "play_shape": [112, 96],
+  "hud_shape": [56, 160],
+  "legacy_block_frames": 4,
+  "termination_kinds": ["first_death", "game_over", "stage_clear", "cap", "error"],
+  "branch_outcomes": ["queried", "executed", "engine_death", "engine_alive", "unknown"],
+  "label_sources": ["teacher_slot0", "teacher_slot1", "none"],
+  "history_span_frames": 16,
+  "seed_ranges": {
+    "train": [1, 49999],
+    "dev": [1000, 1099],
+    "confirm": [61000, 61499]
+  },
+  "seed_excluded": {
+    "train": [[1000, 1099], [60000, 60199]],
+    "dev": [],
+    "confirm": []
+  },
+  "legacy_confirm_seeds": [60000, 60199],
+  "obs_spec_version": "obs-v3",
+  "obs_spec_digest": "ef2fbd15385f26f425db2bfe855d105ee009023acb08c26916e811963553a105",
+  "unchanged_from_v410": [
+    "tensor shapes: play (4,112,96), hud (1,56,160), act_hist (8,18)",
+    "18 move/focus candidates, cand = focus * 9 + move",
+    "bomb is a separate binary channel, fixed at 0 while B0 has no usable bomb policy",
+    "obs-v3 encoding and obs_spec_v3_digest; only the time and action semantics change"
+  ],
+  "changed_from_v410": [
+    "one decision covers 2 logical frames and the observation stack is d-4..d-1",
+    "act_hist holds the last 8 executed two-frame actions (16 frames, not 32)",
+    "the legacy four-frame block is recognised, never treated as two-frame data"
+  ],
+  "notes": [
+    "protocol only: no game launch, no collection, no training",
+    "the legacy confirm split 60000-60199 is refused for every purpose; the v4.2.0 confirm window is 61000-61499",
+    "diagnostic runs are never confirmation evidence"
+  ]
+}

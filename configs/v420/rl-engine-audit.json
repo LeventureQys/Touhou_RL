@@ -1,0 +1,122 @@
+{
+  "schema": "v420-rl-config/1",
+  "mode": "audit",
+  "note": "T06 / WP420-05 first tier: the zero-update and numerics audit. Frozen before the run; every number here is a protocol decision, not a tuned value.",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T06/engine-data-gamesrc",
+  "data_dir_note": "MANDATORY private copy (cp -a of the engine data dir), NOT /root/v400-data/game.  The engine and the frozen evaluator rewrite score.dat/th08.cfg in whatever --data-dir they are given; the first T06 dev-eval batch used /root/v400-data/game and wrote its score.dat.  touhou_rl.v420.rl.check_data_dir refuses /root/v400-data, .tmp_v400_*, .tmp_v410_* and the v4.0.0/v4.1.0/v4.2.0 T02-T05 evidence trees at config load, in private_data_dir() and in dev_eval_invocation().",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "device": "cpu",
+  "checkpoint": "T06/checkpoints/a0_seed0_step5000.pt",
+  "checkpoint_source": ".tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+  "checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+  "checkpoint_note": "T04 A0 (executed-candidate BC, 731,802 parameters). The file with the same name under .tmp_v420_data/T05/checkpoints is a different model (sha 64509851...), so the reference is this path plus this sha256.",
+  "discount": {
+    "delta_t_seconds": 0.03333333333333333,
+    "tau_seconds": 200.0,
+    "gamma": 0.9998333472214507,
+    "gae_lambda": 0.95,
+    "version": "v420-discount/2",
+    "revision": {
+      "allowed": "one, with a concrete diagnostic (WP420-05 §5: tau = 30 s is an initial configuration, not an optimum claim)",
+      "from_tau_seconds": 30.0,
+      "to_tau_seconds": 200.0,
+      "diagnostic": "the one real Stage-1 clear is T = 6598 decisions (~220 s); at tau = 30 s the terminal weight is gamma^T = 6.548456e-04, so a 1.0 clear bonus is worth 0.00065 at the terminal step, 382x smaller than one 0.25 death penalty",
+      "rule": "smallest tau in [200, 300, 400, 600] whose gamma^T at T = 6598 reaches gamma_T_clear_min; the horizon is extended by the least required amount",
+      "scope": "tau only (and the gamma it implies). No reward coefficient moved: stage_clear_bonus 1.0 / death_penalty 0.25 / bomb_penalty 0.1 / progress_total 0.5 / survive_per_decision 0.0 are byte-identical to the audited table",
+      "candidates": [200.0, 300.0, 400.0, 600.0],
+      "evidence": "Document/Update/Alpha/v4.2.0/evidence/T06/DISCOUNT_REVISION.md"
+    },
+    "note": "dt = 2/60 s by action-v420-2f; gamma = exp(-dt/tau) is recomputed by the module, and both config load and the audit fail if the published gamma disagrees."
+  },
+  "discount_floor": {
+    "gamma_T_clear_min": 0.3,
+    "clear_vs_early_death_discounted_ratio_min": 1.5,
+    "rule": "written before the revision was applied and frozen after it: the smallest tau in [200, 300, 400, 600] whose gamma^T at the measured clear length reaches gamma_T_clear_min, ties broken towards the shorter horizon",
+    "note": "this is the audit's explicit pass criterion for reward_discount_horizon. It is STRICTER than the criterion it replaces (stage_clear_bonus*gamma^T > death_penalty, i.e. gamma^T > 0.25), it rejects the replaced tau = 30 s by a factor of 458 (gamma^T = 6.55e-04), and a config may raise it but never lower it (resolve_discount_floor refuses relaxation).",
+    "ratio_form": "|clear_discounted| / |early_death_discounted| >= 1.5 AND clear > early_death; the magnitude form is used because the worse class' return is negative, and the literal signed form is satisfied by any positive clear return (it would NOT reject tau = 30 s)."
+  },
+  "reward": {
+    "version": "v420-reward-r2/1",
+    "source": "engine_truth",
+    "stage_clear_bonus": 1.0,
+    "death_penalty": 0.25,
+    "bomb_penalty": 0.1,
+    "progress_total": 0.5,
+    "progress_score_full": 2631430.0,
+    "survive_per_decision": 0.0,
+    "measured": {
+      "progress_score_full": "score at the real Stage-1 clear measured in this tier (2,631,430 at frame 13,195, seed 12)",
+      "why_zero_survival": "a per-decision constant c accumulates c/(1-gamma) = 6000*c over the horizon, so any non-zero value would let a long stall out-earn a clear"
+    },
+    "units": "reward per event; see touhou_rl.v420.rl.REWARD_UNITS"
+  },
+  "ppo": {
+    "clip": 0.2,
+    "grad_clip": 0.5,
+    "actor_lr": 3e-05,
+    "critic_lr": 0.0003,
+    "entropy_coef": 0.001,
+    "value_coef": 0.5,
+    "epochs": 2,
+    "minibatch": 128,
+    "advantage_normalisation": true,
+    "critic_warmup_steps": 200,
+    "zero_update": true,
+    "temperature": null,
+    "temperature_grid": [1.0, 2.0, 4.0, 8.0, 16.0, 32.0],
+    "temperature_min_entropy": 1.0,
+    "entropy_freeze_note": "0.001 was chosen once, before any run, from WP420-05's two offered values; it is not adjusted from the curve.",
+    "temperature_rule_note": "temperature is null on purpose: the pre-registered grid rule selects it from the real observations during the audit, and the pilot config then freezes the selected value."
+  },
+  "rollout": {
+    "decisions_per_update": 512,
+    "episode_max_frames": 19887,
+    "shoot_pulse_period": 48,
+    "train_seeds": [3000, 3001, 3002, 3003, 3004],
+    "stage": 0,
+    "difficulty": "normal",
+    "team": 0
+  },
+  "audit": {
+    "episode_max_frames": 4000,
+    "policy_rollout_decisions": 256,
+    "sample_draws": 512,
+    "truncation_frames": 64,
+    "stall_frames": 2000,
+    "bomb_frames": 2000,
+    "clear_tail_decisions": 64,
+    "clear_shard": "T04/dataset/d1-s0d1-n3300-seed12-shard/slots.jsonl",
+    "clear_shard_sha256": "f759de7dacc78343dec8825da5de14942e749b8a5a2c5319304e513d1618b7b9",
+    "thresholds": {
+      "min_entropy_nats": 1.0,
+      "max_argmax_share": 0.6,
+      "min_effective_actions": 6.0
+    }
+  },
+  "pilot": {
+    "run_seed": 0,
+    "frame_budget": 50000,
+    "max_updates": 0
+  },
+  "ruler": {
+    "suite": "S1N",
+    "stage": 0,
+    "difficulty": "normal",
+    "max_frames": 19887,
+    "obs_window": "consecutive",
+    "device": "cpu",
+    "timeout": 600.0,
+    "xvfb": true
+  },
+  "dev_eval": {
+    "checkpoint": "T06/checkpoints/a0_seed0_step5000.pt",
+    "tag": "R0-a0",
+    "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+    "rulers": ["diag_first_death", "s1n"],
+    "runs_dir": "T06/dev",
+    "timeout": 3600
+  }
+}

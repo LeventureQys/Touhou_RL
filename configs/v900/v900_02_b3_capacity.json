@@ -1,0 +1,115 @@
+{
+ "schema": "v900.capacity.config/1",
+ "batch": "V900-02/b3",
+ "purpose": "Frozen arms, preregistered decision rule and the V900-02/b2 baseline for tools/rl/v900_capacity.py. Only learner capacity may differ across arms; the tool reports frozen.matches and a mismatch is a contract break, not a tuning knob.",
+ "arms": {
+  "base": {
+   "hidden": [64, 64],
+   "updates_per_fit": 600,
+   "role": "reproduction baseline: the V900-02/b2 dagger_full_teacher recipe"
+  },
+  "wide128": {"hidden": [128, 128], "updates_per_fit": 600},
+  "wide256": {"hidden": [256, 256], "updates_per_fit": 600},
+  "deep256": {"hidden": [256, 256, 256], "updates_per_fit": 600},
+  "base_long": {
+   "hidden": [64, 64],
+   "updates_per_fit": 2400,
+   "role": "isolates 'the ceiling is only training length' from 'capacity also binds'"
+  }
+ },
+ "arm_order": ["base", "wide128", "wide256", "deep256", "base_long"],
+ "capacity_axis": ["base", "wide128", "wide256", "deep256"],
+ "larger_arms": ["wide128", "wide256", "deep256"],
+ "priority_arms": ["base", "wide256", "base_long"],
+ "tasks": {"gate": 1, "lure": 1},
+ "teachers": {
+  "gate": "touhou_rl.training_arena.geometry_action (goal included)",
+  "lure": "tools/rl/v900_dagger_arena.py::geometry_no_goal(NoGoalView) (no goal)"
+ },
+ "learner": {
+  "features": 74,
+  "lr": 0.003,
+  "batch": 128,
+  "optimizer": "Adam",
+  "loss": "cross_entropy",
+  "dagger_rounds": 3,
+  "rollout_root_counts": [16, 16, 8],
+  "inits": [0, 1, 2],
+  "torch_threads": 1
+ },
+ "panel": {
+  "train_roots": [9000, 9015],
+  "eval_roots": [9100, 9111],
+  "families": ["train", "holdout"],
+  "decision_frames": 2
+ },
+ "preregistration": {
+  "frozen_before_evaluation": true,
+  "question": "is the 'teacher 12/12, student 3/12' ceiling learner capacity or training length?",
+  "core_quantity": "base_long [64,64]/2400 vs wide256 [256,256]/600, gate first",
+  "D1_optimisation_only": {
+   "rule": "base_long gate mean >= 11.0 of 12 in both families AND no larger arm's gate mean exceeds base_long's by >= 1.0",
+   "near_perfect_mean": 11.0,
+   "larger_gain_tolerance": 1.0,
+   "reading": "optimisation_only",
+   "meaning": "the ceiling is optimisation steps, not capacity; enlarging the network is not supported"
+  },
+  "D2_capacity_also_binds": {
+   "rule": "wide256 gate mean exceeds base_long's by >= 2.0 in either family",
+   "capacity_edge": 2.0,
+   "reading": "capacity_also_binds",
+   "meaning": "capacity binds on top of training length, so the larger arms earn their keep"
+  },
+  "otherwise": "inconclusive",
+  "lure_read_separately": {
+   "verdict_input": false,
+   "reason": "the goal-free gap teacher argmaxes near-equal clearances (ties 35-45%) and its actions jitter, so a 3-4/12 lure student beside a 12/12 teacher is a teacher-imitation fact, not a capacity fact",
+   "reported": "the full base/wide128/wide256/deep256/base_long lure axis and its monotonicity, for the record only"
+  },
+  "per_arm_init_task": [
+   "closed-loop successes, mean/median frames, dominant action and share",
+   "parameter count, updates_total, fit wall clock",
+   "root-level paired bootstrap vs that task's geometry_no_goal (>= 20,000 resamples) plus the exact sign test",
+   "18- and 17-class views (conclusions read on 17)"
+  ],
+  "not_reinterpreted_after_the_fact": true
+ },
+ "expected_references": {
+  "gate": {
+   "geometry_no_goal": {"train": 4, "holdout": 2},
+   "geometry_full": {"train": 12, "holdout": 12},
+   "best_constant": {"train": 0, "holdout": 0},
+   "constant_0": {"train": 0, "holdout": 0},
+   "random": {"train": 0, "holdout": 0}
+  },
+  "lure": {
+   "geometry_no_goal": {"train": 12, "holdout": 12},
+   "geometry_full": {"train": 10, "holdout": 11},
+   "best_constant": {"train": 0, "holdout": 0},
+   "constant_0": {"train": 0, "holdout": 0},
+   "random": {"train": 0, "holdout": 0}
+  }
+ },
+ "frozen_baseline": {
+  "path": ".tmp_v900_V900-02_b2/dagger_arena.json",
+  "arm": "dagger_full_teacher",
+  "note": "the base arm must reproduce these closed-loop numbers and the final weight digests",
+  "expected_successes": {
+   "0": {"train": 12, "holdout": 8},
+   "1": {"train": 7, "holdout": 6},
+   "2": {"train": 11, "holdout": 11}
+  },
+  "dataset_rows": {
+   "0": [1728, 2474, 3695, 4559],
+   "1": [1728, 2529, 3500, 4364],
+   "2": [1728, 2258, 3112, 3855]
+  }
+ },
+ "budget": {
+  "limit_decisions": 120000,
+  "limit_cpu_minutes": 90,
+  "real_engine_episodes": 0,
+  "carried_decisions_rule": "pilot and quick runs of this batch are booked through --carried-decisions into the same 120,000-decision ledger; they are never re-spent"
+ },
+ "class_views": {"views": [18, 17], "conclusion_uses": 17, "merged_action": 9, "merge_reason": "VELOCITIES[0] == VELOCITIES[9] == (0, 0)"}
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "v420-legacy-reproduce/1",
+  "purpose": "T02 reproduction input: the B0 and 20k v4.1.0 students, 3 already-used dev seeds, 2 repeats each, run through the frozen original evaluator",
+  "owner": "T01 wrote this config; T02 runs it",
+  "local_config": "configs/v420/local.json",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "engine_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "data_dir": "/root/v400-data/game",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+
+  "evaluator": "tools/rl/v410_student_eval.py",
+  "evaluator_sha256": "2db2caaf9089c1698cef9b6a682991a7594ebac47ae93244c3d9932591eddddc",
+  "reuse_note": "the v4.1.0 evaluator is reused verbatim under xvfb-run; v4.2.0 only builds its argv and normalises its JSON",
+
+  "ruler": {
+    "suite": "S1N",
+    "stage": 0,
+    "difficulty": "normal",
+    "max_frames": 19887,
+    "stop_on_death": true,
+    "obs_window": "consecutive",
+    "device": "cpu",
+    "timeout": 240.0,
+    "xvfb": true,
+    "note": "19887 = ceil(1.5 x 13258 measured human Stage-1 frames); --stage 0 is Stage 1; the frame cap is not a clear and an odd cap leaves a half decision"
+  },
+
+  "dev_seeds": [1000, 1001, 1002],
+  "seed_purpose": "dev",
+  "seed_note": "three of the twenty dev seeds the v4.1.0 WP04 evaluation already used, so the reproduction is comparable with the stored per-episode references",
+  "repeats": 2,
+  "repeat_note": "each repeat runs the same seeds on the same checkpoint, so a difference between repeats is attributable to the run and not to the seed",
+
+  "targets": [
+    {
+      "id": "B0",
+      "checkpoint": ".tmp_v410_wp04_arms/b0_seed0_last.pt",
+      "sha256": "3bc0ec4461701bebb2ffc551d61dffff77f15cd486125baf9db6eaafc741b3a6",
+      "arm": "B0",
+      "parameters": 731802,
+      "reference": "Document/Update/Alpha/v4.1.0/evidence/WP04/eval_b0_20.json",
+      "reference_sha256": "2cb3e0f73a12644fb86897631f459fe69a3b833fb6b4b50b34bdf031eaf4c64d",
+      "reference_role": "read-only comparison: 20 dev episodes of the same checkpoint"
+    },
+    {
+      "id": "20k",
+      "checkpoint": ".tmp_v410_wp05_train_beta05_20k/b0_s0_dagger_step20000.pt",
+      "sha256": "15ae1fd5b9a6e0cbbddfd668bb342444bdb44db123b5f7e56abf3c5e7215bd95",
+      "arm": "B0",
+      "parameters": 731802,
+      "reference": ".tmp_v410_wp05_train_beta05_20k/eval_dev20.json",
+      "reference_sha256": "3ff8791d4e71f2b649e6d1102b3b4b4b35c64ff923516b133d45708d7b5aa19d",
+      "reference_role": "read-only comparison: 20 dev episodes of the DAgger 20k checkpoint"
+    }
+  ],
+
+  "comparison": {
+    "what_a_reproduction_means": "the replayed episode's frames, stop_reason, stage_clear, deaths and action_sequence_sha256 are compared with the stored reference; a different action_sequence_sha256 on identical inputs is a real finding, not noise",
+    "differences_are_reported": "any difference is reported per episode with its field, never averaged away"
+  },
+
+  "notes": [
+    "no checkpoint is written, moved or re-hashed in place",
+    "the reference files are read-only; this config never writes into the v4.1.0 evidence tree",
+    "evaluate defaults to a dry run; --execute is required for a real engine run (T02)"
+  ]
+}

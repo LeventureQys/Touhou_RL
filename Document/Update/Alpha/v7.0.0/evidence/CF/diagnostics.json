@@ -1,0 +1,2934 @@
+{
+ "schema": "v700-cf-diagnostics/1",
+ "producer": ".tmp_v700_cf/py/diagnostics.py",
+ "created_at": "2026-11-22T01:15:35+0800",
+ "prereg": "Document/Update/Alpha/v7.0.0/PREREGISTRATION_CTRLFREQ_001.md",
+ "note": "DESCRIPTIVE ONLY.  No test, no p-value, no permutation, no Fisher, no confidence interval: this round publishes raw data and descriptive tables.  The prereg's P1/P2 inference and its S-null / S-ok / S-mixed decision are NOT adjudicated here.",
+ "budget": {
+  "frames_per_episode": 600,
+  "episodes_per_window": 300,
+  "windows": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "levels": [
+   1,
+   2,
+   4
+  ],
+  "policy": "v4.5.0 S, round2.pt, frozen",
+  "action_rule": "stochastic: torch.multinomial(softmax(z / 1.0)), generator seed = seed * 1000 + 7 (v4.5.0's rule)"
+ },
+ "survival_frames_definition": "min(return_decisions * frames, 600) — the prereg's rule; return_decisions is the number of decisions that paid 1.0, i.e. the decisions that were walked.  On a death this counts the frames survived *before* the dying decision, so it is <= the record's own `frames` by 1..frames frames (the dying decision's STEP does advance the engine); `survival_frames_observed` reports the record's `frames` beside it",
+ "risk_definition": "per-decision risk = 1 - S_D**(1/D) where S_D is the Kaplan-Meier product of (1 - deaths[d]/at_risk[d]) over the episode's decision cap D; per-frame risk = 1 - (1 - risk)**(1/frames).  Descriptive, no test.",
+ "cells": {
+  "frames1_seed0": {
+   "episodes": 1200,
+   "frames_per_decision": 1,
+   "decisions_cap": 600,
+   "decision_frames_values_in_records": [
+    1
+   ],
+   "decisions_cap_values_in_records": [
+    600
+   ],
+   "ckpt_sha256_values": [
+    "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+   ],
+   "mean_decisions_walked": 223.9217,
+   "pooled": {
+    "episodes": 1200,
+    "survival_frames_rule": {
+     "n": 1200,
+     "mean": 223.9217,
+     "median": 130.0,
+     "q1": 73.0,
+     "q3": 305.0,
+     "min": 59.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 1200,
+     "mean": 224.765,
+     "median": 131.0,
+     "q1": 74.0,
+     "q3": 306.0,
+     "min": 60.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 188,
+    "reached_600_rate": 0.15666667,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 1200,
+    "deaths": 1012,
+    "censored_at_cap": 188,
+    "decisions_cap": 600,
+    "frames_per_decision": 1,
+    "decisions_attempted": 269718,
+    "risk_per_decision_naive": 0.00375207,
+    "survival_through_cap_km": 0.15666667,
+    "risk_per_decision_km": 0.00308462,
+    "risk_per_frame_km": 0.00308462,
+    "implied_mean_decisions_km": 273.3991,
+    "implied_mean_frames_km": 273.3991,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.0,
+     0.0,
+     0.005208,
+     0.005236,
+     0.0,
+     0.0,
+     0.005263,
+     0.005291
+    ],
+    "at_risk_head": [
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.00307013,
+    "hazard_max": 0.03430532
+   },
+   "per_window": {
+    "11": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 121.0,
+      "median": 87.0,
+      "q1": 72.0,
+      "q3": 92.25,
+      "min": 62.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 121.9667,
+      "median": 88.0,
+      "q1": 73.0,
+      "q3": 93.25,
+      "min": 63.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 10,
+     "reached_600_rate": 0.03333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 349.73,
+      "median": 275.0,
+      "q1": 233.0,
+      "q3": 600.0,
+      "min": 63.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 350.4567,
+      "median": 276.0,
+      "q1": 234.0,
+      "q3": 600.0,
+      "min": 64.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 82,
+     "reached_600_rate": 0.27333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 336.69,
+      "median": 309.0,
+      "q1": 132.75,
+      "q3": 600.0,
+      "min": 81.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 337.3933,
+      "median": 310.0,
+      "q1": 133.75,
+      "q3": 600.0,
+      "min": 82.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 89,
+     "reached_600_rate": 0.29666667,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 88.2667,
+      "median": 66.0,
+      "q1": 63.0,
+      "q3": 76.25,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 89.2433,
+      "median": 67.0,
+      "q1": 64.0,
+      "q3": 77.25,
+      "min": 60.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 7,
+     "reached_600_rate": 0.02333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "frames1_seed1": {
+   "episodes": 1200,
+   "frames_per_decision": 1,
+   "decisions_cap": 600,
+   "decision_frames_values_in_records": [
+    1
+   ],
+   "decisions_cap_values_in_records": [
+    600
+   ],
+   "ckpt_sha256_values": [
+    "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+   ],
+   "mean_decisions_walked": 183.855,
+   "pooled": {
+    "episodes": 1200,
+    "survival_frames_rule": {
+     "n": 1200,
+     "mean": 183.855,
+     "median": 103.0,
+     "q1": 72.0,
+     "q3": 220.0,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 1200,
+     "mean": 184.7583,
+     "median": 104.0,
+     "q1": 73.0,
+     "q3": 221.0,
+     "min": 59.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 116,
+    "reached_600_rate": 0.09666667,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 1200,
+    "deaths": 1084,
+    "censored_at_cap": 116,
+    "decisions_cap": 600,
+    "frames_per_decision": 1,
+    "decisions_attempted": 221710,
+    "risk_per_decision_naive": 0.00488927,
+    "survival_through_cap_km": 0.09666667,
+    "risk_per_decision_km": 0.00388657,
+    "risk_per_frame_km": 0.00388657,
+    "implied_mean_decisions_km": 232.4242,
+    "implied_mean_frames_km": 232.4242,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "at_risk_head": [
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.00385922,
+    "hazard_max": 0.08411215
+   },
+   "per_window": {
+    "11": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 136.9133,
+      "median": 103.0,
+      "q1": 91.0,
+      "q3": 116.0,
+      "min": 63.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 137.88,
+      "median": 104.0,
+      "q1": 92.0,
+      "q3": 117.0,
+      "min": 64.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 10,
+     "reached_600_rate": 0.03333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 207.7867,
+      "median": 162.5,
+      "q1": 72.0,
+      "q3": 252.0,
+      "min": 64.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 208.6667,
+      "median": 163.5,
+      "q1": 73.0,
+      "q3": 253.0,
+      "min": 65.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 36,
+     "reached_600_rate": 0.12,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 315.1467,
+      "median": 281.0,
+      "q1": 110.0,
+      "q3": 526.0,
+      "min": 83.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 315.9167,
+      "median": 282.0,
+      "q1": 111.0,
+      "q3": 527.0,
+      "min": 84.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 69,
+     "reached_600_rate": 0.23,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 75.5733,
+      "median": 65.0,
+      "q1": 62.0,
+      "q3": 79.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 76.57,
+      "median": 66.0,
+      "q1": 63.0,
+      "q3": 80.0,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 1,
+     "reached_600_rate": 0.00333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "frames1_seed2": {
+   "episodes": 1200,
+   "frames_per_decision": 1,
+   "decisions_cap": 600,
+   "decision_frames_values_in_records": [
+    1
+   ],
+   "decisions_cap_values_in_records": [
+    600
+   ],
+   "ckpt_sha256_values": [
+    "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   ],
+   "mean_decisions_walked": 182.8983,
+   "pooled": {
+    "episodes": 1200,
+    "survival_frames_rule": {
+     "n": 1200,
+     "mean": 182.8983,
+     "median": 130.0,
+     "q1": 72.0,
+     "q3": 223.0,
+     "min": 60.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 1200,
+     "mean": 183.8333,
+     "median": 131.0,
+     "q1": 73.0,
+     "q3": 224.0,
+     "min": 61.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 78,
+    "reached_600_rate": 0.065,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 1200,
+    "deaths": 1122,
+    "censored_at_cap": 78,
+    "decisions_cap": 600,
+    "frames_per_decision": 1,
+    "decisions_attempted": 220600,
+    "risk_per_decision_naive": 0.00508613,
+    "survival_through_cap_km": 0.065,
+    "risk_per_decision_km": 0.00454525,
+    "risk_per_frame_km": 0.00454525,
+    "implied_mean_decisions_km": 205.7092,
+    "implied_mean_frames_km": 205.7092,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.0,
+     0.0,
+     0.012658,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "at_risk_head": [
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.00451166,
+    "hazard_max": 0.07692308
+   },
+   "per_window": {
+    "11": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 96.3733,
+      "median": 76.0,
+      "q1": 66.0,
+      "q3": 90.0,
+      "min": 61.0,
+      "max": 569.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 97.3733,
+      "median": 77.0,
+      "q1": 67.0,
+      "q3": 91.0,
+      "min": 62.0,
+      "max": 570.0
+     },
+     "reached_600_frames": 0,
+     "reached_600_rate": 0.0,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 265.92,
+      "median": 223.0,
+      "q1": 207.0,
+      "q3": 266.0,
+      "min": 71.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 266.8367,
+      "median": 224.0,
+      "q1": 208.0,
+      "q3": 267.0,
+      "min": 72.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 25,
+     "reached_600_rate": 0.08333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 251.35,
+      "median": 179.0,
+      "q1": 111.0,
+      "q3": 355.0,
+      "min": 73.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 252.2167,
+      "median": 180.0,
+      "q1": 112.0,
+      "q3": 356.0,
+      "min": 74.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 40,
+     "reached_600_rate": 0.13333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 117.95,
+      "median": 68.0,
+      "q1": 64.0,
+      "q3": 115.0,
+      "min": 60.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 118.9067,
+      "median": 69.0,
+      "q1": 65.0,
+      "q3": 116.0,
+      "min": 61.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 13,
+     "reached_600_rate": 0.04333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "frames2_seed0": {
+   "episodes": 1200,
+   "frames_per_decision": 2,
+   "decisions_cap": 300,
+   "decision_frames_values_in_records": [
+    2
+   ],
+   "decisions_cap_values_in_records": [
+    300
+   ],
+   "ckpt_sha256_values": [
+    "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+   ],
+   "mean_decisions_walked": 118.8192,
+   "pooled": {
+    "episodes": 1200,
+    "survival_frames_rule": {
+     "n": 1200,
+     "mean": 237.6383,
+     "median": 117.0,
+     "q1": 73.5,
+     "q3": 368.5,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 1200,
+     "mean": 238.8275,
+     "median": 118.5,
+     "q1": 74.75,
+     "q3": 369.5,
+     "min": 59.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 220,
+    "reached_600_rate": 0.18333333,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 1200,
+    "deaths": 980,
+    "censored_at_cap": 220,
+    "decisions_cap": 300,
+    "frames_per_decision": 2,
+    "decisions_attempted": 143563,
+    "risk_per_decision_naive": 0.00682627,
+    "survival_through_cap_km": 0.18333333,
+    "risk_per_decision_km": 0.00563887,
+    "risk_per_frame_km": 0.00282342,
+    "implied_mean_decisions_km": 144.828,
+    "implied_mean_frames_km": 289.656,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.0,
+     0.0,
+     0.0,
+     0.004525,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "at_risk_head": [
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.00559512,
+    "hazard_max": 0.05655527
+   },
+   "per_window": {
+    "11": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 126.9667,
+      "median": 86.0,
+      "q1": 72.0,
+      "q3": 94.5,
+      "min": 62.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 128.43,
+      "median": 87.0,
+      "q1": 74.0,
+      "q3": 96.25,
+      "min": 63.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 8,
+     "reached_600_rate": 0.02666667,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 393.8933,
+      "median": 340.0,
+      "q1": 258.0,
+      "q3": 600.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 394.8133,
+      "median": 341.5,
+      "q1": 259.0,
+      "q3": 600.0,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 101,
+     "reached_600_rate": 0.33666667,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 338.6333,
+      "median": 340.0,
+      "q1": 123.0,
+      "q3": 600.0,
+      "min": 76.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 339.53,
+      "median": 341.5,
+      "q1": 125.0,
+      "q3": 600.0,
+      "min": 78.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 106,
+     "reached_600_rate": 0.35333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 91.06,
+      "median": 68.0,
+      "q1": 62.0,
+      "q3": 78.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 92.5367,
+      "median": 69.0,
+      "q1": 64.0,
+      "q3": 79.0,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 5,
+     "reached_600_rate": 0.01666667,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "frames2_seed1": {
+   "episodes": 1200,
+   "frames_per_decision": 2,
+   "decisions_cap": 300,
+   "decision_frames_values_in_records": [
+    2
+   ],
+   "decisions_cap_values_in_records": [
+    300
+   ],
+   "ckpt_sha256_values": [
+    "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+   ],
+   "mean_decisions_walked": 96.9292,
+   "pooled": {
+    "episodes": 1200,
+    "survival_frames_rule": {
+     "n": 1200,
+     "mean": 193.8583,
+     "median": 102.0,
+     "q1": 72.0,
+     "q3": 234.5,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 1200,
+     "mean": 195.145,
+     "median": 104.0,
+     "q1": 74.0,
+     "q3": 236.25,
+     "min": 59.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 143,
+    "reached_600_rate": 0.11916667,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 1200,
+    "deaths": 1057,
+    "censored_at_cap": 143,
+    "decisions_cap": 300,
+    "frames_per_decision": 2,
+    "decisions_attempted": 117372,
+    "risk_per_decision_naive": 0.00900555,
+    "survival_through_cap_km": 0.11916667,
+    "risk_per_decision_km": 0.00706569,
+    "risk_per_frame_km": 0.00353911,
+    "implied_mean_decisions_km": 124.6634,
+    "implied_mean_frames_km": 249.3268,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.006944,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "at_risk_head": [
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.00700317,
+    "hazard_max": 0.07135471
+   },
+   "per_window": {
+    "11": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 123.8867,
+      "median": 96.0,
+      "q1": 88.0,
+      "q3": 110.5,
+      "min": 62.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 125.3767,
+      "median": 97.0,
+      "q1": 89.0,
+      "q3": 112.25,
+      "min": 63.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 4,
+     "reached_600_rate": 0.01333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 232.7333,
+      "median": 212.0,
+      "q1": 72.0,
+      "q3": 291.5,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 234.0333,
+      "median": 213.0,
+      "q1": 73.0,
+      "q3": 293.5,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 33,
+     "reached_600_rate": 0.11,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 320.7467,
+      "median": 224.0,
+      "q1": 104.0,
+      "q3": 600.0,
+      "min": 76.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 321.68,
+      "median": 226.0,
+      "q1": 105.0,
+      "q3": 600.0,
+      "min": 77.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 96,
+     "reached_600_rate": 0.32,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 98.0667,
+      "median": 68.0,
+      "q1": 62.0,
+      "q3": 82.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 99.49,
+      "median": 70.0,
+      "q1": 64.0,
+      "q3": 83.25,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 10,
+     "reached_600_rate": 0.03333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "frames2_seed2": {
+   "episodes": 1200,
+   "frames_per_decision": 2,
+   "decisions_cap": 300,
+   "decision_frames_values_in_records": [
+    2
+   ],
+   "decisions_cap_values_in_records": [
+    300
+   ],
+   "ckpt_sha256_values": [
+    "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   ],
+   "mean_decisions_walked": 109.0992,
+   "pooled": {
+    "episodes": 1200,
+    "survival_frames_rule": {
+     "n": 1200,
+     "mean": 218.1983,
+     "median": 123.0,
+     "q1": 74.0,
+     "q3": 310.5,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 1200,
+     "mean": 219.5383,
+     "median": 124.5,
+     "q1": 75.0,
+     "q3": 312.25,
+     "min": 59.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 121,
+    "reached_600_rate": 0.10083333,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 1200,
+    "deaths": 1079,
+    "censored_at_cap": 121,
+    "decisions_cap": 300,
+    "frames_per_decision": 2,
+    "decisions_attempted": 131998,
+    "risk_per_decision_naive": 0.00817437,
+    "survival_through_cap_km": 0.10083333,
+    "risk_per_decision_km": 0.00761845,
+    "risk_per_frame_km": 0.00381651,
+    "implied_mean_decisions_km": 118.0248,
+    "implied_mean_frames_km": 236.0497,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.0,
+     0.008065,
+     0.0,
+     0.01626,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "at_risk_head": [
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.00757444,
+    "hazard_max": 0.06567993
+   },
+   "per_window": {
+    "11": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 119.6467,
+      "median": 74.0,
+      "q1": 64.0,
+      "q3": 90.0,
+      "min": 60.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 121.11,
+      "median": 76.0,
+      "q1": 65.0,
+      "q3": 91.0,
+      "min": 62.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 11,
+     "reached_600_rate": 0.03666667,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 335.0733,
+      "median": 288.0,
+      "q1": 248.0,
+      "q3": 407.0,
+      "min": 64.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 336.44,
+      "median": 289.5,
+      "q1": 250.0,
+      "q3": 409.0,
+      "min": 65.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 25,
+     "reached_600_rate": 0.08333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 284.9067,
+      "median": 137.0,
+      "q1": 100.0,
+      "q3": 491.0,
+      "min": 70.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 286.05,
+      "median": 138.5,
+      "q1": 101.0,
+      "q3": 492.75,
+      "min": 71.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 69,
+     "reached_600_rate": 0.23,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 133.1667,
+      "median": 70.0,
+      "q1": 64.0,
+      "q3": 150.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 134.5533,
+      "median": 72.0,
+      "q1": 65.0,
+      "q3": 151.25,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 16,
+     "reached_600_rate": 0.05333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "frames4_seed0": {
+   "episodes": 1200,
+   "frames_per_decision": 4,
+   "decisions_cap": 150,
+   "decision_frames_values_in_records": [
+    4
+   ],
+   "decisions_cap_values_in_records": [
+    150
+   ],
+   "ckpt_sha256_values": [
+    "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc"
+   ],
+   "mean_decisions_walked": 50.1892,
+   "pooled": {
+    "episodes": 1200,
+    "survival_frames_rule": {
+     "n": 1200,
+     "mean": 200.7567,
+     "median": 104.0,
+     "q1": 72.0,
+     "q3": 288.0,
+     "min": 56.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 1200,
+     "mean": 203.1192,
+     "median": 107.0,
+     "q1": 75.0,
+     "q3": 289.25,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 55,
+    "reached_600_rate": 0.04583333,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 1200,
+    "deaths": 1145,
+    "censored_at_cap": 55,
+    "decisions_cap": 150,
+    "frames_per_decision": 4,
+    "decisions_attempted": 61372,
+    "risk_per_decision_naive": 0.01865672,
+    "survival_through_cap_km": 0.04583333,
+    "risk_per_decision_km": 0.02034188,
+    "risk_per_frame_km": 0.00512473,
+    "implied_mean_decisions_km": 46.9065,
+    "implied_mean_frames_km": 187.6261,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.030303,
+     0.015625,
+     0.015873,
+     0.0,
+     0.0,
+     0.048387,
+     0.033898,
+     0.035088
+    ],
+    "at_risk_head": [
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.02013356,
+    "hazard_max": 0.09065934
+   },
+   "per_window": {
+    "11": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 110.0133,
+      "median": 80.0,
+      "q1": 68.0,
+      "q3": 92.0,
+      "min": 60.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 112.4933,
+      "median": 84.0,
+      "q1": 72.0,
+      "q3": 93.25,
+      "min": 62.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 2,
+     "reached_600_rate": 0.00666667,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 317.4267,
+      "median": 280.0,
+      "q1": 260.0,
+      "q3": 401.0,
+      "min": 56.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 319.6467,
+      "median": 282.0,
+      "q1": 261.75,
+      "q3": 403.0,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 27,
+     "reached_600_rate": 0.09,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 270.2267,
+      "median": 148.0,
+      "q1": 104.0,
+      "q3": 449.0,
+      "min": 68.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 272.5333,
+      "median": 151.0,
+      "q1": 107.75,
+      "q3": 452.25,
+      "min": 71.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 22,
+     "reached_600_rate": 0.07333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 105.36,
+      "median": 72.0,
+      "q1": 64.0,
+      "q3": 88.0,
+      "min": 56.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 107.8033,
+      "median": 75.0,
+      "q1": 66.0,
+      "q3": 89.25,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 4,
+     "reached_600_rate": 0.01333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "frames4_seed1": {
+   "episodes": 1200,
+   "frames_per_decision": 4,
+   "decisions_cap": 150,
+   "decision_frames_values_in_records": [
+    4
+   ],
+   "decisions_cap_values_in_records": [
+    150
+   ],
+   "ckpt_sha256_values": [
+    "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4"
+   ],
+   "mean_decisions_walked": 49.39,
+   "pooled": {
+    "episodes": 1200,
+    "survival_frames_rule": {
+     "n": 1200,
+     "mean": 197.56,
+     "median": 104.0,
+     "q1": 76.0,
+     "q3": 260.0,
+     "min": 56.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 1200,
+     "mean": 199.7742,
+     "median": 106.0,
+     "q1": 77.75,
+     "q3": 264.0,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 117,
+    "reached_600_rate": 0.0975,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 1200,
+    "deaths": 1083,
+    "censored_at_cap": 117,
+    "decisions_cap": 150,
+    "frames_per_decision": 4,
+    "decisions_attempted": 60351,
+    "risk_per_decision_naive": 0.01794502,
+    "survival_through_cap_km": 0.0975,
+    "risk_per_decision_km": 0.01539955,
+    "risk_per_frame_km": 0.00387232,
+    "implied_mean_decisions_km": 58.6056,
+    "implied_mean_frames_km": 234.4225,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.008065,
+     0.01626,
+     0.016529,
+     0.008403,
+     0.0,
+     0.0,
+     0.0,
+     0.008475
+    ],
+    "at_risk_head": [
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.01521935,
+    "hazard_max": 0.08459215
+   },
+   "per_window": {
+    "11": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 140.6533,
+      "median": 96.0,
+      "q1": 84.0,
+      "q3": 120.0,
+      "min": 60.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 143.2333,
+      "median": 100.0,
+      "q1": 88.0,
+      "q3": 121.0,
+      "min": 61.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 10,
+     "reached_600_rate": 0.03333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 244.8267,
+      "median": 226.0,
+      "q1": 72.0,
+      "q3": 317.0,
+      "min": 56.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 246.9867,
+      "median": 228.0,
+      "q1": 73.0,
+      "q3": 319.75,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 31,
+     "reached_600_rate": 0.10333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 280.4667,
+      "median": 140.0,
+      "q1": 104.0,
+      "q3": 472.0,
+      "min": 68.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 282.3667,
+      "median": 141.0,
+      "q1": 106.0,
+      "q3": 474.0,
+      "min": 69.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 61,
+     "reached_600_rate": 0.20333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 124.2933,
+      "median": 76.0,
+      "q1": 64.0,
+      "q3": 92.0,
+      "min": 56.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 126.51,
+      "median": 77.0,
+      "q1": 66.0,
+      "q3": 93.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 15,
+     "reached_600_rate": 0.05,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "frames4_seed2": {
+   "episodes": 1200,
+   "frames_per_decision": 4,
+   "decisions_cap": 150,
+   "decision_frames_values_in_records": [
+    4
+   ],
+   "decisions_cap_values_in_records": [
+    150
+   ],
+   "ckpt_sha256_values": [
+    "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   ],
+   "mean_decisions_walked": 53.3767,
+   "pooled": {
+    "episodes": 1200,
+    "survival_frames_rule": {
+     "n": 1200,
+     "mean": 213.5067,
+     "median": 120.0,
+     "q1": 72.0,
+     "q3": 320.0,
+     "min": 56.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 1200,
+     "mean": 215.885,
+     "median": 121.5,
+     "q1": 73.0,
+     "q3": 321.5,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 80,
+    "reached_600_rate": 0.06666667,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 1200,
+    "deaths": 1120,
+    "censored_at_cap": 80,
+    "decisions_cap": 150,
+    "frames_per_decision": 4,
+    "decisions_attempted": 65172,
+    "risk_per_decision_naive": 0.01718529,
+    "survival_through_cap_km": 0.06666667,
+    "risk_per_decision_km": 0.01789168,
+    "risk_per_frame_km": 0.00450325,
+    "implied_mean_decisions_km": 52.1658,
+    "implied_mean_frames_km": 208.6631,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.010989,
+     0.022222,
+     0.022727,
+     0.023256,
+     0.011905,
+     0.0,
+     0.024096,
+     0.012346
+    ],
+    "at_risk_head": [
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.01769357,
+    "hazard_max": 0.11409396
+   },
+   "per_window": {
+    "11": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 103.8267,
+      "median": 72.0,
+      "q1": 60.0,
+      "q3": 88.0,
+      "min": 60.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 106.5033,
+      "median": 76.0,
+      "q1": 64.0,
+      "q3": 92.0,
+      "min": 62.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 7,
+     "reached_600_rate": 0.02333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 339.9867,
+      "median": 292.0,
+      "q1": 264.0,
+      "q3": 420.0,
+      "min": 60.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 342.3433,
+      "median": 294.0,
+      "q1": 266.75,
+      "q3": 423.0,
+      "min": 61.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 13,
+     "reached_600_rate": 0.04333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 278.1467,
+      "median": 144.0,
+      "q1": 104.0,
+      "q3": 440.0,
+      "min": 68.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 280.2067,
+      "median": 147.0,
+      "q1": 105.75,
+      "q3": 441.5,
+      "min": 72.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 49,
+     "reached_600_rate": 0.16333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 300,
+     "survival_frames_rule": {
+      "n": 300,
+      "mean": 132.0667,
+      "median": 68.0,
+      "q1": 64.0,
+      "q3": 120.0,
+      "min": 56.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 300,
+      "mean": 134.4867,
+      "median": 72.0,
+      "q1": 65.0,
+      "q3": 123.25,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 11,
+     "reached_600_rate": 0.03666667,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  }
+ },
+ "pooled_by_level": {
+  "1": {
+   "episodes": 3600,
+   "frames_per_decision": 1,
+   "decisions_cap": 600,
+   "decision_frames_values_in_records": [
+    1
+   ],
+   "decisions_cap_values_in_records": [
+    600
+   ],
+   "ckpt_sha256_values": [
+    "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   ],
+   "mean_decisions_walked": 196.8917,
+   "pooled": {
+    "episodes": 3600,
+    "survival_frames_rule": {
+     "n": 3600,
+     "mean": 196.8917,
+     "median": 109.0,
+     "q1": 72.0,
+     "q3": 245.0,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 3600,
+     "mean": 197.7856,
+     "median": 110.0,
+     "q1": 73.0,
+     "q3": 246.0,
+     "min": 59.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 382,
+    "reached_600_rate": 0.10611111,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 3600,
+    "deaths": 3218,
+    "censored_at_cap": 382,
+    "decisions_cap": 600,
+    "frames_per_decision": 1,
+    "decisions_attempted": 712028,
+    "risk_per_decision_naive": 0.00451949,
+    "survival_through_cap_km": 0.10611111,
+    "risk_per_decision_km": 0.0037318,
+    "risk_per_frame_km": 0.0037318,
+    "implied_mean_decisions_km": 239.5329,
+    "implied_mean_frames_km": 239.5329,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.0,
+     0.0,
+     0.005168,
+     0.002597,
+     0.0,
+     0.0,
+     0.002604,
+     0.002611
+    ],
+    "at_risk_head": [
+     3600,
+     3600,
+     3600,
+     3600,
+     3600,
+     3600,
+     3600,
+     3600
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.0037187,
+    "hazard_max": 0.03817339
+   },
+   "per_window": {
+    "11": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 118.0956,
+      "median": 89.0,
+      "q1": 74.0,
+      "q3": 105.0,
+      "min": 61.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 119.0733,
+      "median": 90.0,
+      "q1": 75.0,
+      "q3": 106.0,
+      "min": 62.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 20,
+     "reached_600_rate": 0.02222222,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 274.4789,
+      "median": 232.0,
+      "q1": 200.75,
+      "q3": 299.0,
+      "min": 63.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 275.32,
+      "median": 233.0,
+      "q1": 201.75,
+      "q3": 300.0,
+      "min": 64.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 143,
+     "reached_600_rate": 0.15888889,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 301.0622,
+      "median": 234.5,
+      "q1": 123.75,
+      "q3": 501.0,
+      "min": 73.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 301.8422,
+      "median": 235.5,
+      "q1": 124.75,
+      "q3": 502.0,
+      "min": 74.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 198,
+     "reached_600_rate": 0.22,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 93.93,
+      "median": 67.0,
+      "q1": 63.0,
+      "q3": 79.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 94.9067,
+      "median": 68.0,
+      "q1": 64.0,
+      "q3": 80.0,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 21,
+     "reached_600_rate": 0.02333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "2": {
+   "episodes": 3600,
+   "frames_per_decision": 2,
+   "decisions_cap": 300,
+   "decision_frames_values_in_records": [
+    2
+   ],
+   "decisions_cap_values_in_records": [
+    300
+   ],
+   "ckpt_sha256_values": [
+    "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   ],
+   "mean_decisions_walked": 108.2825,
+   "pooled": {
+    "episodes": 3600,
+    "survival_frames_rule": {
+     "n": 3600,
+     "mean": 216.565,
+     "median": 106.0,
+     "q1": 73.5,
+     "q3": 310.0,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 3600,
+     "mean": 217.8369,
+     "median": 108.0,
+     "q1": 74.75,
+     "q3": 312.0,
+     "min": 59.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 484,
+    "reached_600_rate": 0.13444444,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 3600,
+    "deaths": 3116,
+    "censored_at_cap": 484,
+    "decisions_cap": 300,
+    "frames_per_decision": 2,
+    "decisions_attempted": 392933,
+    "risk_per_decision_naive": 0.00793011,
+    "survival_through_cap_km": 0.13444444,
+    "risk_per_decision_km": 0.00666636,
+    "risk_per_frame_km": 0.00333875,
+    "implied_mean_decisions_km": 129.8393,
+    "implied_mean_frames_km": 259.6786,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.002045,
+     0.002049,
+     0.0,
+     0.00616,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "at_risk_head": [
+     3600,
+     3600,
+     3600,
+     3600,
+     3600,
+     3600,
+     3600,
+     3600
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.00663091,
+    "hazard_max": 0.04843131
+   },
+   "per_window": {
+    "11": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 123.5,
+      "median": 88.0,
+      "q1": 72.0,
+      "q3": 104.0,
+      "min": 60.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 124.9722,
+      "median": 89.0,
+      "q1": 73.0,
+      "q3": 106.0,
+      "min": 62.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 23,
+     "reached_600_rate": 0.02555556,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 320.5667,
+      "median": 264.0,
+      "q1": 226.0,
+      "q3": 476.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 321.7622,
+      "median": 266.0,
+      "q1": 227.75,
+      "q3": 477.0,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 159,
+     "reached_600_rate": 0.17666667,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 314.7622,
+      "median": 228.0,
+      "q1": 105.5,
+      "q3": 600.0,
+      "min": 70.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 315.7533,
+      "median": 229.5,
+      "q1": 106.75,
+      "q3": 600.0,
+      "min": 71.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 271,
+     "reached_600_rate": 0.30111111,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 107.4311,
+      "median": 68.0,
+      "q1": 62.0,
+      "q3": 86.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 108.86,
+      "median": 70.0,
+      "q1": 64.0,
+      "q3": 87.0,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 31,
+     "reached_600_rate": 0.03444444,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  },
+  "4": {
+   "episodes": 3600,
+   "frames_per_decision": 4,
+   "decisions_cap": 150,
+   "decision_frames_values_in_records": [
+    4
+   ],
+   "decisions_cap_values_in_records": [
+    150
+   ],
+   "ckpt_sha256_values": [
+    "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+    "a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4",
+    "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01"
+   ],
+   "mean_decisions_walked": 50.9853,
+   "pooled": {
+    "episodes": 3600,
+    "survival_frames_rule": {
+     "n": 3600,
+     "mean": 203.9411,
+     "median": 108.0,
+     "q1": 72.0,
+     "q3": 284.0,
+     "min": 56.0,
+     "max": 600.0
+    },
+    "survival_frames_observed": {
+     "n": 3600,
+     "mean": 206.2594,
+     "median": 111.0,
+     "q1": 75.0,
+     "q3": 287.0,
+     "min": 58.0,
+     "max": 600.0
+    },
+    "reached_600_frames": 252,
+    "reached_600_rate": 0.07,
+    "invalid": 0,
+    "frames_rule_vs_observed_violations": [],
+    "frames_rule_vs_observed_violation_count": 0
+   },
+   "risk": {
+    "episodes": 3600,
+    "deaths": 3348,
+    "censored_at_cap": 252,
+    "decisions_cap": 150,
+    "frames_per_decision": 4,
+    "decisions_attempted": 186895,
+    "risk_per_decision_naive": 0.0179138,
+    "survival_through_cap_km": 0.07,
+    "risk_per_decision_km": 0.01757218,
+    "risk_per_frame_km": 0.00442229,
+    "implied_mean_decisions_km": 52.9246,
+    "implied_mean_frames_km": 211.6983,
+    "hazard_head": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hazard_tail": [
+     0.014235,
+     0.018051,
+     0.018382,
+     0.011236,
+     0.003788,
+     0.011407,
+     0.015385,
+     0.015625
+    ],
+    "at_risk_head": [
+     3600,
+     3600,
+     3600,
+     3600,
+     3600,
+     3600,
+     3600,
+     3600
+    ],
+    "deaths_head": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hazard_mean": 0.0174365,
+    "hazard_max": 0.08347339
+   },
+   "per_window": {
+    "11": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 118.1644,
+      "median": 84.0,
+      "q1": 68.0,
+      "q3": 104.0,
+      "min": 60.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 120.7433,
+      "median": 88.0,
+      "q1": 71.0,
+      "q3": 106.0,
+      "min": 61.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 19,
+     "reached_600_rate": 0.02111111,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "12": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 300.7467,
+      "median": 268.0,
+      "q1": 235.0,
+      "q3": 400.0,
+      "min": 56.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 302.9922,
+      "median": 272.0,
+      "q1": 236.75,
+      "q3": 402.25,
+      "min": 59.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 71,
+     "reached_600_rate": 0.07888889,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "17": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 276.28,
+      "median": 144.0,
+      "q1": 104.0,
+      "q3": 452.0,
+      "min": 68.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 278.3689,
+      "median": 147.0,
+      "q1": 106.0,
+      "q3": 453.0,
+      "min": 69.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 132,
+     "reached_600_rate": 0.14666667,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    },
+    "18": {
+     "episodes": 900,
+     "survival_frames_rule": {
+      "n": 900,
+      "mean": 120.5733,
+      "median": 72.0,
+      "q1": 64.0,
+      "q3": 104.0,
+      "min": 56.0,
+      "max": 600.0
+     },
+     "survival_frames_observed": {
+      "n": 900,
+      "mean": 122.9333,
+      "median": 75.0,
+      "q1": 66.0,
+      "q3": 108.0,
+      "min": 58.0,
+      "max": 600.0
+     },
+     "reached_600_frames": 30,
+     "reached_600_rate": 0.03333333,
+     "invalid": 0,
+     "frames_rule_vs_observed_violations": [],
+     "frames_rule_vs_observed_violation_count": 0
+    }
+   }
+  }
+ },
+ "side_by_side": [
+  {
+   "frames_per_decision": 1,
+   "decisions_cap": 600,
+   "episodes": 3600,
+   "survival_frames_mean": 196.8917,
+   "survival_frames_median": 109.0,
+   "survival_frames_q1": 72.0,
+   "survival_frames_q3": 245.0,
+   "survival_frames_max": 600.0,
+   "reached_600_frames": 382,
+   "reached_600_rate": 0.10611111,
+   "mean_decisions_walked": 196.8917,
+   "risk_per_decision_km": 0.0037318,
+   "risk_per_frame_km": 0.0037318,
+   "risk_per_decision_naive": 0.00451949,
+   "implied_mean_decisions_km": 239.5329,
+   "implied_mean_frames_km": 239.5329
+  },
+  {
+   "frames_per_decision": 2,
+   "decisions_cap": 300,
+   "episodes": 3600,
+   "survival_frames_mean": 216.565,
+   "survival_frames_median": 106.0,
+   "survival_frames_q1": 73.5,
+   "survival_frames_q3": 310.0,
+   "survival_frames_max": 600.0,
+   "reached_600_frames": 484,
+   "reached_600_rate": 0.13444444,
+   "mean_decisions_walked": 108.2825,
+   "risk_per_decision_km": 0.00666636,
+   "risk_per_frame_km": 0.00333875,
+   "risk_per_decision_naive": 0.00793011,
+   "implied_mean_decisions_km": 129.8393,
+   "implied_mean_frames_km": 259.6786
+  },
+  {
+   "frames_per_decision": 4,
+   "decisions_cap": 150,
+   "episodes": 3600,
+   "survival_frames_mean": 203.9411,
+   "survival_frames_median": 108.0,
+   "survival_frames_q1": 72.0,
+   "survival_frames_q3": 284.0,
+   "survival_frames_max": 600.0,
+   "reached_600_frames": 252,
+   "reached_600_rate": 0.07,
+   "mean_decisions_walked": 50.9853,
+   "risk_per_decision_km": 0.01757218,
+   "risk_per_frame_km": 0.00442229,
+   "risk_per_decision_naive": 0.0179138,
+   "implied_mean_decisions_km": 52.9246,
+   "implied_mean_frames_km": 211.6983
+  }
+ ],
+ "per_seed_by_level": {
+  "0": [
+   {
+    "frames_per_decision": 1,
+    "episodes": 1200,
+    "survival_frames_mean": 223.9217,
+    "survival_frames_median": 130.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 188,
+    "risk_per_decision_km": 0.00308462
+   },
+   {
+    "frames_per_decision": 2,
+    "episodes": 1200,
+    "survival_frames_mean": 237.6383,
+    "survival_frames_median": 117.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 220,
+    "risk_per_decision_km": 0.00563887
+   },
+   {
+    "frames_per_decision": 4,
+    "episodes": 1200,
+    "survival_frames_mean": 200.7567,
+    "survival_frames_median": 104.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 55,
+    "risk_per_decision_km": 0.02034188
+   }
+  ],
+  "1": [
+   {
+    "frames_per_decision": 1,
+    "episodes": 1200,
+    "survival_frames_mean": 183.855,
+    "survival_frames_median": 103.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 116,
+    "risk_per_decision_km": 0.00388657
+   },
+   {
+    "frames_per_decision": 2,
+    "episodes": 1200,
+    "survival_frames_mean": 193.8583,
+    "survival_frames_median": 102.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 143,
+    "risk_per_decision_km": 0.00706569
+   },
+   {
+    "frames_per_decision": 4,
+    "episodes": 1200,
+    "survival_frames_mean": 197.56,
+    "survival_frames_median": 104.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 117,
+    "risk_per_decision_km": 0.01539955
+   }
+  ],
+  "2": [
+   {
+    "frames_per_decision": 1,
+    "episodes": 1200,
+    "survival_frames_mean": 182.8983,
+    "survival_frames_median": 130.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 78,
+    "risk_per_decision_km": 0.00454525
+   },
+   {
+    "frames_per_decision": 2,
+    "episodes": 1200,
+    "survival_frames_mean": 218.1983,
+    "survival_frames_median": 123.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 121,
+    "risk_per_decision_km": 0.00761845
+   },
+   {
+    "frames_per_decision": 4,
+    "episodes": 1200,
+    "survival_frames_mean": 213.5067,
+    "survival_frames_median": 120.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 80,
+    "risk_per_decision_km": 0.01789168
+   }
+  ]
+ },
+ "per_window_by_level": {
+  "11": [
+   {
+    "frames_per_decision": 1,
+    "episodes": 900,
+    "survival_frames_mean": 118.0956,
+    "survival_frames_median": 89.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 20,
+    "reached_600_rate": 0.02222222
+   },
+   {
+    "frames_per_decision": 2,
+    "episodes": 900,
+    "survival_frames_mean": 123.5,
+    "survival_frames_median": 88.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 23,
+    "reached_600_rate": 0.02555556
+   },
+   {
+    "frames_per_decision": 4,
+    "episodes": 900,
+    "survival_frames_mean": 118.1644,
+    "survival_frames_median": 84.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 19,
+    "reached_600_rate": 0.02111111
+   }
+  ],
+  "12": [
+   {
+    "frames_per_decision": 1,
+    "episodes": 900,
+    "survival_frames_mean": 274.4789,
+    "survival_frames_median": 232.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 143,
+    "reached_600_rate": 0.15888889
+   },
+   {
+    "frames_per_decision": 2,
+    "episodes": 900,
+    "survival_frames_mean": 320.5667,
+    "survival_frames_median": 264.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 159,
+    "reached_600_rate": 0.17666667
+   },
+   {
+    "frames_per_decision": 4,
+    "episodes": 900,
+    "survival_frames_mean": 300.7467,
+    "survival_frames_median": 268.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 71,
+    "reached_600_rate": 0.07888889
+   }
+  ],
+  "17": [
+   {
+    "frames_per_decision": 1,
+    "episodes": 900,
+    "survival_frames_mean": 301.0622,
+    "survival_frames_median": 234.5,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 198,
+    "reached_600_rate": 0.22
+   },
+   {
+    "frames_per_decision": 2,
+    "episodes": 900,
+    "survival_frames_mean": 314.7622,
+    "survival_frames_median": 228.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 271,
+    "reached_600_rate": 0.30111111
+   },
+   {
+    "frames_per_decision": 4,
+    "episodes": 900,
+    "survival_frames_mean": 276.28,
+    "survival_frames_median": 144.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 132,
+    "reached_600_rate": 0.14666667
+   }
+  ],
+  "18": [
+   {
+    "frames_per_decision": 1,
+    "episodes": 900,
+    "survival_frames_mean": 93.93,
+    "survival_frames_median": 67.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 21,
+    "reached_600_rate": 0.02333333
+   },
+   {
+    "frames_per_decision": 2,
+    "episodes": 900,
+    "survival_frames_mean": 107.4311,
+    "survival_frames_median": 68.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 31,
+    "reached_600_rate": 0.03444444
+   },
+   {
+    "frames_per_decision": 4,
+    "episodes": 900,
+    "survival_frames_mean": 120.5733,
+    "survival_frames_median": 72.0,
+    "survival_frames_max": 600.0,
+    "reached_600_frames": 30,
+    "reached_600_rate": 0.03333333
+   }
+  ]
+ },
+ "inputs": {
+  "frames1_seed0": {
+   "path": ".tmp_v700_cf/eval/eval_frames1_seed0.jsonl",
+   "sha256": "71bd58b4abd160ff6ba38eba18bf76d002e6e5a2c32e43323d731751b7c960a9",
+   "bytes": 861663,
+   "rows": 1200,
+   "mode_kind": [
+    "stochastic"
+   ],
+   "split": [
+    "dev"
+   ],
+   "windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "seed": [
+    0
+   ]
+  },
+  "frames1_seed1": {
+   "path": ".tmp_v700_cf/eval/eval_frames1_seed1.jsonl",
+   "sha256": "e00ecf0ddc6c766cd1ab857b6ec7af09bbb25f421552e540608a385f8a33db1e",
+   "bytes": 862099,
+   "rows": 1200,
+   "mode_kind": [
+    "stochastic"
+   ],
+   "split": [
+    "dev"
+   ],
+   "windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "seed": [
+    1
+   ]
+  },
+  "frames1_seed2": {
+   "path": ".tmp_v700_cf/eval/eval_frames1_seed2.jsonl",
+   "sha256": "ac4dea9085125e19a02370f11ca61fcf14260db63bbe1b8016f2ce4d086026e8",
+   "bytes": 862518,
+   "rows": 1200,
+   "mode_kind": [
+    "stochastic"
+   ],
+   "split": [
+    "dev"
+   ],
+   "windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "seed": [
+    2
+   ]
+  },
+  "frames2_seed0": {
+   "path": ".tmp_v700_cf/eval/eval_frames2_seed0.jsonl",
+   "sha256": "b8bc73a05a0298889a2d22ad82f78aca839cc2aeaaf845eb4fe8d3fd2d1e0297",
+   "bytes": 860845,
+   "rows": 1200,
+   "mode_kind": [
+    "stochastic"
+   ],
+   "split": [
+    "dev"
+   ],
+   "windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "seed": [
+    0
+   ]
+  },
+  "frames2_seed1": {
+   "path": ".tmp_v700_cf/eval/eval_frames2_seed1.jsonl",
+   "sha256": "2920fae04166f209533d4e42b4455f9d58d0bc7c141a52590fb065d02eb4ea3c",
+   "bytes": 861069,
+   "rows": 1200,
+   "mode_kind": [
+    "stochastic"
+   ],
+   "split": [
+    "dev"
+   ],
+   "windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "seed": [
+    1
+   ]
+  },
+  "frames2_seed2": {
+   "path": ".tmp_v700_cf/eval/eval_frames2_seed2.jsonl",
+   "sha256": "90143d8002b2dc2c7f4d1ecffb48fe3558b02595cd1197011663658cb2da1bee",
+   "bytes": 861724,
+   "rows": 1200,
+   "mode_kind": [
+    "stochastic"
+   ],
+   "split": [
+    "dev"
+   ],
+   "windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "seed": [
+    2
+   ]
+  },
+  "frames4_seed0": {
+   "path": ".tmp_v700_cf/eval/eval_frames4_seed0.jsonl",
+   "sha256": "dd411646d3d1e910c0c993ae4d9f37033381bf5115489f5a5a360f93aeca7b93",
+   "bytes": 861190,
+   "rows": 1200,
+   "mode_kind": [
+    "stochastic"
+   ],
+   "split": [
+    "dev"
+   ],
+   "windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "seed": [
+    0
+   ]
+  },
+  "frames4_seed1": {
+   "path": ".tmp_v700_cf/eval/eval_frames4_seed1.jsonl",
+   "sha256": "cc8444977c9cfec0b84c15b1d2f3987fc8aa1333f6b8f0ca6458b5964a3b8804",
+   "bytes": 860757,
+   "rows": 1200,
+   "mode_kind": [
+    "stochastic"
+   ],
+   "split": [
+    "dev"
+   ],
+   "windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "seed": [
+    1
+   ]
+  },
+  "frames4_seed2": {
+   "path": ".tmp_v700_cf/eval/eval_frames4_seed2.jsonl",
+   "sha256": "9586cc91c5cb3da9267553e543b713259462f13ec463581fd802c45798db9fd1",
+   "bytes": 861174,
+   "rows": 1200,
+   "mode_kind": [
+    "stochastic"
+   ],
+   "split": [
+    "dev"
+   ],
+   "windows": [
+    11,
+    12,
+    17,
+    18
+   ],
+   "seed": [
+    2
+   ]
+  }
+ },
+ "problems": [],
+ "all_cells_present": true,
+ "ok": true
+}

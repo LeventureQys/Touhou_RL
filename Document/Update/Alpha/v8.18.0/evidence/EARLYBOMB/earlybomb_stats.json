@@ -1,0 +1,1957 @@
+{
+ "schema": "v8180-earlybomb-stats/1",
+ "producer": "tools/rl/v8j0_earlybomb.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + **no bomb at all**, 900-decision death stop, sampling window `decisions_before_death` in [30, 60] = 60-120 frames before the death, 36-way labels at H = 120/240/600)",
+ "created_at": "2026-11-22T15:25:04+0800",
+ "prereg": "Document/Update/Alpha/v8.18.0/PREREGISTRATION_EARLYBOMB_001.md",
+ "requirement": "prereg §2 P0a (ALIVE >= 90 %), P0b (bombs > 0 >= 50 %), P0c (of the honoured bomb=1 branches, spent == 1 >= 90 %), P0d (best bomb1 > best bomb0 >= 20 % at some horizon)",
+ "sampling": {
+  "kind": "early-death-adjacent",
+  "window_names": [
+   "tight"
+  ],
+  "window_bounds": {
+   "tight": {
+    "lo": 20,
+    "hi": 40,
+    "frames": [
+     40,
+     80
+    ]
+   }
+  },
+  "window_source": "the 2026-11-22 smoke and the work order's follow-up: the prereg §1 window [30, 60] (60-120 frames) measured H=120 diff = 0 because bomb=0 still outlives the horizon from 82-120 frames away, so the sampled window is [20, 40] (decisions_before_death, 40-80 frames) with [10, 30] (20-60 frames) as the fallback",
+  "behaviour": "v4.5.0 `S` stochastic + never a bomb (--bomb-rule none), rolled until death, cap 900 decisions; an episode that does not die is discarded",
+  "windows": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "max_consecutive_no_death": 10,
+  "horizons": [
+   120,
+   240,
+   600
+  ],
+  "label_source": "one 36-child run to H = 600; alive(H) = min(alive(600), H)"
+ },
+ "cells": [
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed0_w11.jsonl",
+   "sha256": "f1c03c843400b40e8ccfaf6c814b28aefddb2b6919fc82024237e26236acda39",
+   "bytes": 591085,
+   "rows": 63,
+   "states": 21,
+   "seed": 0,
+   "window": 11,
+   "sampling_window": "tight",
+   "episodes": 1,
+   "by_H": {
+    "120": 21,
+    "240": 21,
+    "600": 21
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed0_w12.jsonl",
+   "sha256": "f9b69e4a081a677ea589ca17c025c4ff5470514c8c2a31ebc578e0ee4ab51038",
+   "bytes": 2088777,
+   "rows": 225,
+   "states": 75,
+   "seed": 0,
+   "window": 12,
+   "sampling_window": "tight",
+   "episodes": 4,
+   "by_H": {
+    "120": 75,
+    "240": 75,
+    "600": 75
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed0_w17.jsonl",
+   "sha256": "9bd3ce9aba42f1cded1aec79931e1943e5d354a829c92dff922f1b65c089b810",
+   "bytes": 2084560,
+   "rows": 225,
+   "states": 75,
+   "seed": 0,
+   "window": 17,
+   "sampling_window": "tight",
+   "episodes": 4,
+   "by_H": {
+    "120": 75,
+    "240": 75,
+    "600": 75
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed0_w18.jsonl",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "rows": 0,
+   "states": 0,
+   "seed": null,
+   "window": null,
+   "sampling_window": null,
+   "episodes": 0,
+   "by_H": {
+    "120": 0,
+    "240": 0,
+    "600": 0
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed1_w11.jsonl",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "rows": 0,
+   "states": 0,
+   "seed": null,
+   "window": null,
+   "sampling_window": null,
+   "episodes": 0,
+   "by_H": {
+    "120": 0,
+    "240": 0,
+    "600": 0
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed1_w12.jsonl",
+   "sha256": "695b30e3d199ceb4575e15dbd362027aeadcbf4a005fd2483e03b73a55d06e62",
+   "bytes": 2098346,
+   "rows": 225,
+   "states": 75,
+   "seed": 1,
+   "window": 12,
+   "sampling_window": "tight",
+   "episodes": 4,
+   "by_H": {
+    "120": 75,
+    "240": 75,
+    "600": 75
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed1_w17.jsonl",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "rows": 0,
+   "states": 0,
+   "seed": null,
+   "window": null,
+   "sampling_window": null,
+   "episodes": 0,
+   "by_H": {
+    "120": 0,
+    "240": 0,
+    "600": 0
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed1_w18.jsonl",
+   "sha256": "ae223b5699638da5a38a663fd91e238c70a85e6c0f10daed9facef5715ea085f",
+   "bytes": 590916,
+   "rows": 63,
+   "states": 21,
+   "seed": 1,
+   "window": 18,
+   "sampling_window": "tight",
+   "episodes": 1,
+   "by_H": {
+    "120": 21,
+    "240": 21,
+    "600": 21
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed2_w11.jsonl",
+   "sha256": "d279c538a7a812d6a5ab31f1e38e335e50dd712941f217afd29fab54ee730305",
+   "bytes": 1757294,
+   "rows": 189,
+   "states": 63,
+   "seed": 2,
+   "window": 11,
+   "sampling_window": "tight",
+   "episodes": 3,
+   "by_H": {
+    "120": 63,
+    "240": 63,
+    "600": 63
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed2_w12.jsonl",
+   "sha256": "68991c8105575d3f987061bd20a5bce78a391567bc1bb5bab2aa0983da106232",
+   "bytes": 1165325,
+   "rows": 126,
+   "states": 42,
+   "seed": 2,
+   "window": 12,
+   "sampling_window": "tight",
+   "episodes": 2,
+   "by_H": {
+    "120": 42,
+    "240": 42,
+    "600": 42
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed2_w17.jsonl",
+   "sha256": "b5a3279297b72031252305fe582e07e8e5ffcece3816d12e96584f9da712e95d",
+   "bytes": 2086469,
+   "rows": 225,
+   "states": 75,
+   "seed": 2,
+   "window": 17,
+   "sampling_window": "tight",
+   "episodes": 4,
+   "by_H": {
+    "120": 75,
+    "240": 75,
+    "600": 75
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels/seed2_w18.jsonl",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "rows": 0,
+   "states": 0,
+   "seed": null,
+   "window": null,
+   "sampling_window": null,
+   "episodes": 0,
+   "by_H": {
+    "120": 0,
+    "240": 0,
+    "600": 0
+   }
+  }
+ ],
+ "cell_count": 12,
+ "collect_cells": [
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed0_w11.json",
+   "seed": 0,
+   "window": 11,
+   "sampling_window": "tight",
+   "status": "skipped",
+   "states": 21,
+   "rows": 63,
+   "death_episodes": 1,
+   "no_death_episodes": 0,
+   "window_skipped_after": 10,
+   "skip_reason": "10 consecutive episodes died earlier than decision 120, so no window state can be sampled in the mid/late game",
+   "decisions_cap": 900,
+   "min_death_decision": 120,
+   "early_death_episodes": 14,
+   "death_decisions_rejected": [
+    45,
+    96,
+    43,
+    33,
+    42,
+    36,
+    76,
+    45,
+    35,
+    37,
+    84,
+    35,
+    45,
+    45
+   ],
+   "states_by_H": {
+    "120": 21,
+    "240": 21,
+    "600": 21
+   },
+   "bombs_at_death_counts": {
+    "3": 1
+   },
+   "death_decision_quantiles": {
+    "n": 1,
+    "mean": 207.0,
+    "median": 207.0,
+    "q1": 207.0,
+    "q3": 207.0,
+    "min": 207.0,
+    "max": 207.0,
+    "stdev": null
+   },
+   "label_cost_s": {
+    "n": 21,
+    "mean": 13.81,
+    "median": 14.6418,
+    "q1": 11.0797,
+    "q3": 15.8078,
+    "min": 9.9434,
+    "max": 18.6893,
+    "stdev": 2.6986
+   },
+   "nesting": null,
+   "wall_s": 455.69,
+   "labels_sha256": "f1c03c843400b40e8ccfaf6c814b28aefddb2b6919fc82024237e26236acda39",
+   "labels_bytes": 591085,
+   "error": null,
+   "label_checks": {
+    "labels_36": 21,
+    "bomb1_press_honoured": 378,
+    "bomb1_spent_one": 252,
+    "bomb1_spent_two_or_more": 126,
+    "bomb1_spent_amounts": {
+     "1": 252,
+     "2": 126
+    },
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {
+     "ALIVE": 14,
+     "DYING": 7
+    }
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed0_w12.json",
+   "seed": 0,
+   "window": 12,
+   "sampling_window": "tight",
+   "status": "complete",
+   "states": 75,
+   "rows": 225,
+   "death_episodes": 4,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "min_death_decision": 300,
+   "early_death_episodes": 4,
+   "death_decisions_rejected": [
+    125,
+    131,
+    164,
+    125
+   ],
+   "states_by_H": {
+    "120": 75,
+    "240": 75,
+    "600": 75
+   },
+   "bombs_at_death_counts": {
+    "3": 4
+   },
+   "death_decision_quantiles": {
+    "n": 4,
+    "mean": 466.0,
+    "median": 444.0,
+    "q1": 428.25,
+    "q3": 481.75,
+    "min": 426.0,
+    "max": 550.0,
+    "stdev": 57.9483
+   },
+   "label_cost_s": {
+    "n": 75,
+    "mean": 10.2435,
+    "median": 9.6572,
+    "q1": 7.6472,
+    "q3": 12.8796,
+    "min": 4.956,
+    "max": 19.0269,
+    "stdev": 3.6984
+   },
+   "nesting": null,
+   "wall_s": 896.447,
+   "labels_sha256": "f9b69e4a081a677ea589ca17c025c4ff5470514c8c2a31ebc578e0ee4ab51038",
+   "labels_bytes": 2088777,
+   "error": null,
+   "label_checks": {
+    "labels_36": 75,
+    "bomb1_press_honoured": 1350,
+    "bomb1_spent_one": 972,
+    "bomb1_spent_two_or_more": 378,
+    "bomb1_spent_amounts": {
+     "1": 972,
+     "2": 378
+    },
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {
+     "ALIVE": 54,
+     "DYING": 21
+    }
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed0_w17.json",
+   "seed": 0,
+   "window": 17,
+   "sampling_window": "tight",
+   "status": "complete",
+   "states": 75,
+   "rows": 225,
+   "death_episodes": 4,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "min_death_decision": 300,
+   "early_death_episodes": 7,
+   "death_decisions_rejected": [
+    55,
+    61,
+    74,
+    186,
+    68,
+    37,
+    52
+   ],
+   "states_by_H": {
+    "120": 75,
+    "240": 75,
+    "600": 75
+   },
+   "bombs_at_death_counts": {
+    "3": 4
+   },
+   "death_decision_quantiles": {
+    "n": 4,
+    "mean": 360.0,
+    "median": 360.0,
+    "q1": 355.5,
+    "q3": 364.5,
+    "min": 354.0,
+    "max": 366.0,
+    "stdev": 5.8878
+   },
+   "label_cost_s": {
+    "n": 75,
+    "mean": 12.252,
+    "median": 10.9769,
+    "q1": 9.1862,
+    "q3": 15.6616,
+    "min": 6.0598,
+    "max": 21.6155,
+    "stdev": 4.0368
+   },
+   "nesting": null,
+   "wall_s": 1063.293,
+   "labels_sha256": "9bd3ce9aba42f1cded1aec79931e1943e5d354a829c92dff922f1b65c089b810",
+   "labels_bytes": 2084560,
+   "error": null,
+   "label_checks": {
+    "labels_36": 75,
+    "bomb1_press_honoured": 1350,
+    "bomb1_spent_one": 972,
+    "bomb1_spent_two_or_more": 378,
+    "bomb1_spent_amounts": {
+     "1": 972,
+     "2": 378
+    },
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {
+     "ALIVE": 54,
+     "DYING": 21
+    }
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed0_w18.json",
+   "seed": 0,
+   "window": 18,
+   "sampling_window": "tight",
+   "status": "skipped",
+   "states": 0,
+   "rows": 0,
+   "death_episodes": 0,
+   "no_death_episodes": 0,
+   "window_skipped_after": 10,
+   "skip_reason": "10 consecutive episodes died earlier than decision 120, so no window state can be sampled in the mid/late game",
+   "decisions_cap": 900,
+   "min_death_decision": 120,
+   "early_death_episodes": 10,
+   "death_decisions_rejected": [
+    32,
+    30,
+    32,
+    40,
+    36,
+    44,
+    30,
+    40,
+    37,
+    32
+   ],
+   "states_by_H": {
+    "120": 0,
+    "240": 0,
+    "600": 0
+   },
+   "bombs_at_death_counts": {},
+   "death_decision_quantiles": {
+    "n": 0
+   },
+   "label_cost_s": {
+    "n": 0
+   },
+   "nesting": null,
+   "wall_s": 112.18,
+   "labels_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "labels_bytes": 0,
+   "error": null,
+   "label_checks": {
+    "labels_36": 0,
+    "bomb1_press_honoured": 0,
+    "bomb1_spent_one": 0,
+    "bomb1_spent_two_or_more": 0,
+    "bomb1_spent_amounts": {},
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {}
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed1_w11.json",
+   "seed": 1,
+   "window": 11,
+   "sampling_window": "tight",
+   "status": "skipped",
+   "states": 0,
+   "rows": 0,
+   "death_episodes": 0,
+   "no_death_episodes": 0,
+   "window_skipped_after": 10,
+   "skip_reason": "10 consecutive episodes died earlier than decision 120, so no window state can be sampled in the mid/late game",
+   "decisions_cap": 900,
+   "min_death_decision": 120,
+   "early_death_episodes": 10,
+   "death_decisions_rejected": [
+    33,
+    38,
+    43,
+    31,
+    53,
+    52,
+    45,
+    44,
+    101,
+    38
+   ],
+   "states_by_H": {
+    "120": 0,
+    "240": 0,
+    "600": 0
+   },
+   "bombs_at_death_counts": {},
+   "death_decision_quantiles": {
+    "n": 0
+   },
+   "label_cost_s": {
+    "n": 0
+   },
+   "nesting": null,
+   "wall_s": 105.628,
+   "labels_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "labels_bytes": 0,
+   "error": null,
+   "label_checks": {
+    "labels_36": 0,
+    "bomb1_press_honoured": 0,
+    "bomb1_spent_one": 0,
+    "bomb1_spent_two_or_more": 0,
+    "bomb1_spent_amounts": {},
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {}
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed1_w12.json",
+   "seed": 1,
+   "window": 12,
+   "sampling_window": "tight",
+   "status": "complete",
+   "states": 75,
+   "rows": 225,
+   "death_episodes": 4,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "min_death_decision": 120,
+   "early_death_episodes": 5,
+   "death_decisions_rejected": [
+    111,
+    35,
+    85,
+    29,
+    36
+   ],
+   "states_by_H": {
+    "120": 75,
+    "240": 75,
+    "600": 75
+   },
+   "bombs_at_death_counts": {
+    "3": 4
+   },
+   "death_decision_quantiles": {
+    "n": 4,
+    "mean": 183.75,
+    "median": 185.0,
+    "q1": 153.75,
+    "q3": 215.0,
+    "min": 135.0,
+    "max": 230.0,
+    "stdev": 43.8511
+   },
+   "label_cost_s": {
+    "n": 75,
+    "mean": 10.9649,
+    "median": 9.9278,
+    "q1": 7.6955,
+    "q3": 13.9557,
+    "min": 5.0707,
+    "max": 18.9502,
+    "stdev": 3.665
+   },
+   "nesting": null,
+   "wall_s": 914.89,
+   "labels_sha256": "695b30e3d199ceb4575e15dbd362027aeadcbf4a005fd2483e03b73a55d06e62",
+   "labels_bytes": 2098346,
+   "error": null,
+   "label_checks": {
+    "labels_36": 75,
+    "bomb1_press_honoured": 1350,
+    "bomb1_spent_one": 972,
+    "bomb1_spent_two_or_more": 378,
+    "bomb1_spent_amounts": {
+     "1": 972,
+     "2": 378
+    },
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {
+     "ALIVE": 54,
+     "DYING": 21
+    }
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed1_w17.json",
+   "seed": 1,
+   "window": 17,
+   "sampling_window": "tight",
+   "status": "skipped",
+   "states": 0,
+   "rows": 0,
+   "death_episodes": 0,
+   "no_death_episodes": 0,
+   "window_skipped_after": 10,
+   "skip_reason": "10 consecutive episodes died earlier than decision 120, so no window state can be sampled in the mid/late game",
+   "decisions_cap": 900,
+   "min_death_decision": 120,
+   "early_death_episodes": 10,
+   "death_decisions_rejected": [
+    67,
+    46,
+    54,
+    46,
+    72,
+    53,
+    98,
+    51,
+    51,
+    100
+   ],
+   "states_by_H": {
+    "120": 0,
+    "240": 0,
+    "600": 0
+   },
+   "bombs_at_death_counts": {},
+   "death_decision_quantiles": {
+    "n": 0
+   },
+   "label_cost_s": {
+    "n": 0
+   },
+   "nesting": null,
+   "wall_s": 108.3,
+   "labels_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "labels_bytes": 0,
+   "error": null,
+   "label_checks": {
+    "labels_36": 0,
+    "bomb1_press_honoured": 0,
+    "bomb1_spent_one": 0,
+    "bomb1_spent_two_or_more": 0,
+    "bomb1_spent_amounts": {},
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {}
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed1_w18.json",
+   "seed": 1,
+   "window": 18,
+   "sampling_window": "tight",
+   "status": "skipped",
+   "states": 21,
+   "rows": 63,
+   "death_episodes": 1,
+   "no_death_episodes": 0,
+   "window_skipped_after": 10,
+   "skip_reason": "10 consecutive episodes died earlier than decision 120, so no window state can be sampled in the mid/late game",
+   "decisions_cap": 900,
+   "min_death_decision": 120,
+   "early_death_episodes": 13,
+   "death_decisions_rejected": [
+    37,
+    36,
+    31,
+    30,
+    35,
+    36,
+    44,
+    34,
+    40,
+    32,
+    35,
+    29,
+    38
+   ],
+   "states_by_H": {
+    "120": 21,
+    "240": 21,
+    "600": 21
+   },
+   "bombs_at_death_counts": {
+    "3": 1
+   },
+   "death_decision_quantiles": {
+    "n": 1,
+    "mean": 131.0,
+    "median": 131.0,
+    "q1": 131.0,
+    "q3": 131.0,
+    "min": 131.0,
+    "max": 131.0,
+    "stdev": null
+   },
+   "label_cost_s": {
+    "n": 21,
+    "mean": 12.9184,
+    "median": 12.3112,
+    "q1": 10.7111,
+    "q3": 14.1731,
+    "min": 9.4156,
+    "max": 19.1637,
+    "stdev": 2.8428
+   },
+   "nesting": null,
+   "wall_s": 421.73,
+   "labels_sha256": "ae223b5699638da5a38a663fd91e238c70a85e6c0f10daed9facef5715ea085f",
+   "labels_bytes": 590916,
+   "error": null,
+   "label_checks": {
+    "labels_36": 21,
+    "bomb1_press_honoured": 378,
+    "bomb1_spent_one": 252,
+    "bomb1_spent_two_or_more": 126,
+    "bomb1_spent_amounts": {
+     "1": 252,
+     "2": 126
+    },
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {
+     "ALIVE": 14,
+     "DYING": 7
+    }
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed2_w11.json",
+   "seed": 2,
+   "window": 11,
+   "sampling_window": "tight",
+   "status": "skipped",
+   "states": 63,
+   "rows": 189,
+   "death_episodes": 3,
+   "no_death_episodes": 0,
+   "window_skipped_after": 10,
+   "skip_reason": "10 consecutive episodes died earlier than decision 300, so no window state can be sampled in the mid/late game",
+   "decisions_cap": 900,
+   "min_death_decision": 300,
+   "early_death_episodes": 27,
+   "death_decisions_rejected": [
+    31,
+    35,
+    32,
+    45,
+    31,
+    44,
+    31,
+    37,
+    46,
+    45,
+    32,
+    31,
+    46,
+    43,
+    36,
+    32,
+    30,
+    43,
+    37,
+    43,
+    33,
+    31,
+    45,
+    36,
+    33,
+    30,
+    31
+   ],
+   "states_by_H": {
+    "120": 63,
+    "240": 63,
+    "600": 63
+   },
+   "bombs_at_death_counts": {
+    "3": 3
+   },
+   "death_decision_quantiles": {
+    "n": 3,
+    "mean": 413.6667,
+    "median": 383.0,
+    "q1": 377.5,
+    "q3": 434.5,
+    "min": 372.0,
+    "max": 486.0,
+    "stdev": 62.8835
+   },
+   "label_cost_s": {
+    "n": 63,
+    "mean": 10.8982,
+    "median": 9.0831,
+    "q1": 7.5533,
+    "q3": 15.1567,
+    "min": 5.8039,
+    "max": 22.1437,
+    "stdev": 4.1677
+   },
+   "nesting": null,
+   "wall_s": 944.878,
+   "labels_sha256": "d279c538a7a812d6a5ab31f1e38e335e50dd712941f217afd29fab54ee730305",
+   "labels_bytes": 1757294,
+   "error": null,
+   "label_checks": {
+    "labels_36": 63,
+    "bomb1_press_honoured": 1134,
+    "bomb1_spent_one": 756,
+    "bomb1_spent_two_or_more": 378,
+    "bomb1_spent_amounts": {
+     "1": 756,
+     "2": 378
+    },
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {
+     "ALIVE": 42,
+     "DYING": 21
+    }
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed2_w12.json",
+   "seed": 2,
+   "window": 12,
+   "sampling_window": "tight",
+   "status": "skipped",
+   "states": 42,
+   "rows": 126,
+   "death_episodes": 2,
+   "no_death_episodes": 0,
+   "window_skipped_after": 10,
+   "skip_reason": "10 consecutive episodes died earlier than decision 300, so no window state can be sampled in the mid/late game",
+   "decisions_cap": 900,
+   "min_death_decision": 300,
+   "early_death_episodes": 20,
+   "death_decisions_rejected": [
+    157,
+    206,
+    251,
+    105,
+    157,
+    214,
+    236,
+    222,
+    142,
+    36,
+    153,
+    172,
+    228,
+    247,
+    225,
+    128,
+    123,
+    199,
+    149,
+    36
+   ],
+   "states_by_H": {
+    "120": 42,
+    "240": 42,
+    "600": 42
+   },
+   "bombs_at_death_counts": {
+    "3": 2
+   },
+   "death_decision_quantiles": {
+    "n": 2,
+    "mean": 520.5,
+    "median": 520.5,
+    "q1": 514.75,
+    "q3": 526.25,
+    "min": 509.0,
+    "max": 532.0,
+    "stdev": 16.2635
+   },
+   "label_cost_s": {
+    "n": 42,
+    "mean": 13.4817,
+    "median": 14.0506,
+    "q1": 9.5721,
+    "q3": 16.8822,
+    "min": 6.4239,
+    "max": 21.4782,
+    "stdev": 4.3103
+   },
+   "nesting": null,
+   "wall_s": 806.381,
+   "labels_sha256": "68991c8105575d3f987061bd20a5bce78a391567bc1bb5bab2aa0983da106232",
+   "labels_bytes": 1165325,
+   "error": null,
+   "label_checks": {
+    "labels_36": 42,
+    "bomb1_press_honoured": 756,
+    "bomb1_spent_one": 504,
+    "bomb1_spent_two_or_more": 252,
+    "bomb1_spent_amounts": {
+     "1": 504,
+     "2": 252
+    },
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {
+     "ALIVE": 28,
+     "DYING": 14
+    }
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed2_w17.json",
+   "seed": 2,
+   "window": 17,
+   "sampling_window": "tight",
+   "status": "complete",
+   "states": 75,
+   "rows": 225,
+   "death_episodes": 4,
+   "no_death_episodes": 0,
+   "window_skipped_after": null,
+   "skip_reason": null,
+   "decisions_cap": 900,
+   "min_death_decision": 300,
+   "early_death_episodes": 1,
+   "death_decisions_rejected": [
+    65
+   ],
+   "states_by_H": {
+    "120": 75,
+    "240": 75,
+    "600": 75
+   },
+   "bombs_at_death_counts": {
+    "3": 4
+   },
+   "death_decision_quantiles": {
+    "n": 4,
+    "mean": 429.0,
+    "median": 443.0,
+    "q1": 364.25,
+    "q3": 507.75,
+    "min": 308.0,
+    "max": 522.0,
+    "stdev": 101.4594
+   },
+   "label_cost_s": {
+    "n": 75,
+    "mean": 12.1567,
+    "median": 11.4251,
+    "q1": 9.0282,
+    "q3": 15.3734,
+    "min": 6.4118,
+    "max": 20.4472,
+    "stdev": 3.7843
+   },
+   "nesting": null,
+   "wall_s": 1019.057,
+   "labels_sha256": "b5a3279297b72031252305fe582e07e8e5ffcece3816d12e96584f9da712e95d",
+   "labels_bytes": 2086469,
+   "error": null,
+   "label_checks": {
+    "labels_36": 75,
+    "bomb1_press_honoured": 1350,
+    "bomb1_spent_one": 972,
+    "bomb1_spent_two_or_more": 378,
+    "bomb1_spent_amounts": {
+     "1": 972,
+     "2": 378
+    },
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {
+     "ALIVE": 54,
+     "DYING": 21
+    }
+   }
+  },
+  {
+   "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/collect/seed2_w18.json",
+   "seed": 2,
+   "window": 18,
+   "sampling_window": "tight",
+   "status": "skipped",
+   "states": 0,
+   "rows": 0,
+   "death_episodes": 0,
+   "no_death_episodes": 0,
+   "window_skipped_after": 10,
+   "skip_reason": "10 consecutive episodes died earlier than decision 120, so no window state can be sampled in the mid/late game",
+   "decisions_cap": 900,
+   "min_death_decision": 120,
+   "early_death_episodes": 10,
+   "death_decisions_rejected": [
+    86,
+    34,
+    113,
+    33,
+    32,
+    83,
+    33,
+    43,
+    57,
+    32
+   ],
+   "states_by_H": {
+    "120": 0,
+    "240": 0,
+    "600": 0
+   },
+   "bombs_at_death_counts": {},
+   "death_decision_quantiles": {
+    "n": 0
+   },
+   "label_cost_s": {
+    "n": 0
+   },
+   "nesting": null,
+   "wall_s": 116.01,
+   "labels_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "labels_bytes": 0,
+   "error": null,
+   "label_checks": {
+    "labels_36": 0,
+    "bomb1_press_honoured": 0,
+    "bomb1_spent_one": 0,
+    "bomb1_spent_two_or_more": 0,
+    "bomb1_spent_amounts": {},
+    "bomb1_noop_due_to_invuln": 0,
+    "bomb0_spent_a_bomb": 0,
+    "states_without_a_bomb_left": 0,
+    "states_by_player_state": {}
+   }
+  }
+ ],
+ "failed_cells": 0,
+ "states": 447,
+ "label_rows": 1341,
+ "labels": 16092,
+ "labels_per_horizon": 16092,
+ "episodes": 23,
+ "definitions": {
+  "p0a": "player_state == ALIVE at the sampled decision",
+  "p0b": "bombs_remaining > 0 at the sampled decision",
+  "p0c": "of the 18 bomb=1 branches the engine honoured (the counter decremented), the share whose spent_amount == 1",
+  "p0d": "max(alive_frames over the 18 bomb=1 branches) > max(alive_frames over the 18 bomb=0 branches) of the same state at the same H",
+  "p0a_alive_min": 0.9,
+  "p0b_armed_min": 0.5,
+  "p0c_spent1_min": 0.9,
+  "p0d_diff_min": 0.2
+ },
+ "p0": {
+  "state_level": {
+   "states": 314,
+   "p0a": {
+    "alive": 314,
+    "fraction": 1.0,
+    "gate": 0.9,
+    "met": true,
+    "player_state_counts": {
+     "ALIVE": 314
+    }
+   },
+   "p0b": {
+    "armed": 314,
+    "fraction": 1.0,
+    "gate": 0.5,
+    "met": true,
+    "bombs_remaining_counts": {
+     "3": 314
+    }
+   },
+   "p0c": {
+    "bomb1_branches": 5652,
+    "bomb1_honoured": 5652,
+    "bomb1_spent_amount_counts": {
+     "1": 5652
+    },
+    "bomb1_spent_one": 5652,
+    "bomb1_spent_two_or_more": 0,
+    "bomb1_noop_due_to_invuln": 0,
+    "honoured_spent1_fraction": 1.0,
+    "gate": 0.9,
+    "met": true
+   }
+  },
+  "by_H": {
+   "120": {
+    "H": 120,
+    "states": 314,
+    "diff_states": 18,
+    "fraction": 0.057325,
+    "gate": 0.2,
+    "met": false,
+    "equal_states": 296,
+    "worse_states": 0,
+    "critical": 0,
+    "critical_fraction": 0.0,
+    "delta_quantiles": {
+     "n": 314,
+     "mean": 2.707,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 66.0,
+     "stdev": 12.2882
+    },
+    "best_bomb0_quantiles": {
+     "n": 314,
+     "mean": 117.293,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 54.0,
+     "max": 120.0,
+     "stdev": 12.2882
+    },
+    "best_bomb1_quantiles": {
+     "n": 314,
+     "mean": 120.0,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "stdev": 0.0
+    },
+    "mean_alive_over_36": 120.0
+   },
+   "240": {
+    "H": 240,
+    "states": 314,
+    "diff_states": 50,
+    "fraction": 0.159236,
+    "gate": 0.2,
+    "met": false,
+    "equal_states": 264,
+    "worse_states": 0,
+    "critical": 0,
+    "critical_fraction": 0.0,
+    "delta_quantiles": {
+     "n": 314,
+     "mean": 15.949,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 186.0,
+     "stdev": 43.5715
+    },
+    "best_bomb0_quantiles": {
+     "n": 314,
+     "mean": 224.051,
+     "median": 240.0,
+     "q1": 240.0,
+     "q3": 240.0,
+     "min": 54.0,
+     "max": 240.0,
+     "stdev": 43.5715
+    },
+    "best_bomb1_quantiles": {
+     "n": 314,
+     "mean": 240.0,
+     "median": 240.0,
+     "q1": 240.0,
+     "q3": 240.0,
+     "min": 240.0,
+     "max": 240.0,
+     "stdev": 0.0
+    },
+    "mean_alive_over_36": 240.0
+   },
+   "600": {
+    "H": 600,
+    "states": 314,
+    "diff_states": 227,
+    "fraction": 0.72293,
+    "gate": 0.2,
+    "met": true,
+    "equal_states": 42,
+    "worse_states": 45,
+    "critical": 63,
+    "critical_fraction": 0.200637,
+    "delta_quantiles": {
+     "n": 314,
+     "mean": 153.0064,
+     "median": 151.5,
+     "q1": 0.0,
+     "q3": 264.0,
+     "min": -228.0,
+     "max": 546.0,
+     "stdev": 184.5905
+    },
+    "best_bomb0_quantiles": {
+     "n": 314,
+     "mean": 408.7516,
+     "median": 413.5,
+     "q1": 304.0,
+     "q3": 545.5,
+     "min": 54.0,
+     "max": 600.0,
+     "stdev": 156.6458
+    },
+    "best_bomb1_quantiles": {
+     "n": 314,
+     "mean": 561.758,
+     "median": 600.0,
+     "q1": 600.0,
+     "q3": 600.0,
+     "min": 323.0,
+     "max": 600.0,
+     "stdev": 84.3893
+    },
+    "mean_alive_over_36": 577.8121
+   }
+  },
+  "p0a_met": true,
+  "p0b_met": true,
+  "p0c_met": true,
+  "p0d_met_any": true,
+  "p0d_horizons_met": [
+   600
+  ],
+  "all_four_met": true
+ },
+ "p0_all": {
+  "state_level": {
+   "states": 447,
+   "p0a": {
+    "alive": 314,
+    "fraction": 0.702461,
+    "gate": 0.9,
+    "met": false,
+    "player_state_counts": {
+     "ALIVE": 314,
+     "DYING": 133
+    }
+   },
+   "p0b": {
+    "armed": 447,
+    "fraction": 1.0,
+    "gate": 0.5,
+    "met": true,
+    "bombs_remaining_counts": {
+     "3": 447
+    }
+   },
+   "p0c": {
+    "bomb1_branches": 8046,
+    "bomb1_honoured": 8046,
+    "bomb1_spent_amount_counts": {
+     "1": 5652,
+     "2": 2394
+    },
+    "bomb1_spent_one": 5652,
+    "bomb1_spent_two_or_more": 2394,
+    "bomb1_noop_due_to_invuln": 0,
+    "honoured_spent1_fraction": 0.702461,
+    "gate": 0.9,
+    "met": false
+   }
+  },
+  "by_H": {
+   "120": {
+    "H": 120,
+    "states": 447,
+    "diff_states": 151,
+    "fraction": 0.337808,
+    "gate": 0.2,
+    "met": true,
+    "equal_states": 296,
+    "worse_states": 0,
+    "critical": 0,
+    "critical_fraction": 0.0,
+    "delta_quantiles": {
+     "n": 447,
+     "mean": 23.7472,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 69.0,
+     "min": 0.0,
+     "max": 80.0,
+     "stdev": 34.0339
+    },
+    "best_bomb0_quantiles": {
+     "n": 447,
+     "mean": 96.2528,
+     "median": 120.0,
+     "q1": 51.0,
+     "q3": 120.0,
+     "min": 40.0,
+     "max": 120.0,
+     "stdev": 34.0339
+    },
+    "best_bomb1_quantiles": {
+     "n": 447,
+     "mean": 120.0,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "stdev": 0.0
+    },
+    "mean_alive_over_36": 120.0
+   },
+   "240": {
+    "H": 240,
+    "states": 447,
+    "diff_states": 183,
+    "fraction": 0.409396,
+    "gate": 0.2,
+    "met": true,
+    "equal_states": 264,
+    "worse_states": 0,
+    "critical": 0,
+    "critical_fraction": 0.0,
+    "delta_quantiles": {
+     "n": 447,
+     "mean": 68.7539,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 189.0,
+     "min": 0.0,
+     "max": 200.0,
+     "stdev": 89.0785
+    },
+    "best_bomb0_quantiles": {
+     "n": 447,
+     "mean": 171.2461,
+     "median": 240.0,
+     "q1": 51.0,
+     "q3": 240.0,
+     "min": 40.0,
+     "max": 240.0,
+     "stdev": 89.0785
+    },
+    "best_bomb1_quantiles": {
+     "n": 447,
+     "mean": 240.0,
+     "median": 240.0,
+     "q1": 240.0,
+     "q3": 240.0,
+     "min": 240.0,
+     "max": 240.0,
+     "stdev": 0.0
+    },
+    "mean_alive_over_36": 240.0
+   },
+   "600": {
+    "H": 600,
+    "states": 447,
+    "diff_states": 360,
+    "fraction": 0.805369,
+    "gate": 0.2,
+    "met": true,
+    "equal_states": 42,
+    "worse_states": 45,
+    "critical": 84,
+    "critical_fraction": 0.187919,
+    "delta_quantiles": {
+     "n": 447,
+     "mean": 269.3557,
+     "median": 252.0,
+     "q1": 48.5,
+     "q3": 546.5,
+     "min": -228.0,
+     "max": 560.0,
+     "stdev": 236.8514
+    },
+    "best_bomb0_quantiles": {
+     "n": 447,
+     "mean": 300.9911,
+     "median": 341.0,
+     "q1": 51.0,
+     "q3": 502.0,
+     "min": 40.0,
+     "max": 600.0,
+     "stdev": 211.4296
+    },
+    "best_bomb1_quantiles": {
+     "n": 447,
+     "mean": 570.3468,
+     "median": 600.0,
+     "q1": 600.0,
+     "q3": 600.0,
+     "min": 323.0,
+     "max": 600.0,
+     "stdev": 72.9414
+    },
+    "mean_alive_over_36": 581.6242
+   }
+  },
+  "p0a_met": false,
+  "p0b_met": true,
+  "p0c_met": false,
+  "p0d_met_any": true,
+  "p0d_horizons_met": [
+   120,
+   240,
+   600
+  ],
+  "all_four_met": false
+ },
+ "p0_alive": {
+  "state_level": {
+   "states": 314,
+   "p0a": {
+    "alive": 314,
+    "fraction": 1.0,
+    "gate": 0.9,
+    "met": true,
+    "player_state_counts": {
+     "ALIVE": 314
+    }
+   },
+   "p0b": {
+    "armed": 314,
+    "fraction": 1.0,
+    "gate": 0.5,
+    "met": true,
+    "bombs_remaining_counts": {
+     "3": 314
+    }
+   },
+   "p0c": {
+    "bomb1_branches": 5652,
+    "bomb1_honoured": 5652,
+    "bomb1_spent_amount_counts": {
+     "1": 5652
+    },
+    "bomb1_spent_one": 5652,
+    "bomb1_spent_two_or_more": 0,
+    "bomb1_noop_due_to_invuln": 0,
+    "honoured_spent1_fraction": 1.0,
+    "gate": 0.9,
+    "met": true
+   }
+  },
+  "by_H": {
+   "120": {
+    "H": 120,
+    "states": 314,
+    "diff_states": 18,
+    "fraction": 0.057325,
+    "gate": 0.2,
+    "met": false,
+    "equal_states": 296,
+    "worse_states": 0,
+    "critical": 0,
+    "critical_fraction": 0.0,
+    "delta_quantiles": {
+     "n": 314,
+     "mean": 2.707,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 66.0,
+     "stdev": 12.2882
+    },
+    "best_bomb0_quantiles": {
+     "n": 314,
+     "mean": 117.293,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 54.0,
+     "max": 120.0,
+     "stdev": 12.2882
+    },
+    "best_bomb1_quantiles": {
+     "n": 314,
+     "mean": 120.0,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "stdev": 0.0
+    },
+    "mean_alive_over_36": 120.0
+   },
+   "240": {
+    "H": 240,
+    "states": 314,
+    "diff_states": 50,
+    "fraction": 0.159236,
+    "gate": 0.2,
+    "met": false,
+    "equal_states": 264,
+    "worse_states": 0,
+    "critical": 0,
+    "critical_fraction": 0.0,
+    "delta_quantiles": {
+     "n": 314,
+     "mean": 15.949,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 186.0,
+     "stdev": 43.5715
+    },
+    "best_bomb0_quantiles": {
+     "n": 314,
+     "mean": 224.051,
+     "median": 240.0,
+     "q1": 240.0,
+     "q3": 240.0,
+     "min": 54.0,
+     "max": 240.0,
+     "stdev": 43.5715
+    },
+    "best_bomb1_quantiles": {
+     "n": 314,
+     "mean": 240.0,
+     "median": 240.0,
+     "q1": 240.0,
+     "q3": 240.0,
+     "min": 240.0,
+     "max": 240.0,
+     "stdev": 0.0
+    },
+    "mean_alive_over_36": 240.0
+   },
+   "600": {
+    "H": 600,
+    "states": 314,
+    "diff_states": 227,
+    "fraction": 0.72293,
+    "gate": 0.2,
+    "met": true,
+    "equal_states": 42,
+    "worse_states": 45,
+    "critical": 63,
+    "critical_fraction": 0.200637,
+    "delta_quantiles": {
+     "n": 314,
+     "mean": 153.0064,
+     "median": 151.5,
+     "q1": 0.0,
+     "q3": 264.0,
+     "min": -228.0,
+     "max": 546.0,
+     "stdev": 184.5905
+    },
+    "best_bomb0_quantiles": {
+     "n": 314,
+     "mean": 408.7516,
+     "median": 413.5,
+     "q1": 304.0,
+     "q3": 545.5,
+     "min": 54.0,
+     "max": 600.0,
+     "stdev": 156.6458
+    },
+    "best_bomb1_quantiles": {
+     "n": 314,
+     "mean": 561.758,
+     "median": 600.0,
+     "q1": 600.0,
+     "q3": 600.0,
+     "min": 323.0,
+     "max": 600.0,
+     "stdev": 84.3893
+    },
+    "mean_alive_over_36": 577.8121
+   }
+  },
+  "p0a_met": true,
+  "p0b_met": true,
+  "p0c_met": true,
+  "p0d_met_any": true,
+  "p0d_horizons_met": [
+   600
+  ],
+  "all_four_met": true
+ },
+ "filter": {
+  "name": "ALIVE",
+  "definition": "player_state == ALIVE (prereg §2.1 S-2bomb)",
+  "reason": "P0a/P0c fail on the whole window: the lower rungs are inside the death animation, where a press costs two bombs (prereg §2.1 S-2bomb)",
+  "states_all": 447,
+  "states_alive": 314,
+  "alive_fraction": 0.702461,
+  "chosen_states": 314
+ },
+ "by_player_state": {
+  "ALIVE": {
+   "states": 314,
+   "p0a": {
+    "alive": 314,
+    "fraction": 1.0,
+    "gate": 0.9,
+    "met": true,
+    "player_state_counts": {
+     "ALIVE": 314
+    }
+   },
+   "p0b": {
+    "armed": 314,
+    "fraction": 1.0,
+    "gate": 0.5,
+    "met": true,
+    "bombs_remaining_counts": {
+     "3": 314
+    }
+   },
+   "p0c": {
+    "bomb1_branches": 5652,
+    "bomb1_honoured": 5652,
+    "bomb1_spent_amount_counts": {
+     "1": 5652
+    },
+    "bomb1_spent_one": 5652,
+    "bomb1_spent_two_or_more": 0,
+    "bomb1_noop_due_to_invuln": 0,
+    "honoured_spent1_fraction": 1.0,
+    "gate": 0.9,
+    "met": true
+   }
+  },
+  "DYING": {
+   "states": 133,
+   "p0a": {
+    "alive": 0,
+    "fraction": 0.0,
+    "gate": 0.9,
+    "met": false,
+    "player_state_counts": {
+     "DYING": 133
+    }
+   },
+   "p0b": {
+    "armed": 133,
+    "fraction": 1.0,
+    "gate": 0.5,
+    "met": true,
+    "bombs_remaining_counts": {
+     "3": 133
+    }
+   },
+   "p0c": {
+    "bomb1_branches": 2394,
+    "bomb1_honoured": 2394,
+    "bomb1_spent_amount_counts": {
+     "2": 2394
+    },
+    "bomb1_spent_one": 0,
+    "bomb1_spent_two_or_more": 2394,
+    "bomb1_noop_due_to_invuln": 0,
+    "honoured_spent1_fraction": 0.0,
+    "gate": 0.9,
+    "met": false
+   }
+  }
+ },
+ "by_bombs_remaining": {
+  "3": {
+   "states": 447,
+   "p0a": {
+    "alive": 314,
+    "fraction": 0.702461,
+    "gate": 0.9,
+    "met": false,
+    "player_state_counts": {
+     "ALIVE": 314,
+     "DYING": 133
+    }
+   },
+   "p0b": {
+    "armed": 447,
+    "fraction": 1.0,
+    "gate": 0.5,
+    "met": true,
+    "bombs_remaining_counts": {
+     "3": 447
+    }
+   },
+   "p0c": {
+    "bomb1_branches": 8046,
+    "bomb1_honoured": 8046,
+    "bomb1_spent_amount_counts": {
+     "1": 5652,
+     "2": 2394
+    },
+    "bomb1_spent_one": 5652,
+    "bomb1_spent_two_or_more": 2394,
+    "bomb1_noop_due_to_invuln": 0,
+    "honoured_spent1_fraction": 0.702461,
+    "gate": 0.9,
+    "met": false
+   }
+  },
+  "2": {
+   "states": 0
+  },
+  "1": {
+   "states": 0
+  },
+  "0": {
+   "states": 0
+  }
+ },
+ "by_decisions_before_death": {
+  "30-39": {
+   "states": 230,
+   "p0a": {
+    "alive": 230,
+    "fraction": 1.0,
+    "gate": 0.9,
+    "met": true,
+    "player_state_counts": {
+     "ALIVE": 230
+    }
+   },
+   "p0b": {
+    "armed": 230,
+    "fraction": 1.0,
+    "gate": 0.5,
+    "met": true,
+    "bombs_remaining_counts": {
+     "3": 230
+    }
+   },
+   "p0c": {
+    "bomb1_branches": 4140,
+    "bomb1_honoured": 4140,
+    "bomb1_spent_amount_counts": {
+     "1": 4140
+    },
+    "bomb1_spent_one": 4140,
+    "bomb1_spent_two_or_more": 0,
+    "bomb1_noop_due_to_invuln": 0,
+    "honoured_spent1_fraction": 1.0,
+    "gate": 0.9,
+    "met": true
+   }
+  },
+  "40-49": {
+   "states": 23,
+   "p0a": {
+    "alive": 23,
+    "fraction": 1.0,
+    "gate": 0.9,
+    "met": true,
+    "player_state_counts": {
+     "ALIVE": 23
+    }
+   },
+   "p0b": {
+    "armed": 23,
+    "fraction": 1.0,
+    "gate": 0.5,
+    "met": true,
+    "bombs_remaining_counts": {
+     "3": 23
+    }
+   },
+   "p0c": {
+    "bomb1_branches": 414,
+    "bomb1_honoured": 414,
+    "bomb1_spent_amount_counts": {
+     "1": 414
+    },
+    "bomb1_spent_one": 414,
+    "bomb1_spent_two_or_more": 0,
+    "bomb1_noop_due_to_invuln": 0,
+    "honoured_spent1_fraction": 1.0,
+    "gate": 0.9,
+    "met": true
+   }
+  }
+ },
+ "player_state_counts": {
+  "ALIVE": 314,
+  "DYING": 133
+ },
+ "death_decision_counts": {
+  "207": 21,
+  "550": 21,
+  "426": 21,
+  "429": 21,
+  "459": 12,
+  "356": 21,
+  "354": 21,
+  "364": 21,
+  "366": 12,
+  "160": 21,
+  "210": 21,
+  "230": 21,
+  "135": 12,
+  "131": 21,
+  "372": 21,
+  "486": 21,
+  "383": 33,
+  "532": 21,
+  "509": 21,
+  "522": 21,
+  "308": 21,
+  "503": 21
+ },
+ "min_death_decisions_used": [
+  120,
+  300
+ ],
+ "early_death_episodes": 131,
+ "bombs_remaining_counts": {
+  "3": 447
+ },
+ "decisions_before_death_counts": {
+  "40": 23,
+  "39": 23,
+  "38": 23,
+  "37": 23,
+  "36": 23,
+  "35": 23,
+  "34": 23,
+  "33": 23,
+  "32": 23,
+  "31": 23,
+  "30": 23,
+  "29": 23,
+  "28": 19,
+  "27": 19,
+  "26": 19,
+  "25": 19,
+  "24": 19,
+  "23": 19,
+  "22": 19,
+  "21": 19,
+  "20": 19
+ },
+ "verdict": {
+  "name": "train",
+  "rule": "the smallest horizon reaching the P0d gate is the one to train with",
+  "train_horizon": 600,
+  "p0d_horizons_met": [
+   600
+  ],
+  "filter": "ALIVE",
+  "filter_reason": "P0a/P0c fail on the whole window: the lower rungs are inside the death animation, where a press costs two bombs (prereg §2.1 S-2bomb)"
+ },
+ "bombs_at_death": {
+  "counts": {
+   "3": 23
+  },
+  "counts_sorted": {
+   "3": 23
+  },
+  "episodes": 23,
+  "requirement": "with --bomb-rule none the player must die with all three bombs, so the only key is '3'"
+ },
+ "label_checks": {
+  "labels_36": 447,
+  "bomb1_press_honoured": 8046,
+  "bomb1_spent_one": 5652,
+  "bomb1_spent_two_or_more": 2394,
+  "bomb1_noop_due_to_invuln": 0,
+  "bomb0_spent_a_bomb": 0,
+  "states_without_a_bomb_left": 0,
+  "death_episodes": 23,
+  "no_death_episodes": 0,
+  "bomb1_spent_amounts": {
+   "1": 5652,
+   "2": 2394
+  },
+  "states_by_player_state": {
+   "ALIVE": 314,
+   "DYING": 133
+  }
+ },
+ "labels_file": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels_earlybomb.jsonl",
+  "sha256": "2e8cd349f0eb56d7990328e638f56af8f95147ea30a0ba963beb548b5cf01871",
+  "bytes": 12462772,
+  "rows": 1341
+ },
+ "training_pool_file": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/labels_earlybomb_alive.jsonl",
+  "sha256": "305639df0bfabc895c639113a368bbb7be42a5490719b36aae31a1087cbe393b",
+  "bytes": 8762992,
+  "rows": 942,
+  "filter": "ALIVE"
+ },
+ "reference_v817": {
+  "arm": "v8.17.0 CONSERVE-001 — death-adjacent (last 20 decisions) + none",
+  "rate_20s": 0.141,
+  "states_all_dying": true,
+  "bombs_per_press": 2,
+  "source": "prereg v8.18.0 §0 (20 s 14.1 %)",
+  "own_stats": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8i0_nobomb/nobomb_stats.json",
+   "sha256": "a4eae4ae859ca66830f0b4af8428ad9b97e66c1a0cae37b32a742d92fd56c7dc"
+  }
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "schema": "v580-obs48-collect/1",
+ "producer": "tools/rl/v580_obs48.py (live engine, HarnessClient role=shadow)",
+ "created_at": "2026-11-22T00:03:03+0800",
+ "prereg": "Document/Update/Alpha/v5.8.0/PREREGISTRATION_OBS48_001.md §1",
+ "seed": 0,
+ "windows": [
+  15
+ ],
+ "behaviour": {
+  "kind": "uniform random over the 18 candidates",
+  "rng": {
+   "kind": "random.Random",
+   "seed": 0,
+   "use": "one rng.randrange(18) per decision, consumed sequentially over windows and episodes"
+  }
+ },
+ "H": 120,
+ "decisions_cap": 300,
+ "decision_frames": 2,
+ "states_per_window_cap": 600,
+ "max_episodes_per_window": 200,
+ "max_seconds": 3600.0,
+ "raw_observation": {
+  "max_bullets_stored": 64,
+  "sort": "distance from the player, ascending",
+  "also_stored": [
+   "state",
+   "enemies",
+   "laser",
+   "bullet_count",
+   "laser_count",
+   "enemy_count"
+  ]
+ },
+ "k_sweep": [
+  12,
+  48
+ ],
+ "feature_dims": {
+  "12": 106,
+  "48": 322
+ },
+ "pins": {
+  "pinned": {
+   "tools/rl/v450_cf_label.py": {
+    "sha256": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420",
+    "expected": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420",
+    "match": true
+   },
+   "tools/rl/v432_fork_arm.py": {
+    "sha256": "c018758b0ecdb8510067bcedb2d0dd543d0e89cf19476d560dfbd3fedb1fb10d",
+    "expected": "c018758b0ecdb8510067bcedb2d0dd543d0e89cf19476d560dfbd3fedb1fb10d",
+    "match": true
+   },
+   "tools/rl/v431_arm_a.py": {
+    "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "expected": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "match": true
+   },
+   "tools/rl/v431_dense_driver.py": {
+    "sha256": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "expected": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "match": true
+   }
+  },
+  "all_match": true
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "labels_path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v580_obs48/labels/w15/labels_obs.jsonl",
+ "status": "complete",
+ "error": null,
+ "windows_detail": [
+  {
+   "window": 15,
+   "cfg": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v580_obs48/data/v580-collect-w15/w15/th08.cfg",
+    "sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+    "bytes": 60,
+    "fields": {
+     "musicMode": 0,
+     "playSounds": 0,
+     "musicVolume": 0,
+     "sfxVolume": 0
+    },
+    "problems": [],
+    "muted_four_zero": true
+   },
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   },
+   "gate_prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "first_mismatch": null,
+    "final_frame": 8663,
+    "final_step_hash": "9e8ca2f67ffec5b1",
+    "reset_hash": "863212b903563a98",
+    "reset_hash_expected": "863212b903563a98",
+    "wall_s": 2.259
+   },
+   "masks": {
+    "shard": "/mnt/d/WorkShop/Touhou_RL/.tmp_v410_s1c/d1/shards/d1-s0d1-n3300-seed15-shard/labels.jsonl",
+    "rows_in_shard": 3300,
+    "frames_built": 13200,
+    "recorded_hash_frames": 3301,
+    "target": 8664,
+    "split_mask_blocks_in_tape": 137,
+    "note": "split-mask blocks are fine here: this path does not call _pair_cand"
+   },
+   "episodes": [
+    {
+     "episode": 0,
+     "labelled": 80,
+     "frames": 160,
+     "terminal": "first_death",
+     "prefix_checks": null,
+     "prefix_mismatches": null,
+     "wall_s": 57.15
+    },
+    {
+     "episode": 1,
+     "labelled": 211,
+     "frames": 422,
+     "terminal": "first_death",
+     "prefix_checks": 2165,
+     "prefix_mismatches": 0,
+     "wall_s": 182.09
+    },
+    {
+     "episode": 2,
+     "labelled": 181,
+     "frames": 361,
+     "terminal": "first_death",
+     "prefix_checks": 2165,
+     "prefix_mismatches": 0,
+     "wall_s": 144.149
+    },
+    {
+     "episode": 3,
+     "labelled": 66,
+     "frames": 131,
+     "terminal": "first_death",
+     "prefix_checks": 2165,
+     "prefix_mismatches": 0,
+     "wall_s": 42.642
+    },
+    {
+     "episode": 4,
+     "labelled": 62,
+     "frames": 124,
+     "terminal": null,
+     "prefix_checks": 2165,
+     "prefix_mismatches": 0,
+     "wall_s": 54.58
+    }
+   ],
+   "states": 600,
+   "stop_reason": null,
+   "episode_count": 5,
+   "state_cost_s": {
+    "n": 600,
+    "mean": 0.7786,
+    "median": 0.8693,
+    "min": 0.0624,
+    "max": 1.1084
+   }
+  }
+ ],
+ "rows_written": 600,
+ "episodes_total": 5,
+ "wall_s": 483.581,
+ "state_cost": {
+  "n": 600,
+  "mean": 0.7786,
+  "median": 0.8693,
+  "min": 0.0624,
+  "max": 1.1084
+ },
+ "labels_sha256": "31da00d4b1f80c221929480249501aafadc4c68ce60bb4db28a999fffeaf6817",
+ "labels_bytes": 4867345
+}

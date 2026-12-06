@@ -1,0 +1,107 @@
+{
+  "schema": "v420-counterfactual/1",
+  "purpose": "T03 / WP420-02 cost pilot: 20 stratified states x all 18 first actions, first at H=32 (the existing short-horizon reference) and then at H=120, with the same frozen state list for both tiers",
+  "owner": "T03",
+  "local_config": "configs/v420/local.json",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/root/v400-data/game",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "engine_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+
+  "contract": "v420-contract/1",
+  "obs_contract": "obs-v420-2f",
+  "action_contract": "action-v420-2f",
+  "decision_frames": 2,
+  "frames_per_decision": 2,
+
+  "states": 20,
+  "horizon_frames": 120,
+  "short_horizon_frames": 32,
+  "candidates": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  "quotas": {
+    "student_death_proximate": 9,
+    "teacher_normal": 8,
+    "teacher_tie": 3
+  },
+  "stratum_note": "9 pre-death states (3 per seed x 3 offsets), 8 ordinary teacher states (fixed decision grid), 3 geometric-tie states (one per seed); the quotas are the pre-registration, not an outcome",
+
+  "seeds": [10, 11, 12],
+  "seed_purpose": "train",
+  "seed_note": "seed 10/11/12 are D410-S1 corpus train seeds (train split 1-14); dev 1000-1099, the legacy confirm split 60000-60199 and the v4.2.0 confirm window 61000-61499 are never read",
+  "shard_root": "/mnt/d/WorkShop/Touhou_RL/.tmp_v410_s1c/d1/shards",
+  "shard_note": "read-only corpus: labels.jsonl supplies the recorded per-frame masks and the per-block HASH chain",
+  "source_env_root": "/root/v400-data/s1c",
+  "source_env_note": "the engine data directory is copied per run (`cp -a` semantics, engine writes land only in the copy); /root/v400-data and .tmp_v410_* stay read-only",
+
+  "stage": 0,
+  "difficulty": 1,
+  "team": 0,
+  "difficulty_index_note": "difficulty is the engine's own integer index (1 = normal), the same value the corpus recorded",
+  "stop_on_first_death": true,
+  "terminals": ["first_death", "stage_clear", "horizon"],
+  "terminals_note": "reaching H, the first death, or a local stage clear are all valid completions (WP420-02 §4); a timeout, a lost frame or a process failure is unknown",
+
+  "dedup_min_gap_frames": 20,
+  "death_window_frames": [30, 300],
+  "death_window_note": "0.5 s .. 5 s at 60 fps before the frozen student's first death; the offsets sampled inside the window are 30/165/300 frames before it",
+  "max_prefix_frames": 4000,
+
+  "student_trace_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T03/student_traces",
+  "student_checkpoint": ".tmp_v410_wp05_train_beta05_20k/b0_s0_dagger_step20000.pt",
+  "student_checkpoint_sha256": "15ae1fd5b9a6e0cbbddfd668bb342444bdb44db123b5f7e56abf3c5e7215bd95",
+  "student_checkpoint_note": "the frozen v4.1.0 20k student (731,802 parameters, arm B0, obs-v3). Loaded through the frozen v4.1.0 loader, never re-implemented. Its first death on these seeds is a diagnostic localisation, NOT an evaluation: the checkpoint trained on this corpus family",
+  "student_probe": {
+    "max_frames": 6000,
+    "device": "cpu",
+    "role": "env",
+    "xvfb": "xvfb-run -a -s \"-screen 0 1024x768x24\"",
+    "reason": "the pre-death stratum is the student's own trajectory, and obs-v3 needs pixels; the teacher corpus is a different trajectory from the same RESET"
+  },
+  "probe_seeds": [10, 11, 12],
+
+  "teacher": {
+    "profile": "fast",
+    "replan_decisions": 1,
+    "shoot_pulse_period": 48,
+    "horizon": 32,
+    "verify_k": 1,
+    "internal_frames_per_query": 64,
+    "why": "the corpus was recorded with `fast`; no CLI switch exposes replan_decisions, so the profile is assembled with dataclasses.replace at library level (evidence/T03/TEACHER_2F_COST.md §3.3). 48 decisions keep the 96-frame SHOOT pulse."
+  },
+
+  "role": "shadow",
+  "role_note": "PARK is legal only on a shadow main process and a CHILD forwards read-only commands plus STEP only, so the teacher continuation runs in the main process; shadow needs no xvfb (`env -u DISPLAY`)",
+
+  "cost_model": {
+    "reset_s": 0.704,
+    "engine_start_s": 1.381,
+    "prefix_us_per_frame": 170.6,
+    "teacher_query_s": 0.06658,
+    "frame_protocol_us": 260.0,
+    "source": "evidence/T03/TEACHER_2F_COST.md §4/§7, evidence/T03/PILOT_COST.md §5/§6 (contention-condition upper bounds)"
+  },
+  "shard_advice": "at most 4 states (72 branches) per command keeps a run under the 10-minute command cap; the shard ranges are printed by a dry run",
+  "budget": {
+    "outer_branch_frames_cap": 1500000,
+    "teacher_queries_cap": 650000,
+    "teacher_internal_frames_cap": 64000000,
+    "note": "v4.2.0 README §8; the pilot is sized to stay far below every one of them"
+  },
+
+  "required_in_evidence": [
+    "state list with seed / decision_frame / stratum / reason",
+    "per tier: branch counts, the five outcome classes, safe-set size histogram, empty / all-safe / proper counts",
+    "teacher queries, internal frames (queries x 64) and engine frames against the measured wall clock",
+    "the G420-1 gap list: this pilot is 20 states, not the 200-state gate",
+    "the tie / geometry declaration, the all-safe declaration and the reason every empty or incomplete state was left alone"
+  ],
+
+  "notes": [
+    "dry run by default; only --execute starts an engine",
+    "--probe-student is the only leg that needs a display (role=env, xvfb-run); the branch runs are shadow and need `env -u DISPLAY`",
+    "both horizon tiers use the same frozen state list: the list is written by a dry run before any branch runs",
+    "no snapshot ABI is added: a branch is rebuildable from the saved prefix masks (run-length encoded) plus the verified state HASH"
+  ]
+}

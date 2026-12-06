@@ -1,0 +1,157 @@
+{
+ "schema": "v900.mixed_width.config/1",
+ "batch": "V900-02/b4",
+ "purpose": "Frozen arms, pool-sharing rule and preregistered decision rule for tools/rl/v900_mixed_width.py. Question: can the mixed gate+lure pool (V900-04/b2) and width 256 (V900-02/b3) be stacked on gate/1? Only the arm axis (pool x hidden x updates) may differ; the recipe is not a tuning knob.",
+ "measured_facts_from_prior_batches": {
+  "b3_single_pool_64x64_600": {"gate_train": 10.0, "gate_holdout": 8.33, "source": "V900-02/b3"},
+  "b3_single_pool_256x256_600": {"gate_train": 11.67, "gate_holdout": 10.33, "source": "V900-02/b3"},
+  "b3_single_pool_64x64_2400": {"gate_train": 11.0, "gate_holdout": 8.0, "source": "V900-02/b3"},
+  "b2_mixed_pool_64x64_2400": {"gate": {"train": [12, 12], "holdout": [12, 10]},
+                               "source": ".tmp_v900_V900-04_b2/stage_rehearsal_updates_diagnostic.json (2 inits)"},
+  "b2_mixed_pool_64x64_600": {"gate": {"train": [2, 1, 2], "holdout": [0, 0, 1]},
+                              "source": "V900-04/b2 (underfitted)"},
+  "inference": "b2's 12/12 comes from the mixed pool, not from training length; mixed pool and width 256 were never combined"
+ },
+ "arms": {
+  "mixed_base_2400": {
+   "pool": "mixed",
+   "hidden": [64, 64],
+   "updates_per_fit": 2400,
+   "role": "anchor: the V900-04/b2 diagnostic recipe, re-run on 3 inits"
+  },
+  "single_wide256_2400": {
+   "pool": "single_gate",
+   "hidden": [256, 256],
+   "updates_per_fit": 2400,
+   "role": "width-256 ingredient on the single-task gate pool"
+  },
+  "mixed_wide256_600": {
+   "pool": "mixed",
+   "hidden": [256, 256],
+   "updates_per_fit": 600,
+   "role": "compute control: is the combination helped or hurt by the 4x update budget?"
+  },
+  "mixed_wide256_2400": {
+   "pool": "mixed",
+   "hidden": [256, 256],
+   "updates_per_fit": 2400,
+   "role": "the combination under test"
+  }
+ },
+ "arm_order": ["mixed_base_2400", "single_wide256_2400", "mixed_wide256_600", "mixed_wide256_2400"],
+ "priority_arms": ["mixed_base_2400", "mixed_wide256_2400"],
+ "pool_driver": {"mixed": "mixed_base_2400", "single_gate": "single_wide256_2400"},
+ "pool_sharing": {
+  "mixed": {
+   "shared_by": ["mixed_base_2400", "mixed_wide256_600", "mixed_wide256_2400"],
+   "driver": "mixed_base_2400",
+   "reason": "the four arms must sit on the same rollouts; the driver is the frozen b2 diagnostic recipe, so the anchor arm keeps its original on-policy chain and the other two arms differ only in width/updates"
+  },
+  "single_gate": {
+   "shared_by": ["single_wide256_2400"],
+   "driver": "single_wide256_2400",
+   "reason": "one arm on a gate-only pool keeps the standard self-driven DAgger chain"
+  }
+ },
+ "mixed_pool": {
+  "gate_roots_per_round": 6,
+  "lure_roots_per_round": 6,
+  "rotation": "tools/rl/v900_curriculum.py::rollout_roots with counts (6, 6, 6) over roots 9000-9015, per task",
+  "gate_teacher": "touhou_rl.training_arena.geometry_action (goal included)",
+  "lure_teacher": "tools/rl/v900_dagger_arena.py::geometry_no_goal(NoGoalView) (no goal) -- V900-04/b1 proved the goal teacher is negative transfer on lure",
+  "mixture_ratio_reported": "gate_rows vs lure_rows per round plus gate_share/lure_share"
+ },
+ "tasks": {"gate": 1, "lure": 1},
+ "teachers": {
+  "gate": "touhou_rl.training_arena.geometry_action (goal included)",
+  "lure": "tools/rl/v900_dagger_arena.py::geometry_no_goal(NoGoalView) (no goal)"
+ },
+ "learner": {
+  "features": 74,
+  "lr": 0.003,
+  "batch": 128,
+  "optimizer": "Adam",
+  "loss": "cross_entropy",
+  "dagger_rounds": 3,
+  "rollout_root_counts": [16, 16, 8],
+  "inits": [0, 1, 2],
+  "torch_threads": 1
+ },
+ "panel": {
+  "train_roots": [9000, 9015],
+  "eval_roots": [9100, 9111],
+  "families": ["train", "holdout"],
+  "decision_frames": 2
+ },
+ "preregistration": {
+  "frozen_before_evaluation": true,
+  "question": "can the mixed data pool and width 256 be stacked, i.e. gate holdout >= 12/12 in all 3 inits?",
+  "core_quantity": "gate holdout mean of mixed_wide256_2400 versus mixed_base_2400 and single_wide256_2400",
+  "P1_additive": {
+   "rule": "gate holdout mean of mixed_wide256_2400 >= both mixed_base_2400 and single_wide256_2400",
+   "reading_if_met": "stacking supported (at least additive)"
+  },
+  "P2_collinear": {
+   "rule": "gate holdout mean of mixed_wide256_2400 < the stronger of the two ingredient arms",
+   "reading_if_met": "the two effects do not stack; they are collinear or interfere"
+  },
+  "margin_beyond_stronger": 0.5,
+  "readings": {
+   "stacking_beyond_stronger": "combined >= stronger ingredient + 0.5 (super-additive)",
+   "stacking_at_least_equal": "combined >= stronger ingredient and >= both (P1 met, additive only)",
+   "no_stacking_collinear": "combined < stronger ingredient (P2 met)",
+   "incomplete": "an ingredient arm did not land"
+  },
+  "target": {
+   "rule": "gate holdout == 12/12 for every init",
+   "partial": "12/12 in 2 of 3 inits",
+   "reported_as": "holdout_perfect_inits"
+  },
+  "train_side_saturation": "all four arm means expected near 12 on gate train; the verdict is read on holdout",
+  "strict_gate": {
+   "rule": "per init and family: root-level paired difference against that task's geometry_no_goal, 95 percent percentile bootstrap (>= 20,000 resamples) lower bound > 0, exact sign test reported",
+   "settlement": "inits passing both families, out of 3; >= 2 of 3 must pass",
+   "lure_note": "geometry_no_goal is 12/12 on lure, so the goal-free ceiling is unpassable by construction there; the lure strict gate is reported as a ceiling and the practical lure pairing is against geometry_full"
+  },
+  "per_arm_init_task": [
+   "closed-loop successes, mean and median survival frames, dominant action and share (18 and 17 class views)",
+   "parameter count, updates_total, fit wall clock",
+   "top1 (both class views) side by side with closed-loop successes, to re-test the decoupling finding"
+  ],
+  "not_reinterpreted_after_the_fact": true
+ },
+ "expected_references": {
+  "gate": {
+   "geometry_no_goal": {"train": 4, "holdout": 2},
+   "geometry_full": {"train": 12, "holdout": 12},
+   "best_constant": {"train": 0, "holdout": 0},
+   "constant_0": {"train": 0, "holdout": 0},
+   "random": {"train": 0, "holdout": 0}
+  },
+  "lure": {
+   "geometry_no_goal": {"train": 12, "holdout": 12},
+   "geometry_full": {"train": 10, "holdout": 11},
+   "best_constant": {"train": 0, "holdout": 0},
+   "constant_0": {"train": 0, "holdout": 0},
+   "random": {"train": 0, "holdout": 0}
+  }
+ },
+ "frozen_b2_diagnostic": {
+  "path": ".tmp_v900_V900-04_b2/stage_rehearsal_updates_diagnostic.json",
+  "arm": "rehearsal_updates_diagnostic",
+  "note": "mixed_base_2400 is the same recipe on the same pool construction; when the rows and weight digests match, the anchor is a bitwise reproduction of the b2 12/12 arm",
+  "expected_rows": {"0": [3456, 4216, 4993, 6069], "1": [3456, 4522, 5432, 6382]},
+  "expected_digests": {
+   "0": ["7b2a96dd914a", "0438f5f07592", "7ad8c6440040", "a5be5450d37a"],
+   "1": ["0de99b5ab149", "e66c287c2fca", "e9698bedf600", "922ea053405f"]
+  }
+ },
+ "budget": {
+  "limit_decisions": 120000,
+  "limit_cpu_minutes": 90,
+  "real_engine_episodes": 0,
+  "single_ledger": "pilot and final runs of this batch are booked through .tmp_v900_V900-02_b4/ledger.json (and/or --carried-decisions) into the same 120,000-decision ledger; they are never re-spent",
+  "priority": "mixed_base_2400 and mixed_wide256_2400 must land complete before the other two arms"
+ },
+ "class_views": {"views": [18, 17], "conclusion_uses": 17, "merged_action": 9, "merge_reason": "VELOCITIES[0] == VELOCITIES[9] == (0, 0)"}
+}

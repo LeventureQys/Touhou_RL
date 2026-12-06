@@ -20,6 +20,12 @@ key                     shape/dtype       meaning
 
 ``meta.dtype == float32`` is deliberate: it keeps shards to a single numeric
 kind per file while still allowing exact integer round-trips up to 2^24 frames.
+
+v3.7.5 WP1 adds opt-in ``extra_arrays``: named integer columns stored as real
+arrays next to ``meta`` (for example the exact-capture ``proof_index``).  They are
+declared at construction time and written into every shard of that writer; a
+per-frame value that is neither a ``META_FIELDS`` entry nor a declared extra
+array raises under ``strict_meta=True`` instead of being dropped silently.
 """
 
 from __future__ import annotations
@@ -40,13 +46,23 @@ META_FIELDS = ("frame", "stage", "score", "graze", "lives", "bombs", "power", "d
 
 @dataclass
 class ShardWriter:
-    """Accumulates frames in memory and writes compressed ``.npz`` shards."""
+    """Accumulates frames in memory and writes compressed ``.npz`` shards.
+
+    ``extra_arrays`` declares additional per-frame integer columns (for example
+    the exact-capture ``proof_index``).  They are real arrays in the shard, not
+    extra keys inside the fixed-width ``meta`` matrix -- writing a dictionary
+    into ``meta`` would be silently dropped, which is precisely how a proof
+    association can go missing.  ``strict_meta=True`` turns an undeclared
+    per-frame field into an error instead of a silent drop.
+    """
 
     out_dir: Path
     shard_size: int = 2048
     tag: str = "replay"
     provenance: dict = field(default_factory=dict)
     allow_append: bool = False
+    extra_arrays: dict = field(default_factory=dict)
+    strict_meta: bool = False
 
     def __post_init__(self) -> None:
         self.out_dir = Path(self.out_dir)
@@ -57,6 +73,8 @@ class ShardWriter:
                 f"{self.out_dir} already contains {len(existing)} '{self.tag}' shards; "
                 "capturing into it would mix runs. Remove it or pass allow_append=True."
             )
+        if "meta" in self.extra_arrays:
+            raise ValueError("extra_arrays must not shadow the fixed 'meta' matrix")
         self._self = np.zeros((self.shard_size, obs.N_SELF), dtype=np.float32)
         self._bullets = np.zeros(
             (self.shard_size, obs.N_BULLETS, obs.N_BULLET_FEATURES), dtype=np.float16
@@ -64,6 +82,10 @@ class ShardWriter:
         self._danger = np.zeros((self.shard_size, obs.DANGER_ROWS, obs.DANGER_COLS), dtype=np.uint8)
         self._action = np.zeros((self.shard_size, 4), dtype=np.uint8)
         self._meta = np.zeros((self.shard_size, len(META_FIELDS)), dtype=np.float32)
+        self._extra = {
+            name: np.zeros((self.shard_size,), dtype=np.dtype(dtype))
+            for name, dtype in dict(self.extra_arrays).items()
+        }
         self._n = 0
         self.total = 0
         self.shards: list[str] = []
@@ -74,11 +96,23 @@ class ShardWriter:
 
     def add(self, observation: Observation, action: tuple[int, int, int, int], meta: dict) -> None:
         i = self._n
+        missing = [name for name in META_FIELDS if name not in meta]
+        if missing:
+            raise KeyError(f"missing meta fields: {missing}")
+        if self.strict_meta:
+            unknown = sorted(set(meta) - set(META_FIELDS) - set(self.extra_arrays))
+            if unknown:
+                raise KeyError(f"meta fields {unknown} would be dropped; declare them in extra_arrays")
+        for name in self._extra:
+            if name not in meta:
+                raise KeyError(f"extra array {name!r} requires a per-frame value in meta")
         self._self[i] = observation.self_feat
         self._bullets[i] = observation.bullets
         self._danger[i] = observation.danger_map
         self._action[i] = np.asarray(action, dtype=np.uint8)
         self._meta[i] = [float(meta[name]) for name in META_FIELDS]
+        for name, array in self._extra.items():
+            array[i] = meta[name]
         self._n += 1
         self.total += 1
         if self._n >= self.shard_size:
@@ -91,14 +125,15 @@ class ShardWriter:
         name = f"{self.tag}-{self._index:05d}.npz"
         self._index += 1
         path = self.out_dir / name
-        np.savez_compressed(
-            path,
-            self_feat=self._self[:n],
-            bullets=self._bullets[:n],
-            danger=self._danger[:n],
-            action=self._action[:n],
-            meta=self._meta[:n],
-        )
+        payload = {
+            "self_feat": self._self[:n],
+            "bullets": self._bullets[:n],
+            "danger": self._danger[:n],
+            "action": self._action[:n],
+            "meta": self._meta[:n],
+            **{key: array[:n] for key, array in self._extra.items()},
+        }
+        np.savez_compressed(path, **payload)
         self.shards.append(name)
         sidecar = {
             "shard": name,
@@ -107,6 +142,8 @@ class ShardWriter:
             "total_frames": int(self.total),
             **self.provenance,
         }
+        if self._extra:
+            sidecar["extraArrays"] = sorted(self._extra)
         (self.out_dir / f"{name}.json").write_text(
             json.dumps(sidecar, ensure_ascii=False, indent=2), encoding="utf-8"
         )

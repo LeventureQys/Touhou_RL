@@ -1,0 +1,61 @@
+{
+ "schema": "v520-xab-v450-decisions/1",
+ "producer": ".tmp_v520_x/py/peek.py ab",
+ "created_at": "2026-11-21T21:21:46+0800",
+ "question": "is the one new switch (--decisions) behaviour-neutral at its default 300?",
+ "before": {
+  "file": "ab/ab_before_s0.jsonl",
+  "rows": 40,
+  "sha256": "015144c6b0aa66726eb9aa1bf07c72e1f02b3ad8b7307c466cbd40ed81dc8c4f",
+  "script": ".tmp_v520_x/before_run/v450_cf_label.py",
+  "script_sha256": "b18ce9045e19f40d193c04452bf22b6bc0ab64bfef62f1605fffdcc30772f09a"
+ },
+ "after": {
+  "file": "ab/ab_after_s0.jsonl",
+  "rows": 40,
+  "sha256": "845b50ea85cbfa5d49d071e823528ab6a8634c474af363eb5adbfc67ac6cfc7c",
+  "script": "tools/rl/v450_cf_label.py",
+  "script_sha256": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420"
+ },
+ "command_shape": "--mode eval --mode-kind stochastic --seed 0 --episodes 10 --split dev --ckpt .tmp_v450_cf/ckpt/seed0/round2.pt (no --decisions on either side, so both run the default 300)",
+ "shared_tag": "v520-ab-s0 (same private data dirs on both sides)",
+ "ignored_fields": [
+  "wall_s",
+  "spawn_ms",
+  "handle",
+  "spawn_reply",
+  "quit_reply",
+  "template"
+ ],
+ "fields_compared": [
+  "baseline",
+  "ckpt_sha256",
+  "decision_frames",
+  "decisions_cap",
+  "decisions_executed",
+  "episode",
+  "error",
+  "first_death_frame",
+  "first_death_offset",
+  "frames",
+  "invalid",
+  "mode",
+  "mode_kind",
+  "parent_alive",
+  "policy_seed",
+  "return_decisions",
+  "schema",
+  "seed",
+  "split",
+  "survived",
+  "terminal",
+  "window"
+ ],
+ "differences": [],
+ "rows_identical": true,
+ "mean_return_before": 126.025,
+ "mean_return_after": 126.025,
+ "success_before": 9,
+ "success_after": 9,
+ "verdict": "PASS: the new switch changes nothing at its default (identical decision sequences on all 40 episodes)"
+}

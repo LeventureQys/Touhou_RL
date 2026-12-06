@@ -1,0 +1,362 @@
+--- .tmp_v550_th/before_run/v432_fork_arm.py	2026-11-21 22:14:25.301199300 +0800
++++ tools/rl/v432_fork_arm.py	2026-11-21 22:13:09.483459600 +0800
+@@ -58,6 +58,29 @@
+ (``stats["terminal"]["degenerate_episodes"]``) and §3.3's S-degenerate threshold
+ is applied to that count in the run record, never here.
+ 
++``--learner thresh`` (v5.5.0 THRESH-001, added 2026-11-21)
++---------------------------------------------------------
++The single factor of ``PREREGISTRATION_THRESH_001.md`` §1: **the reward, again**.
++Every decision pays ``r_t = 0``; the reward is paid only on **threshold events**:
++
++* ``r[299] += 1`` when the episode's decision count first reaches **300**;
++* ``r[599] += 1`` when it first reaches **600** — i.e. the full budget was walked.
++
++Both are "first reach" events, so each pays at most once per episode, and an
++episode that dies before decision 300 carries an all-zero reward vector.  ``G_t``
++is §1's same recursion (``gamma = 0.99``), so the 300 mark hands the 300 decisions
++before it a ``gamma^d`` credit.  Everything else is v4.3.3's ``repair``: per-episode
++``(G-mean)/(std+1e-8)`` standardisation, entropy bonus ``beta = 0.01``, Adam
++``lr = 3e-3``, grad clip ``1.0``, **no** EMA reward baseline.
++
++§1's declared degeneracy: an episode that crosses **no** threshold has a constant
++``G`` (all zeros), so ``std(G) = 0`` and standardisation would return a zero
++advantage.  Those episodes switch to §1's baseline ``b`` = the EMA (span 200) of
++the **non-zero-return rate** over the recent 200 episodes:
++``Gnorm_t = (G_t - b) / (b(1-b) + 1e-8)``.  Every such episode is counted and the
++fraction is written into the run record (``arm.thresh.degenerate_fraction``) so
++§2.2's **S-sparse** rule (``> 80%``) can be applied to it, never here.
++
+ Red lines this file keeps (all frozen elsewhere, imported, never re-implemented)
+ -------------------------------------------------------------------------------
+ * observation ``tools/rl/v431_arm_a.py::build_features`` (106 dims) — imported;
+@@ -152,7 +175,7 @@
+ MAX_PARENTS = 4               # §3.1 has four train windows; also the hard cap
+ 
+ # -- v4.3.3 REPAIR-001 §2: the single factor, and only under --learner repair
+-LEARNERS = ("frozen", "repair", "terminal")
++LEARNERS = ("frozen", "repair", "terminal", "thresh")
+ GAMMA = 0.99                  # §2 returns-to-go discount
+ ENTROPY_BETA = 0.01           # §2 entropy bonus
+ GNORM_EPS = 1e-8              # §2 (G - mean) / (std + 1e-8)
+@@ -166,6 +189,21 @@
+ TERM_EMA_INIT = 0.5               # neutral prior (no episode observed yet)
+ TERM_DEGENERATE_STD = GNORM_EPS   # §2 note: "when this episode's std < 1e-8"
+ 
++# -- v5.5.0 THRESH-001 §1: the threshold reward, only under --learner thresh.
++# Every decision pays 0; +1 the first time the episode's decision count reaches
++# each mark.  The marks are *decision counts*, so mark m is paid on the decision
++# with 0-based index m-1 (the decision whose completion makes the count m reach m).
++# They are absolute (§1's table), not fractions of --decisions, so this learner
++# needs a budget of at least max(THRESH_MARKS) decisions to be well defined.
++THRESH_MARKS: tuple[int, ...] = (300, 600)   # §1: "达到 300 决策：+1；达到 600：再 +1"
++THRESH_REWARD = 1.0                          # §1: each threshold pays exactly +1
++THRESH_MIN_DECISIONS = max(THRESH_MARKS)     # the 600 mark must be reachable
++THRESH_EMA_SPAN = 200                        # §1: "最近 200 episode 的非零回报率"
++THRESH_EMA_ALPHA = 2.0 / (THRESH_EMA_SPAN + 1.0)   # span-200 EMA: 0.009950…
++THRESH_EMA_INIT = 0.5                        # neutral prior (no episode observed)
++THRESH_DEGENERATE_STD = GNORM_EPS            # §1: "std(G) < 1e-8"
++THRESH_SPARSE_THRESHOLD = 0.80               # §2.2 S-sparse: "> 80%"
++
+ DEFAULT_TIMEOUT = 300.0
+ 
+ 
+@@ -1078,6 +1116,64 @@
+             "source": "run_episode's per-decision rewards (1 survived / 0 died)"}
+ 
+ 
++def thresh_rewards(rewards: Sequence[float],
++                   decisions: int) -> dict[str, Any]:
++    """v5.5.0 THRESH-001 §1: replace the per-decision reward with the thresholds'.
++
++    ``rewards`` is :func:`run_episode`'s list, whose construction is fixed by that
++    function: one ``1.0`` per decision that survived, plus a final ``0.0`` on the
++    decision that died.  Therefore ``walked = sum(rewards)`` is *exactly*
++    ``record["decisions_executed"]`` — the episode's decision count — and the
++    vector's length is ``walked`` on a full segment and ``walked + 1`` on a death
++    (the death decision contributes a reward slot but was not walked).
++
++    §1's reward pays on **threshold events**, not per decision:
++
++    * ``out[m-1] += 1`` for every mark ``m`` in :data:`THRESH_MARKS` with
++      ``walked >= m`` — the decision whose completion first makes the count reach
++      ``m``.  "First reach" is automatic because the count is monotone, so each
++      mark can pay at most once per episode;
++    * every other entry is ``0``, so an episode that dies before decision 300 has
++      an all-zero vector (``G_t = 0`` for all ``t``) and ``std(G) = 0`` — §1's
++      declared degeneracy, handled by the caller's ``std < 1e-8`` branch.
++
++    Nothing here touches the frozen/repair/terminal paths: ``run_episode`` is
++    unchanged and its ``rewards`` list keeps its v4.3.2 meaning for every learner.
++    """
++
++    n = len(rewards)
++    if n == 0:
++        raise ForkError("cannot build a threshold reward for an empty episode")
++    if n > int(decisions):
++        raise ForkError(f"thresh: {n} decision rewards exceeds the "
++                        f"{int(decisions)}-decision cap")
++    if int(decisions) < THRESH_MIN_DECISIONS:
++        raise ForkError(
++            f"thresh: --decisions {int(decisions)} makes mark "
++            f"{THRESH_MIN_DECISIONS} unreachable; §1's thresholds are absolute "
++            f"decision counts and need a budget of at least "
++            f"{THRESH_MIN_DECISIONS}")
++    walked = int(sum(1 for value in rewards if float(value) == 1.0))
++    if walked > int(decisions):
++        raise ForkError(f"thresh: walked {walked} decisions exceeds the "
++                        f"{int(decisions)}-decision cap")
++    full = bool(n == int(decisions) and float(rewards[-1]) == 1.0)
++    if walked != (int(decisions) if full else n - 1):
++        raise ForkError(
++            f"thresh: rewards are not the documented shape — walked={walked}, "
++            f"len={n}, full={full}, cap={int(decisions)}")
++    out = [0.0] * n
++    crossed: list[int] = []
++    for mark in THRESH_MARKS:
++        if walked >= int(mark):
++            out[int(mark) - 1] += THRESH_REWARD
++            crossed.append(int(mark))
++    return {"rewards": out, "walked": walked, "full": full, "crossed": crossed,
++            "non_zero_return": bool(crossed), "n": n, "decisions": int(decisions),
++            "marks": list(THRESH_MARKS), "reward_per_mark": THRESH_REWARD,
++            "source": "run_episode's per-decision rewards (1 survived / 0 died)"}
++
++
+ def ema_baseline(previous: float, success: bool, *,
+                  alpha: float = TERM_EMA_ALPHA) -> float:
+     """§2's sliding baseline: the EMA of the per-episode success indicator."""
+@@ -1138,6 +1234,49 @@
+                          "300-decision cap, windows, gate; the update rule is "
+                          "v4.3.3 repair with only the reward replaced",
+         }
++    if learner == "thresh":
++        return {
++            "prereg": "Document/Update/Alpha/v5.5.0/PREREGISTRATION_THRESH_001.md §1",
++            "reward": "r_t = 0 on every decision; +1 the first time the episode's "
++                      "decision count reaches 300, and +1 again the first time it "
++                      "reaches 600 (= the full budget was walked); an episode that "
++                      "dies before decision 300 gives an all-zero reward vector",
++            "reward_marks": list(THRESH_MARKS),
++            "reward_per_mark": THRESH_REWARD,
++            "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last "
++                             "decision",
++            "gamma": GAMMA,
++            "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
++            "normalisation_std_unbiased": GNORM_STD_UNBIASED,
++            "normalisation_std_call": "unbiased sample std (correction=1, "
++                                      "numpy ddof=1, torch.std default); std=0 when "
++                                      "the episode has a single decision",
++            "normalisation_eps": GNORM_EPS,
++            "degenerate_rule": "iff this episode's std(G) < 1e-8 (with this reward "
++                               "that is exactly the episode that crossed no "
++                               "threshold, i.e. died before decision 300) the "
++                               "episode uses (G_t - b) / (b(1-b) + 1e-8) instead, "
++                               "with b = the EMA of the non-zero-return rate",
++            "degenerate_std_threshold": THRESH_DEGENERATE_STD,
++            "ema_span": THRESH_EMA_SPAN, "ema_alpha": THRESH_EMA_ALPHA,
++            "ema_init": THRESH_EMA_INIT,
++            "ema_of": "the per-episode indicator 'this episode crossed at least one "
++                      "threshold' (non-zero return)",
++            "ema_update_order": "b is read (used) before this episode's outcome is "
++                                "folded in; b covers the episodes before this one",
++            "entropy_beta": ENTROPY_BETA,
++            "entropy": "mean of torch.distributions.Categorical(logits).entropy() "
++                       "over the episode's decisions",
++            "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
++            "optimizer": {"name": "Adam", "lr": LR, "clip_grad_norm": CLIP},
++            "ema_baseline": None,
++            "sparse_threshold": THRESH_SPARSE_THRESHOLD,
++            "sparse_threshold_source": "prereg §2.2 (S-sparse: degenerate episodes "
++                                       "> 80%) — reported, not decided, here",
++            "unchanged": "observation, model, 18 candidates, 2 frames per decision, "
++                         "budget, windows, gate; the update rule is v4.3.3 repair "
++                         "with only the reward replaced",
++        }
+     if learner != "repair":
+         return None
+     return {
+@@ -1234,7 +1373,7 @@
+         dist = torch.distributions.Categorical(logits=logits)
+         cand = int(dist.sample())
+         logp = dist.log_prob(torch.tensor(cand))
+-        if learner in ("repair", "terminal"):
++        if learner in ("repair", "terminal", "thresh"):
+             if decision == 0:
+                 entropies.clear()
+             if training:
+@@ -1403,14 +1542,143 @@
+         stats["b_last"] = b_used
+         stats["success_last"] = bool(term["success"])
+ 
++    # ---- v5.5.0 THRESH-001 §1: the threshold reward, and only that ----------
++    # ``b`` is §1's declared fallback baseline, used **only** when an episode's
++    # std(G) < 1e-8 (which this reward makes exactly the episodes that crossed no
++    # threshold).  It is read before the episode's own outcome is folded in, so it
++    # always describes the episodes *before* the current one.
++    thresh_ema_state = [float(THRESH_EMA_INIT)]
++    thresh_stats: dict[str, Any] = {
++        "prereg": "Document/Update/Alpha/v5.5.0/PREREGISTRATION_THRESH_001.md §1",
++        "marks": list(THRESH_MARKS), "reward_per_mark": THRESH_REWARD,
++        "episodes": 0, "degenerate_episodes": 0, "episodes_standardised": 0,
++        "degenerate_fraction": None,
++        "crossed_marks": {str(mark): 0 for mark in THRESH_MARKS},
++        "crossed_none": 0, "crossed_one": 0, "crossed_two": 0,
++        "nonzero_return_rate": None,
++        "sparse_threshold": THRESH_SPARSE_THRESHOLD,
++        "sparse_threshold_source": "prereg §2.2 (S-sparse: > 80% of the episodes "
++                                   "have std(G) < 1e-8) — reported, not decided, "
++                                   "here",
++        "s_sparse_triggered": None,
++        "ema_span": THRESH_EMA_SPAN, "ema_alpha": THRESH_EMA_ALPHA,
++        "ema_init": THRESH_EMA_INIT,
++        "ema_b_last": float(THRESH_EMA_INIT), "ema_b_min": float(THRESH_EMA_INIT),
++        "ema_b_max": float(THRESH_EMA_INIT),
++        "gnorm_abs_max": 0.0, "gnorm_b_used_min": None, "gnorm_b_used_max": None,
++        "g_std_min": None, "g_std_max": None,
++        "degenerate_used_ema": True,
++    }
++
++    def learn_thresh(logps: list[Any], ret: float, decisions: int,
++                     episode: int, rewards: list[float]) -> None:
++        """v5.5.0 THRESH-001 §1: only the reward moves; the update is repair's.
++
++        ``r_t = 0`` everywhere, ``+1`` on the decision that first makes the count
++        reach 300 and ``+1`` on the one that first makes it reach 600.  §1's
++        declared degeneracy therefore applies to exactly the episodes that crossed
++        no threshold (they died before decision 300): their ``std(G)`` is 0 and
++        per-episode standardisation would hand back a zero advantage, so they use
++        the non-zero-return-rate baseline ``b`` instead.  Every use is counted.
++        """
++
++        n = len(logps)
++        if n != len(rewards):
++            raise ForkError(f"thresh: {n} log-probs but {len(rewards)} rewards")
++        if len(entropies) != n:
++            raise ForkError(
++                f"thresh: {n} log-probs but {len(entropies)} entropies")
++        term = thresh_rewards(rewards, int(decisions))       # §1's reward vector
++        g = returns_to_go(term["rewards"])                   # §1, gamma = 0.99
++        norm = normalise_returns(g)                          # §1, unbiased std
++        std_g = float(norm["std"])
++        degenerate = bool(std_g < THRESH_DEGENERATE_STD)     # §1, per episode
++        if degenerate:
++            b_used = float(thresh_ema_state[0])
++            normed = normalise_returns_ema(g, b_used)        # (G-b)/(b(1-b)+1e-8)
++            thresh_stats["degenerate_episodes"] += 1
++            thresh_stats["gnorm_b_used_min"] = (
++                b_used if thresh_stats["gnorm_b_used_min"] is None
++                else min(float(thresh_stats["gnorm_b_used_min"]), b_used))
++            thresh_stats["gnorm_b_used_max"] = (
++                b_used if thresh_stats["gnorm_b_used_max"] is None
++                else max(float(thresh_stats["gnorm_b_used_max"]), b_used))
++        else:
++            b_used = None
++            normed = norm                                    # (G-mean)/(std+1e-8)
++            thresh_stats["episodes_standardised"] += 1
++        gnorm = torch.tensor(normed["normed"], dtype=torch.float32)
++        logp_t = torch.stack(logps)
++        entropy_t = torch.stack(list(entropies))
++        entropies.clear()
++        h_mean = entropy_t.mean()
++        loss = -(logp_t * gnorm).mean() - ENTROPY_BETA * h_mean
++        opt.zero_grad()
++        loss.backward()
++        norm_clip = torch.nn.utils.clip_grad_norm_(policy.parameters(), CLIP)
++        opt.step()
++        # ---- bookkeeping (the reward/advantage above is §1's, nothing else) --
++        thresh_ema_state[0] = ema_baseline(thresh_ema_state[0],
++                                           term["non_zero_return"],
++                                           alpha=THRESH_EMA_ALPHA)
++        thresh_stats["episodes"] += 1
++        for mark in term["crossed"]:
++            thresh_stats["crossed_marks"][str(mark)] += 1
++        n_crossed = len(term["crossed"])
++        thresh_stats["crossed_none"] += int(n_crossed == 0)
++        thresh_stats["crossed_one"] += int(n_crossed == 1)
++        thresh_stats["crossed_two"] += int(n_crossed == len(THRESH_MARKS))
++        done = int(thresh_stats["episodes"])
++        thresh_stats["degenerate_fraction"] = (
++            round(thresh_stats["degenerate_episodes"] / done, 6) if done else None)
++        thresh_stats["nonzero_return_rate"] = round(
++            (done - int(thresh_stats["crossed_none"])) / done, 6) if done else None
++        thresh_stats["s_sparse_triggered"] = bool(
++            done and float(thresh_stats["degenerate_fraction"])
++            > THRESH_SPARSE_THRESHOLD)
++        thresh_stats["ema_b_last"] = float(thresh_ema_state[0])
++        thresh_stats["ema_b_min"] = min(float(thresh_stats["ema_b_min"]),
++                                        float(thresh_ema_state[0]))
++        thresh_stats["ema_b_max"] = max(float(thresh_stats["ema_b_max"]),
++                                        float(thresh_ema_state[0]))
++        thresh_stats["gnorm_abs_max"] = max(
++            float(thresh_stats["gnorm_abs_max"]),
++            max(abs(float(x)) for x in normed["normed"]))
++        thresh_stats["g_std_min"] = (
++            std_g if thresh_stats["g_std_min"] is None
++            else min(float(thresh_stats["g_std_min"]), std_g))
++        thresh_stats["g_std_max"] = (
++            std_g if thresh_stats["g_std_max"] is None
++            else max(float(thresh_stats["g_std_max"]), std_g))
++        stats["updates"] += 1
++        stats["loss_last"] = float(loss.detach())
++        stats["policy_loss_last"] = float(-(logp_t * gnorm).mean().detach())
++        stats["entropy_mean_last"] = float(h_mean.detach())
++        stats["g_mean_last"] = float(normed.get("mean") or 0.0)
++        stats["g_std_last"] = std_g
++        stats["g_max_last"] = float(max(g))
++        stats["decisions_last"] = int(n)
++        stats["baseline_last"] = None            # no EMA reward baseline under §1
++        stats["grad_norm_last"] = float(norm_clip)
++        stats["degenerate_last"] = degenerate
++        stats["normalisation_last"] = ("ema_baseline" if degenerate
++                                       else "episode_std")
++        stats["b_last"] = b_used
++        stats["walked_last"] = int(term["walked"])
++        stats["crossed_last"] = list(term["crossed"])
++
+     if learner == "terminal":
+         learn = learn_terminal
+     elif learner == "repair":
+         learn = learn_repair
++    elif learner == "thresh":
++        learn = learn_thresh
+     else:
+         learn = learn_frozen
+     if learner == "terminal":
+         stats["terminal"] = terminal_stats
++    if learner == "thresh":
++        stats["thresh"] = thresh_stats
+ 
+     return {"kind": mode, "decide": decide,
+             "learn": learn if training else None, "policy": policy,
+@@ -1418,6 +1686,7 @@
+             "feature_dim": dim, "baseline": baseline,
+             "learner": learner, "learner_config": learner_config(learner),
+             "terminal_stats": terminal_stats,
++            "thresh_stats": thresh_stats,
+             # the live per-episode entropy buffer (repair/terminal only; empty and
+             # unused under frozen), exposed so it can be inspected/unit-tested
+             "entropies": entropies,
+@@ -1604,7 +1873,10 @@
+                              "standardisation, entropy beta=0.01, no EMA baseline); "
+                              "'terminal' is v4.4.0 TERM-001 §2 (repair's update with "
+                              "the reward replaced: r_t=0 everywhere, r_T=1 iff all "
+-                             "300 decisions were walked)")
++                             "300 decisions were walked); 'thresh' is v5.5.0 "
++                             "THRESH-001 §1 (repair's update with the reward "
++                             "replaced by two threshold events: +1 the first time "
++                             "the decision count reaches 300, +1 again at 600)")
+     parser.add_argument("--eval-only", action="store_true",
+                         help="run episodes without updating")
+     parser.add_argument("--engine", default=ENGINE_DEFAULT)
+@@ -1818,6 +2090,10 @@
+         # v4.4.0 only: the live reward/normalisation counters (§2's note).  Gated so
+         # the frozen and repair summaries keep exactly their pre-v4.4.0 shape.
+         extra["arm"]["terminal"] = dict(arm.get("terminal_stats") or {})
++    if args.learner == "thresh":
++        # v5.5.0 only: the live threshold/normalisation counters (§1's declared
++        # degeneracy).  Gated so frozen/repair/terminal summaries keep their shape.
++        extra["arm"]["thresh"] = dict(arm.get("thresh_stats") or {})
+     summary = summarise(records, mode=args.mode, windows=windows,
+                         policy_seed=args.policy_seed, decisions=int(args.decisions),
+                         episodes_requested=len(schedule),

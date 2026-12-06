@@ -1,0 +1,173 @@
+{
+ "schema": "v900.long01.batch/1",
+ "ticket": "LONG-01",
+ "batch": "c",
+ "title": "screening on reserved development roots A (frozen weights only, no training)",
+ "task": "lure",
+ "difficulty": 1,
+ "families": [
+  "train",
+  "holdout"
+ ],
+ "stack_depth": 4,
+ "arms": {
+  "base74": {
+   "stack": "current",
+   "features": 74,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  },
+  "dup4": {
+   "stack": "duplicate_current",
+   "features": 296,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  },
+  "history4": {
+   "stack": "real_history",
+   "features": 296,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  }
+ },
+ "arm_order": [
+  "base74",
+  "dup4",
+  "history4"
+ ],
+ "learner": {
+  "inits": [
+   0,
+   1,
+   2
+  ],
+  "lr": 0.003,
+  "batch": 128,
+  "dagger_rounds": 3,
+  "rollout_roots_per_round": 6,
+  "train_family": "train",
+  "teacher": "geometry_no_goal"
+ },
+ "roots": {
+  "train": [
+   9000,
+   9015
+  ],
+  "holdout_pool": [
+   9032,
+   9099
+  ],
+  "diag": [
+   9100,
+   9111
+  ],
+  "dev_a": [
+   9200,
+   9231
+  ],
+  "dev_b": [
+   9232,
+   9263
+  ]
+ },
+ "lineage": {
+  "reserved_for_this_ticket": [
+   [
+    9200,
+    9263
+   ]
+  ],
+  "opened_in_this_batch": [
+   [
+    9200,
+    9231
+   ]
+  ],
+  "still_sealed": [
+   [
+    9232,
+    9263
+   ]
+  ],
+  "prior_uses": {
+   "9000-9015": "V900-02/03/04 frozen training roots",
+   "9000-9031": "V900-02/b3 capacity, V900-03 consequence continuation",
+   "9032-9099": "V900-04/b6 family-matched holdout pool, b4 calibration 9032-9048",
+   "9100-9111": "frozen evaluation panel since V900-02 (diagnostic on this ticket)"
+  }
+ },
+ "evaluation": {
+  "roots": "dev_a",
+  "families": [
+   "train",
+   "holdout"
+  ],
+  "arms": [
+   "base74",
+   "dup4",
+   "history4"
+  ],
+  "inits": [
+   0,
+   1,
+   2
+  ],
+  "record_actions": true,
+  "references": [
+   "geometry_no_goal",
+   "geometry_full"
+  ],
+  "paired_reference_for_flips": "dup4"
+ },
+ "wiring_audit": {
+  "roots": [
+   9000,
+   9100
+  ],
+  "families": [
+   "train",
+   "holdout"
+  ],
+  "checks": [
+   "first_four_inputs",
+   "episode_reset",
+   "no_future_leak",
+   "dup4_blocks_equal",
+   "history_blocks_differ"
+  ]
+ },
+ "freeze": {
+  "write": false,
+  "read_from": ".tmp_v900_LONG_01_b/freeze",
+  "require_sha_match": true
+ },
+ "budget": {
+  "limit_decisions": 120000,
+  "batch_cap_decisions": 120000,
+  "cpu_minutes": 90,
+  "real_engine_episodes": 0
+ },
+ "gate": {
+  "adjudicate": false,
+  "reason": "batch C screens on dev_a; the capability gate is adjudicated on dev_b only"
+ },
+ "screen": {
+  "roots": "dev_a",
+  "family": "holdout",
+  "metric": "sum of per-root paired success difference history4 minus dup4",
+  "proceed_if": "at least one init has the sum >= 0 on family holdout",
+  "on_fail": "close the ticket as a negative result; dev_b stays sealed"
+ },
+ "amendments": [
+  "2026-11-29: wiring_audit block added after batch c run 1 fell back to a single root; no arm, init, root, budget or gate value changed"
+ ]
+}

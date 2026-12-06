@@ -1,0 +1,163 @@
+{
+ "schema": "v850-distill-preflight/1",
+ "producer": "tools/rl/v850_distill.py (live engine for eval; HarnessClient role=shadow)",
+ "created_at": "2026-11-22T10:50:55+0800",
+ "prereg": "Document/Update/Alpha/v8.5.0/PREREGISTRATION_DISTILL_001.md",
+ "single_factor": "prereg §1: does adding the R5 rule as extra supervision on the bomb head help, with lambda fixed at 0.5?",
+ "pins": {
+  "pinned": {
+   "tools/rl/v830_bombpol.py": {
+    "sha256": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "expected": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "match": true
+   },
+   "tools/rl/v450_cf_label.py": {
+    "sha256": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "expected": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "match": true
+   },
+   "tools/rl/v432_fork_arm.py": {
+    "sha256": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "expected": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "match": true
+   },
+   "tools/rl/v431_arm_a.py": {
+    "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "expected": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "match": true
+   },
+   "tools/rl/v431_dense_driver.py": {
+    "sha256": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "expected": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "match": true
+   },
+   "touhou_rl/v420/contracts.py": {
+    "sha256": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "expected": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "match": true
+   },
+   "touhou_rl/v400/gym/actions.py": {
+    "sha256": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "expected": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "match": true
+   }
+  },
+  "recorded": {
+   "tools/rl/v800_bomb.py": {
+    "sha256": "5d85bcb016a0eebbfb0fd101b2406c1841d8481468e057104b67c57120c0d7bf",
+    "gated": false,
+    "why": "not imported by this round; v8.4.0 patched it after v8.3.0 closed, so its hash is recorded, never gated"
+   }
+  },
+  "all_gated_match": true,
+  "labels_bomb36": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v830_bombpol/labels_bomb36.jsonl",
+   "sha256": "aea2c7abee220997caee5c58fe7b4bbad6b4cbeb5d8549d2fc5efad046deed6e",
+   "expected": "aea2c7abee220997caee5c58fe7b4bbad6b4cbeb5d8549d2fc5efad046deed6e",
+   "bytes": 49602266,
+   "match": true
+  }
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "action_space": {
+  "candidates": 18,
+  "bombs": [
+   0,
+   1
+  ],
+  "actions": 36,
+  "encoding": "action = cand * 2 + bomb"
+ },
+ "loss": "BCEWithLogits(36 counterfactual labels) + 0.5 * BCEWithLogits(bomb logit, rule_bomb); the bomb logit of candidate c is logit(2c+1) - logit(2c)",
+ "frozen": {
+  "TRAIN_WINDOWS": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "DEV_WINDOWS": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "train_seeds": [
+   0,
+   1,
+   2
+  ],
+  "lambda": 0.5,
+  "lr": 0.001,
+  "batch": 256,
+  "epochs": 200,
+  "hidden": 64,
+  "feature_dim": 106,
+  "H_labels": 120,
+  "budgets_decisions": [
+   300,
+   600,
+   900
+  ],
+  "decisions_cap": 300,
+  "decision_frames": 2,
+  "episodes_per_window": 300,
+  "temperature": 1.0
+ },
+ "r5": {
+  "thresholds": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "test": "nearest_all_px < threshold (strict), bombs_remaining > 0",
+  "source": "Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md §1 (R5)"
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern"
+ },
+ "labels_bomb36": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v830_bombpol/labels_bomb36.jsonl",
+  "states_expected": 5166
+ },
+ "recount": {
+  "states": 5166,
+  "states_expected_match": true,
+  "bytes_match": true,
+  "labels_per_state": [
+   36
+  ],
+  "H": [
+   120
+  ],
+  "windows": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "rounds": [
+   0,
+   1,
+   2
+  ],
+  "bombs_remaining_distribution": {
+   "3": 5166
+  }
+ },
+ "all_pass": true,
+ "ckpt_source": {
+  "0": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+  "1": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed1/round2.pt",
+  "2": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt"
+ }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "v410-protocol-config/1",
+  "protocol_version": "v410-protocol/1",
+  "decision_frames": 2,
+  "collection_block_frames": 4,
+  "frame_stack": 4,
+  "stack_order": "oldest-first t-3,t-2,t-1,t",
+  "n_move_focus": 18,
+  "bomb_binary": 2,
+  "action_history": 8,
+  "play_shape": [112, 96],
+  "hud_shape": [56, 160],
+  "play_dtype": "uint8",
+  "normalize": "float32 / 255.0",
+  "termination_types": ["first_death", "stage_clear", "game_over", "cap"],
+  "seed_ranges": {
+    "train": {
+      "start": 1,
+      "end": 49999,
+      "exclude": [[1000, 1099], [60000, 60199]],
+      "purpose": "training only",
+      "rationale": "development and legacy-confirmation seeds stay out of training so that dev selection and formal confirmation remain unbiased"
+    },
+    "dev": {
+      "start": 1000,
+      "end": 1099,
+      "exclude": [],
+      "purpose": "development diagnostics, candidate selection, reserved dev checks",
+      "rationale": "dev seeds must never be trained on"
+    },
+    "confirm": {
+      "start": 61000,
+      "end": 61499,
+      "exclude": [],
+      "purpose": "new formal confirmation batch",
+      "rationale": "confirmation seeds must never be trained on"
+    },
+    "diagnostic": {
+      "start": 1,
+      "end": 49999,
+      "exclude": [[60000, 60199]],
+      "purpose": "informal diagnostics; never confirmation evidence",
+      "rationale": "diagnostic runs must be labelled as non-confirmation"
+    }
+  },
+  "decision_alignment": {
+    "block_frames": 4,
+    "decision_frames": 2,
+    "slots_per_block": 2,
+    "slot_frames": [[0, 1], [2, 3]],
+    "frame_stack": 4,
+    "stack_order": "oldest-first t-3,t-2,t-1,t",
+    "label_owner": "slot",
+    "label_scope": "current slot only",
+    "label_policy": "exactly one label per decision slot; a slot's label is valid for that slot's frames only and must never be attributed to another slot (the second slot's label must never be used as the first slot's label, and vice versa)",
+    "forbidden_label_reuse": [
+      "second slot label used as first slot label",
+      "first slot label used as second slot label",
+      "block-level label substituted for either slot label"
+    ],
+    "label_bleed_allowed": false,
+    "sample_scope": "decision",
+    "collection_block_scope": "a 4-frame collection block is stored as 2 independent decision samples"
+  },
+  "notes": [
+    "protocol only: no game launch, no collection, no training",
+    "seed partitions are disjoint by design; dev and confirmation seeds are never trainable",
+    "diagnostic runs are not confirmation evidence"
+  ]
+}

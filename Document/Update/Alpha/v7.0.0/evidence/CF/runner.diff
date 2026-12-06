@@ -1,0 +1,226 @@
+# v7.0.0 CTRLFREQ-001 — the round's only code change: --decision-frames
+#
+# Two runners, one new switch each (type=int, default 2 = DECISION_FRAMES).
+# Additive only: every hunk below either adds the flag / its help, threads the
+# value through run_episode's per-decision frame loop, or records it in the
+# summary.  The default path was A/B'd at 60/60 (v432) and 240/240 (v450)
+# episode records after normalising wall_s / spawn_ms / engine pid.
+#
+# tools/rl/v432_fork_arm.py
+#   before sha256 c018758b0ecdb8510067bcedb2d0dd543d0e89cf19476d560dfbd3fedb1fb10d
+#   after  sha256 33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede
+#   after  bytes  123448
+#
+# tools/rl/v450_cf_label.py
+#   before sha256 978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420
+#   after  sha256 b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947
+#   after  bytes  67077
+#
+# Diff summary (lines added/removed, per file):
+#   v432: +43 -10 (incl. +++/--- headers)
+#   v450: +28 -2 (incl. +++/--- headers)
+#   removed lines are docstring/signature lines that were replaced in place;
+#   no pre-existing executable line lost its behaviour.
+
+--- a/tools/rl/v432_fork_arm.py
++++ b/tools/rl/v432_fork_arm.py
+@@ -128,6 +128,18 @@
+ ``{"invalid": true, "error": "..."}`` — never dropped, never retried into a
+ plausible-looking result.
+ 
++``--decision-frames N`` (v7.0.0 CTRLFREQ-001, added 2026-11-22)
++-------------------------------------------------------------
++One switch, and it moves exactly one thing: **how many frames each decision
++executes**.  ``DECISION_FRAMES = 2`` stays the module default and the argument's
++default, so every command written before v7.0.0 reproduces its episode records
++field for field.  ``--mode fidelity``'s prefix walk, the 18 constant candidates
++and the duplicate spawns step **one frame at a time** and are untouched; so are
++the observation, the model, the 18 candidates, the death rule and the reward.
++Only :func:`run_episode`'s inner ``for _frame in range(...)`` and the
++``decision_frames`` field it records read the value.  That is the whole of
++``PREREGISTRATION_CTRLFREQ_001.md`` §1's "唯一代码改动".
++
+ Not in this file
+ ----------------
+ * No pixel arms: obs-v3 needs the GL path, which makes ``PARK`` refuse
+@@ -962,8 +974,14 @@
+ 
+ def run_episode(parent: ForkParent, *, mode: str, episode: int, policy_seed: int,
+                 decisions: int, decide: Decide, learn: Learn | None,
+-                constant_cand: int | None = None) -> dict[str, Any]:
+-    """One ``SPAWN -> decisions x 2 frames -> QUIT`` episode on a parked parent.
++                constant_cand: int | None = None,
++                decision_frames: int = DECISION_FRAMES) -> dict[str, Any]:
++    """One ``SPAWN -> decisions x decision_frames frames -> QUIT`` episode.
++
++    ``decision_frames`` is v7.0.0 §1's single factor: the number of frames the
++    child executes per decision.  It defaults to the frozen module constant
++    :data:`DECISION_FRAMES` (2), so a caller that does not pass it gets exactly
++    the v4.3.2/v4.5.0 arithmetic.
+ 
+     ``decide(state, hazards, decision) -> (cand, logp)`` is the only thing the
+     arms change (policy logits / uniform random / fixed candidate).  The step
+@@ -982,7 +1000,7 @@
+     record: dict[str, Any] = {
+         "schema": SCHEMA_EPISODE, "mode": mode, "episode": int(episode),
+         "policy_seed": int(policy_seed), "window": int(parent.window),
+-        "decisions_cap": int(decisions), "decision_frames": DECISION_FRAMES,
++        "decisions_cap": int(decisions), "decision_frames": int(decision_frames),
+         "return_decisions": 0.0, "survived": False, "wall_s": None, "frames": 0,
+         "first_death_offset": None, "first_death_frame": None, "terminal": None,
+         "decisions_executed": 0, "invalid": False, "error": None,
+@@ -1028,7 +1046,7 @@
+                 raise EpisodeError(f"decision {decision}: cand {cand} outside [0,18)")
+             mask = int(C.cand_to_mask(cand))
+             died_here = False
+-            for _frame in range(DECISION_FRAMES):
++            for _frame in range(int(decision_frames)):
+                 step = _step_fields(parent.child(handle, f"STEP {mask} 1"))
+                 if step["advanced"] == 1:
+                     frames += 1
+@@ -2022,13 +2040,18 @@
+     if args.mode == "eval" and not args.load_policy:
+         out.append("eval without --load-policy: a freshly initialised policy is "
+                    "evaluated (control condition, not arm A-v2)")
++    if int(getattr(args, "decision_frames", DECISION_FRAMES)) != DECISION_FRAMES:
++        out.append(f"--decision-frames {int(args.decision_frames)} overrides the "
++                   f"frozen {DECISION_FRAMES} frames per decision (v7.0.0 §1's "
++                   f"single factor)")
+     return out
+ 
+ 
+ def summarise(records: Sequence[dict[str, Any]], *, mode: str,
+               windows: Sequence[int], policy_seed: int, decisions: int,
+               episodes_requested: int, wall_s: float, gate: dict[str, Any],
+-              extra: dict[str, Any]) -> dict[str, Any]:
++              extra: dict[str, Any],
++              decision_frames: int = DECISION_FRAMES) -> dict[str, Any]:
+     good = [row for row in records if not row.get("invalid")]
+     bad = [row for row in records if row.get("invalid")]
+     returns = [float(row["return_decisions"]) for row in good]
+@@ -2069,7 +2092,7 @@
+         "window_split": {str(window): ("train" if window in TRAIN_WINDOWS else "dev")
+                          for window in windows},
+         "policy_seed": int(policy_seed), "decisions_cap": int(decisions),
+-        "decision_frames": DECISION_FRAMES,
++        "decision_frames": int(decision_frames),
+         "episodes_requested": int(episodes_requested),
+         "episodes_valid": len(good), "episodes_invalid": len(bad),
+         "invalid_errors": [row.get("error") for row in bad][:20],
+@@ -2126,6 +2149,10 @@
+     parser.add_argument("--policy-seed", type=int, default=0)
+     parser.add_argument("--episodes", type=int, default=100)
+     parser.add_argument("--decisions", type=int, default=DEFAULT_DECISIONS)
++    parser.add_argument("--decision-frames", type=int, default=DECISION_FRAMES,
++                        help="frames executed per decision (v7.0.0 §1's single "
++                             f"factor; the frozen default is {DECISION_FRAMES}, and "
++                             "1 / 4 are the new levels).  Default path unchanged")
+     parser.add_argument("--out", default="",
+                         help="JSONL for episode records (fidelity: the JSON report)")
+     parser.add_argument("--ckpt", default="", help="save the trained policy here")
+@@ -2161,6 +2188,9 @@
+     parser.add_argument("--tag", default="")
+     args = parser.parse_args(argv)
+ 
++    if int(args.decision_frames) < 1:
++        raise SystemExit(f"--decision-frames must be >= 1, got {args.decision_frames}")
++
+     if args.mode != "train":
+         args.eval_only = True
+     if args.mode == "constant":
+@@ -2200,7 +2230,8 @@
+ 
+     log(f"mode={args.mode} seeds={seeds} policy_seed={args.policy_seed} "
+         f"learner={args.learner} episodes={args.episodes} "
+-        f"decisions={args.decisions} out={out_path}")
++        f"decisions={args.decisions} decision_frames={args.decision_frames} "
++        f"out={out_path}")
+     log(f"engine={args.engine} data_source={args.data_source} run_dir={run_dir}")
+ 
+     started = time.perf_counter()
+@@ -2307,7 +2338,8 @@
+                 parent, mode=args.mode, episode=episode,
+                 policy_seed=args.policy_seed, decisions=int(args.decisions),
+                 decide=arm["decide"], learn=arm["learn"],
+-                constant_cand=cand)
++                constant_cand=cand,
++                decision_frames=int(args.decision_frames))
+             record["arm_kind"] = arm["kind"]
+             records.append(record)
+             _write_jsonl(out_path, record)
+@@ -2378,7 +2410,8 @@
+                         policy_seed=args.policy_seed, decisions=int(args.decisions),
+                         episodes_requested=len(schedule),
+                         wall_s=time.perf_counter() - started, gate=gate,
+-                        extra=extra)
++                        extra=extra,
++                        decision_frames=int(args.decision_frames))
+     _write_json(run_dir / "summary.json", summary)
+ 
+     if args.ckpt and arm.get("policy") is not None:
+
+--- a/tools/rl/v450_cf_label.py
++++ b/tools/rl/v450_cf_label.py
+@@ -59,6 +59,19 @@
+ ``H_DEFAULT   = 120``  every label in ``--mode collect`` (20 decisions).
+ A state's label is *one* number per candidate: ``safe`` and ``alive_frames``.
+ 
++``--decision-frames N`` (v7.0.0 CTRLFREQ-001, added 2026-11-22)
++---------------------------------------------------------------
++**Evaluation path only.**  ``DECISION_FRAMES = 2`` stays the module default and the
++argument's default, so every v4.5.0/v5.x invocation reproduces its records field
++for field.  ``--mode eval`` now hands the value to
++``v432_fork_arm.run_episode``'s ``decision_frames``; the behaviour policy, the
++observation, the 4 dev windows, the 300 episodes per window and the RNG rule
++(``torch.Generator().manual_seed(seed * 1000 + 7)``, ``softmax(z / 1.0)``) are
++untouched.  ``--mode collect`` deliberately keeps the frozen
++:data:`DECISION_FRAMES` on the parent's own 2-frame advance and ``--mode train``
++never executes a frame, so the labelling and training arithmetic of v4.5.0/§2.2
++cannot move (see the RUN.md of v7.0.0).
++
+ Failure policy (fail closed)
+ ---------------------------
+ * a labeler selfcheck mismatch exits 2 and voids the round (prereg S-label);
+@@ -1150,6 +1163,12 @@
+     # (300), so every v4.5.0 invocation reproduces its arithmetic bit for bit; it
+     # only raises this run's episode cap (the v5.2.0 evaluation budget, 600).
+     decisions = int(getattr(args, "decisions", DECISIONS))
++    # v7.0.0 CTRLFREQ-001 §1: --decision-frames is a NEW switch whose default is
++    # DECISION_FRAMES (2), so every earlier invocation reproduces its episodes bit
++    # for bit; only --mode eval reads it (collect/train keep the frozen 2 frames).
++    frames_per_decision = int(getattr(args, "decision_frames", DECISION_FRAMES))
++    if frames_per_decision < 1:
++        raise CfError(f"--decision-frames must be >= 1, got {frames_per_decision}")
+     if kind not in ("greedy", "stochastic"):
+         raise CfError(f"--mode-kind must be greedy or stochastic, got {kind!r}")
+     windows = DEV_WINDOWS if split == "dev" else TRAIN_WINDOWS
+@@ -1182,6 +1201,7 @@
+         "seed": seed, "mode_kind": kind, "split": split,
+         "windows": list(windows), "episodes_per_window": int(args.episodes),
+         "decisions_cap": decisions,
++        "decision_frames": frames_per_decision,
+         "ckpt": ckpt_info, "engine": engine, "launch_env": prepare_env(),
+         "temperature": TEMPERATURE if kind == "stochastic" else None,
+         "sampler": ({"kind": "torch.multinomial", "generator_seed": seed * 1000 + 7}
+@@ -1210,7 +1230,8 @@
+             for episode in range(int(args.episodes)):
+                 record = m.run_episode(
+                     parent, mode="eval", episode=episode, policy_seed=seed,
+-                    decisions=decisions, decide=decide, learn=None)
++                    decisions=decisions, decide=decide, learn=None,
++                    decision_frames=frames_per_decision)
+                 record.update({"schema": SCHEMA_EVAL, "seed": seed,
+                                "mode_kind": kind, "split": split,
+                                "ckpt_sha256": ckpt_info["sha256"]})
+@@ -1348,6 +1369,11 @@
+     parser.add_argument("--decisions", type=int, default=DECISIONS,
+                         help="eval only: per-episode decision cap (v5.2.0 added "
+                              f"this switch; default is the frozen {DECISIONS})")
++    parser.add_argument("--decision-frames", type=int, default=DECISION_FRAMES,
++                        help="eval only: frames executed per decision (v7.0.0 §1's "
++                             f"single factor; default is the frozen {DECISION_FRAMES}). "
++                             "collect/train always keep "
++                             f"{DECISION_FRAMES}")
+     parser.add_argument("--limit-states", type=int, default=0,
+                         help="diagnostic only: stop each window after N states; "
+                              "requires --labels-out")

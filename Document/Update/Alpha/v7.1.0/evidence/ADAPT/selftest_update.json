@@ -1,0 +1,52 @@
+{
+ "schema": "v710-adapt-selftest/1",
+ "producer": "tools/rl/v710_adapt.py (live engine run, HarnessClient role=shadow)",
+ "created_at": "2026-11-22T01:23:59+0800",
+ "requirement": "--mode adapt must apply v432_fork_arm.make_arm's --learner repair update verbatim: same weights, same synthetic episode (37 decisions, 36 survived), same Adam",
+ "decisions": 37,
+ "rewards": "1 for decisions 0..35, 0 on decision 36",
+ "reference": "v432_fork_arm.make_arm(learner='repair')['learn']",
+ "candidate": "v710_adapt.make_adapt_update",
+ "lr": 0.003,
+ "entropy_beta": 0.01,
+ "gamma": 0.99,
+ "clip": 1.0,
+ "parameters": 4,
+ "per_parameter": {
+  "net.0.weight": {
+   "allclose": true,
+   "bitwise_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "net.0.bias": {
+   "allclose": true,
+   "bitwise_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "net.2.weight": {
+   "allclose": true,
+   "bitwise_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "net.2.bias": {
+   "allclose": true,
+   "bitwise_equal": true,
+   "max_abs_diff": 0.0
+  }
+ },
+ "max_abs_diff": 0.0,
+ "bitwise_identical": true,
+ "candidate_stats": {
+  "episode": 0,
+  "decisions": 37,
+  "loss": -0.1063087210059166,
+  "policy_loss": -0.08150509744882584,
+  "entropy_mean": 2.4803624153137207,
+  "g_mean": 16.06732050515621,
+  "g_std": 9.120362858004775,
+  "g_max": 30.358678195042614,
+  "grad_norm": 0.0
+ },
+ "all_pass": true,
+ "verdict": "PASS: this file's update is bit-identical to v432's --learner repair"
+}

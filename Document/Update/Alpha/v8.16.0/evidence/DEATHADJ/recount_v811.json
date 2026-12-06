@@ -1,0 +1,49 @@
+{
+ "schema": "v8160-deathadj-recount/1",
+ "producer": "tools/rl/v8g0_deathadj.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged bomb rule, 900-decision death-adjacent sampling: the last 20 decisions before the death, 36-way labels at H = 120/240/600)",
+ "created_at": "2026-11-22T14:14:00+0800",
+ "requirement": "v8.15.0 measured critical = 0 / 10,008 on the v8.11 states; this round must not quote that number without recomputing it, so the screen is repeated here with this round's own reduction",
+ "source": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v8.11.0/evidence/EVENTSAMPLE/labels_events.jsonl",
+  "sha256": "ec9c802a87a8beb954545952663b10b6582bc91c83674603ef34322420a0a5da",
+  "bytes": 97313721,
+  "rows": 10008
+ },
+ "H": 120,
+ "critical_definition": "max(alive_frames over the 36 actions) < H",
+ "diff_definition": "max(alive_frames over the 18 bomb=1 branches) > max(alive_frames over the 18 bomb=0 branches)",
+ "states": 10008,
+ "critical": 0,
+ "critical_fraction": 0.0,
+ "diff_states_all": 0,
+ "diff_fraction_all": 0.0,
+ "diff_states_of_critical": 0,
+ "diff_fraction_of_critical": null,
+ "mirror_diff_states_of_critical": 0,
+ "max_alive_frames_histogram": {
+  "120": 10008
+ },
+ "by_bombs_remaining": {
+  "3": {
+   "states": 902,
+   "critical": 0,
+   "diff_critical": 0
+  },
+  "2": {
+   "states": 6382,
+   "critical": 0,
+   "diff_critical": 0
+  },
+  "1": {
+   "states": 2724,
+   "critical": 0,
+   "diff_critical": 0
+  }
+ },
+ "reference": {
+  "arm": "v8.15.0 CRITICAL-001 — screen of the 10,008 v8.11 states",
+  "states": 10008,
+  "critical": 0,
+  "source": "Document/Update/Alpha/v8.15.0/evidence/CRITICAL/RUN.md (recomputed by --mode recount-v811 in this round)"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "schema": "v8a0-hazfix-preflight/1",
+ "producer": "tools/rl/v8a0_hazfix.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged, replayed to record the hazard fields v8.6.0 did not store)",
+ "created_at": "2026-11-22T11:54:27+0800",
+ "prereg": {
+  "path": "Document/Update/Alpha/v8.10.0/PREREGISTRATION_HAZFIX_001.md",
+  "exists": true,
+  "sha256": "fbc2f1937d44166db2f81c9984b3fd2da6de57a8c230240dd5d9bf28eb06ce7b",
+  "bytes": 4424
+ },
+ "self": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v8a0_hazfix.py",
+  "sha256": "72d4c47f6255d3f1db103f504fb97cea8e5b6bed64718691735c9ff61b2970fc"
+ },
+ "pins": {
+  "pinned": {
+   "tools/rl/v860_bombdag.py": {
+    "sha256": "3433ae743cc224cae436b6e2192654e30eabe5f05f9053218969e52bdc47cf8a",
+    "expected": "3433ae743cc224cae436b6e2192654e30eabe5f05f9053218969e52bdc47cf8a",
+    "match": true
+   },
+   "tools/rl/v450_cf_label.py": {
+    "sha256": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "expected": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "match": true
+   },
+   "tools/rl/v432_fork_arm.py": {
+    "sha256": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "expected": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "match": true
+   },
+   "tools/rl/v431_arm_a.py": {
+    "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "expected": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "match": true
+   },
+   "tools/rl/v800_bomb.py": {
+    "sha256": "5d85bcb016a0eebbfb0fd101b2406c1841d8481468e057104b67c57120c0d7bf",
+    "expected": "5d85bcb016a0eebbfb0fd101b2406c1841d8481468e057104b67c57120c0d7bf",
+    "match": true
+   },
+   "tools/rl/v830_bombpol.py": {
+    "sha256": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "expected": "a8c6d3065c968dbd546e9b37f389d3f786404821b8b5fa53e25d520549c58e1c",
+    "match": true
+   },
+   "touhou_rl/v420/contracts.py": {
+    "sha256": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "expected": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "match": true
+   },
+   "touhou_rl/v400/gym/actions.py": {
+    "sha256": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "expected": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "match": true
+   }
+  },
+  "all_match": true
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "feature_dim": 106,
+ "r5": {
+  "rule": "staged",
+  "thresholds_px": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "gate": "nearest_all_px < threshold and bombs_remaining > 0",
+  "source": "Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md 1 (tools/rl/v800_bomb.py::rule_gate / STAGED_THRESHOLDS)"
+ },
+ "replay": {
+  "source": "tools/rl/v860_bombdag.py --mode collect (same seeds, windows, prefix, behaviour policy, stop rule)",
+  "v860_label_file": {
+   "path": ".tmp_v860_bombdag/labels_bombdag.jsonl",
+   "sha256": "e1f47805efdd37bb92d15c51898aacbef0ca13995a200d7d2e087cd919543c68",
+   "expected": "e1f47805efdd37bb92d15c51898aacbef0ca13995a200d7d2e087cd919543c68",
+   "match": true
+  },
+  "labels_reused_not_recollected": true,
+  "relabeled_actions": 0
+ },
+ "p0": {
+  "min_hit_rate": 0.99,
+  "min_positives_per_segment": 50,
+  "min_negatives_per_segment": 50
+ },
+ "all_pass": true
+}

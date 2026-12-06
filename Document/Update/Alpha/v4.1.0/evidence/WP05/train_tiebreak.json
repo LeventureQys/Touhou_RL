@@ -1,0 +1,4202 @@
+{
+ "schema": "v410-wp05.13-tiebreak-evidence/1",
+ "kind": "wp05.13-tiebreak",
+ "wp": "WP05.13",
+ "version": "v4.1.0",
+ "generated_at": "2026-11-13T08:04:31Z",
+ "eval_generated_at": "2026-11-13T08:15:28Z",
+ "title": "WP05.13 tie-break re-targeting: 5,000-step B0 on the 15 beta=0.5 shards with the idle-tied DAgger rows re-labelled to a tied non-idle action, and 20 dev episodes",
+ "one_line": "Re-labelling the 34,732/52,500 idle-and-tied DAgger rows removes idle from the DAgger targets entirely (0.00 %; mix prior 8.79 % from S1 only) and the 20 dev idle falls from 62.84 % to 18.50 %, but the result stays 0/20 clears with mean 1721.3 frames versus 1689.1: the tie-break prior explains the label distribution, not the 0/20.",
+ "question": "IDLE_DIAG.md §7 showed 66.16 % of the DAgger labels are idle because 'first maximum' picks candidate 0 in every tie and idle is never the unique best action. WP05.12 down-weighted idle in the loss (dev idle 62.84 % -> 59.77 %, still 0/20). WP05.13 moves the label itself: only the idle-and-tied rows are re-labelled to a tied non-idle action, everything else is held fixed, and the 20 dev suite asks whether the tie-break prior was the binding constraint.",
+ "design": {
+  "gate": "chosen == 0 (idle), idle is inside the maximiser set, and the maximiser set contains at least one candidate != 0",
+  "score_recovery": "true[i] = raw_geo_score[i] + discount * (i != chosen); raw_geo_score is stored post-discount",
+  "discount": 5.0,
+  "discount_source": "shard.json:teacher.unverified_discount",
+  "epsilon": 1e-06,
+  "maximiser_set": "{i : max(true) - true[i] <= epsilon}",
+  "target_rule": "non_idle_tied[(row_index + stable_row_hash(shard, row)) % len(non_idle_tied)]; stable_row_hash = first 16 hex digits of sha256('<shard>:<row>')",
+  "non_idle_definition": "candidate != 0; candidate 9 (focus-idle) is a non-idle candidate by this definition and is recorded separately in the histogram",
+  "unchanged_rows": "every row outside the gate keeps its original chosen",
+  "label_status": "exploratory: the tie-break target was never verified by the engine, only the original chosen candidate was"
+ },
+ "inputs": {
+  "shards": ".tmp_v410_wp05_round2/shards/dagger-s0d1seed2025..2039 (15 shards / 52,500 decisions, read-only)",
+  "converted_labels": ".tmp_v410_wp05_train_beta05_5k/labels (the 5k-none run's WP05.2 conversion, read-only)",
+  "evidence": [
+   "evidence/WP05/IDLE_DIAG.md",
+   "evidence/WP05/idle_diag.json",
+   "evidence/WP05/train_beta05_5k.json",
+   "evidence/WP05/train_beta05_20k.json",
+   "evidence/WP05/train_classweight.json"
+  ],
+  "engine": {
+   "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+   "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6"
+  }
+ },
+ "commands": {
+  "plan": "python -m touhou_rl.v410.dagger.tiebreak --shards-root .tmp_v410_wp05_round2/shards --seeds 2025-2039 --out .tmp_v410_wp05_tiebreak/tiebreak_plan.json --rows-out .tmp_v410_wp05_tiebreak/tiebreak_rows.jsonl",
+  "train": "python -m touhou_rl.v410.dagger.train train --steps 5000 --batch-size 128 --seed 0 --s1-share 0.2 --device auto --shard-seeds 2025-2039 --shards-root .tmp_v410_wp05_round2/shards --labels-dir .tmp_v410_wp05_train_beta05_5k/labels --workdir .tmp_v410_wp05_tiebreak --target-mode tie-nonidle --out .tmp_v410_wp05_tiebreak/train_run.json",
+  "eval": "xvfb-run -a -s '-screen 0 1024x768x24' python tools/rl/v410_student_eval.py --engine <rl_v3> --data-dir /root/v400-data/game --checkpoint .tmp_v410_wp05_tiebreak/b0_s0_dagger_step5000.pt --seeds 1000-1019 --stage 0 --difficulty normal --max-frames 19887 --stop-on-death --out .tmp_v410_wp05_tiebreak/eval_dev20.json",
+  "drivers": [
+   ".tmp_v410_wp05_tiebreak/logs/run_train.sh",
+   ".tmp_v410_wp05_tiebreak/logs/run_eval.sh"
+  ]
+ },
+ "plan": {
+  "source": "tiebreak_plan.json",
+  "rows": 52500,
+  "changed_rows": 34732,
+  "changed_share": 0.661562,
+  "rows_chosen_idle": 34732,
+  "rows_idle_tied": 34732,
+  "unchanged_idle_rows": 0,
+  "rows_chosen_not_maximiser": 0,
+  "tie_set_size": {
+   "1": 11287,
+   "2": 2429,
+   "3": 1351,
+   "4": 1342,
+   "5": 770,
+   "6": 707,
+   "7": 239,
+   "8": 1074,
+   "9": 4110,
+   "10": 1713,
+   "11": 82,
+   "12": 2178,
+   "13": 83,
+   "14": 96,
+   "15": 1266,
+   "16": 125,
+   "17": 244,
+   "18": 23404
+  },
+  "changed_pool_size": {
+   "1": 36,
+   "2": 18,
+   "3": 49,
+   "4": 33,
+   "5": 132,
+   "6": 189,
+   "7": 1001,
+   "8": 4093,
+   "9": 1708,
+   "10": 82,
+   "11": 2174,
+   "12": 83,
+   "13": 95,
+   "14": 1266,
+   "15": 125,
+   "16": 244,
+   "17": 23404
+  },
+  "targets_before": [
+   34732,
+   410,
+   1696,
+   5447,
+   425,
+   473,
+   1714,
+   5419,
+   365,
+   0,
+   40,
+   573,
+   447,
+   127,
+   56,
+   363,
+   131,
+   82
+  ],
+  "targets_after": [
+   0,
+   2902,
+   3350,
+   7218,
+   2121,
+   3087,
+   3390,
+   7154,
+   2036,
+   2690,
+   2667,
+   2282,
+   2526,
+   1914,
+   2639,
+   2221,
+   2315,
+   1988
+  ],
+  "target_share_before": [
+   0.661562,
+   0.00781,
+   0.032305,
+   0.103752,
+   0.008095,
+   0.00901,
+   0.032648,
+   0.103219,
+   0.006952,
+   0.0,
+   0.000762,
+   0.010914,
+   0.008514,
+   0.002419,
+   0.001067,
+   0.006914,
+   0.002495,
+   0.001562
+  ],
+  "target_share_after": [
+   0.0,
+   0.055276,
+   0.06381,
+   0.137486,
+   0.0404,
+   0.0588,
+   0.064571,
+   0.136267,
+   0.038781,
+   0.051238,
+   0.0508,
+   0.043467,
+   0.048114,
+   0.036457,
+   0.050267,
+   0.042305,
+   0.044095,
+   0.037867
+  ],
+  "delta_per_class": [
+   -34732,
+   2492,
+   1654,
+   1771,
+   1696,
+   2614,
+   1676,
+   1735,
+   1671,
+   2690,
+   2627,
+   1709,
+   2079,
+   1787,
+   2583,
+   1858,
+   2184,
+   1906
+  ],
+  "changed_target_counts": [
+   0,
+   2492,
+   1654,
+   1771,
+   1696,
+   2614,
+   1676,
+   1735,
+   1671,
+   2690,
+   2627,
+   1709,
+   2079,
+   1787,
+   2583,
+   1858,
+   2184,
+   1906
+  ],
+  "changed_target_share": [
+   0.0,
+   0.071749,
+   0.047622,
+   0.05099,
+   0.048831,
+   0.075262,
+   0.048255,
+   0.049954,
+   0.048111,
+   0.07745,
+   0.075636,
+   0.049205,
+   0.059858,
+   0.051451,
+   0.074369,
+   0.053495,
+   0.062881,
+   0.054877
+  ],
+  "distinct_changed_targets": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "aggregates": {
+   "idle_before": 0.661562,
+   "idle_after": 0.0,
+   "focus_before": 0.034648,
+   "focus_after": 0.40461,
+   "focus_idle_after": 2690,
+   "horizontal_EW_after": 0.273752,
+   "vertical_NS_after": 0.114076,
+   "diagonal_after": 0.207562
+  },
+  "per_shard": [
+   {
+    "seed": 2025,
+    "shard": "dagger-s0d1seed2025",
+    "rows": 3500,
+    "rows_chosen_idle": 2340,
+    "changed_rows": 2340,
+    "changed_share": 0.668571
+   },
+   {
+    "seed": 2026,
+    "shard": "dagger-s0d1seed2026",
+    "rows": 3500,
+    "rows_chosen_idle": 2321,
+    "changed_rows": 2321,
+    "changed_share": 0.663143
+   },
+   {
+    "seed": 2027,
+    "shard": "dagger-s0d1seed2027",
+    "rows": 3500,
+    "rows_chosen_idle": 2211,
+    "changed_rows": 2211,
+    "changed_share": 0.631714
+   },
+   {
+    "seed": 2028,
+    "shard": "dagger-s0d1seed2028",
+    "rows": 3500,
+    "rows_chosen_idle": 2256,
+    "changed_rows": 2256,
+    "changed_share": 0.644571
+   },
+   {
+    "seed": 2029,
+    "shard": "dagger-s0d1seed2029",
+    "rows": 3500,
+    "rows_chosen_idle": 2401,
+    "changed_rows": 2401,
+    "changed_share": 0.686
+   },
+   {
+    "seed": 2030,
+    "shard": "dagger-s0d1seed2030",
+    "rows": 3500,
+    "rows_chosen_idle": 2287,
+    "changed_rows": 2287,
+    "changed_share": 0.653429
+   },
+   {
+    "seed": 2031,
+    "shard": "dagger-s0d1seed2031",
+    "rows": 3500,
+    "rows_chosen_idle": 2318,
+    "changed_rows": 2318,
+    "changed_share": 0.662286
+   },
+   {
+    "seed": 2032,
+    "shard": "dagger-s0d1seed2032",
+    "rows": 3500,
+    "rows_chosen_idle": 2274,
+    "changed_rows": 2274,
+    "changed_share": 0.649714
+   },
+   {
+    "seed": 2033,
+    "shard": "dagger-s0d1seed2033",
+    "rows": 3500,
+    "rows_chosen_idle": 2435,
+    "changed_rows": 2435,
+    "changed_share": 0.695714
+   },
+   {
+    "seed": 2034,
+    "shard": "dagger-s0d1seed2034",
+    "rows": 3500,
+    "rows_chosen_idle": 2370,
+    "changed_rows": 2370,
+    "changed_share": 0.677143
+   },
+   {
+    "seed": 2035,
+    "shard": "dagger-s0d1seed2035",
+    "rows": 3500,
+    "rows_chosen_idle": 2394,
+    "changed_rows": 2394,
+    "changed_share": 0.684
+   },
+   {
+    "seed": 2036,
+    "shard": "dagger-s0d1seed2036",
+    "rows": 3500,
+    "rows_chosen_idle": 2266,
+    "changed_rows": 2266,
+    "changed_share": 0.647429
+   },
+   {
+    "seed": 2037,
+    "shard": "dagger-s0d1seed2037",
+    "rows": 3500,
+    "rows_chosen_idle": 2349,
+    "changed_rows": 2349,
+    "changed_share": 0.671143
+   },
+   {
+    "seed": 2038,
+    "shard": "dagger-s0d1seed2038",
+    "rows": 3500,
+    "rows_chosen_idle": 2209,
+    "changed_rows": 2209,
+    "changed_share": 0.631143
+   },
+   {
+    "seed": 2039,
+    "shard": "dagger-s0d1seed2039",
+    "rows": 3500,
+    "rows_chosen_idle": 2301,
+    "changed_rows": 2301,
+    "changed_share": 0.657429
+   }
+  ],
+  "checks": [
+   {
+    "check": "rows == sum(per_shard.rows)",
+    "ok": true,
+    "detail": 52500
+   },
+   {
+    "check": "changed == sum(per_shard.changed)",
+    "ok": true,
+    "detail": 34732
+   },
+   {
+    "check": "targets_before sums to rows",
+    "ok": true,
+    "detail": 52500
+   },
+   {
+    "check": "targets_after sums to rows",
+    "ok": true,
+    "detail": 52500
+   },
+   {
+    "check": "every changed target is in its own tie set and non-idle",
+    "ok": true,
+    "detail": 34732
+   },
+   {
+    "check": "idle target count fell by exactly the changed rows",
+    "ok": true,
+    "detail": [
+     34732,
+     0
+    ]
+   },
+   {
+    "check": "chosen is a maximiser on every row",
+    "ok": true,
+    "detail": 52500
+   },
+   {
+    "check": "a row whose chosen is not a maximiser keeps its label",
+    "ok": true,
+    "detail": 0
+   }
+  ]
+ },
+ "probe": {
+  "source": "probe2.json (run-directory measurement)",
+  "rows": 52500,
+  "changed_all_nonidle": 34732,
+  "changed_direction_only": 34696,
+  "rows_with_all_8_focus_pairs_equal": 23488,
+  "focus_pairs_equal_total": 285523,
+  "focus_pairs_equal_max": 420000,
+  "rows_whose_only_tied_nonidle_is_focus_idle": 0
+ },
+ "train": {
+  "budget": {
+   "steps": 5000,
+   "batch_size": 128,
+   "optimizer": "AdamW",
+   "lr": 0.0003,
+   "weight_decay": 0.0001,
+   "grad_clip": 5.0,
+   "seed": 0,
+   "epochs": 1,
+   "steps_per_epoch": 5000
+  },
+  "mix_realized": {
+   "steps": 5000,
+   "batch_size": 128,
+   "samples": 640000,
+   "s1_samples": 128000,
+   "dagger_samples": 512000,
+   "s1_share": 0.2,
+   "dagger_share": 0.8,
+   "s1_rows_per_step": {
+    "25": 2000,
+    "26": 3000
+   },
+   "sample_weight": 1.0,
+   "class_weight_mode": "none",
+   "s1_stream_epochs": 3,
+   "dagger_stream_epochs": 10
+  },
+  "metrics": {
+   "loss": 2.034575572991371,
+   "top1": 0.35544375,
+   "macro_recall": 0.23873049143910008,
+   "macro_recall_classes": 18,
+   "samples": 640000,
+   "steps": 5000,
+   "loss_first_step": 2.8886890411376953,
+   "loss_last_step": 1.7643355131149292,
+   "loss_first_100": 2.682272913455963,
+   "loss_last_100": 1.7809913623332978,
+   "per_source": {
+    "s1": {
+     "samples": 128000,
+     "loss": 1.3599632648229598,
+     "top1": 0.605859375,
+     "macro_recall": 0.24338727291226234,
+     "majority_baseline_top1": 0.4393828125,
+     "per_class_recall": {
+      "0": 0.867925534752227,
+      "1": 0.04733333333333333,
+      "2": 0.4072220235967108,
+      "3": 0.6185029567382508,
+      "4": 0.04713804713804714,
+      "5": 0.08397435897435897,
+      "6": 0.3232763565446828,
+      "7": 0.6480893463265083,
+      "8": 0.15395381385584325,
+      "10": 0.034383954154727794,
+      "11": 0.3477982590885817,
+      "12": 0.45827182922675147,
+      "13": 0.014476614699331848,
+      "14": 0.0,
+      "15": 0.0445945945945946,
+      "16": 0.017674418604651163,
+      "17": 0.022968197879858657
+     }
+    },
+    "dagger": {
+     "samples": 512000,
+     "loss": 2.2032286532521246,
+     "top1": 0.29283984375,
+     "macro_recall": 0.19295303658948565,
+     "majority_baseline_top1": 0.13749609375,
+     "per_class_recall": {
+      "1": 0.11108361322255612,
+      "2": 0.2601175534194575,
+      "3": 0.7153754368021819,
+      "4": 0.10237173281703775,
+      "5": 0.2127885380737596,
+      "6": 0.28787006454349867,
+      "7": 0.7121711469020462,
+      "8": 0.12210239870993751,
+      "9": 0.10760724499523355,
+      "10": 0.09485042817096118,
+      "11": 0.11789293900849476,
+      "12": 0.11206721597597111,
+      "13": 0.04190975753358668,
+      "14": 0.0808037622915776,
+      "15": 0.07919512645375669,
+      "16": 0.049811655218258366,
+      "17": 0.07218300788294091
+     }
+    }
+   },
+   "blocks": [
+    {
+     "steps": [
+      1,
+      100
+     ],
+     "count": 100,
+     "loss": 2.682272913455963,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 2.4787844717502594,
+       "top1": 0.217578125,
+       "macro_recall": 0.07950607885637999
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.733145061135292,
+       "top1": 0.178515625,
+       "macro_recall": 0.08103089947549257
+      }
+     }
+    },
+    {
+     "steps": [
+      101,
+      200
+     ],
+     "count": 100,
+     "loss": 2.5161256623268127,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 2.1937404051423073,
+       "top1": 0.36796875,
+       "macro_recall": 0.09952367886267748
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.596722011268139,
+       "top1": 0.20185546875,
+       "macro_recall": 0.10269358861405703
+      }
+     }
+    },
+    {
+     "steps": [
+      201,
+      300
+     ],
+     "count": 100,
+     "loss": 2.4175103235244753,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.9758969351649285,
+       "top1": 0.4484375,
+       "macro_recall": 0.11317659905566892
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.527913634479046,
+       "top1": 0.21162109375,
+       "macro_recall": 0.11415673299503667
+      }
+     }
+    },
+    {
+     "steps": [
+      301,
+      400
+     ],
+     "count": 100,
+     "loss": 2.384658350944519,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.899997040629387,
+       "top1": 0.46328125,
+       "macro_recall": 0.12845500890056863
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.505823689699173,
+       "top1": 0.21328125,
+       "macro_recall": 0.11452697296554813
+      }
+     }
+    },
+    {
+     "steps": [
+      401,
+      500
+     ],
+     "count": 100,
+     "loss": 2.33193877696991,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.8227431386709214,
+       "top1": 0.482421875,
+       "macro_recall": 0.1333261359996701
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.459237676858902,
+       "top1": 0.227734375,
+       "macro_recall": 0.12824966717325623
+      }
+     }
+    },
+    {
+     "steps": [
+      501,
+      600
+     ],
+     "count": 100,
+     "loss": 2.3022935461997984,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.7947373539209366,
+       "top1": 0.486328125,
+       "macro_recall": 0.1503498643539987
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.4291826248168946,
+       "top1": 0.23037109375,
+       "macro_recall": 0.13331095119995034
+      }
+     }
+    },
+    {
+     "steps": [
+      601,
+      700
+     ],
+     "count": 100,
+     "loss": 2.2811621165275575,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.7406096391379833,
+       "top1": 0.490234375,
+       "macro_recall": 0.1412279520360158
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.416300229728222,
+       "top1": 0.23359375,
+       "macro_recall": 0.13481685049512418
+      }
+     }
+    },
+    {
+     "steps": [
+      701,
+      800
+     ],
+     "count": 100,
+     "loss": 2.2600953125953676,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.6564023815095426,
+       "top1": 0.519140625,
+       "macro_recall": 0.14605852756135473
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.411018557846546,
+       "top1": 0.234375,
+       "macro_recall": 0.1369913793488617
+      }
+     }
+    },
+    {
+     "steps": [
+      801,
+      900
+     ],
+     "count": 100,
+     "loss": 2.243594605922699,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.7051138035953044,
+       "top1": 0.498046875,
+       "macro_recall": 0.15273570655690438
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.3782148331403734,
+       "top1": 0.24443359375,
+       "macro_recall": 0.14309526778820195
+      }
+     }
+    },
+    {
+     "steps": [
+      901,
+      1000
+     ],
+     "count": 100,
+     "loss": 2.2241773915290834,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.6414061792194843,
+       "top1": 0.5140625,
+       "macro_recall": 0.1616133299742194
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.3698702201247217,
+       "top1": 0.24541015625,
+       "macro_recall": 0.1422214350938532
+      }
+     }
+    },
+    {
+     "steps": [
+      1001,
+      1100
+     ],
+     "count": 100,
+     "loss": 2.1784321177005768,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.534723050892353,
+       "top1": 0.550390625,
+       "macro_recall": 0.19185301497924326
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.339359399676323,
+       "top1": 0.2537109375,
+       "macro_recall": 0.15489928163331346
+      }
+     }
+    },
+    {
+     "steps": [
+      1101,
+      1200
+     ],
+     "count": 100,
+     "loss": 2.1525278270244597,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.5160188294947148,
+       "top1": 0.5546875,
+       "macro_recall": 0.18384003666074936
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.3116550594568253,
+       "top1": 0.26455078125,
+       "macro_recall": 0.1578312820977352
+      }
+     }
+    },
+    {
+     "steps": [
+      1201,
+      1300
+     ],
+     "count": 100,
+     "loss": 2.162030175924301,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.4942695133388042,
+       "top1": 0.561328125,
+       "macro_recall": 0.19674198415199307
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.3289703249931337,
+       "top1": 0.254296875,
+       "macro_recall": 0.15415190846405616
+      }
+     }
+    },
+    {
+     "steps": [
+      1301,
+      1400
+     ],
+     "count": 100,
+     "loss": 2.1518090915679933,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.4389655038714408,
+       "top1": 0.57421875,
+       "macro_recall": 0.20156518819317493
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.330020008981228,
+       "top1": 0.25458984375,
+       "macro_recall": 0.1557261212949181
+      }
+     }
+    },
+    {
+     "steps": [
+      1401,
+      1500
+     ],
+     "count": 100,
+     "loss": 2.138330457210541,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.430842463672161,
+       "top1": 0.5921875,
+       "macro_recall": 0.20493145514169336
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.3152024641633036,
+       "top1": 0.25849609375,
+       "macro_recall": 0.15722633435160424
+      }
+     }
+    },
+    {
+     "steps": [
+      1501,
+      1600
+     ],
+     "count": 100,
+     "loss": 2.094323306083679,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.382805248349905,
+       "top1": 0.594921875,
+       "macro_recall": 0.22349829715970507
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.2722028508782386,
+       "top1": 0.27294921875,
+       "macro_recall": 0.1708680312022631
+      }
+     }
+    },
+    {
+     "steps": [
+      1601,
+      1700
+     ],
+     "count": 100,
+     "loss": 2.0769641637802123,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.4152077317237854,
+       "top1": 0.599609375,
+       "macro_recall": 0.22402534166924734
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.2424032971262933,
+       "top1": 0.2765625,
+       "macro_recall": 0.17705468994153917
+      }
+     }
+    },
+    {
+     "steps": [
+      1701,
+      1800
+     ],
+     "count": 100,
+     "loss": 2.084508113861084,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.3828720033168793,
+       "top1": 0.609375,
+       "macro_recall": 0.2296947737625057
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.259917142987251,
+       "top1": 0.2734375,
+       "macro_recall": 0.16970300094491558
+      }
+     }
+    },
+    {
+     "steps": [
+      1801,
+      1900
+     ],
+     "count": 100,
+     "loss": 2.0667927086353304,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.3300692573189736,
+       "top1": 0.6109375,
+       "macro_recall": 0.24491885111322742
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.250973570346832,
+       "top1": 0.28017578125,
+       "macro_recall": 0.1788201372095117
+      }
+     }
+    },
+    {
+     "steps": [
+      1901,
+      2000
+     ],
+     "count": 100,
+     "loss": 2.0741585302352905,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.2941508613526822,
+       "top1": 0.6296875,
+       "macro_recall": 0.2394617736847828
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.269160436093807,
+       "top1": 0.26845703125,
+       "macro_recall": 0.16663210308335663
+      }
+     }
+    },
+    {
+     "steps": [
+      2001,
+      2100
+     ],
+     "count": 100,
+     "loss": 2.0391326534748075,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.311988751590252,
+       "top1": 0.62265625,
+       "macro_recall": 0.2530865168636588
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.2209186151623728,
+       "top1": 0.28447265625,
+       "macro_recall": 0.18167272568879653
+      }
+     }
+    },
+    {
+     "steps": [
+      2101,
+      2200
+     ],
+     "count": 100,
+     "loss": 2.001484923362732,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.2863999247550963,
+       "top1": 0.62265625,
+       "macro_recall": 0.24874040266841746
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.1802561596035956,
+       "top1": 0.29931640625,
+       "macro_recall": 0.1953281001433178
+      }
+     }
+    },
+    {
+     "steps": [
+      2201,
+      2300
+     ],
+     "count": 100,
+     "loss": 2.0227734422683716,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.2537896260619164,
+       "top1": 0.64453125,
+       "macro_recall": 0.2539461959321069
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.2150193974375725,
+       "top1": 0.2857421875,
+       "macro_recall": 0.1857917576893717
+      }
+     }
+    },
+    {
+     "steps": [
+      2301,
+      2400
+     ],
+     "count": 100,
+     "loss": 2.014159474372864,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.2243453439325094,
+       "top1": 0.638671875,
+       "macro_recall": 0.26401503339026045
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.2116130024194716,
+       "top1": 0.28447265625,
+       "macro_recall": 0.18679392412217766
+      }
+     }
+    },
+    {
+     "steps": [
+      2401,
+      2500
+     ],
+     "count": 100,
+     "loss": 2.0026974630355836,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1998081848025322,
+       "top1": 0.660546875,
+       "macro_recall": 0.29757093950911856
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.2034197732806207,
+       "top1": 0.291015625,
+       "macro_recall": 0.18673688629927365
+      }
+     }
+    },
+    {
+     "steps": [
+      2501,
+      2600
+     ],
+     "count": 100,
+     "loss": 1.992216318845749,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.24135285243392,
+       "top1": 0.644921875,
+       "macro_recall": 0.2615823595957915
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.1799321591854097,
+       "top1": 0.2912109375,
+       "macro_recall": 0.19208246556704275
+      }
+     }
+    },
+    {
+     "steps": [
+      2601,
+      2700
+     ],
+     "count": 100,
+     "loss": 1.9486095273494721,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.222477835789323,
+       "top1": 0.6453125,
+       "macro_recall": 0.267657234574861
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.130142444372177,
+       "top1": 0.3123046875,
+       "macro_recall": 0.21090650863595345
+      }
+     }
+    },
+    {
+     "steps": [
+      2701,
+      2800
+     ],
+     "count": 100,
+     "loss": 1.9584519338607789,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.2141105324029922,
+       "top1": 0.64921875,
+       "macro_recall": 0.28402291917681344
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.144537290930748,
+       "top1": 0.30576171875,
+       "macro_recall": 0.20058495462932693
+      }
+     }
+    },
+    {
+     "steps": [
+      2801,
+      2900
+     ],
+     "count": 100,
+     "loss": 1.967218004465103,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.2092757917940617,
+       "top1": 0.648828125,
+       "macro_recall": 0.26716454277204543
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.1567035555839538,
+       "top1": 0.30263671875,
+       "macro_recall": 0.20512049692211493
+      }
+     }
+    },
+    {
+     "steps": [
+      2901,
+      3000
+     ],
+     "count": 100,
+     "loss": 1.9720206332206727,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.2202526018023492,
+       "top1": 0.659375,
+       "macro_recall": 0.26701119630495895
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.159962649643421,
+       "top1": 0.30166015625,
+       "macro_recall": 0.2034460181503657
+      }
+     }
+    },
+    {
+     "steps": [
+      3001,
+      3100
+     ],
+     "count": 100,
+     "loss": 1.9580414593219757,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.2249890953302383,
+       "top1": 0.650390625,
+       "macro_recall": 0.2711190196064783
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.1413045421242716,
+       "top1": 0.30595703125,
+       "macro_recall": 0.204180326923196
+      }
+     }
+    },
+    {
+     "steps": [
+      3101,
+      3200
+     ],
+     "count": 100,
+     "loss": 1.90901939868927,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1920311983674765,
+       "top1": 0.65859375,
+       "macro_recall": 0.29775415489352347
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.088266471028328,
+       "top1": 0.3244140625,
+       "macro_recall": 0.2244304167346448
+      }
+     }
+    },
+    {
+     "steps": [
+      3201,
+      3300
+     ],
+     "count": 100,
+     "loss": 1.90884663939476,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1796161457896233,
+       "top1": 0.661328125,
+       "macro_recall": 0.2829381323692775
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.0911542415618896,
+       "top1": 0.3216796875,
+       "macro_recall": 0.22089498213211375
+      }
+     }
+    },
+    {
+     "steps": [
+      3301,
+      3400
+     ],
+     "count": 100,
+     "loss": 1.9190770721435546,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.2231870710849762,
+       "top1": 0.651171875,
+       "macro_recall": 0.2768833870006365
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.093049591779709,
+       "top1": 0.31875,
+       "macro_recall": 0.21419977757584574
+      }
+     }
+    },
+    {
+     "steps": [
+      3401,
+      3500
+     ],
+     "count": 100,
+     "loss": 1.920394901037216,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1568031277507544,
+       "top1": 0.673828125,
+       "macro_recall": 0.2853783689279437
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.1112928286194803,
+       "top1": 0.31875,
+       "macro_recall": 0.21749507637661478
+      }
+     }
+    },
+    {
+     "steps": [
+      3501,
+      3600
+     ],
+     "count": 100,
+     "loss": 1.9142369425296784,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1760146729648113,
+       "top1": 0.6578125,
+       "macro_recall": 0.28070166594316837
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.0987925231456757,
+       "top1": 0.31728515625,
+       "macro_recall": 0.2190271643796257
+      }
+     }
+    },
+    {
+     "steps": [
+      3601,
+      3700
+     ],
+     "count": 100,
+     "loss": 1.8463048911094666,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1213252570480108,
+       "top1": 0.67265625,
+       "macro_recall": 0.2950530826011475
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.0275498166680337,
+       "top1": 0.337890625,
+       "macro_recall": 0.24141201329798237
+      }
+     }
+    },
+    {
+     "steps": [
+      3701,
+      3800
+     ],
+     "count": 100,
+     "loss": 1.8336728668212892,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.0918515004217624,
+       "top1": 0.67421875,
+       "macro_recall": 0.3022704573733838
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.019128206372261,
+       "top1": 0.3390625,
+       "macro_recall": 0.23561270036277418
+      }
+     }
+    },
+    {
+     "steps": [
+      3801,
+      3900
+     ],
+     "count": 100,
+     "loss": 1.859353061914444,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1124744925647974,
+       "top1": 0.678125,
+       "macro_recall": 0.3071727379586712
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.0460727110505106,
+       "top1": 0.3328125,
+       "macro_recall": 0.23083498454449494
+      }
+     }
+    },
+    {
+     "steps": [
+      3901,
+      4000
+     ],
+     "count": 100,
+     "loss": 1.8783756363391877,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.0810684092342853,
+       "top1": 0.690234375,
+       "macro_recall": 0.3096307866917512
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.077702413499355,
+       "top1": 0.323046875,
+       "macro_recall": 0.22568991444660605
+      }
+     }
+    },
+    {
+     "steps": [
+      4001,
+      4100
+     ],
+     "count": 100,
+     "loss": 1.8754905450344086,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1098543114960193,
+       "top1": 0.683984375,
+       "macro_recall": 0.3110495958551603
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.0668995872139933,
+       "top1": 0.32978515625,
+       "macro_recall": 0.2296541352053791
+      }
+     }
+    },
+    {
+     "steps": [
+      4101,
+      4200
+     ],
+     "count": 100,
+     "loss": 1.8085761880874633,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1441689014434815,
+       "top1": 0.67265625,
+       "macro_recall": 0.3160767232553833
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 1.9746780097484589,
+       "top1": 0.35830078125,
+       "macro_recall": 0.2613359070377394
+      }
+     }
+    },
+    {
+     "steps": [
+      4201,
+      4300
+     ],
+     "count": 100,
+     "loss": 1.7967389059066772,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.072570387646556,
+       "top1": 0.679296875,
+       "macro_recall": 0.2899894676144451
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 1.9777810156345368,
+       "top1": 0.35234375,
+       "macro_recall": 0.25266397253971723
+      }
+     }
+    },
+    {
+     "steps": [
+      4301,
+      4400
+     ],
+     "count": 100,
+     "loss": 1.8195744752883911,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.0720032911747694,
+       "top1": 0.6890625,
+       "macro_recall": 0.32888521768862766
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.006467291712761,
+       "top1": 0.35283203125,
+       "macro_recall": 0.2531501275080336
+      }
+     }
+    },
+    {
+     "steps": [
+      4401,
+      4500
+     ],
+     "count": 100,
+     "loss": 1.8018487632274627,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.0431741811335087,
+       "top1": 0.69921875,
+       "macro_recall": 0.32231509583499623
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 1.991517388820648,
+       "top1": 0.35087890625,
+       "macro_recall": 0.25009121510991367
+      }
+     }
+    },
+    {
+     "steps": [
+      4501,
+      4600
+     ],
+     "count": 100,
+     "loss": 1.8513742101192474,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1414247136563063,
+       "top1": 0.662109375,
+       "macro_recall": 0.2923740691869645
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 2.028861586749554,
+       "top1": 0.33818359375,
+       "macro_recall": 0.23289655212849786
+      }
+     }
+    },
+    {
+     "steps": [
+      4601,
+      4700
+     ],
+     "count": 100,
+     "loss": 1.7663708007335663,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.0724112335592508,
+       "top1": 0.68828125,
+       "macro_recall": 0.3148313677476162
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 1.939860700070858,
+       "top1": 0.37373046875,
+       "macro_recall": 0.2739760273412147
+      }
+     }
+    },
+    {
+     "steps": [
+      4701,
+      4800
+     ],
+     "count": 100,
+     "loss": 1.7897918343544006,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.1165677804499865,
+       "top1": 0.669140625,
+       "macro_recall": 0.3191662649057105
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 1.9580978512763978,
+       "top1": 0.36552734375,
+       "macro_recall": 0.2756625290637737
+      }
+     }
+    },
+    {
+     "steps": [
+      4801,
+      4900
+     ],
+     "count": 100,
+     "loss": 1.7482288694381714,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.0744114208966493,
+       "top1": 0.691796875,
+       "macro_recall": 0.3338114343019353
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 1.9166832253336907,
+       "top1": 0.3759765625,
+       "macro_recall": 0.27157234658524665
+      }
+     }
+    },
+    {
+     "steps": [
+      4901,
+      5000
+     ],
+     "count": 100,
+     "loss": 1.7809913623332978,
+     "per_source": {
+      "s1": {
+       "samples": 2560,
+       "loss": 1.0790587916970253,
+       "top1": 0.6875,
+       "macro_recall": 0.32537306004677014
+      },
+      "dagger": {
+       "samples": 10240,
+       "loss": 1.95647451877594,
+       "top1": 0.3677734375,
+       "macro_recall": 0.26766969231771326
+      }
+     }
+    }
+   ],
+   "confusion_matrix": [
+    [
+     48813,
+     136,
+     1126,
+     2038,
+     122,
+     252,
+     916,
+     1638,
+     65,
+     62,
+     47,
+     365,
+     589,
+     21,
+     14,
+     15,
+     14,
+     8
+    ],
+    [
+     2348,
+     3284,
+     2012,
+     3783,
+     786,
+     2611,
+     1665,
+     3447,
+     1223,
+     1721,
+     1666,
+     1012,
+     1443,
+     515,
+     1314,
+     957,
+     611,
+     887
+    ],
+    [
+     4546,
+     1059,
+     13053,
+     8259,
+     712,
+     1530,
+     2059,
+     3476,
+     1052,
+     941,
+     995,
+     1133,
+     1697,
+     478,
+     768,
+     904,
+     315,
+     877
+    ],
+    [
+     3653,
+     1040,
+     3384,
+     58310,
+     878,
+     1776,
+     1660,
+     4134,
+     916,
+     1059,
+     982,
+     914,
+     1492,
+     375,
+     733,
+     794,
+     378,
+     772
+    ],
+    [
+     2080,
+     856,
+     1606,
+     3178,
+     2241,
+     1997,
+     1182,
+     1768,
+     956,
+     980,
+     973,
+     919,
+     1118,
+     544,
+     810,
+     944,
+     359,
+     822
+    ],
+    [
+     1554,
+     1504,
+     1537,
+     3397,
+     894,
+     6547,
+     1689,
+     3069,
+     1068,
+     1917,
+     1700,
+     960,
+     1320,
+     541,
+     1384,
+     936,
+     712,
+     983
+    ],
+    [
+     4181,
+     806,
+     2024,
+     3896,
+     512,
+     1698,
+     12318,
+     7643,
+     1039,
+     1187,
+     993,
+     1011,
+     1221,
+     303,
+     703,
+     974,
+     370,
+     839
+    ],
+    [
+     2326,
+     1013,
+     1677,
+     4643,
+     480,
+     1931,
+     3183,
+     55620,
+     1147,
+     1084,
+     1056,
+     788,
+     1016,
+     312,
+     702,
+     835,
+     430,
+     678
+    ],
+    [
+     1066,
+     889,
+     1250,
+     1800,
+     547,
+     1395,
+     1395,
+     3229,
+     2643,
+     1167,
+     946,
+     780,
+     996,
+     377,
+     655,
+     943,
+     322,
+     873
+    ],
+    [
+     597,
+     1400,
+     1415,
+     2776,
+     717,
+     3068,
+     1353,
+     2613,
+     1092,
+     2822,
+     1640,
+     819,
+     1279,
+     543,
+     1413,
+     1005,
+     644,
+     1029
+    ],
+    [
+     770,
+     1478,
+     1493,
+     2840,
+     630,
+     2906,
+     1389,
+     2647,
+     1052,
+     1879,
+     2482,
+     861,
+     1368,
+     472,
+     1478,
+     998,
+     666,
+     981
+    ],
+    [
+     3978,
+     941,
+     2289,
+     3430,
+     783,
+     1519,
+     1688,
+     2491,
+     984,
+     1056,
+     1020,
+     5340,
+     1276,
+     475,
+     748,
+     874,
+     387,
+     782
+    ],
+    [
+     3578,
+     1259,
+     2221,
+     3883,
+     806,
+     2003,
+     2008,
+     2508,
+     1032,
+     1414,
+     1342,
+     1038,
+     6797,
+     412,
+     897,
+     869,
+     594,
+     783
+    ],
+    [
+     1095,
+     965,
+     1373,
+     2213,
+     942,
+     1581,
+     1026,
+     1437,
+     992,
+     1109,
+     1041,
+     880,
+     1083,
+     796,
+     796,
+     954,
+     390,
+     908
+    ],
+    [
+     698,
+     1491,
+     1311,
+     2827,
+     736,
+     3023,
+     1403,
+     2438,
+     966,
+     1964,
+     1723,
+     874,
+     1363,
+     493,
+     2079,
+     1003,
+     608,
+     949
+    ],
+    [
+     1293,
+     912,
+     1397,
+     2468,
+     732,
+     1771,
+     1981,
+     2469,
+     1072,
+     1327,
+     1072,
+     994,
+     1123,
+     494,
+     933,
+     1782,
+     332,
+     996
+    ],
+    [
+     1244,
+     1259,
+     1337,
+     2580,
+     731,
+     2368,
+     1302,
+     2534,
+     942,
+     1395,
+     1525,
+     837,
+     1384,
+     396,
+     1034,
+     809,
+     1143,
+     820
+    ],
+    [
+     765,
+     853,
+     1403,
+     1950,
+     688,
+     1546,
+     1175,
+     1706,
+     1192,
+     1469,
+     1104,
+     804,
+     1079,
+     524,
+     914,
+     1018,
+     371,
+     1414
+    ]
+   ],
+   "confusion_matrix_orientation": "rows = target action, columns = predicted action",
+   "majority_baseline_top1": 0.130078125,
+   "per_class_recall": {
+    "0": 0.867925534752227,
+    "1": 0.1049704331149113,
+    "2": 0.29764673689971266,
+    "3": 0.7004204204204204,
+    "4": 0.09604422920327434,
+    "5": 0.20645181634712412,
+    "6": 0.29526822954120524,
+    "7": 0.7047553882996921,
+    "8": 0.12424199689747567,
+    "9": 0.10760724499523355,
+    "10": 0.0940507768093975,
+    "11": 0.177638801104421,
+    "12": 0.20323525894031813,
+    "13": 0.040651652111740974,
+    "14": 0.08011869436201781,
+    "15": 0.07698289269051321,
+    "16": 0.0483502538071066,
+    "17": 0.07078848560700876
+   },
+   "sampled_label_counts": [
+    56241,
+    31285,
+    43854,
+    83250,
+    23333,
+    31712,
+    41718,
+    78921,
+    21273,
+    26225,
+    26390,
+    30061,
+    33444,
+    19581,
+    25949,
+    23148,
+    23640,
+    19975
+   ],
+   "sampled_label_share": [
+    0.087877,
+    0.048883,
+    0.068522,
+    0.130078,
+    0.036458,
+    0.04955,
+    0.065184,
+    0.123314,
+    0.033239,
+    0.040977,
+    0.041234,
+    0.04697,
+    0.052256,
+    0.030595,
+    0.040545,
+    0.036169,
+    0.036937,
+    0.031211
+   ],
+   "label_rule": {
+    "target": "one_hot(tie_break_target) cross entropy (B0); idle-tied DAgger rows are re-labelled to a deterministic non-idle member of the teacher's tie set",
+    "unknown_used_as_negative": false,
+    "rows_without_target": {
+     "s1": 0,
+     "dagger": 0
+    },
+    "note": "chosen one-hot CE only; the other 17 logits appear solely in the softmax denominator",
+    "tie_break_target": {
+     "rows": 52500,
+     "changed_rows": 34732,
+     "changed_share": 0.661562,
+     "epsilon": 1e-06,
+     "discount": 5.0,
+     "label_status": "exploratory: the tie-break target was never verified by the engine, only the original chosen candidate was"
+    },
+    "unchanged": "every row whose chosen action is not idle keeps it, and an idle row whose tie set holds no non-idle candidate keeps idle too"
+   }
+  },
+  "grad_norm": {
+   "preclip_mean": 2.1489807873086715,
+   "preclip_max": 3.8992079256653955,
+   "postclip_mean": 2.1489807873086715,
+   "postclip_max": 3.8992079256653955,
+   "clip": 5.0
+  },
+  "throughput": {
+   "steps": 5000,
+   "samples_seen": 640000,
+   "train_seconds": 262.1369,
+   "samples_per_second": 2441.47,
+   "steps_per_second": 19.07,
+   "data_seconds": 116.4491,
+   "data_fraction": 0.4442,
+   "median_step_seconds": 0.0432,
+   "max_step_seconds": 1.1507,
+   "first_step_seconds": 1.1507
+  },
+  "gpu": {
+   "device": "cuda",
+   "cuda": true,
+   "device_name": "NVIDIA GeForce RTX 4070 SUPER",
+   "max_memory_allocated_mib": 252.11,
+   "max_memory_reserved_mib": 434.0,
+   "total_memory_mib": 12281.5,
+   "peak_memory_note": "torch.cuda.max_memory_{allocated,reserved} over this run; reset immediately before the first step"
+  },
+  "elapsed_seconds": 295.3932,
+  "target_mode": {
+   "schema": "v410-wp05-tiebreak-plan/1",
+   "kind": "wp05-tiebreak-plan",
+   "rule": {
+    "score_recovery": "true[i] = raw_geo_score[i] + discount * (i != chosen); raw_geo_score is stored post-discount",
+    "discount": 5.0,
+    "discount_source": "shard.json:teacher.unverified_discount",
+    "verify_k": 1,
+    "epsilon": 1e-06,
+    "maximiser_set": "{i : max(true) - true[i] <= epsilon}",
+    "gate": "chosen == 0 (idle), idle is inside the maximiser set, and the maximiser set contains at least one candidate != 0",
+    "target_rule": "non_idle_tied[(row_index + stable_row_hash(shard, row)) % len(non_idle_tied)]; stable_row_hash = first 16 hex digits of sha256('<shard>:<row>')",
+    "non_idle_definition": "candidate != 0; candidate 9 (focus-idle) is a non-idle candidate by this definition and is recorded separately in the histogram",
+    "unchanged_rows": "every row outside the gate keeps its original chosen"
+   },
+   "rows": 52500,
+   "changed_rows": 34732,
+   "changed_share": 0.661562,
+   "rows_chosen_idle": 34732,
+   "rows_idle_tied": 34732,
+   "rows_chosen_not_maximiser": 0,
+   "unchanged_idle_rows": 0,
+   "tie_set_size": {
+    "1": 11287,
+    "2": 2429,
+    "3": 1351,
+    "4": 1342,
+    "5": 770,
+    "6": 707,
+    "7": 239,
+    "8": 1074,
+    "9": 4110,
+    "10": 1713,
+    "11": 82,
+    "12": 2178,
+    "13": 83,
+    "14": 96,
+    "15": 1266,
+    "16": 125,
+    "17": 244,
+    "18": 23404
+   },
+   "changed_pool_size": {
+    "1": 36,
+    "2": 18,
+    "3": 49,
+    "4": 33,
+    "5": 132,
+    "6": 189,
+    "7": 1001,
+    "8": 4093,
+    "9": 1708,
+    "10": 82,
+    "11": 2174,
+    "12": 83,
+    "13": 95,
+    "14": 1266,
+    "15": 125,
+    "16": 244,
+    "17": 23404
+   },
+   "targets_before": [
+    34732,
+    410,
+    1696,
+    5447,
+    425,
+    473,
+    1714,
+    5419,
+    365,
+    0,
+    40,
+    573,
+    447,
+    127,
+    56,
+    363,
+    131,
+    82
+   ],
+   "targets_after": [
+    0,
+    2902,
+    3350,
+    7218,
+    2121,
+    3087,
+    3390,
+    7154,
+    2036,
+    2690,
+    2667,
+    2282,
+    2526,
+    1914,
+    2639,
+    2221,
+    2315,
+    1988
+   ],
+   "target_share_before": [
+    0.661562,
+    0.00781,
+    0.032305,
+    0.103752,
+    0.008095,
+    0.00901,
+    0.032648,
+    0.103219,
+    0.006952,
+    0.0,
+    0.000762,
+    0.010914,
+    0.008514,
+    0.002419,
+    0.001067,
+    0.006914,
+    0.002495,
+    0.001562
+   ],
+   "target_share_after": [
+    0.0,
+    0.055276,
+    0.06381,
+    0.137486,
+    0.0404,
+    0.0588,
+    0.064571,
+    0.136267,
+    0.038781,
+    0.051238,
+    0.0508,
+    0.043467,
+    0.048114,
+    0.036457,
+    0.050267,
+    0.042305,
+    0.044095,
+    0.037867
+   ],
+   "delta_per_class": [
+    -34732,
+    2492,
+    1654,
+    1771,
+    1696,
+    2614,
+    1676,
+    1735,
+    1671,
+    2690,
+    2627,
+    1709,
+    2079,
+    1787,
+    2583,
+    1858,
+    2184,
+    1906
+   ],
+   "changed_target_counts": [
+    0,
+    2492,
+    1654,
+    1771,
+    1696,
+    2614,
+    1676,
+    1735,
+    1671,
+    2690,
+    2627,
+    1709,
+    2079,
+    1787,
+    2583,
+    1858,
+    2184,
+    1906
+   ],
+   "changed_target_share": [
+    0.0,
+    0.071749,
+    0.047622,
+    0.05099,
+    0.048831,
+    0.075262,
+    0.048255,
+    0.049954,
+    0.048111,
+    0.07745,
+    0.075636,
+    0.049205,
+    0.059858,
+    0.051451,
+    0.074369,
+    0.053495,
+    0.062881,
+    0.054877
+   ],
+   "distinct_changed_targets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "aggregates": {
+    "idle_before": 0.661562,
+    "idle_after": 0.0,
+    "focus_before": 0.034648,
+    "focus_after": 0.40461,
+    "focus_idle_after": 2690,
+    "horizontal_EW_after": 0.273752,
+    "vertical_NS_after": 0.114076,
+    "diagonal_after": 0.207562
+   },
+   "per_shard": [
+    {
+     "seed": 2025,
+     "shard": "dagger-s0d1seed2025",
+     "rows": 3500,
+     "rows_chosen_idle": 2340,
+     "changed_rows": 2340,
+     "changed_share": 0.668571
+    },
+    {
+     "seed": 2026,
+     "shard": "dagger-s0d1seed2026",
+     "rows": 3500,
+     "rows_chosen_idle": 2321,
+     "changed_rows": 2321,
+     "changed_share": 0.663143
+    },
+    {
+     "seed": 2027,
+     "shard": "dagger-s0d1seed2027",
+     "rows": 3500,
+     "rows_chosen_idle": 2211,
+     "changed_rows": 2211,
+     "changed_share": 0.631714
+    },
+    {
+     "seed": 2028,
+     "shard": "dagger-s0d1seed2028",
+     "rows": 3500,
+     "rows_chosen_idle": 2256,
+     "changed_rows": 2256,
+     "changed_share": 0.644571
+    },
+    {
+     "seed": 2029,
+     "shard": "dagger-s0d1seed2029",
+     "rows": 3500,
+     "rows_chosen_idle": 2401,
+     "changed_rows": 2401,
+     "changed_share": 0.686
+    },
+    {
+     "seed": 2030,
+     "shard": "dagger-s0d1seed2030",
+     "rows": 3500,
+     "rows_chosen_idle": 2287,
+     "changed_rows": 2287,
+     "changed_share": 0.653429
+    },
+    {
+     "seed": 2031,
+     "shard": "dagger-s0d1seed2031",
+     "rows": 3500,
+     "rows_chosen_idle": 2318,
+     "changed_rows": 2318,
+     "changed_share": 0.662286
+    },
+    {
+     "seed": 2032,
+     "shard": "dagger-s0d1seed2032",
+     "rows": 3500,
+     "rows_chosen_idle": 2274,
+     "changed_rows": 2274,
+     "changed_share": 0.649714
+    },
+    {
+     "seed": 2033,
+     "shard": "dagger-s0d1seed2033",
+     "rows": 3500,
+     "rows_chosen_idle": 2435,
+     "changed_rows": 2435,
+     "changed_share": 0.695714
+    },
+    {
+     "seed": 2034,
+     "shard": "dagger-s0d1seed2034",
+     "rows": 3500,
+     "rows_chosen_idle": 2370,
+     "changed_rows": 2370,
+     "changed_share": 0.677143
+    },
+    {
+     "seed": 2035,
+     "shard": "dagger-s0d1seed2035",
+     "rows": 3500,
+     "rows_chosen_idle": 2394,
+     "changed_rows": 2394,
+     "changed_share": 0.684
+    },
+    {
+     "seed": 2036,
+     "shard": "dagger-s0d1seed2036",
+     "rows": 3500,
+     "rows_chosen_idle": 2266,
+     "changed_rows": 2266,
+     "changed_share": 0.647429
+    },
+    {
+     "seed": 2037,
+     "shard": "dagger-s0d1seed2037",
+     "rows": 3500,
+     "rows_chosen_idle": 2349,
+     "changed_rows": 2349,
+     "changed_share": 0.671143
+    },
+    {
+     "seed": 2038,
+     "shard": "dagger-s0d1seed2038",
+     "rows": 3500,
+     "rows_chosen_idle": 2209,
+     "changed_rows": 2209,
+     "changed_share": 0.631143
+    },
+    {
+     "seed": 2039,
+     "shard": "dagger-s0d1seed2039",
+     "rows": 3500,
+     "rows_chosen_idle": 2301,
+     "changed_rows": 2301,
+     "changed_share": 0.657429
+    }
+   ],
+   "checks": [
+    {
+     "check": "rows == sum(per_shard.rows)",
+     "ok": true,
+     "detail": 52500
+    },
+    {
+     "check": "changed == sum(per_shard.changed)",
+     "ok": true,
+     "detail": 34732
+    },
+    {
+     "check": "targets_before sums to rows",
+     "ok": true,
+     "detail": 52500
+    },
+    {
+     "check": "targets_after sums to rows",
+     "ok": true,
+     "detail": 52500
+    },
+    {
+     "check": "every changed target is in its own tie set and non-idle",
+     "ok": true,
+     "detail": 34732
+    },
+    {
+     "check": "idle target count fell by exactly the changed rows",
+     "ok": true,
+     "detail": [
+      34732,
+      0
+     ]
+    },
+    {
+     "check": "chosen is a maximiser on every row",
+     "ok": true,
+     "detail": 52500
+    },
+    {
+     "check": "a row whose chosen is not a maximiser keeps its label",
+     "ok": true,
+     "detail": 0
+    }
+   ],
+   "not_claimed": [
+    "NOT engine-verified: labels.jsonl verified only the chosen candidate, so a tied direction is an unverified target, not a safe one",
+    "not new data, not a new DAgger round, no shard written, no engine run",
+    "not G410-2 and not a development score",
+    "this is a controlled *artefact* test (move the tie-break the other way), not a claim that the re-targeted label is the teacher's preference",
+    "candidate 9 (focus-idle) is a non-idle candidate here and can be picked; the teacher never emitted it in 52,500 rows (IDLE_DIAG.md §2)",
+    "a row whose original chosen candidate is not among the recovered maximisers is left untouched (the score convention does not reproduce that choice), so the plan only ever re-labels genuine idle ties"
+   ],
+   "applied": {
+    "applied": true,
+    "plan_rows": 52500,
+    "matched_rows": 52500,
+    "changed_rows": 34732,
+    "changed_share": 0.661562,
+    "unchanged_rows": 17768,
+    "targets_before": [
+     34732,
+     410,
+     1696,
+     5447,
+     425,
+     473,
+     1714,
+     5419,
+     365,
+     0,
+     40,
+     573,
+     447,
+     127,
+     56,
+     363,
+     131,
+     82
+    ],
+    "targets_after": [
+     0,
+     2902,
+     3350,
+     7218,
+     2121,
+     3087,
+     3390,
+     7154,
+     2036,
+     2690,
+     2667,
+     2282,
+     2526,
+     1914,
+     2639,
+     2221,
+     2315,
+     1988
+    ],
+    "delta_per_class": [
+     -34732,
+     2492,
+     1654,
+     1771,
+     1696,
+     2614,
+     1676,
+     1735,
+     1671,
+     2690,
+     2627,
+     1709,
+     2079,
+     1787,
+     2583,
+     1858,
+     2184,
+     1906
+    ],
+    "per_shard_changed": {
+     "dagger-s0d1seed2025": 2340,
+     "dagger-s0d1seed2026": 2321,
+     "dagger-s0d1seed2027": 2211,
+     "dagger-s0d1seed2028": 2256,
+     "dagger-s0d1seed2029": 2401,
+     "dagger-s0d1seed2030": 2287,
+     "dagger-s0d1seed2031": 2318,
+     "dagger-s0d1seed2032": 2274,
+     "dagger-s0d1seed2033": 2435,
+     "dagger-s0d1seed2034": 2370,
+     "dagger-s0d1seed2035": 2394,
+     "dagger-s0d1seed2036": 2266,
+     "dagger-s0d1seed2037": 2349,
+     "dagger-s0d1seed2038": 2209,
+     "dagger-s0d1seed2039": 2301
+    },
+    "alignment": {
+     "rule": "every (shard,row) key must be in the plan and the plan's chosen must equal the trainer's label target",
+     "matched_rows": 52500,
+     "mismatched_rows": 0,
+     "uncovered_rows": 0
+    },
+    "checks": [
+     {
+      "check": "keys/targets length match",
+      "ok": true,
+      "detail": 52500
+     },
+     {
+      "check": "every key covered by the plan",
+      "ok": true,
+      "detail": 52500
+     },
+     {
+      "check": "plan.chosen == converted label on every key",
+      "ok": true,
+      "detail": 52500
+     },
+     {
+      "check": "targets unchanged outside the gate",
+      "ok": true,
+      "detail": 17768
+     }
+    ]
+   },
+   "label_status": "exploratory: the tie-break target was never verified by the engine, only the original chosen candidate was"
+  },
+  "dagger_target_counts": {
+   "1": 2902,
+   "2": 3350,
+   "3": 7218,
+   "4": 2121,
+   "5": 3087,
+   "6": 3390,
+   "7": 7154,
+   "8": 2036,
+   "9": 2690,
+   "10": 2667,
+   "11": 2282,
+   "12": 2526,
+   "13": 1914,
+   "14": 2639,
+   "15": 2221,
+   "16": 2315,
+   "17": 1988
+  },
+  "curve": [
+   {
+    "steps": [
+     1,
+     100
+    ],
+    "loss": 2.682272913455963
+   },
+   {
+    "steps": [
+     101,
+     200
+    ],
+    "loss": 2.5161256623268127
+   },
+   {
+    "steps": [
+     201,
+     300
+    ],
+    "loss": 2.4175103235244753
+   },
+   {
+    "steps": [
+     301,
+     400
+    ],
+    "loss": 2.384658350944519
+   },
+   {
+    "steps": [
+     401,
+     500
+    ],
+    "loss": 2.33193877696991
+   },
+   {
+    "steps": [
+     501,
+     600
+    ],
+    "loss": 2.3022935461997984
+   },
+   {
+    "steps": [
+     601,
+     700
+    ],
+    "loss": 2.2811621165275575
+   },
+   {
+    "steps": [
+     701,
+     800
+    ],
+    "loss": 2.2600953125953676
+   },
+   {
+    "steps": [
+     801,
+     900
+    ],
+    "loss": 2.243594605922699
+   },
+   {
+    "steps": [
+     901,
+     1000
+    ],
+    "loss": 2.2241773915290834
+   },
+   {
+    "steps": [
+     1001,
+     1100
+    ],
+    "loss": 2.1784321177005768
+   },
+   {
+    "steps": [
+     1101,
+     1200
+    ],
+    "loss": 2.1525278270244597
+   },
+   {
+    "steps": [
+     1201,
+     1300
+    ],
+    "loss": 2.162030175924301
+   },
+   {
+    "steps": [
+     1301,
+     1400
+    ],
+    "loss": 2.1518090915679933
+   },
+   {
+    "steps": [
+     1401,
+     1500
+    ],
+    "loss": 2.138330457210541
+   },
+   {
+    "steps": [
+     1501,
+     1600
+    ],
+    "loss": 2.094323306083679
+   },
+   {
+    "steps": [
+     1601,
+     1700
+    ],
+    "loss": 2.0769641637802123
+   },
+   {
+    "steps": [
+     1701,
+     1800
+    ],
+    "loss": 2.084508113861084
+   },
+   {
+    "steps": [
+     1801,
+     1900
+    ],
+    "loss": 2.0667927086353304
+   },
+   {
+    "steps": [
+     1901,
+     2000
+    ],
+    "loss": 2.0741585302352905
+   },
+   {
+    "steps": [
+     2001,
+     2100
+    ],
+    "loss": 2.0391326534748075
+   },
+   {
+    "steps": [
+     2101,
+     2200
+    ],
+    "loss": 2.001484923362732
+   },
+   {
+    "steps": [
+     2201,
+     2300
+    ],
+    "loss": 2.0227734422683716
+   },
+   {
+    "steps": [
+     2301,
+     2400
+    ],
+    "loss": 2.014159474372864
+   },
+   {
+    "steps": [
+     2401,
+     2500
+    ],
+    "loss": 2.0026974630355836
+   },
+   {
+    "steps": [
+     2501,
+     2600
+    ],
+    "loss": 1.992216318845749
+   },
+   {
+    "steps": [
+     2601,
+     2700
+    ],
+    "loss": 1.9486095273494721
+   },
+   {
+    "steps": [
+     2701,
+     2800
+    ],
+    "loss": 1.9584519338607789
+   },
+   {
+    "steps": [
+     2801,
+     2900
+    ],
+    "loss": 1.967218004465103
+   },
+   {
+    "steps": [
+     2901,
+     3000
+    ],
+    "loss": 1.9720206332206727
+   },
+   {
+    "steps": [
+     3001,
+     3100
+    ],
+    "loss": 1.9580414593219757
+   },
+   {
+    "steps": [
+     3101,
+     3200
+    ],
+    "loss": 1.90901939868927
+   },
+   {
+    "steps": [
+     3201,
+     3300
+    ],
+    "loss": 1.90884663939476
+   },
+   {
+    "steps": [
+     3301,
+     3400
+    ],
+    "loss": 1.9190770721435546
+   },
+   {
+    "steps": [
+     3401,
+     3500
+    ],
+    "loss": 1.920394901037216
+   },
+   {
+    "steps": [
+     3501,
+     3600
+    ],
+    "loss": 1.9142369425296784
+   },
+   {
+    "steps": [
+     3601,
+     3700
+    ],
+    "loss": 1.8463048911094666
+   },
+   {
+    "steps": [
+     3701,
+     3800
+    ],
+    "loss": 1.8336728668212892
+   },
+   {
+    "steps": [
+     3801,
+     3900
+    ],
+    "loss": 1.859353061914444
+   },
+   {
+    "steps": [
+     3901,
+     4000
+    ],
+    "loss": 1.8783756363391877
+   },
+   {
+    "steps": [
+     4001,
+     4100
+    ],
+    "loss": 1.8754905450344086
+   },
+   {
+    "steps": [
+     4101,
+     4200
+    ],
+    "loss": 1.8085761880874633
+   },
+   {
+    "steps": [
+     4201,
+     4300
+    ],
+    "loss": 1.7967389059066772
+   },
+   {
+    "steps": [
+     4301,
+     4400
+    ],
+    "loss": 1.8195744752883911
+   },
+   {
+    "steps": [
+     4401,
+     4500
+    ],
+    "loss": 1.8018487632274627
+   },
+   {
+    "steps": [
+     4501,
+     4600
+    ],
+    "loss": 1.8513742101192474
+   },
+   {
+    "steps": [
+     4601,
+     4700
+    ],
+    "loss": 1.7663708007335663
+   },
+   {
+    "steps": [
+     4701,
+     4800
+    ],
+    "loss": 1.7897918343544006
+   },
+   {
+    "steps": [
+     4801,
+     4900
+    ],
+    "loss": 1.7482288694381714
+   },
+   {
+    "steps": [
+     4901,
+     5000
+    ],
+    "loss": 1.7809913623332978
+   }
+  ]
+ },
+ "checkpoint": {
+  "path": ".tmp_v410_wp05_tiebreak/b0_s0_dagger_step5000.pt",
+  "sha256": "adc4fa9b8b5f2b57e059a99f81e0082156737593db92f962adabc1f07857e4d0",
+  "bytes": 2941827,
+  "parameters": 731802,
+  "schema": "v410-wp04-bc-arm-checkpoint/1",
+  "arm": "B0"
+ },
+ "label_noise": {
+  "note": "the deterministic rotation gives adjacent (near-identical) frozen states different targets, so the changed rows carry irreducible label noise; the CE floor is the conditional entropy of the rotation given that the state identifies the tie set",
+  "changed_rows": 34732,
+  "changed_pool_mean": 14.5573,
+  "changed_row_ce_floor": 2.6313,
+  "unchanged_rows": 17768,
+  "unchanged_row_reference_ce": 0.5023970913868397,
+  "whole_dagger_stream_floor": 1.9108,
+  "observed_dagger_stream_loss": 2.2032286532521246,
+  "observed_dagger_stream_top1": 0.29283984375,
+  "chance_top1_uniform_17_way": 0.058824
+ },
+ "idle_diag_cross_check": {
+  "source": "evidence/WP05/idle_diag.json tables.teacher_tie_structure",
+  "epsilon_note": "the diagnostic uses exact equality; this plan uses epsilon=1e-6, which only changes the 5 rows whose tie set differs between the two rules",
+  "diag_maximiser_set_size": {
+   "1": 11289,
+   "2": 2428,
+   "3": 1352,
+   "4": 1342,
+   "5": 771,
+   "6": 707,
+   "7": 238,
+   "8": 1073,
+   "9": 4110,
+   "10": 1713,
+   "11": 82,
+   "12": 2177,
+   "13": 83,
+   "14": 96,
+   "15": 1266,
+   "16": 125,
+   "17": 244,
+   "18": 23404
+  },
+  "plan_tie_set_size": {
+   "1": 11287,
+   "2": 2429,
+   "3": 1351,
+   "4": 1342,
+   "5": 770,
+   "6": 707,
+   "7": 239,
+   "8": 1074,
+   "9": 4110,
+   "10": 1713,
+   "11": 82,
+   "12": 2178,
+   "13": 83,
+   "14": 96,
+   "15": 1266,
+   "16": 125,
+   "17": 244,
+   "18": 23404
+  },
+  "bucket_delta_plan_minus_diag": {
+   "1": -2,
+   "2": 1,
+   "3": -1,
+   "4": 0,
+   "5": -1,
+   "6": 0,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "11": 0,
+   "12": 1,
+   "13": 0,
+   "14": 0,
+   "15": 0,
+   "16": 0,
+   "17": 0,
+   "18": 0
+  },
+  "diag_idle_labels_total": 34732,
+  "diag_idle_labels_from_flat_rows": 23404,
+  "diag_flat_row_share": 0.44579,
+  "diag_counterfactual_idle_share": {
+   "current_first_max": 0.661581,
+   "random_over_maximisers": 0.04669,
+   "move_first": 0.0,
+   "no_idle_in_action_space": 0.0
+  },
+  "this_plan_changed_rows": 34732,
+  "this_plan_idle_target_after": 0
+ },
+ "dev20": {
+  "source": ".tmp_v410_wp05_tiebreak/eval_dev20.json",
+  "engine_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "n": 20,
+  "seeds": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010,
+   1011,
+   1012,
+   1013,
+   1014,
+   1015,
+   1016,
+   1017,
+   1018,
+   1019
+  ],
+  "clears": 0,
+  "clear_rate": 0.0,
+  "stop_reasons": {
+   "death_stop": 20
+  },
+  "frames": {
+   "n": 20,
+   "values": [
+    1354,
+    2281,
+    1558,
+    1163,
+    1285,
+    1368,
+    1395,
+    1886,
+    1831,
+    1980,
+    1583,
+    1471,
+    1416,
+    1658,
+    1820,
+    1601,
+    1532,
+    1614,
+    2567,
+    3063
+   ],
+   "mean": 1721.3,
+   "median": 1592.0,
+   "min": 1163,
+   "max": 3063,
+   "sd_sample": 463.4082
+  },
+  "actions": {
+   "labels": [
+    "idle",
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "focus-idle",
+    "focus-N",
+    "focus-NE",
+    "focus-E",
+    "focus-SE",
+    "focus-S",
+    "focus-SW",
+    "focus-W",
+    "focus-NW"
+   ],
+   "decisions": 17218,
+   "histogram": [
+    3185,
+    255,
+    959,
+    3837,
+    165,
+    152,
+    3101,
+    3221,
+    99,
+    36,
+    31,
+    1008,
+    938,
+    21,
+    64,
+    125,
+    12,
+    9
+   ],
+   "share": [
+    0.184981,
+    0.01481,
+    0.055698,
+    0.222848,
+    0.009583,
+    0.008828,
+    0.180102,
+    0.187072,
+    0.00575,
+    0.002091,
+    0.0018,
+    0.058543,
+    0.054478,
+    0.00122,
+    0.003717,
+    0.00726,
+    0.000697,
+    0.000523
+   ],
+   "idle_share": 0.1849808340109188,
+   "idle_share_by_episode_mean": 0.192367,
+   "unique_actions_mean": 14.7,
+   "unique_actions_by_episode": [
+    15,
+    16,
+    12,
+    14,
+    15,
+    14,
+    15,
+    16,
+    14,
+    16,
+    16,
+    13,
+    14,
+    13,
+    16,
+    14,
+    12,
+    16,
+    16,
+    17
+   ],
+   "focus_share": 0.13032872575211987,
+   "focus_idle_count": 36
+  },
+  "deaths_mean": 1.0,
+  "episode_wall_seconds_total": 480.583,
+  "per_seed": [
+   {
+    "seed": 1000,
+    "frames": 1354,
+    "steps": 677,
+    "score": 12471,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.20384,
+    "unique_actions": 15,
+    "error": null
+   },
+   {
+    "seed": 1001,
+    "frames": 2281,
+    "steps": 1141,
+    "score": 15608,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.182296,
+    "unique_actions": 16,
+    "error": null
+   },
+   {
+    "seed": 1002,
+    "frames": 1558,
+    "steps": 779,
+    "score": 9761,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.223363,
+    "unique_actions": 12,
+    "error": null
+   },
+   {
+    "seed": 1003,
+    "frames": 1163,
+    "steps": 582,
+    "score": 7165,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.202749,
+    "unique_actions": 14,
+    "error": null
+   },
+   {
+    "seed": 1004,
+    "frames": 1285,
+    "steps": 643,
+    "score": 13445,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.222395,
+    "unique_actions": 15,
+    "error": null
+   },
+   {
+    "seed": 1005,
+    "frames": 1368,
+    "steps": 684,
+    "score": 7914,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.190058,
+    "unique_actions": 14,
+    "error": null
+   },
+   {
+    "seed": 1006,
+    "frames": 1395,
+    "steps": 698,
+    "score": 8492,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.224928,
+    "unique_actions": 15,
+    "error": null
+   },
+   {
+    "seed": 1007,
+    "frames": 1886,
+    "steps": 943,
+    "score": 15727,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.156946,
+    "unique_actions": 16,
+    "error": null
+   },
+   {
+    "seed": 1008,
+    "frames": 1831,
+    "steps": 916,
+    "score": 19930,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.170306,
+    "unique_actions": 14,
+    "error": null
+   },
+   {
+    "seed": 1009,
+    "frames": 1980,
+    "steps": 990,
+    "score": 20649,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.174747,
+    "unique_actions": 16,
+    "error": null
+   },
+   {
+    "seed": 1010,
+    "frames": 1583,
+    "steps": 792,
+    "score": 9903,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.169192,
+    "unique_actions": 16,
+    "error": null
+   },
+   {
+    "seed": 1011,
+    "frames": 1471,
+    "steps": 736,
+    "score": 9013,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.199728,
+    "unique_actions": 13,
+    "error": null
+   },
+   {
+    "seed": 1012,
+    "frames": 1416,
+    "steps": 708,
+    "score": 7169,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.228814,
+    "unique_actions": 14,
+    "error": null
+   },
+   {
+    "seed": 1013,
+    "frames": 1658,
+    "steps": 829,
+    "score": 10668,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.208685,
+    "unique_actions": 13,
+    "error": null
+   },
+   {
+    "seed": 1014,
+    "frames": 1820,
+    "steps": 910,
+    "score": 12625,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.169231,
+    "unique_actions": 16,
+    "error": null
+   },
+   {
+    "seed": 1015,
+    "frames": 1601,
+    "steps": 801,
+    "score": 6013,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.247191,
+    "unique_actions": 14,
+    "error": null
+   },
+   {
+    "seed": 1016,
+    "frames": 1532,
+    "steps": 766,
+    "score": 12839,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.229765,
+    "unique_actions": 12,
+    "error": null
+   },
+   {
+    "seed": 1017,
+    "frames": 1614,
+    "steps": 807,
+    "score": 14058,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.214374,
+    "unique_actions": 16,
+    "error": null
+   },
+   {
+    "seed": 1018,
+    "frames": 2567,
+    "steps": 1284,
+    "score": 32697,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.110592,
+    "unique_actions": 16,
+    "error": null
+   },
+   {
+    "seed": 1019,
+    "frames": 3063,
+    "steps": 1532,
+    "score": 46321,
+    "deaths": 1.0,
+    "stop_reason": "death_stop",
+    "stage_clear": false,
+    "action0_share": 0.118146,
+    "unique_actions": 17,
+    "error": null
+   }
+  ],
+  "errors": []
+ },
+ "comparison": {
+  "rule": "descriptive side-by-side only: this arm shares the 5k-none arm's shards, converted labels, S1 split, mix, seed, optimiser and dev suite, so the only controlled change is the DAgger target of the idle-tied rows (34,732/52,500); no interval, no significance test, no gate, no decision rule",
+  "reference_5k_none": {
+   "train": {
+    "loss": 0.6585620161533355,
+    "top1": 0.7992578125,
+    "macro_recall": 0.27325591373739283
+   },
+   "dev": {
+    "clears": 0,
+    "mean": 1689.1,
+    "median": 1605.0,
+    "min": 1530,
+    "max": 2213,
+    "sd": 204.37759172668612,
+    "idle_share": 0.6284327651515151,
+    "unique_actions_mean": 12.5
+   },
+   "checkpoint": "692fdc61dc473ff10657d2a0b1a37434d3b24561fedb9798a41a38086bdbd120"
+  },
+  "deltas_vs_5k_none": {
+   "clear": {
+    "tiebreak": 0,
+    "reference": 0
+   },
+   "mean_frames": {
+    "tiebreak": 1721.3,
+    "reference": 1689.1,
+    "delta": 32.2,
+    "delta_pct": 1.9063
+   },
+   "median_frames": {
+    "tiebreak": 1592.0,
+    "reference": 1605.0,
+    "delta": -13.0
+   },
+   "idle_share": {
+    "tiebreak": 0.1849808340109188,
+    "reference": 0.6284327651515151,
+    "delta_pp": -44.3452
+   },
+   "unique_actions_mean": {
+    "tiebreak": 14.7,
+    "reference": 12.5
+   },
+   "train_loss": {
+    "tiebreak": 2.034575572991371,
+    "reference": 0.6585620161533355
+   },
+   "train_top1": {
+    "tiebreak": 0.35544375,
+    "reference": 0.7992578125
+   },
+   "train_macro_recall": {
+    "tiebreak": 0.23873049143910008,
+    "reference": 0.27325591373739283
+   },
+   "paired_frames": [
+    {
+     "seed": 1000,
+     "ours": 1354,
+     "reference": 1615,
+     "delta": -261
+    },
+    {
+     "seed": 1001,
+     "ours": 2281,
+     "reference": 1532,
+     "delta": 749
+    },
+    {
+     "seed": 1002,
+     "ours": 1558,
+     "reference": 1530,
+     "delta": 28
+    },
+    {
+     "seed": 1003,
+     "ours": 1163,
+     "reference": 1548,
+     "delta": -385
+    },
+    {
+     "seed": 1004,
+     "ours": 1285,
+     "reference": 1548,
+     "delta": -263
+    },
+    {
+     "seed": 1005,
+     "ours": 1368,
+     "reference": 1610,
+     "delta": -242
+    },
+    {
+     "seed": 1006,
+     "ours": 1395,
+     "reference": 1553,
+     "delta": -158
+    },
+    {
+     "seed": 1007,
+     "ours": 1886,
+     "reference": 1593,
+     "delta": 293
+    },
+    {
+     "seed": 1008,
+     "ours": 1831,
+     "reference": 1574,
+     "delta": 257
+    },
+    {
+     "seed": 1009,
+     "ours": 1980,
+     "reference": 1867,
+     "delta": 113
+    },
+    {
+     "seed": 1010,
+     "ours": 1583,
+     "reference": 1770,
+     "delta": -187
+    },
+    {
+     "seed": 1011,
+     "ours": 1471,
+     "reference": 1531,
+     "delta": -60
+    },
+    {
+     "seed": 1012,
+     "ours": 1416,
+     "reference": 2151,
+     "delta": -735
+    },
+    {
+     "seed": 1013,
+     "ours": 1658,
+     "reference": 2213,
+     "delta": -555
+    },
+    {
+     "seed": 1014,
+     "ours": 1820,
+     "reference": 1676,
+     "delta": 144
+    },
+    {
+     "seed": 1015,
+     "ours": 1601,
+     "reference": 1928,
+     "delta": -327
+    },
+    {
+     "seed": 1016,
+     "ours": 1532,
+     "reference": 1784,
+     "delta": -252
+    },
+    {
+     "seed": 1017,
+     "ours": 1614,
+     "reference": 1601,
+     "delta": 13
+    },
+    {
+     "seed": 1018,
+     "ours": 2567,
+     "reference": 1549,
+     "delta": 1018
+    },
+    {
+     "seed": 1019,
+     "ours": 3063,
+     "reference": 1609,
+     "delta": 1454
+    }
+   ],
+   "paired_longer": 9,
+   "paired_shorter": 11,
+   "paired_equal": 0
+  },
+  "side_by_side": {
+   "tiebreak_5k": {
+    "clears": 0,
+    "mean": 1721.3,
+    "median": 1592.0,
+    "min": 1163,
+    "max": 3063,
+    "sd": 463.4082,
+    "idle_share": 0.1849808340109188,
+    "unique_actions_mean": 14.7,
+    "loss": 2.034575572991371,
+    "top1": 0.35544375,
+    "macro_recall": 0.23873049143910008
+   },
+   "none_5k": {
+    "clears": 0,
+    "mean": 1689.1,
+    "median": 1605.0,
+    "min": 1530,
+    "max": 2213,
+    "sd": 204.37759172668612,
+    "idle_share": 0.6284327651515151,
+    "unique_actions_mean": 12.5,
+    "loss": 0.6585620161533355,
+    "top1": 0.7992578125,
+    "macro_recall": 0.27325591373739283
+   },
+   "idle_cap_5k": {
+    "clears": 0,
+    "mean": 1693.3,
+    "median": 1610.5,
+    "min": 1520,
+    "max": 2011,
+    "sd": 172.9405,
+    "idle_share": 0.5976502538670445,
+    "unique_actions_mean": 10.2,
+    "loss": 0.6568151838302613,
+    "top1": 0.79729375,
+    "macro_recall": 0.3141586468864799
+   },
+   "none_20k": {
+    "clears": 0,
+    "mean": 1714.65,
+    "median": 1619.5,
+    "min": 1523,
+    "max": 2332,
+    "sd": 207.6693411728315,
+    "idle_share": 0.6087108623403883,
+    "unique_actions_mean": 12.45,
+    "loss": 0.32447231749873606,
+    "top1": 0.90050625,
+    "macro_recall": 0.590400958243511
+   }
+  },
+  "h1_test": {
+   "question": "IDLE_DIAG.md H1: the dev idle share follows the training label prior; this arm moved the prior deliberately, so H1 predicts a dev idle near the new prior instead of near 60 %",
+   "mix_prior_idle": 0.087877,
+   "reference_5k_none_prior_idle": 0.61716,
+   "dev_idle": 0.1849808340109188,
+   "dev_minus_prior_pp": 9.7104,
+   "reference_5k_none_dev_minus_prior_pp": 1.1273
+  },
+  "confounds": [
+   "one controlled change: 34,732 of 52,500 DAgger targets moved from idle to a tied non-idle candidate; the S1 rows, the shard set, the converted labels, the mix (20/80), the seed (0), the budget (5,000 x 128) and the dev suite are identical to the 5k-none arm",
+   "the re-targeted labels are engine-unverified: the teacher verified only the chosen candidate, so 'the tied direction is equally safe' is untested",
+   "the 18-way score does not distinguish focus from non-focus on 23,488 rows (all 8 focus pairs tie), so the rotation lands on a focus action for about half of the moved rows: the DAgger focus target share rises from 3.46 % to 40.46 %",
+   "the intervention is the opposite tie-break artefact (idle never wins a tie), not a calibrated teacher preference: it drives the DAgger idle prior to 0 %",
+   "one training seed (0) and one checkpoint: no variance estimate",
+   "the dev episodes waited for the round-3 DAgger collection to exit (the parent stopped it; see the run log) before starting"
+  ]
+ },
+ "verification": {
+  "checks": [
+   {
+    "check": "train schema",
+    "ok": true,
+    "detail": "v410-wp05-dagger-train-run/1"
+   },
+   {
+    "check": "train steps == 5000",
+    "ok": true,
+    "detail": 5000
+   },
+   {
+    "check": "train batch == 128",
+    "ok": true,
+    "detail": 128
+   },
+   {
+    "check": "train seed == 0",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "check": "train reads the train split only",
+    "ok": true,
+    "detail": {
+     "train_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "val_seeds": [
+      15,
+      16,
+      17
+     ],
+     "test_seeds": [
+      18,
+      19,
+      20
+     ],
+     "train_only": true,
+     "val_read": false,
+     "test_read": false
+    }
+   },
+   {
+    "check": "mix nominal s1 == 0.2",
+    "ok": true,
+    "detail": {
+     "s1": 0.2,
+     "dagger": 0.8
+    }
+   },
+   {
+    "check": "samples == 640000",
+    "ok": true,
+    "detail": 640000
+   },
+   {
+    "check": "mix realized 128000 S1 / 512000 DAgger",
+    "ok": true,
+    "detail": {
+     "steps": 5000,
+     "batch_size": 128,
+     "samples": 640000,
+     "s1_samples": 128000,
+     "dagger_samples": 512000,
+     "s1_share": 0.2,
+     "dagger_share": 0.8,
+     "s1_rows_per_step": {
+      "25": 2000,
+      "26": 3000
+     },
+     "sample_weight": 1.0,
+     "class_weight_mode": "none",
+     "s1_stream_epochs": 3,
+     "dagger_stream_epochs": 10
+    }
+   },
+   {
+    "check": "class weights are the unweighted default",
+    "ok": true,
+    "detail": "none"
+   },
+   {
+    "check": "model parameters == 731802",
+    "ok": true,
+    "detail": 731802
+   },
+   {
+    "check": "target mode is tie-nonidle",
+    "ok": true,
+    "detail": "tie-nonidle"
+   },
+   {
+    "check": "plan rows == 52500",
+    "ok": true,
+    "detail": 52500
+   },
+   {
+    "check": "changed rows == 34732",
+    "ok": true,
+    "detail": 34732
+   },
+   {
+    "check": "changed share == 0.661562",
+    "ok": true,
+    "detail": 0.661562
+   },
+   {
+    "check": "discount 5.0 from shard.json",
+    "ok": true,
+    "detail": [
+     5.0,
+     "shard.json:teacher.unverified_discount"
+    ]
+   },
+   {
+    "check": "epsilon == 1e-6",
+    "ok": true,
+    "detail": 1e-06
+   },
+   {
+    "check": "alignment matched every converted row",
+    "ok": true,
+    "detail": {
+     "rule": "every (shard,row) key must be in the plan and the plan's chosen must equal the trainer's label target",
+     "matched_rows": 52500,
+     "mismatched_rows": 0,
+     "uncovered_rows": 0
+    }
+   },
+   {
+    "check": "plan and trainer agree on the changed rows and the after-histogram",
+    "ok": true,
+    "detail": [
+     34732,
+     [
+      0,
+      2902,
+      3350,
+      7218,
+      2121,
+      3087,
+      3390,
+      7154,
+      2036,
+      2690,
+      2667,
+      2282,
+      2526,
+      1914,
+      2639,
+      2221,
+      2315,
+      1988
+     ]
+    ]
+   },
+   {
+    "check": "DAgger idle target count is 0",
+    "ok": true,
+    "detail": {
+     "1": 2902,
+     "2": 3350,
+     "3": 7218,
+     "4": 2121,
+     "5": 3087,
+     "6": 3390,
+     "7": 7154,
+     "8": 2036,
+     "9": 2690,
+     "10": 2667,
+     "11": 2282,
+     "12": 2526,
+     "13": 1914,
+     "14": 2639,
+     "15": 2221,
+     "16": 2315,
+     "17": 1988
+    }
+   },
+   {
+    "check": "DAgger target counts sum to 52500",
+    "ok": true,
+    "detail": {
+     "1": 2902,
+     "2": 3350,
+     "3": 7218,
+     "4": 2121,
+     "5": 3087,
+     "6": 3390,
+     "7": 7154,
+     "8": 2036,
+     "9": 2690,
+     "10": 2667,
+     "11": 2282,
+     "12": 2526,
+     "13": 1914,
+     "14": 2639,
+     "15": 2221,
+     "16": 2315,
+     "17": 1988
+    }
+   },
+   {
+    "check": "DAgger rows without target == 0",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "check": "S1 labels untouched",
+    "ok": true,
+    "detail": 20394
+   },
+   {
+    "check": "train metrics are finite",
+    "ok": true,
+    "detail": {
+     "loss": 2.034575572991371,
+     "top1": 0.35544375,
+     "macro_recall": 0.23873049143910008
+    }
+   },
+   {
+    "check": "checkpoint exists",
+    "ok": true,
+    "detail": ".tmp_v410_wp05_tiebreak/b0_s0_dagger_step5000.pt"
+   },
+   {
+    "check": "checkpoint parameters == 731802",
+    "ok": true,
+    "detail": 731802
+   },
+   {
+    "check": "the mixed idle prior is only the S1 20 % share",
+    "ok": true,
+    "detail": 0.087877
+   },
+   {
+    "check": "probe2 covers 52,500 rows and the same changed count",
+    "ok": true,
+    "detail": [
+     52500,
+     34732
+    ]
+   },
+   {
+    "check": "probe2 and the plan agree on the focus-idle target count",
+    "ok": true,
+    "detail": [
+     2690,
+     2690
+    ]
+   },
+   {
+    "check": "the observed DAgger loss is above the rotation entropy floor",
+    "ok": true,
+    "detail": [
+     2.2032286532521246,
+     1.910818084668915
+    ]
+   },
+   {
+    "check": "the flat-row bucket (18) matches IDLE_DIAG exactly",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "check": "every tie-set-size bucket matches IDLE_DIAG within the epsilon rows",
+    "ok": true,
+    "detail": {
+     "1": -2,
+     "2": 1,
+     "3": -1,
+     "4": 0,
+     "5": -1,
+     "6": 0,
+     "7": 1,
+     "8": 1,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 1,
+     "13": 0,
+     "14": 0,
+     "15": 0,
+     "16": 0,
+     "17": 0,
+     "18": 0
+    }
+   },
+   {
+    "check": "idle labels total == IDLE_DIAG's idle label count",
+    "ok": true,
+    "detail": [
+     34732,
+     34732
+    ]
+   },
+   {
+    "check": "every idle label had idle among its maximisers (IDLE_DIAG)",
+    "ok": true,
+    "detail": [
+     34732,
+     34732
+    ]
+   },
+   {
+    "check": "IDLE_DIAG says idle is never the unique maximiser",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "check": "eval n == 20",
+    "ok": true,
+    "detail": 20
+   },
+   {
+    "check": "eval seeds are 1000-1019",
+    "ok": true,
+    "detail": [
+     1000,
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018,
+     1019
+    ]
+   },
+   {
+    "check": "eval engine sha matches the rl_v3 pin",
+    "ok": true,
+    "detail": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6"
+   },
+   {
+    "check": "no episode error",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "check": "tool aggregate frames equal the per-episode frames",
+    "ok": true,
+    "detail": [
+     1354,
+     2281,
+     1558,
+     1163,
+     1285,
+     1368,
+     1395,
+     1886,
+     1831,
+     1980,
+     1583,
+     1471,
+     1416,
+     1658,
+     1820,
+     1601,
+     1532,
+     1614,
+     2567,
+     3063
+    ]
+   },
+   {
+    "check": "tool aggregate clears equal the recomputed clears",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "check": "every stop_reason is a known value",
+    "ok": true,
+    "detail": {
+     "death_stop": 20
+    }
+   },
+   {
+    "check": "eval checkpoint sha equals the trained checkpoint",
+    "ok": true,
+    "detail": [
+     "adc4fa9b8b5f2b57e059a99f81e0082156737593db92f962adabc1f07857e4d0",
+     "adc4fa9b8b5f2b57e059a99f81e0082156737593db92f962adabc1f07857e4d0"
+    ]
+   },
+   {
+    "check": "eval checkpoint schema",
+    "ok": true,
+    "detail": "v410-wp04-bc-arm-checkpoint/1"
+   }
+  ],
+  "passed": 43,
+  "failed": 0,
+  "status": "pass"
+ },
+ "scope": {
+  "purpose": "WP05.13 controlled tie-break re-targeting: one 5,000-step B0 run and 20 dev episodes",
+  "g410_2": false,
+  "new_collection": false,
+  "new_dagger_round": false,
+  "confirm_seeds": false,
+  "engine_runs": "20 dev episodes + 1 wiring dry run only",
+  "targets_engine_verified": false,
+  "is_a_gate": false,
+  "is_a_development_score": false,
+  "labels_changed": true,
+  "shards_modified": false
+ },
+ "not_claimed": [
+  "NOT G410-2: no confirm seed was run, no gate is evaluated, no pass rate or development score is defined or implied",
+  "the re-targeted labels are exploratory and engine-unverified: the teacher verified only the chosen candidate of each decision, so a tied direction is not a verified-safe label",
+  "the rotation is a controlled artefact test of the tie-break rule, not a claim about the teacher's preference and not a proposal to relabel the corpus",
+  "no new data, no new DAgger round, no shard regenerated, no state/journal/budget/asset touched",
+  "one training seed (0), one checkpoint, one 5,000-step budget: no variance estimate",
+  "the 20 dev episodes are descriptive: n=20, no interval, no significance test"
+ ],
+ "limits": [
+  "only the DAgger half is re-labelled; the D410-S1 half keeps its own labels, so the mix prior is 8.79 % idle (S1 43.96 % x 20 %), not 0 %",
+  "the teacher never emitted candidate 9 (focus-idle) in 52,500 rows, but the literal non-idle pool includes it: 2,690 rows are re-labelled to focus-idle",
+  "the 18-way geometry score has no focus discrimination on 23,488 rows, so the rotation puts about half of the moved rows on a focus action; the DAgger focus target share rises from 3.46 % to 40.46 %",
+  "a row whose chosen candidate is not among the recovered maximisers is left untouched (0 rows in this corpus)",
+  "the score recovery depends on the documented conventions unverified_discount = 5.0 and verify_k = 1 read from shard.json; if either is wrong the tie sets change",
+  "the offline loss/top1 are not comparable with the 5k-none arm: the rotation makes the changed rows' conditional entropy at least 2.6313 CE, so a lower fit is expected by construction",
+  "the dev episodes ran after the round-3 collection was stopped by the parent (not by this task); the wait is recorded in the run log"
+ ],
+ "run_directory": ".tmp_v410_wp05_tiebreak/",
+ "rows_audit": ".tmp_v410_wp05_tiebreak/tiebreak_rows.jsonl"
+}

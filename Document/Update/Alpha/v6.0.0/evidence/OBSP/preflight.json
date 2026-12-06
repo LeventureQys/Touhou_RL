@@ -1,0 +1,161 @@
+{
+ "schema": "v600-obsp-preflight/1",
+ "producer": "tools/rl/v600_obs_pipe.py (live engine, HarnessClient role=shadow)",
+ "created_at": "2026-11-22T00:19:01+0800",
+ "prereg": "Document/Update/Alpha/v6.0.0/PREREGISTRATION_OBS_PIPE_001.md",
+ "pins": {
+  "pinned": {
+   "tools/rl/v450_cf_label.py": {
+    "sha256": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420",
+    "expected": "978c7cca4bb551509c30b1cae58967f1ceca21051bbb464b5f8c6e6744eb9420",
+    "match": true
+   },
+   "tools/rl/v432_fork_arm.py": {
+    "sha256": "c018758b0ecdb8510067bcedb2d0dd543d0e89cf19476d560dfbd3fedb1fb10d",
+    "expected": "c018758b0ecdb8510067bcedb2d0dd543d0e89cf19476d560dfbd3fedb1fb10d",
+    "match": true
+   },
+   "tools/rl/v431_arm_a.py": {
+    "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "expected": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "match": true
+   },
+   "tools/rl/v431_dense_driver.py": {
+    "sha256": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "expected": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "match": true
+   },
+   "tools/rl/v580_obs48.py": {
+    "sha256": "56a1c696e73a2815ebf7a6ba3da4009118c3e247963b475ce5fc86773391fd0a",
+    "expected": "56a1c696e73a2815ebf7a6ba3da4009118c3e247963b475ce5fc86773391fd0a",
+    "match": true
+   }
+  },
+  "all_match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "feature_dims": {
+  "12": 106,
+  "48": 322
+ },
+ "reference_dim_v431": 106,
+ "dim_checks": {
+  "k12_equals_v431": true,
+  "k48_is_322": true
+ },
+ "frozen": {
+  "TRAIN_WINDOWS": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "DEV_WINDOWS": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "rounds": [
+   0,
+   1,
+   2
+  ],
+  "train_seeds": [
+   0,
+   1,
+   2
+  ],
+  "H_default": 120,
+  "H_selfcheck": 600,
+  "decisions": 300,
+  "decision_frames": 2,
+  "lr": 0.001,
+  "batch": 256,
+  "epochs": 200,
+  "hidden": 64,
+  "temperature": 1.0,
+  "max_bullets_stored": 64,
+  "n_candidates": 18
+ },
+ "v450_S_reference": {
+  "arm": "v4.5.0 `S` (counterfactual labels, 3-round DAgger, H = 120, 300-decision coverage)",
+  "states": 5166,
+  "stochastic": {
+   "episodes": 3600,
+   "survived": 484,
+   "success_rate": 0.134444
+  },
+  "greedy": {
+   "episodes": 3600,
+   "survived": 900,
+   "success_rate": 0.25,
+   "success_cells": 3,
+   "cells": 12
+  },
+  "source": "Document/Update/Alpha/v4.5.0/evidence/CF/eval_{stochastic,greedy}_summary.json"
+ },
+ "v450_reference_recount": {
+  "stochastic": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.5.0/evidence/CF/eval_stochastic_summary.json",
+   "sha256": "94ed22bbabe9310e8e36e117a4b1e723813ce427ca6d5389fa4223b1ff90d7a5",
+   "pooled": {
+    "episodes": 3600,
+    "survived": 484,
+    "success_rate": 0.134444
+   },
+   "per_seed": {
+    "0": {
+     "episodes_total": 1200,
+     "survived_total": 220,
+     "pooled_success_rate": 0.183333
+    },
+    "1": {
+     "episodes_total": 1200,
+     "survived_total": 143,
+     "pooled_success_rate": 0.119167
+    },
+    "2": {
+     "episodes_total": 1200,
+     "survived_total": 121,
+     "pooled_success_rate": 0.100833
+    }
+   }
+  },
+  "greedy": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.5.0/evidence/CF/eval_greedy_summary.json",
+   "sha256": "6fd2088c3a670895e96d458c67511f9946383d88a91192202f3d484ccdc3b86d",
+   "pooled": {
+    "episodes": 3600,
+    "survived": 900,
+    "success_rate": 0.25
+   },
+   "per_seed": {
+    "0": {
+     "episodes_total": 1200,
+     "survived_total": 600,
+     "pooled_success_rate": 0.5
+    },
+    "1": {
+     "episodes_total": 1200,
+     "survived_total": 300,
+     "pooled_success_rate": 0.25
+    },
+    "2": {
+     "episodes_total": 1200,
+     "survived_total": 0,
+     "pooled_success_rate": 0.0
+    }
+   }
+  }
+ },
+ "daggers_behaviour_policy": "rounds 1/2 roll out the previous round's K=12 greedy checkpoint (v4.5.0 protocol); K=48 trains on the same rows",
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern"
+ },
+ "all_pass": true
+}

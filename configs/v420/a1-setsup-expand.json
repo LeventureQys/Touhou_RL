@@ -1,0 +1,195 @@
+{
+  "schema": "v420-a1-setsup-train/1",
+  "wp": "WP420-02",
+  "task": "T08",
+  "version": "4.2.0",
+  "purpose": "round 3 of the set-supervision experiment: change ONLY the corpus size (the 178 proper states of the frozen 200-state A1 pass -> the proper states of the 750-state expansion pass, zero state-level overlap) on the same loss form (uniform_in_set), the same hyperparameters, the same split rule, the same A0 init and the same evaluation. Round 2 fixed the collapse (19 distinct DIAG lengths, NE 13.3%) and left a -510.5 frame gap to the R0 BC prior with a holdout set-hit of 0.450 (uniform random 0.5389). This round tests whether that gap is a data-scale effect.",
+  "owner": "T08 writes and runs this config; every value below was frozen before the training run",
+  "frozen_before_run": true,
+
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/expand-eval-data",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "data_dir_note": "unused by the trainer; the evaluation uses private cp -a copies of .tmp_v420_data/T06/engine-data-gamesrc under .tmp_v420_data/T08/expand-eval/{arm}-{ruler}. /root/v400-data/** is never written by this task",
+  "local_config_note": "configs/v420/local.json is deliberately NOT declared: it points data_dir at /root/v400-data/game, which a real-engine run must never use as its working directory",
+
+  "a1_corpus": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/expand/a1_safe_set_expand.json",
+  "a1_corpus_sha256": null,
+  "a1_corpus_note": "the expansion corpus: 750 frozen states x 18 arms at H=120, produced by .tmp_v420_expand/a1_expand.py under configs/v420/a1-safe-set-expand.json, zero state-level overlap against the frozen 200 (the plan refuses a collision). a1_corpus_sha256 is filled in when the merge writes the file, i.e. before this config is frozen for the training run",
+
+  "captures": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/expand/obs",
+  "captures_note": "the obs-v3 captures of the expansion corpus's proper states, taken by .tmp_v420_expand/capture.py (one A0 prefix replay per seed, HASH-checked, student argmax re-derived and required to match the A1 record). Round 2's 178 captures are NOT reused: they belong to the frozen 200 states",
+
+  "init_checkpoint": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+  "init_checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+  "init_checkpoint_note": "the same A0 start as round 1, loaded through the frozen v4.1.0 loader which re-checks the digest",
+  "checkpoint_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/expand/checkpoints",
+
+  "one_factor": {
+    "changed": "the corpus size only: the 178 proper states of the frozen 200-state pass -> every proper state of the 750-state expansion pass (0 state-level overlap, same 50 TRAIN trajectories by the spec's own recommendation)",
+    "held": [
+      "the loss form (uniform_in_set) and every hyperparameter: seed 0 / 5,000 steps / batch 128 / adam / lr 1e-4 / weight_decay 0.0 / grad_clip 0.5 / cuda / strict determinism",
+      "the split rule (ancestor split: seed % 5 == 4 -> holdout, states_in_both = [])",
+      "the A0 init checkpoint (same sha256) and the A0 student the labels were measured under",
+      "the evaluation: tools/rl/v420_eval_shoot.py --shoot-pulse-period 48 --obs-window consecutive, dev seeds 1000-1019, 20 episodes per ruler, stage 0 / normal / max-frames 19887 / cpu / timeout 240",
+      "the two rulers (diag = --stop-on-death, s1n = standard)",
+      "the corpus semantics: 18 candidates, H=120, only TRAIN seeds, only |S| in 2..17"
+    ]
+  },
+
+  "filter": {
+    "keep": "2 <= |S| <= 17 and all 18 arms valid",
+    "exclude": {
+      "|S| = 0": "no candidate survived H=120; there is no safe set to put mass on",
+      "|S| = 1": "no set structure: the loss degenerates to a single-action CE A0/A0v already use",
+      "|S| = 18": "no constraint: every candidate survived only because H=120 is a truncation window ending 30-138 frames before the recorded death"
+    },
+    "no_padding": "an excluded state is reported with its index, seed, frame and |S|; none is replaced, filled or re-weighted"
+  },
+
+  "protocol": {
+    "seed": 0,
+    "steps": 5000,
+    "batch_size": 128,
+    "optimiser": "adam",
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "grad_clip": 0.5,
+    "device": "cuda",
+    "deterministic": true,
+    "curve_every": 100,
+    "eval_batch_size": 128,
+    "protocol_note": "the T04 A0 protocol, byte-for-byte the round-1/round-2 protocol: only the corpus changes",
+    "forbidden": [
+      "a second factor: no loss-form change, no reward change, no budget change, no PPO coefficient, no gamma/tau/lr/temperature change",
+      "1M or 5M steps",
+      "tuning the protocol after seeing the result"
+    ]
+  },
+
+  "loss": {
+    "mode": "uniform_in_set",
+    "main": "L_set = -sum_{a in S} (1/|S|) * log pi(a|s)",
+    "optimised": "L_set only (batch mean)",
+    "diagnostic": "L_unsafe = -log (1 - sum_{a not in S} pi(a|s)), computed under torch.no_grad, never optimised",
+    "diagnostic_note": "the diagnostic stays the set-mass complement. In this form it is NOT equal to the optimised loss (that identity belongs to set_mass only); it is reported next to the loss and never added to it",
+    "gradient": "dL/dz_a = p_a - 1[a in S]/|S|: inside S the target logits are uniform, so concentrating all of S's mass on one member cannot drive the loss to 0",
+    "why_this_form": "round 2 measured that uniform_in_set repairs the round-1 single-action collapse; it is kept unchanged so that this round's only factor is corpus size",
+    "selector_note": "the mode travels in this config key (loss.mode) because tools/rl/v420.py is read-only this round; the same selector is available as --loss on .tmp_v420_setloss/run_setsup.py",
+    "hinge_not_run": {
+      "form": "L = max(0, m - log sum_{a in S} pi(a) + log sum_{a not in S} pi(a))",
+      "margin": 0.6931471805599453,
+      "margin_note": "m = ln 2, one e-fold of odds; frozen before the run and only honoured by the hinge form",
+      "why_not_run": "only one form may be run this round; the factor under test is the corpus, and the hinge would be a second factor"
+    }
+  },
+
+  "split": {
+    "by": "ancestor (state level, ancestor disjoint)",
+    "holdout_modulus": 5,
+    "holdout_remainder": 4,
+    "rule": "every state of seed s goes to holdout iff s % 5 == 4, otherwise to train",
+    "holdout_note": "the same rule as rounds 1 and 2, applied to the expansion corpus; it is not a development or confirmation split, and the labels themselves come from A0's TRAIN trajectories",
+    "no_leakage": "no state is on both sides and no seed is on both sides; recomputed from the two sides by touhou_rl/v420/setsup.py::check_split_leakage"
+  },
+
+  "round1_reference": {
+    "reference_round": "round 2 (uniform_in_set on the frozen 200-state corpus), the arm whose corpus this pass enlarges",
+    "source": "Document/Update/Alpha/v4.2.0/evidence/T08/setloss_form.json and SETLOSS_FORM.md",
+    "loss_form": "uniform_in_set = -sum_{a in S} (1/|S|) * log pi(a|s)",
+    "corpus_proper_states": 178,
+    "train_states": 138,
+    "holdout_states": 40,
+    "holdout_set_hit": 0.45,
+    "uniform_random_reference_holdout": 0.5389,
+    "train_set_hit": 1.0,
+    "holdout_l_set": 5.637406349182129,
+    "train_l_set": 2.036393404006958,
+    "diag_frames_mean": 1139.9,
+    "s1n_frames_mean": 2110.95,
+    "diag_distinct_lengths": 19,
+    "diag_ne_share": 0.133,
+    "stage_clear": 0,
+    "checkpoint_sha256": "04d064005db51d18db4fafb0c75bff669d747519435e63291ed45f1b74f1f6fa",
+    "note": "the numbers this pass is compared against, copied from .tmp_v420_data/T08/setloss/train.json + eval/*.json (round 2, uniform_in_set on the frozen 178-state corpus). R0 (the BC prior on the same instrument) is diag 1650.4 / s1n 2824.35; the round-1 set_mass arm was diag 669.0 / holdout hit 0.55"
+  },
+
+  "evaluation": {
+    "instrument": "tools/rl/v420_eval_shoot.py",
+    "instrument_note": "the NEW instrument: it releases SHOOT for one frame every --shoot-pulse-period decisions, which is the only way the engine can leave an end-of-stage wait and report stage_clear; the old instruments structurally cannot report a clear (T08 CLEAR_REACHABILITY.md)",
+    "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009,
+              1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+    "seed_partition": "dev",
+    "episodes_per_ruler": 20,
+    "rulers": {
+      "diag": {"stop_on_death": true, "description": "DIAG-FIRST-DEATH: stop at the first death"},
+      "s1n": {"stop_on_death": false, "description": "standard S1N: a death is survivable, run to game_over / stage_clear / the frame cap"}
+    },
+    "stage": 0,
+    "difficulty": "normal",
+    "max_frames": 19887,
+    "shoot_pulse_period": 48,
+    "obs_window": "consecutive",
+    "device": "cpu",
+    "timeout": 240.0,
+    "xvfb": true,
+    "serial": "the 8 five-seed blocks run strictly one after another; only one heavy process exists at a time",
+    "baseline": "R0 = the same A0 checkpoint through the same instrument: diag 1650.4 / s1n 2824.35 (n=20 each, T08 CLEAR_REMEASURE.md). Not re-run this round; the numbers are copied from that evidence file"
+  },
+
+  "decision_rule": {
+    "pre_registered": true,
+    "frozen_at": "2026-11-14T07:03:00Z",
+    "source": "Document/Update/Alpha/v4.2.0/experiments/T08-corpus-expansion-spec.md section 4 (written 2026-11-14T15:00+08:00, i.e. before this pass produced any number). The thresholds are copied verbatim and are NOT re-derived from this pass's holdout",
+    "D1": {
+      "statement": "holdout set-hit > 0.6389",
+      "threshold": 0.6389,
+      "threshold_origin": "uniform random reference 0.5389 (mean |S|/18 over round 2's 40 holdout states) + 0.10, the same ruler SETLOSS_FORM.md used",
+      "round2_value": 0.45
+    },
+    "D2": {
+      "statement": "holdout set-hit > 0.450 (strictly above round 2's value)",
+      "threshold": 0.45,
+      "rule": "if D2 fails (hit <= 0.450) the scale increase is ineffective -> branch 4"
+    },
+    "D3": {
+      "statement": "no collapse: the 20 DIAG episodes have >= 3 distinct frame lengths AND the pooled NE share < 0.50",
+      "distinct_lengths_min": 3,
+      "ne_share_max": 0.5
+    },
+    "D4": {
+      "statement": "DIAG mean frames >= 1139.9 (round 2's uniform_in_set value)",
+      "threshold": 1139.9
+    },
+    "D5": {
+      "statement": "DIAG mean frames >= 1650.4 OR S1N mean frames >= 2824.35 (the R0 BC prior on the same instrument)",
+      "diag_threshold": 1650.4,
+      "s1n_threshold": 2824.35
+    },
+    "D6": {
+      "statement": "capability: stage_clear >= 1 over the 40 episodes (diag + s1n together)",
+      "threshold": 1
+    },
+    "branches": {
+      "1": "D1 and D5 hold: corpus scale was the binding constraint and 178 -> ~600 crossed the threshold; next step is a further enlargement (1,500+) and D6 separately",
+      "2": "D1 holds and D5 does not: scale relieved the generalisation gap but did not close the BC-prior gap; next step is scale plus the first look at a supervision-type x scale interaction",
+      "3": "D2 holds and D1 does not: scale helps but is not enough; the required size is estimated by the two-point slope (and is labelled an extrapolation)",
+      "4": "neither D1 nor D2 holds (hit <= 0.450): corpus scale is NOT the constraint -> close the enlarge-the-corpus route and move to the observation representation",
+      "5": "D6 holds: first capability evidence (still single seed / n=20 / no interval)"
+    },
+    "branch_precedence": "5 is reported as an event on its own; the 1-4 decision is read from (D1, D2, D5) exactly as the spec's table orders it. 3 and 4 are mutually exclusive by construction (D1 false in both, D2 true vs false)",
+    "no_retuning": "no threshold in this block may be changed after the evaluation; a failed criterion is reported as failed"
+  },
+
+  "limits": [
+    "this is NOT R1: R1 is the v4.1.0 WP02 curve this project never ran; this is a T08 continuation of WP420-02",
+    "single training seed (0), n=20 dev episodes per ruler, no confidence interval: a clear rate of 1/40 is a description, not a rate estimate",
+    "no confirm seeds (61000-61499) and no legacy 60000-60199 are read",
+    "the A1 states sit on A0's TRAIN trajectories (seeds 3042-3091), so they are a diagnostic localisation, not a dev or generalisation corpus",
+    "the holdout is an ancestor split of the same corpus, so its states are correlated within a trajectory: the holdout hit rate has 150 states but only 10 ancestors",
+    "the old instrument cannot report stage_clear at all, so no old number can be compared with the new numbers",
+    "this round changes the corpus and nothing else: loss form, hyperparameters, split rule, init checkpoint and evaluation stay exactly as they were"
+  ]
+}

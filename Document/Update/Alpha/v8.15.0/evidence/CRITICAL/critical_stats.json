@@ -1,0 +1,219 @@
+{
+ "schema": "v8150-critical-stats/1",
+ "producer": "tools/rl/v8f0_critical.py (mode=scan; zero collection, reads the published v8.11.0 labels_events.jsonl, never starts the engine)",
+ "created_at": "2026-11-22T13:54:06+0800",
+ "prereg": "Document/Update/Alpha/v8.15.0/PREREGISTRATION_CRITICAL_001.md",
+ "requirement": "prereg §2 P0: >= 1200 critical states (max(alive_frames) < H=120, i.e. all 18 candidates die inside the horizon) with each of the bombs_remaining 3/2/1 segments >= 200, and best bomb=1 > best bomb=0 in >= 20% of them",
+ "engine_started": false,
+ "collection": {
+  "kind": "none (prereg §3 prescan)",
+  "source": "Document/Update/Alpha/v8.11.0/evidence/EVENTSAMPLE",
+  "note": "critical-ness is decided from the counterfactual labels v8.11.0 already published; no engine, no label run"
+ },
+ "convention": {
+  "horizon_frames": 120,
+  "actions": 36,
+  "candidates_per_state": 18,
+  "action_id": "action = cand * 2 + bomb (tools/rl/v830_bombpol.py::split_action)",
+  "alive_frames_index": "action id, ascending (v830_bombpol.py::build_arrays copies row['safe'] into the label matrix and asserts safe[a] == (alive_frames[a] == H))",
+  "bomb1_half": "odd action ids -> alive_frames[1::2]",
+  "bomb0_half": "even action ids -> alive_frames[0::2]",
+  "critical": "max(alive_frames over all 36) < H",
+  "has_diff": "max(alive_frames[bomb=1]) > max(alive_frames[bomb=0])",
+  "convention_is_load_bearing": "no: critical and equal are invariant under swapping the two halves, and the mirror reading gives the same 0 better / 0 worse (see totals.mirror_*)",
+  "alignment_check": "every row re-verified safe[a] == (alive_frames[a] == H) before it is counted"
+ },
+ "source": {
+  "path": "D:\\WorkShop\\Touhou_RL\\Document\\Update\\Alpha\\v8.11.0\\evidence\\EVENTSAMPLE\\labels_events.jsonl",
+  "bytes": 97313721,
+  "sha256": "ec9c802a87a8beb954545952663b10b6582bc91c83674603ef34322420a0a5da",
+  "rows": 10008,
+  "recorded_sha256_in_v811_sample_stats": "ec9c802a87a8beb954545952663b10b6582bc91c83674603ef34322420a0a5da",
+  "sha256_match": true,
+  "rows_match": true
+ },
+ "totals": {
+  "states": 10008,
+  "critical_states": 0,
+  "critical_fraction": 0.0,
+  "diff_states_bomb1_better": 0,
+  "diff_fraction_bomb1_better": 0.0,
+  "equal_states": 10008,
+  "worse_states_bomb1_worse": 0,
+  "mirror_diff_states_bomb1_better": 0,
+  "mirror_worse_states_bomb1_worse": 0,
+  "all_36_safe_states": 6572,
+  "all_36_safe_fraction": 0.656675,
+  "states_max_alive_eq_H": 10008,
+  "states_best_bomb0_eq_H": 10008,
+  "states_best_bomb1_eq_H": 10008,
+  "states_best_bomb0_lt_H": 0,
+  "states_both_halves_lt_H": 0,
+  "mean_alive_frames_over_36": 118.5613,
+  "mean_safe_actions": 34.3571,
+  "states_by_bombs": {
+   "1": 2724,
+   "2": 6382,
+   "3": 902
+  },
+  "episodes": 160
+ },
+ "critical_by_bombs": {},
+ "diff_by_bombs": {},
+ "segments": {
+  "3": {
+   "bombs_remaining": 3,
+   "states": 902,
+   "critical_states": 0,
+   "diff_states": 0,
+   "equal_states": 902,
+   "p0_critical_target_met": false,
+   "max_alive_frames": {
+    "n": 902,
+    "mean": 120.0,
+    "min": 120.0,
+    "q1": 120.0,
+    "median": 120.0,
+    "q3": 120.0,
+    "max": 120.0,
+    "stdev": 0.0
+   },
+   "delta_alive_frames": {
+    "n": 902,
+    "mean": 0.0,
+    "min": 0.0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 0.0,
+    "stdev": 0.0
+   }
+  },
+  "2": {
+   "bombs_remaining": 2,
+   "states": 6382,
+   "critical_states": 0,
+   "diff_states": 0,
+   "equal_states": 6382,
+   "p0_critical_target_met": false,
+   "max_alive_frames": {
+    "n": 6382,
+    "mean": 120.0,
+    "min": 120.0,
+    "q1": 120.0,
+    "median": 120.0,
+    "q3": 120.0,
+    "max": 120.0,
+    "stdev": 0.0
+   },
+   "delta_alive_frames": {
+    "n": 6382,
+    "mean": 0.0,
+    "min": 0.0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 0.0,
+    "stdev": 0.0
+   }
+  },
+  "1": {
+   "bombs_remaining": 1,
+   "states": 2724,
+   "critical_states": 0,
+   "diff_states": 0,
+   "equal_states": 2724,
+   "p0_critical_target_met": false,
+   "max_alive_frames": {
+    "n": 2724,
+    "mean": 120.0,
+    "min": 120.0,
+    "q1": 120.0,
+    "median": 120.0,
+    "q3": 120.0,
+    "max": 120.0,
+    "stdev": 0.0
+   },
+   "delta_alive_frames": {
+    "n": 2724,
+    "mean": 0.0,
+    "min": 0.0,
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 0.0,
+    "stdev": 0.0
+   }
+  }
+ },
+ "max_alive_frames": {
+  "n": 10008,
+  "mean": 120.0,
+  "min": 120.0,
+  "q1": 120.0,
+  "median": 120.0,
+  "q3": 120.0,
+  "max": 120.0,
+  "stdev": 0.0
+ },
+ "min_alive_frames": {
+  "n": 10008,
+  "mean": 105.980915,
+  "min": 47.0,
+  "q1": 91.0,
+  "median": 120.0,
+  "q3": 120.0,
+  "max": 120.0,
+  "stdev": 22.071801
+ },
+ "delta_alive_frames": {
+  "n": 10008,
+  "mean": 0.0,
+  "min": 0.0,
+  "q1": 0.0,
+  "median": 0.0,
+  "q3": 0.0,
+  "max": 0.0,
+  "stdev": 0.0
+ },
+ "max_alive_frames_histogram": {
+  "120": 10008
+ },
+ "delta_alive_frames_histogram": {
+  "0": 10008
+ },
+ "label_matrix": {
+  "labels_36": 10008,
+  "all_36_safe_states": 6572,
+  "mean_safe_actions": 34.3571,
+  "note": "when every state already has a bomb=0 action that survives the whole horizon, the counterfactual labels cannot express what a bomb is worth, and no sampling distribution or loss weight can recover that information"
+ },
+ "p0": {
+  "pass": false,
+  "verdict": "S-nodiff",
+  "targets": {
+   "critical_states": 1200,
+   "per_segment": 200,
+   "diff_fraction": 0.2
+  },
+  "critical_states_met": false,
+  "segments_met": false,
+  "diff_fraction_met": false,
+  "observed": {
+   "critical_states": 0,
+   "critical_by_bombs": {},
+   "diff_fraction": 0.0
+  }
+ },
+ "perflow_sha256": "559b4ccd400bceced29868128708393a49338a659c19d0916a17420e36d38813",
+ "perflow_definition": "sha256 of ';'-joined 'max_alive,best_bomb1,best_bomb0,bombs_remaining' over every row in file order",
+ "labels_critical": {
+  "path": "D:\\WorkShop\\Touhou_RL\\Document\\Update\\Alpha\\v8.15.0\\evidence\\CRITICAL\\labels_critical.jsonl",
+  "rows": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bytes": 0,
+  "note": "empty because critical_states == 0: there is no state in the v8.11 population that satisfies max(alive_frames) < H"
+ },
+ "wall_s": 1.186,
+ "deviations": []
+}

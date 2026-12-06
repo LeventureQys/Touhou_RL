@@ -1,0 +1,194 @@
+{
+ "schema": "v900.family_cond.config/1",
+ "batch": "V900-04/b7",
+ "purpose": "Family-conditioned policy on lure/1. b6 showed that mixing both families' generation rules into one training set makes both sides worse (train 9.33 -> 7.67, holdout 0.33 -> 3.67) and that the reverse arm is 0/12 on the train family: the two rules conflict at the policy level, and the conflict is not a coverage problem (13.47x -> 0.91x). Family classification from the 74-dim state is 0.9954 accurate, so 'which family am I in' is information the state already carries. This batch makes that information an explicit input: 75-dim = 74 + a family indicator bit. Question: with the bit, can one network reach train >= 8 and holdout >= 4 at the same time, i.e. the levels the two single-family models reach separately (9.33 and 5.00)?",
+ "measured_facts_from_prior_batches": {
+  "b6_lure_single_task_pool_dagger3_2400upd_3inits": {
+   "recipe": {"hidden": [256, 256], "updates_per_fit": 2400, "dagger_rounds": 3, "rollout_roots_per_round": 6, "inits": [0, 1, 2]},
+   "train_only": {"train": 9.33, "holdout": 0.33},
+   "family_matched": {"train": 7.67, "holdout": 3.67},
+   "holdout_only": {"train": 0.0, "holdout": 5.0},
+   "family_matched_wide": {"train": 4.33, "holdout": 3.33},
+   "source": ".tmp_v900_V900-04_b6/family_matched.json"
+  },
+  "b6_coverage": {"holdout_to_train_multiplier_before": 13.47, "after": 0.91, "source": "V900-04/b6 .coverage"},
+  "b6_negative_transfer_per_12": -1.3,
+  "family_classifier_accuracy_on_74_dim_state": 0.9954,
+  "only_cell_significant_on_both_families": "family_matched_wide init0 (train 6 vs 1, holdout 5 vs 1, bootstrap lower bound 0.08)",
+  "inference": "the two rules conflict at the policy level, not at the coverage level; the state carries enough information to name the family, so the remaining question is whether an explicit condition resolves the conflict or whether one model per family is required"
+ },
+ "arms": {
+  "matched_repro": {
+   "pool": "matched", "features": 74, "hidden": [256, 256], "updates_per_fit": 2400,
+   "role": "control: the b6 family_matched chain re-run (train 9000-9015 + holdout 9032-9099, no bit); must reproduce b6 bitwise (rows, digests, 7.67/3.67)"
+  },
+  "cond": {
+   "pool": "cond", "features": 75, "hidden": [256, 256], "updates_per_fit": 2400,
+   "role": "the arm under test: same data and same width as matched_repro, plus the family indicator bit as input 75"
+  },
+  "cond_wide": {
+   "pool": "cond", "features": 75, "hidden": [512, 512], "updates_per_fit": 2400,
+   "role": "same conditional data and rollouts, wider: is capacity the binding constraint once the family is explicit?"
+  },
+  "single_best": {
+   "pool": "train", "features": 74, "hidden": [256, 256], "updates_per_fit": 2400,
+   "role": "upper-bound reference: the b6 train_only chain re-run bitwise (train family only, no bit); must reproduce 9.33/0.33"
+  }
+ },
+ "arm_order": ["matched_repro", "cond", "cond_wide", "single_best"],
+ "priority_arms": ["matched_repro", "cond"],
+ "pool_driver": {"matched": "matched_repro", "cond": "cond", "train": "single_best"},
+ "pool_families": {"matched": ["train", "holdout"], "cond": ["train", "holdout"], "train": ["train"]},
+ "pool_features": {"matched": 74, "cond": 75, "train": 74},
+ "pool_sharing": {
+  "cond": {
+   "shared_by": ["cond", "cond_wide"],
+   "driver": "cond",
+   "reason": "cond_wide must differ from cond only in width, so it refits the driver's own DAgger snapshots instead of rolling out its own states"
+  }
+ },
+ "conditioning": {
+  "base_features": 74,
+  "features": 75,
+  "bit_index": 74,
+  "definition": {"train": 0.0, "holdout": 1.0},
+  "training_rule": "per episode, the bit is 0 if the episode was generated under the train family and 1 under the holdout family; a DAgger rollout inherits the family whose roots produced it",
+  "evaluation_rule": "the bit is 0 for every train-family panel cell and 1 for every holdout-family panel cell; the value comes only from the generation rule of that episode",
+  "forbidden": "the family may never be inferred from pixels, the 74-dim state, action history or the outcome at evaluation time",
+  "distribution_is_recorded": "0/1 counts at training time (per fit row mixture) and at evaluation time (per panel decision), plus the disagreement rate between the bit injected and the family the episode was reset with",
+  "th08_note": "TH08 has no such bit: this arm is an episode-level (meta-information) ceiling and does not by itself transfer to the engine side"
+ },
+ "roots": {
+  "train": [9000, 9015],
+  "holdout": [9032, 9099],
+  "eval": [9100, 9111],
+  "forbidden_for_training": [9100, 9111],
+  "note": "train and holdout training roots are disjoint from each other and from the evaluation panel; no episode from 9100-9111 is ever trained on"
+ },
+ "tasks": {"lure": 1},
+ "teacher": {
+  "lure": "tools/rl/v900_dagger_arena.py::geometry_no_goal(NoGoalView) -- 18 per-action clearance scores, argmax, no goal term",
+  "excluded": "touhou_rl.training_arena.geometry_action (goal included) is used only as the practical reference geometry_full",
+  "ceiling": "the goal-free teacher scores 12/12 on both families; a strict gate against it is unpassable by construction and must not be read as a failure"
+ },
+ "learner": {
+  "base_features": 74,
+  "features": 75,
+  "lr": 0.003,
+  "batch": 128,
+  "optimizer": "Adam",
+  "loss": "cross_entropy",
+  "updates_per_fit": 2400,
+  "dagger_rounds": 3,
+  "rollout_roots_per_round": 6,
+  "inits": [0, 1, 2],
+  "torch_threads": 1
+ },
+ "optional_arm_inits": {
+  "bc_only": [0, 1, 2],
+  "bit_swap": [0],
+  "reason": "bc_only is one fit plus one panel per pool and gates every arm against its own family's BC-only reference; the bit swap is a single init of the counterfactual diagnostic and runs only after all four arms have landed"
+ },
+ "bc_only": {
+  "pools": ["train", "matched"],
+  "hidden": [256, 256],
+  "updates_per_fit": 2400,
+  "dagger_rounds": 0,
+  "features": 74,
+  "purpose": "same recipe and the same 74-dim state with zero DAgger rounds: the same-family learner-side reference for the strict gate, once on the train pool and once on the matched pool"
+ },
+ "panel": {"eval_roots": [9100, 9111], "families": ["train", "holdout"]},
+ "preregistration": {
+  "frozen_before_evaluation": true,
+  "question": "does making the family an explicit input let one network hold both families' rules simultaneously?",
+  "core_quantity": "cond: mean closed-loop successes over the landed inits, on the train family and on the holdout family, /12",
+  "P1_conditioning_resolves": {
+   "rule": "cond train mean >= 8.0 AND cond holdout mean >= 4.0",
+   "thresholds": {"train": 8.0, "holdout": 4.0},
+   "reading": "the rules conflict at the policy level and an explicit family condition resolves it; one network can serve both families"
+  },
+  "P2_conditioning_ineffective": {
+   "rule": "cond holdout mean - matched_repro holdout mean < 1.0",
+   "threshold": 1.0,
+   "reading": "the bit does not buy a holdout family the unconditional mixture does not already have: the conflict lives in capacity or representation, and one model per family is required"
+  },
+  "partial": "conditioning lifts holdout by >= 1.0 over matched_repro but the arm still misses the simultaneous bars -> conditioning helps without restoring both single-family levels",
+  "targets": {
+   "train_single_family": 9.333,
+   "holdout_single_family": 5.0,
+   "source": "V900-04/b6 train_only train mean 9.333 (3 inits) and holdout_only holdout mean 5.0 (2 inits)"
+  },
+  "train_side_not_harmed": "cond train mean >= matched_repro train mean - 1.0",
+  "secondary_arm": "cond_wide is read with the same rule and reported separately; the pre-registered reading itself is taken on the cond arm",
+  "dual_strict_gate": {
+   "vs_same_family_bc_only": "purpose: learner-side criterion -- does DAgger beat BC-only on the same data family?",
+   "vs_matched_repro": "purpose: conditioning criterion -- does the family bit move anything at all, per init and root-paired?",
+   "vs_geometry_no_goal": "purpose: ceiling only -- the goal-free teacher is 12/12 on both families, so this gate is unpassable by construction and must not be read as a failure",
+   "vs_geometry_full": "purpose: practical reference -- the privileged goal-aware controller is 10/12 + 11/12"
+  },
+  "not_reinterpreted_after_the_fact": true
+ },
+ "expected_references": {
+  "lure": {
+   "geometry_no_goal": {"train": 12, "holdout": 12},
+   "geometry_full": {"train": 10, "holdout": 11},
+   "best_constant": {"train": 0, "holdout": 0},
+   "constant_0": {"train": 0, "holdout": 0},
+   "random": {"train": 0, "holdout": 0}
+  }
+ },
+ "frozen_reproduction": {
+  "note": "both control chains must land bitwise on the b6 artifacts: same roots, same rollout rotation, same fit seeds, same updates. matched_repro targets the b6 family_matched cells, single_best targets the b6 train_only cells (which are themselves the frozen b3 baseline_argmax chain).",
+  "matched_repro": {
+   "path": ".tmp_v900_V900-04_b6/family_matched.json",
+   "arm": "family_matched",
+   "per_init": {
+    "0": {"rows": [9048, 10007, 10946, 11642], "successes": {"train": 7, "holdout": 5},
+          "digests": ["4ce26474f8841529024ba34d3d87091ffc2bf321e19540b95abf679fcb30661f",
+                      "199f3aa4d4a58f7b09e20caba33965ca38e89acfa2b16053cd53df143917768a",
+                      "12186acf8ee1013fad78f04b351ad69c2c1879ee5f11de548dbc8e41aa5d0330",
+                      "42c3d1816dc39f5b822484c2aed482721fcf7e9a86d97abe62afbaf034aef29e"]},
+    "1": {"rows": [9048, 9919, 10882, 11718], "successes": {"train": 10, "holdout": 3},
+          "digests": ["9598e3698f666ba78143e441afc28354e2a598e199c7d7f00e246a281b5c9186",
+                      "b8c832215aa1f419c25bd12d87e68bc75c59443c7c0ddb104f3c6b056289a2f6",
+                      "696cc2078f2e5baf379a6cbff40b7002e8766a57f99c957ed84c016cbc32da22",
+                      "b18fb0a5eca381e3e848807e82726a25a9f4499908aa34f9c77743869c93caf4"]},
+    "2": {"rows": [9048, 9898, 10754, 11581], "successes": {"train": 6, "holdout": 3},
+          "digests": ["3fac656c177652772d444cc6dedbba367d8c0af5cbe33b4edc83876c72881948",
+                      "f30267a934426ae37380db70e140d262005001c536827f560684df1f6436fed2",
+                      "65336be38220009ebd09d24db3fe381c722605005edd1245a56f502e1e5e3c66",
+                      "dc67ad07eab874299fb616646c1f2f170abb7f8015f0a9850930d8e5b68c9e69"]}
+   }
+  },
+  "single_best": {
+   "path": ".tmp_v900_V900-04_b6/family_matched.json",
+   "arm": "train_only",
+   "per_init": {
+    "0": {"rows": [1728, 2223, 2732, 3353], "successes": {"train": 10, "holdout": 0},
+          "digests": ["64c8be6fcf5c06aeaa7c2d187a46135b630ac0b3e02fc2b601fa6c06d78993d7",
+                      "2f48dc530bac81ba3d20c5b765060ab20131f2a4336c88d5dd40b688ee588c09",
+                      "87f13ab9a0d5f2f26294f49b8e8a2c306a0d82054f043c3917043ce341c3ed7f",
+                      "1396c7b7fb9de251801902c139dbb034300bac9cc264cdb9b5ed7ca45c3a8f65"]},
+    "1": {"rows": [1728, 2192, 2714, 3362], "successes": {"train": 8, "holdout": 1},
+          "digests": ["aa9a08ab35ed7738879922eeb639f1a3ce87c4fba15aeac6f016d5e2f5f378fc",
+                      "4a56df35e169d06ff437519787ebf8ad9c75ae082e0a7cf91c1157618744b59d",
+                      "b853fe3d4b10cd2c75dc82c168085e771b891c78a019a5beaaedcdfd83e07390",
+                      "132e9a7436da3d50439c7b58c205182f12200078d184af56a178a25be079c0d5"]},
+    "2": {"rows": [1728, 2263, 2911, 3545], "successes": {"train": 10, "holdout": 0},
+          "digests": ["cfebd8a01543a336406322ae7101e4ee04cb9427af7fb99365f0953d7514499e",
+                      "b4606877d5ef98f66bbfd180015d0e70164a57f8a4fa52915bfe035e0196ce7b",
+                      "5c3026cca974d7dfab811f39aa9c3eb2c1ed5db81e9907bbb97796c95f0b1b37",
+                      "026edb5788581b54695b313afa13e95d4a116f7287f9b5374fd16d050877468d"]}
+   }
+  }
+ },
+ "class_views": {"views": [18, 17], "conclusion_uses": 17, "merged_action": 9,
+                 "merge_reason": "VELOCITIES[0] == VELOCITIES[9] == (0, 0)"},
+ "budget": {
+  "limit_decisions": 120000,
+  "limit_cpu_minutes": 90,
+  "real_engine_episodes": 0,
+  "single_ledger": "pilot and delivery runs of this batch are booked through .tmp_v900_V900-04_b7/ledger.json and --carried-decisions into the same 120,000-decision ledger; an aborted run is booked too and is never re-spent",
+  "priority": "matched_repro and cond must land complete (3 inits) before cond_wide, single_best and the bit-swap diagnostic"
+ }
+}

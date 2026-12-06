@@ -1,0 +1,92 @@
+{
+  "schema": "v410-bc-s1-arm/1",
+  "wp": "WP04.1",
+  "version": "4.1.0",
+  "purpose": "pre-registered label rule, seed split and step budget for the WP04.1 minimal behaviour-cloning smoke on D410-S1; this file does not drive the formal 20-epoch x 3-seed four-arm protocol",
+  "labels": {
+    "primary_target": "chosen_onehot_ce",
+    "primary_target_definition": "cross entropy on one_hot(chosen_plan.first_action), 18 candidates",
+    "soft_target": false,
+    "soft_target_evidence": "WP04.0 DIAG.md: the D410-S1 verified support is exactly one candidate on 100% of 66,143 rows and 98.27% of the target KL is the -5.0 unverified discount, so a KL/set soft target degenerates to one-hot CE on this set; WP04.1 therefore fixes chosen one-hot CE and does not reopen the soft-target question",
+    "bomb_aux": "binary_cross_entropy_with_logits",
+    "bomb_aux_note": "binary cross entropy on the row's own bomb label, added to the chosen one-hot CE",
+    "bomb_aux_weight": {
+      "B0": 0.0,
+      "B1": 0.5
+    },
+    "bomb_aux_evidence": "the bomb label is 0 on all 66,143 D410-S1 rows, so the auxiliary BCE degenerates to the negative prior; B1 vs B0 is still run because the arm definition is frozen, but it cannot demonstrate a label benefit",
+    "unknown_role": "diagnostic_only",
+    "unknown_used_as_negative": false,
+    "unknown_note": "unknown/verified query_status and unknown/verified_dead survival_status never enter the loss: no candidate mask, no class weight, no margin/ranking term; the only place a non-chosen candidate appears is the CE softmax denominator",
+    "query_status_role": "diagnostic_only",
+    "survival_status_role": "diagnostic_only",
+    "rows_without_chosen": "excluded_and_counted",
+    "class_weights": "none"
+  },
+  "split": {
+    "by": "seed",
+    "whole_trajectory": true,
+    "shard_atomic": true,
+    "fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "train_seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    "val_seeds": [15, 16, 17],
+    "test_seeds": [18, 19, 20],
+    "test_role": "never_read_in_wp04.1",
+    "test_note": "no test-split metric and no test-split tuning: seeds 18-20 are recorded in the plan and their shards are never opened by the trainer"
+  },
+  "budget": {
+    "epochs": 20,
+    "batch_size": 128,
+    "steps_per_epoch": "ceil(train_samples / batch_size)",
+    "run_full_epoch": true,
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip": 5.0,
+    "augmentation": false,
+    "eval_batch_size": 128,
+    "fallback_batch_size": 64,
+    "fallback_note": "batch 64 is allowed only on a CUDA out-of-memory retry and must be recorded in the evidence; the pre-registered budget stays at 128",
+    "measured_fields": [
+      "samples_seen",
+      "steps",
+      "samples_per_second",
+      "gpu_peak_memory"
+    ]
+  },
+  "model": {
+    "B0": {
+      "class": "touhou_rl.v410.student.diagnostics.ProbeNet",
+      "parameters": 731802,
+      "bomb_head": false,
+      "source": "WP04.0 diagnostics probe network (play 4x112x96 / hud 56x160 / act_hist 8x18 -> 18 move logits)"
+    },
+    "B1": {
+      "class": "touhou_rl.v410.student.bc.BombAuxNet",
+      "parameters": 731931,
+      "bomb_head": true,
+      "base": "B0",
+      "bomb_head_parameters": 129
+    },
+    "B0_B1_note": "B1 = B0 + Linear(trunk=128, 1) bomb head (129 parameters) + bomb BCE at weight 0.5",
+    "out_of_scope": {
+      "B2": "2.6 M-parameter arm, not part of the WP04.1 smoke",
+      "B3": "2.6 M-parameter arm, not part of the WP04.1 smoke"
+    }
+  },
+  "checkpoint": {
+    "dir": ".tmp_v410_wp04_bc",
+    "save": "last-epoch state_dict + model config + arm + split + budget + metrics + this config",
+    "in_repo": false,
+    "note": "run artefacts only; the directory is gitignored and every checkpoint is reproducible from the recorded command"
+  },
+  "not_claimed": [
+    "not a WP04 pass and not G410-2: the smoke is one seed x one epoch per arm on train/val",
+    "no engine, no game launch, no data collection, no closed loop",
+    "no test-split metric and no test-split tuning"
+  ]
+}

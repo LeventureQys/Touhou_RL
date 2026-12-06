@@ -1,0 +1,1667 @@
+{
+ "schema": "v8c0-hybrid-diagnostics/1",
+ "producer": "tools/rl/v8c0_hybrid.py (live engine, HarnessClient role=shadow, episode loop = tools/rl/v830_bombpol.py::run_episode36)",
+ "created_at": "2026-11-22T13:19:40+0800",
+ "prereg": "Document/Update/Alpha/v8.12.0/PREREGISTRATION_HYBRID_001.md",
+ "requirement": "offline counts/means/medians/quantiles and the bomb-usage distribution per arm per budget; NO test, NO interval (prereg §2's tests live in --mode verdict)",
+ "arms": {
+  "H1": {
+   "candidate": "v8.6.0 36-action policy, stochastic 36-way sample",
+   "bomb": "the policy's own bomb head (sampled)",
+   "ckpt_family": "v860",
+   "policy": "v860-bombdag"
+  },
+  "H2": {
+   "candidate": "v8.6.0 36-action policy, argmax_c max(logit[2c], logit[2c+1])",
+   "bomb": "external R5 staged rule (nearest_all_px < 80/60/40 px)",
+   "ckpt_family": "v860",
+   "policy": "v860-bombdag"
+  },
+  "H3": {
+   "candidate": "v8.3.0 36-action policy, argmax_c max(logit[2c], logit[2c+1])",
+   "bomb": "external R5 staged rule (nearest_all_px < 80/60/40 px)",
+   "ckpt_family": "v830",
+   "policy": "v830-bombpol"
+  },
+  "H2s": {
+   "candidate": "v8.6.0 36-action policy, softmax_{c} max(logit[2c], logit[2c+1]) sampled at temperature 1.0",
+   "bomb": "external R5 staged rule (nearest_all_px < 80/60/40 px)",
+   "ckpt_family": "v860",
+   "policy": "v860-bombdag"
+  }
+ },
+ "budgets": [
+  300,
+  600,
+  900
+ ],
+ "cells": {
+  "H1_d300": {
+   "episodes": 3600,
+   "survived": 3598,
+   "survived_fraction": 0.999444,
+   "alive_frames": {
+    "n": 3600,
+    "mean": 599.9972,
+    "median": 600.0,
+    "q1": 600.0,
+    "q3": 600.0,
+    "min": 592.0,
+    "max": 600.0,
+    "stdev": 0.1374
+   },
+   "decisions_executed": {
+    "n": 3600,
+    "mean": 299.9986,
+    "median": 300.0,
+    "q1": 300.0,
+    "q3": 300.0,
+    "min": 296.0,
+    "max": 300.0,
+    "stdev": 0.0687
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 3600
+    },
+    "mean": 3.0,
+    "quantiles": {
+     "n": 3600,
+     "mean": 3.0,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "stdev": 0.0
+    },
+    "episodes_exhausted": 3600
+   },
+   "bomb_emits_total": 197013,
+   "bomb_ignored_emits": 186213,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 3600,
+     "mean": 0.1086,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 4.0,
+     "stdev": 0.3766
+    },
+    "histogram": {
+     "0": 3273,
+     "1-9": 327,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 3600
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 3600,
+     "mean": 290.5436,
+     "median": 296.0,
+     "q1": 288.0,
+     "q3": 298.0,
+     "min": 201.0,
+     "max": 299.0,
+     "stdev": 12.389
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 3600,
+     "400-799": 0,
+     ">=800": 0
+    }
+   },
+   "distinct_trajectories": 3600,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 900,
+     "survived": 898,
+     "survived_fraction": 0.997778,
+     "alive_frames": {
+      "n": 900,
+      "mean": 599.9889,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 592.0,
+      "max": 600.0,
+      "stdev": 0.2748
+     },
+     "bombs_used_mean": 3.0
+    },
+    "12": {
+     "episodes": 900,
+     "survived": 900,
+     "survived_fraction": 1.0,
+     "alive_frames": {
+      "n": 900,
+      "mean": 600.0,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 600.0,
+      "max": 600.0,
+      "stdev": 0.0
+     },
+     "bombs_used_mean": 3.0
+    },
+    "17": {
+     "episodes": 900,
+     "survived": 900,
+     "survived_fraction": 1.0,
+     "alive_frames": {
+      "n": 900,
+      "mean": 600.0,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 600.0,
+      "max": 600.0,
+      "stdev": 0.0
+     },
+     "bombs_used_mean": 3.0
+    },
+    "18": {
+     "episodes": 900,
+     "survived": 900,
+     "survived_fraction": 1.0,
+     "alive_frames": {
+      "n": 900,
+      "mean": 600.0,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 600.0,
+      "max": 600.0,
+      "stdev": 0.0
+     },
+     "bombs_used_mean": 3.0
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 1200,
+     "survived": 1199,
+     "survived_fraction": 0.999167,
+     "bombs_used_mean": 3.0
+    },
+    "1": {
+     "episodes": 1200,
+     "survived": 1200,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 3.0
+    },
+    "2": {
+     "episodes": 1200,
+     "survived": 1199,
+     "survived_fraction": 0.999167,
+     "bombs_used_mean": 3.0
+    }
+   }
+  },
+  "H1_d600": {
+   "episodes": 3600,
+   "survived": 1065,
+   "survived_fraction": 0.295833,
+   "alive_frames": {
+    "n": 3600,
+    "mean": 1026.9928,
+    "median": 1065.0,
+    "q1": 891.0,
+    "q3": 1200.0,
+    "min": 596.0,
+    "max": 1200.0,
+    "stdev": 164.3344
+   },
+   "decisions_executed": {
+    "n": 3600,
+    "mean": 513.3283,
+    "median": 532.0,
+    "q1": 445.0,
+    "q3": 600.0,
+    "min": 298.0,
+    "max": 600.0,
+    "stdev": 82.2451
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 3600
+    },
+    "mean": 3.0,
+    "quantiles": {
+     "n": 3600,
+     "mean": 3.0,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "stdev": 0.0
+    },
+    "episodes_exhausted": 3600
+   },
+   "bomb_emits_total": 737978,
+   "bomb_ignored_emits": 727178,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 3600,
+     "mean": 0.1117,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 4.0,
+     "stdev": 0.3694
+    },
+    "histogram": {
+     "0": 3253,
+     "1-9": 347,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 3600
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 3600,
+     "mean": 512.9333,
+     "median": 532.0,
+     "q1": 445.0,
+     "q3": 599.0,
+     "min": 291.0,
+     "max": 599.0,
+     "stdev": 81.9687
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 349,
+     "400-799": 3251,
+     ">=800": 0
+    }
+   },
+   "distinct_trajectories": 3600,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 900,
+     "survived": 269,
+     "survived_fraction": 0.298889,
+     "alive_frames": {
+      "n": 900,
+      "mean": 1023.1333,
+      "median": 1054.5,
+      "q1": 880.75,
+      "q3": 1200.0,
+      "min": 596.0,
+      "max": 1200.0,
+      "stdev": 167.6461
+     },
+     "bombs_used_mean": 3.0
+    },
+    "12": {
+     "episodes": 900,
+     "survived": 252,
+     "survived_fraction": 0.28,
+     "alive_frames": {
+      "n": 900,
+      "mean": 1035.7622,
+      "median": 1072.0,
+      "q1": 903.75,
+      "q3": 1200.0,
+      "min": 622.0,
+      "max": 1200.0,
+      "stdev": 154.6937
+     },
+     "bombs_used_mean": 3.0
+    },
+    "17": {
+     "episodes": 900,
+     "survived": 267,
+     "survived_fraction": 0.296667,
+     "alive_frames": {
+      "n": 900,
+      "mean": 1014.7533,
+      "median": 1041.0,
+      "q1": 848.0,
+      "q3": 1200.0,
+      "min": 638.0,
+      "max": 1200.0,
+      "stdev": 174.547
+     },
+     "bombs_used_mean": 3.0
+    },
+    "18": {
+     "episodes": 900,
+     "survived": 277,
+     "survived_fraction": 0.307778,
+     "alive_frames": {
+      "n": 900,
+      "mean": 1034.3222,
+      "median": 1068.0,
+      "q1": 908.0,
+      "q3": 1200.0,
+      "min": 626.0,
+      "max": 1200.0,
+      "stdev": 159.109
+     },
+     "bombs_used_mean": 3.0
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 1200,
+     "survived": 343,
+     "survived_fraction": 0.285833,
+     "bombs_used_mean": 3.0
+    },
+    "1": {
+     "episodes": 1200,
+     "survived": 386,
+     "survived_fraction": 0.321667,
+     "bombs_used_mean": 3.0
+    },
+    "2": {
+     "episodes": 1200,
+     "survived": 336,
+     "survived_fraction": 0.28,
+     "bombs_used_mean": 3.0
+    }
+   }
+  },
+  "H1_d900": {
+   "episodes": 3600,
+   "survived": 106,
+   "survived_fraction": 0.029444,
+   "alive_frames": {
+    "n": 3600,
+    "mean": 1096.6656,
+    "median": 1052.5,
+    "q1": 876.75,
+    "q3": 1251.0,
+    "min": 588.0,
+    "max": 1800.0,
+    "stdev": 272.3722
+   },
+   "decisions_executed": {
+    "n": 3600,
+    "mean": 548.0944,
+    "median": 526.0,
+    "q1": 438.0,
+    "q3": 625.0,
+    "min": 294.0,
+    "max": 900.0,
+    "stdev": 136.211
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 3600
+    },
+    "mean": 3.0,
+    "quantiles": {
+     "n": 3600,
+     "mean": 3.0,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "stdev": 0.0
+    },
+    "episodes_exhausted": 3600
+   },
+   "bomb_emits_total": 861002,
+   "bomb_ignored_emits": 850202,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 3600,
+     "mean": 0.1233,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 4.0,
+     "stdev": 0.3878
+    },
+    "histogram": {
+     "0": 3219,
+     "1-9": 381,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 3600
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 3600,
+     "mean": 547.9869,
+     "median": 526.0,
+     "q1": 438.0,
+     "q3": 625.0,
+     "min": 292.0,
+     "max": 899.0,
+     "stdev": 136.1703
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 352,
+     "400-799": 3017,
+     ">=800": 231
+    }
+   },
+   "distinct_trajectories": 3600,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 900,
+     "survived": 23,
+     "survived_fraction": 0.025556,
+     "alive_frames": {
+      "n": 900,
+      "mean": 1098.0744,
+      "median": 1059.0,
+      "q1": 881.0,
+      "q3": 1254.75,
+      "min": 636.0,
+      "max": 1800.0,
+      "stdev": 269.328
+     },
+     "bombs_used_mean": 3.0
+    },
+    "12": {
+     "episodes": 900,
+     "survived": 32,
+     "survived_fraction": 0.035556,
+     "alive_frames": {
+      "n": 900,
+      "mean": 1092.1578,
+      "median": 1041.5,
+      "q1": 863.0,
+      "q3": 1232.25,
+      "min": 600.0,
+      "max": 1800.0,
+      "stdev": 272.0661
+     },
+     "bombs_used_mean": 3.0
+    },
+    "17": {
+     "episodes": 900,
+     "survived": 19,
+     "survived_fraction": 0.021111,
+     "alive_frames": {
+      "n": 900,
+      "mean": 1087.8089,
+      "median": 1066.5,
+      "q1": 846.75,
+      "q3": 1241.5,
+      "min": 629.0,
+      "max": 1800.0,
+      "stdev": 275.2701
+     },
+     "bombs_used_mean": 3.0
+    },
+    "18": {
+     "episodes": 900,
+     "survived": 32,
+     "survived_fraction": 0.035556,
+     "alive_frames": {
+      "n": 900,
+      "mean": 1108.6211,
+      "median": 1048.5,
+      "q1": 916.0,
+      "q3": 1267.25,
+      "min": 588.0,
+      "max": 1800.0,
+      "stdev": 272.7983
+     },
+     "bombs_used_mean": 3.0
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 1200,
+     "survived": 49,
+     "survived_fraction": 0.040833,
+     "bombs_used_mean": 3.0
+    },
+    "1": {
+     "episodes": 1200,
+     "survived": 45,
+     "survived_fraction": 0.0375,
+     "bombs_used_mean": 3.0
+    },
+    "2": {
+     "episodes": 1200,
+     "survived": 12,
+     "survived_fraction": 0.01,
+     "bombs_used_mean": 3.0
+    }
+   }
+  },
+  "H2_d300": {
+   "episodes": 16,
+   "survived": 16,
+   "survived_fraction": 1.0,
+   "alive_frames": {
+    "n": 16,
+    "mean": 600.0,
+    "median": 600.0,
+    "q1": 600.0,
+    "q3": 600.0,
+    "min": 600.0,
+    "max": 600.0,
+    "stdev": 0.0
+   },
+   "decisions_executed": {
+    "n": 16,
+    "mean": 300.0,
+    "median": 300.0,
+    "q1": 300.0,
+    "q3": 300.0,
+    "min": 300.0,
+    "max": 300.0,
+    "stdev": 0.0
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 16,
+     "2": 0,
+     "3": 0
+    },
+    "mean": 1.0,
+    "quantiles": {
+     "n": 16,
+     "mean": 1.0,
+     "median": 1.0,
+     "q1": 1.0,
+     "q3": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "stdev": 0.0
+    },
+    "episodes_exhausted": 0
+   },
+   "bomb_emits_total": 112,
+   "bomb_ignored_emits": 96,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 16,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "histogram": {
+     "0": 16,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 16
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 16,
+     "mean": 6.0,
+     "median": 6.0,
+     "q1": 6.0,
+     "q3": 6.0,
+     "min": 6.0,
+     "max": 6.0,
+     "stdev": 0.0
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 16,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    }
+   },
+   "distinct_trajectories": 3,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 16,
+     "survived": 16,
+     "survived_fraction": 1.0,
+     "alive_frames": {
+      "n": 16,
+      "mean": 600.0,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 600.0,
+      "max": 600.0,
+      "stdev": 0.0
+     },
+     "bombs_used_mean": 1.0
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 6,
+     "survived": 6,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 1.0
+    },
+    "1": {
+     "episodes": 5,
+     "survived": 5,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 1.0
+    },
+    "2": {
+     "episodes": 5,
+     "survived": 5,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 1.0
+    }
+   }
+  },
+  "H2_d600": {
+   "episodes": 9,
+   "survived": 9,
+   "survived_fraction": 1.0,
+   "alive_frames": {
+    "n": 9,
+    "mean": 1200.0,
+    "median": 1200.0,
+    "q1": 1200.0,
+    "q3": 1200.0,
+    "min": 1200.0,
+    "max": 1200.0,
+    "stdev": 0.0
+   },
+   "decisions_executed": {
+    "n": 9,
+    "mean": 600.0,
+    "median": 600.0,
+    "q1": 600.0,
+    "q3": 600.0,
+    "min": 600.0,
+    "max": 600.0,
+    "stdev": 0.0
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 9
+    },
+    "mean": 3.0,
+    "quantiles": {
+     "n": 9,
+     "mean": 3.0,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "stdev": 0.0
+    },
+    "episodes_exhausted": 9
+   },
+   "bomb_emits_total": 90,
+   "bomb_ignored_emits": 63,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 9,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "histogram": {
+     "0": 9,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 9
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 9,
+     "mean": 547.3333,
+     "median": 549.0,
+     "q1": 539.0,
+     "q3": 554.0,
+     "min": 539.0,
+     "max": 554.0,
+     "stdev": 6.6144
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 9,
+     ">=800": 0
+    }
+   },
+   "distinct_trajectories": 3,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 9,
+     "survived": 9,
+     "survived_fraction": 1.0,
+     "alive_frames": {
+      "n": 9,
+      "mean": 1200.0,
+      "median": 1200.0,
+      "q1": 1200.0,
+      "q3": 1200.0,
+      "min": 1200.0,
+      "max": 1200.0,
+      "stdev": 0.0
+     },
+     "bombs_used_mean": 3.0
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 3,
+     "survived": 3,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 3.0
+    },
+    "1": {
+     "episodes": 3,
+     "survived": 3,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 3.0
+    },
+    "2": {
+     "episodes": 3,
+     "survived": 3,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 3.0
+    }
+   }
+  },
+  "H2_d900": {
+   "episodes": 6,
+   "survived": 2,
+   "survived_fraction": 0.333333,
+   "alive_frames": {
+    "n": 6,
+    "mean": 1570.3333,
+    "median": 1460.0,
+    "q1": 1453.25,
+    "q3": 1715.0,
+    "min": 1451.0,
+    "max": 1800.0,
+    "stdev": 177.9446
+   },
+   "decisions_executed": {
+    "n": 6,
+    "mean": 785.0,
+    "median": 730.0,
+    "q1": 726.25,
+    "q3": 857.5,
+    "min": 725.0,
+    "max": 900.0,
+    "stdev": 89.1067
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 6
+    },
+    "mean": 3.0,
+    "quantiles": {
+     "n": 6,
+     "mean": 3.0,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "stdev": 0.0
+    },
+    "episodes_exhausted": 6
+   },
+   "bomb_emits_total": 60,
+   "bomb_ignored_emits": 42,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 6,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "histogram": {
+     "0": 6,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 6
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 6,
+     "mean": 547.3333,
+     "median": 549.0,
+     "q1": 541.5,
+     "q3": 552.75,
+     "min": 539.0,
+     "max": 554.0,
+     "stdev": 6.8313
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 6,
+     ">=800": 0
+    }
+   },
+   "distinct_trajectories": 3,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 6,
+     "survived": 2,
+     "survived_fraction": 0.333333,
+     "alive_frames": {
+      "n": 6,
+      "mean": 1570.3333,
+      "median": 1460.0,
+      "q1": 1453.25,
+      "q3": 1715.0,
+      "min": 1451.0,
+      "max": 1800.0,
+      "stdev": 177.9446
+     },
+     "bombs_used_mean": 3.0
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 2,
+     "survived": 0,
+     "survived_fraction": 0.0,
+     "bombs_used_mean": 3.0
+    },
+    "1": {
+     "episodes": 2,
+     "survived": 0,
+     "survived_fraction": 0.0,
+     "bombs_used_mean": 3.0
+    },
+    "2": {
+     "episodes": 2,
+     "survived": 2,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 3.0
+    }
+   }
+  },
+  "H3_d300": {
+   "episodes": 17,
+   "survived": 17,
+   "survived_fraction": 1.0,
+   "alive_frames": {
+    "n": 17,
+    "mean": 600.0,
+    "median": 600.0,
+    "q1": 600.0,
+    "q3": 600.0,
+    "min": 600.0,
+    "max": 600.0,
+    "stdev": 0.0
+   },
+   "decisions_executed": {
+    "n": 17,
+    "mean": 300.0,
+    "median": 300.0,
+    "q1": 300.0,
+    "q3": 300.0,
+    "min": 300.0,
+    "max": 300.0,
+    "stdev": 0.0
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 17,
+     "2": 0,
+     "3": 0
+    },
+    "mean": 1.0,
+    "quantiles": {
+     "n": 17,
+     "mean": 1.0,
+     "median": 1.0,
+     "q1": 1.0,
+     "q3": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "stdev": 0.0
+    },
+    "episodes_exhausted": 0
+   },
+   "bomb_emits_total": 167,
+   "bomb_ignored_emits": 150,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 17,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "histogram": {
+     "0": 17,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 17
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 17,
+     "mean": 9.8824,
+     "median": 6.0,
+     "q1": 6.0,
+     "q3": 17.0,
+     "min": 6.0,
+     "max": 17.0,
+     "stdev": 5.4185
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 11,
+     "10-24": 6,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    }
+   },
+   "distinct_trajectories": 3,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 17,
+     "survived": 17,
+     "survived_fraction": 1.0,
+     "alive_frames": {
+      "n": 17,
+      "mean": 600.0,
+      "median": 600.0,
+      "q1": 600.0,
+      "q3": 600.0,
+      "min": 600.0,
+      "max": 600.0,
+      "stdev": 0.0
+     },
+     "bombs_used_mean": 1.0
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 6,
+     "survived": 6,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 1.0
+    },
+    "1": {
+     "episodes": 6,
+     "survived": 6,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 1.0
+    },
+    "2": {
+     "episodes": 5,
+     "survived": 5,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 1.0
+    }
+   }
+  },
+  "H3_d600": {
+   "episodes": 9,
+   "survived": 9,
+   "survived_fraction": 1.0,
+   "alive_frames": {
+    "n": 9,
+    "mean": 1200.0,
+    "median": 1200.0,
+    "q1": 1200.0,
+    "q3": 1200.0,
+    "min": 1200.0,
+    "max": 1200.0,
+    "stdev": 0.0
+   },
+   "decisions_executed": {
+    "n": 9,
+    "mean": 600.0,
+    "median": 600.0,
+    "q1": 600.0,
+    "q3": 600.0,
+    "min": 600.0,
+    "max": 600.0,
+    "stdev": 0.0
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 9
+    },
+    "mean": 3.0,
+    "quantiles": {
+     "n": 9,
+     "mean": 3.0,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "stdev": 0.0
+    },
+    "episodes_exhausted": 9
+   },
+   "bomb_emits_total": 114,
+   "bomb_ignored_emits": 87,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 9,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "histogram": {
+     "0": 9,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 9
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 9,
+     "mean": 482.0,
+     "median": 483.0,
+     "q1": 466.0,
+     "q3": 497.0,
+     "min": 466.0,
+     "max": 497.0,
+     "stdev": 13.4443
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 9,
+     ">=800": 0
+    }
+   },
+   "distinct_trajectories": 3,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 9,
+     "survived": 9,
+     "survived_fraction": 1.0,
+     "alive_frames": {
+      "n": 9,
+      "mean": 1200.0,
+      "median": 1200.0,
+      "q1": 1200.0,
+      "q3": 1200.0,
+      "min": 1200.0,
+      "max": 1200.0,
+      "stdev": 0.0
+     },
+     "bombs_used_mean": 3.0
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 3,
+     "survived": 3,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 3.0
+    },
+    "1": {
+     "episodes": 3,
+     "survived": 3,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 3.0
+    },
+    "2": {
+     "episodes": 3,
+     "survived": 3,
+     "survived_fraction": 1.0,
+     "bombs_used_mean": 3.0
+    }
+   }
+  },
+  "H3_d900": {
+   "episodes": 6,
+   "survived": 0,
+   "survived_fraction": 0.0,
+   "alive_frames": {
+    "n": 6,
+    "mean": 1323.6667,
+    "median": 1326.0,
+    "q1": 1311.75,
+    "q3": 1335.0,
+    "min": 1307.0,
+    "max": 1338.0,
+    "stdev": 13.9809
+   },
+   "decisions_executed": {
+    "n": 6,
+    "mean": 661.6667,
+    "median": 663.0,
+    "q1": 655.5,
+    "q3": 667.5,
+    "min": 653.0,
+    "max": 669.0,
+    "stdev": 7.2296
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 6
+    },
+    "mean": 3.0,
+    "quantiles": {
+     "n": 6,
+     "mean": 3.0,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "stdev": 0.0
+    },
+    "episodes_exhausted": 6
+   },
+   "bomb_emits_total": 76,
+   "bomb_ignored_emits": 58,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 6,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "histogram": {
+     "0": 6,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 6
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 6,
+     "mean": 482.0,
+     "median": 483.0,
+     "q1": 470.25,
+     "q3": 493.5,
+     "min": 466.0,
+     "max": 497.0,
+     "stdev": 13.8852
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 6,
+     ">=800": 0
+    }
+   },
+   "distinct_trajectories": 3,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 6,
+     "survived": 0,
+     "survived_fraction": 0.0,
+     "alive_frames": {
+      "n": 6,
+      "mean": 1323.6667,
+      "median": 1326.0,
+      "q1": 1311.75,
+      "q3": 1335.0,
+      "min": 1307.0,
+      "max": 1338.0,
+      "stdev": 13.9809
+     },
+     "bombs_used_mean": 3.0
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 2,
+     "survived": 0,
+     "survived_fraction": 0.0,
+     "bombs_used_mean": 3.0
+    },
+    "1": {
+     "episodes": 2,
+     "survived": 0,
+     "survived_fraction": 0.0,
+     "bombs_used_mean": 3.0
+    },
+    "2": {
+     "episodes": 2,
+     "survived": 0,
+     "survived_fraction": 0.0,
+     "bombs_used_mean": 3.0
+    }
+   }
+  },
+  "H2s_d300": {
+   "episodes": 0
+  },
+  "H2s_d600": {
+   "episodes": 720,
+   "survived": 705,
+   "survived_fraction": 0.979167,
+   "alive_frames": {
+    "n": 720,
+    "mean": 1199.1722,
+    "median": 1200.0,
+    "q1": 1200.0,
+    "q3": 1200.0,
+    "min": 998.0,
+    "max": 1200.0,
+    "stdev": 9.0165
+   },
+   "decisions_executed": {
+    "n": 720,
+    "mean": 599.5819,
+    "median": 600.0,
+    "q1": 600.0,
+    "q3": 600.0,
+    "min": 499.0,
+    "max": 600.0,
+    "stdev": 4.519
+   },
+   "bombs_used": {
+    "distribution": {
+     "0": 0,
+     "1": 0,
+     "2": 8,
+     "3": 712
+    },
+    "mean": 2.9889,
+    "quantiles": {
+     "n": 720,
+     "mean": 2.9889,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 3.0,
+     "min": 2.0,
+     "max": 3.0,
+     "stdev": 0.1049
+    },
+    "episodes_exhausted": 712
+   },
+   "bomb_emits_total": 7141,
+   "bomb_ignored_emits": 4989,
+   "first_bomb_decision": {
+    "quantiles": {
+     "n": 720,
+     "mean": 0.0,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "stdev": 0.0
+    },
+    "histogram": {
+     "0": 720,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 0,
+     "400-799": 0,
+     ">=800": 0
+    },
+    "episodes_with_a_bomb": 720
+   },
+   "last_bomb_decision": {
+    "quantiles": {
+     "n": 720,
+     "mean": 478.8083,
+     "median": 475.0,
+     "q1": 433.0,
+     "q3": 526.0,
+     "min": 265.0,
+     "max": 597.0,
+     "stdev": 53.9919
+    },
+    "histogram": {
+     "0": 0,
+     "1-9": 0,
+     "10-24": 0,
+     "25-49": 0,
+     "50-99": 0,
+     "100-199": 0,
+     "200-399": 25,
+     "400-799": 695,
+     ">=800": 0
+    }
+   },
+   "distinct_trajectories": 711,
+   "distinct_trajectories_note": "distinct over (window, seed, alive_frames, bombs_used, bomb_decisions): 12 for a deterministic arm means the pooled 3,600 episodes carry 12 independent rollouts",
+   "per_window": {
+    "11": {
+     "episodes": 180,
+     "survived": 180,
+     "survived_fraction": 1.0,
+     "alive_frames": {
+      "n": 180,
+      "mean": 1200.0,
+      "median": 1200.0,
+      "q1": 1200.0,
+      "q3": 1200.0,
+      "min": 1200.0,
+      "max": 1200.0,
+      "stdev": 0.0
+     },
+     "bombs_used_mean": 2.9944
+    },
+    "12": {
+     "episodes": 180,
+     "survived": 177,
+     "survived_fraction": 0.983333,
+     "alive_frames": {
+      "n": 180,
+      "mean": 1199.6556,
+      "median": 1200.0,
+      "q1": 1200.0,
+      "q3": 1200.0,
+      "min": 1171.0,
+      "max": 1200.0,
+      "stdev": 3.0164
+     },
+     "bombs_used_mean": 3.0
+    },
+    "17": {
+     "episodes": 180,
+     "survived": 170,
+     "survived_fraction": 0.944444,
+     "alive_frames": {
+      "n": 180,
+      "mean": 1197.2889,
+      "median": 1200.0,
+      "q1": 1200.0,
+      "q3": 1200.0,
+      "min": 998.0,
+      "max": 1200.0,
+      "stdev": 17.4229
+     },
+     "bombs_used_mean": 3.0
+    },
+    "18": {
+     "episodes": 180,
+     "survived": 178,
+     "survived_fraction": 0.988889,
+     "alive_frames": {
+      "n": 180,
+      "mean": 1199.7444,
+      "median": 1200.0,
+      "q1": 1200.0,
+      "q3": 1200.0,
+      "min": 1160.0,
+      "max": 1200.0,
+      "stdev": 3.0123
+     },
+     "bombs_used_mean": 2.9611
+    }
+   },
+   "per_seed": {
+    "0": {
+     "episodes": 240,
+     "survived": 235,
+     "survived_fraction": 0.979167,
+     "bombs_used_mean": 2.9792
+    },
+    "1": {
+     "episodes": 240,
+     "survived": 237,
+     "survived_fraction": 0.9875,
+     "bombs_used_mean": 2.9917
+    },
+    "2": {
+     "episodes": 240,
+     "survived": 233,
+     "survived_fraction": 0.970833,
+     "bombs_used_mean": 2.9958
+    }
+   }
+  },
+  "H2s_d900": {
+   "episodes": 0
+  }
+ },
+ "determinism": {
+  "H1_d300": {
+   "episodes": 3600,
+   "distinct_trajectories": 3600,
+   "replay_factor": 1.0
+  },
+  "H1_d600": {
+   "episodes": 3600,
+   "distinct_trajectories": 3600,
+   "replay_factor": 1.0
+  },
+  "H1_d900": {
+   "episodes": 3600,
+   "distinct_trajectories": 3600,
+   "replay_factor": 1.0
+  },
+  "H2_d300": {
+   "episodes": 16,
+   "distinct_trajectories": 3,
+   "replay_factor": 5.333
+  },
+  "H2_d600": {
+   "episodes": 9,
+   "distinct_trajectories": 3,
+   "replay_factor": 3.0
+  },
+  "H2_d900": {
+   "episodes": 6,
+   "distinct_trajectories": 3,
+   "replay_factor": 2.0
+  },
+  "H3_d300": {
+   "episodes": 17,
+   "distinct_trajectories": 3,
+   "replay_factor": 5.667
+  },
+  "H3_d600": {
+   "episodes": 9,
+   "distinct_trajectories": 3,
+   "replay_factor": 3.0
+  },
+  "H3_d900": {
+   "episodes": 6,
+   "distinct_trajectories": 3,
+   "replay_factor": 2.0
+  },
+  "H2s_d600": {
+   "episodes": 720,
+   "distinct_trajectories": 711,
+   "replay_factor": 1.013
+  }
+ },
+ "references": {
+  "rule_r5": {
+   "arm": "v8.4.0 R5 staged rule, v4.5.0 `S` behaviour policy",
+   "rate": {
+    "300": 1.0,
+    "600": 0.7711,
+    "900": 0.1761
+   },
+   "bombs_used": {
+    "min": 1.36,
+    "max": 1.75
+   },
+   "source": "prereg §0 table (77.11 % / 1.36-1.75 bombs)"
+  },
+  "v830": {
+   "arm": "v8.3.0 36-action policy, its own bomb head",
+   "rate": {
+    "300": 0.9994,
+    "600": null,
+    "900": 0.0061
+   },
+   "rate_note": "99.94 % at 10 s / 0.61 % at 30 s",
+   "bombs_used": 3.0,
+   "source": "prereg §0 table"
+  },
+  "v860": {
+   "arm": "v8.6.0 36-action policy, its own bomb head",
+   "rate": {
+    "300": null,
+    "600": null,
+    "900": null
+   },
+   "rate_note": "~29 % at 20 s (three windows agree), 99.94 % at 10 s",
+   "bombs_used": 3.0,
+   "source": "prereg §0 table; the v8.6.0 d600/d900 grid is re-measured this round as arm H1"
+  }
+ }
+}

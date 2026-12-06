@@ -1,0 +1,100 @@
+{
+ "schema": "v540-x30-baseline-reproduction/1",
+ "producer": ".tmp_v540_x30/py/baseline_repro.py",
+ "frozen_600": {
+  "path": "Document/Update/Alpha/v5.1.0/evidence/LADDER/cfair_1200.jsonl",
+  "sha256": "0f612abd620ef39759554d4a809de135d2e4ec070f3d1c12244d6cc5bf864632"
+ },
+ "new_900": {
+  "path": ".tmp_v540_x30/cfair_1800.jsonl",
+  "sha256": "161566c796b06cd756e5cce7702b7fba91b784837f08b49bb14cf5c388d2b297"
+ },
+ "compared_fields": [
+  "episode",
+  "policy_seed",
+  "window",
+  "decision_frames",
+  "return_decisions",
+  "survived",
+  "frames",
+  "first_death_offset",
+  "first_death_frame",
+  "terminal",
+  "decisions_executed",
+  "invalid",
+  "arm_kind"
+ ],
+ "ignored_fields": [
+  "wall_s",
+  "spawn_ms",
+  "handle",
+  "spawn_reply",
+  "quit_reply",
+  "template",
+  "baseline",
+  "terminal_reply",
+  "parent_alive",
+  "decisions_cap",
+  "schema",
+  "mode"
+ ],
+ "rows": {
+  "frozen_600": 1200,
+  "new_900": 1200
+ },
+ "differences": [],
+ "difference_count": 0,
+ "decisions_cap": {
+  "frozen_600": [
+   600
+  ],
+  "new_900": [
+   900
+  ]
+ },
+ "max_return": {
+  "frozen_600": 486.0,
+  "new_900": 486.0
+ },
+ "sample_is_uncensored_at_600": true,
+ "verdict": "IDENTICAL sample: no frozen C-fair episode reached 600 decisions, so raising the cap to 900 reproduces every episode record field for field",
+ "v520_published_recount": {
+  "T": {
+   "n": 3600,
+   "cap": 600,
+   "ge300": 153,
+   "ge600": 1,
+   "rate300": 0.0425,
+   "rate600": 0.000278,
+   "max": 600.0
+  },
+  "S_stochastic": {
+   "n": 3600,
+   "cap": 600,
+   "ge300": 504,
+   "ge600": 5,
+   "rate300": 0.14,
+   "rate600": 0.001389,
+   "max": 600.0
+  },
+  "S_greedy": {
+   "n": 3600,
+   "cap": 600,
+   "ge300": 900,
+   "ge600": 0,
+   "rate300": 0.25,
+   "rate600": 0.0,
+   "max": 397.0
+  },
+  "B": {
+   "n": 1200,
+   "cap": 600,
+   "ge300": 15,
+   "ge600": 0,
+   "rate300": 0.0125,
+   "rate600": 0.0,
+   "max": 486.0
+  }
+ },
+ "v520_published_recount_note": "recomputed from the published v5.2.0 files (and the frozen v5.1.0 baseline); these are 600-decision-cap numbers and only their same-threshold rates may be placed beside this round's 900-decision rates"
+}

@@ -1,0 +1,285 @@
+{
+ "schema": "v8110-eventsample-projection/1",
+ "producer": "tools/rl/v8b0_eventsample.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged bomb rule, event-driven sampling)",
+ "created_at": "2026-11-22T11:57:50+0800",
+ "kind": "projection, not a measurement",
+ "requirement": "prereg §1 sizes the round at ≈10,000 states and §2 P0 asks for >=25 % positives with >=200 positives in each segment; this mode replays the frozen sample rule on the v8.6.0 per-decision traces to check that the *rule* can reach that, before any v8.11.0 state is labelled",
+ "source": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v860_bombdag/labels_bombdag.jsonl",
+  "sha256": "e1f47805efdd37bb92d15c51898aacbef0ca13995a200d7d2e087cd919543c68",
+  "rows": 5040,
+  "note": "v8.6.0 labelled EVERY decision of its 24 episodes, so its rows are complete per-decision traces and the rule can be replayed exactly"
+ },
+ "sample_rule": {
+  "event_window_decisions": 10,
+  "rest_probability": 0.1,
+  "rng": "random.Random(8811000 + seed*1e6 + window*1e4 + episode)"
+ },
+ "episodes": 24,
+ "per_episode_samples": {
+  "mean": 45.542,
+  "min": 21,
+  "max": 79,
+  "quantiles": {
+   "n": 24,
+   "mean": 45.5417,
+   "median": 44.0,
+   "q1": 28.0,
+   "q3": 61.75,
+   "min": 21.0,
+   "max": 79.0,
+   "stdev": 18.7315
+  }
+ },
+ "per_episode_fires": {
+  "mean": 6.375,
+  "min": 1,
+  "max": 13,
+  "quantiles": {
+   "n": 24,
+   "mean": 6.375,
+   "median": 7.0,
+   "q1": 6.25,
+   "q3": 8.0,
+   "min": 1.0,
+   "max": 13.0,
+   "stdev": 3.2007
+  }
+ },
+ "projected": {
+  "states": 1093,
+  "positives": 153,
+  "pooled_rate": 0.139982,
+  "episodes_to_10k": 219.6,
+  "wall_estimate_s_at_12_way": 2704.9,
+  "segments": {
+   "3": {
+    "states": 127,
+    "positives": 24,
+    "rate": 0.188976
+   },
+   "2": {
+    "states": 747,
+    "positives": 118,
+    "rate": 0.157965
+   },
+   "1": {
+    "states": 219,
+    "positives": 11,
+    "rate": 0.050228
+   }
+  }
+ },
+ "projected_p0": {
+  "3": {
+   "rate": 0.188976,
+   "positive_rate_met": false,
+   "min_positives_met": false
+  },
+  "2": {
+   "rate": 0.157965,
+   "positive_rate_met": false,
+   "min_positives_met": false
+  },
+  "1": {
+   "rate": 0.050228,
+   "positive_rate_met": false,
+   "min_positives_met": false
+  }
+ },
+ "per_episode": [
+  {
+   "seed": 0,
+   "window": 13,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 12,
+   "sampled": 68
+  },
+  {
+   "seed": 0,
+   "window": 13,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 7,
+   "sampled": 28
+  },
+  {
+   "seed": 0,
+   "window": 14,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 7,
+   "sampled": 50
+  },
+  {
+   "seed": 0,
+   "window": 14,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 7,
+   "sampled": 25
+  },
+  {
+   "seed": 0,
+   "window": 15,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 8,
+   "sampled": 66
+  },
+  {
+   "seed": 0,
+   "window": 15,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 7,
+   "sampled": 31
+  },
+  {
+   "seed": 0,
+   "window": 16,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 2,
+   "sampled": 60
+  },
+  {
+   "seed": 0,
+   "window": 16,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 1,
+   "sampled": 30
+  },
+  {
+   "seed": 1,
+   "window": 13,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 13,
+   "sampled": 67
+  },
+  {
+   "seed": 1,
+   "window": 13,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 7,
+   "sampled": 27
+  },
+  {
+   "seed": 1,
+   "window": 14,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 8,
+   "sampled": 61
+  },
+  {
+   "seed": 1,
+   "window": 14,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 7,
+   "sampled": 38
+  },
+  {
+   "seed": 1,
+   "window": 15,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 8,
+   "sampled": 65
+  },
+  {
+   "seed": 1,
+   "window": 15,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 7,
+   "sampled": 28
+  },
+  {
+   "seed": 1,
+   "window": 16,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 1,
+   "sampled": 57
+  },
+  {
+   "seed": 1,
+   "window": 16,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 1,
+   "sampled": 21
+  },
+  {
+   "seed": 2,
+   "window": 13,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 8,
+   "sampled": 64
+  },
+  {
+   "seed": 2,
+   "window": 13,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 7,
+   "sampled": 30
+  },
+  {
+   "seed": 2,
+   "window": 14,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 8,
+   "sampled": 60
+  },
+  {
+   "seed": 2,
+   "window": 14,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 7,
+   "sampled": 23
+  },
+  {
+   "seed": 2,
+   "window": 15,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 8,
+   "sampled": 59
+  },
+  {
+   "seed": 2,
+   "window": 15,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 7,
+   "sampled": 28
+  },
+  {
+   "seed": 2,
+   "window": 16,
+   "episode": 0,
+   "decisions": 300,
+   "fires": 4,
+   "sampled": 79
+  },
+  {
+   "seed": 2,
+   "window": 16,
+   "episode": 1,
+   "decisions": 120,
+   "fires": 1,
+   "sampled": 28
+  }
+ ],
+ "label_cost_s_assumed": 3.0
+}

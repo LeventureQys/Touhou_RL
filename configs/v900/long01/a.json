@@ -1,0 +1,186 @@
+{
+ "schema": "v900.long01.batch/1",
+ "ticket": "LONG-01",
+ "batch": "a",
+ "title": "reproduction and four-frame wiring",
+ "task": "lure",
+ "difficulty": 1,
+ "families": [
+  "train",
+  "holdout"
+ ],
+ "stack_depth": 4,
+ "arms": {
+  "base74": {
+   "stack": "current",
+   "features": 74,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  },
+  "dup4": {
+   "stack": "duplicate_current",
+   "features": 296,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  },
+  "history4": {
+   "stack": "real_history",
+   "features": 296,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  }
+ },
+ "arm_order": [
+  "base74",
+  "dup4",
+  "history4"
+ ],
+ "learner": {
+  "inits": [
+   0
+  ],
+  "lr": 0.003,
+  "batch": 128,
+  "dagger_rounds": 3,
+  "rollout_roots_per_round": 6,
+  "train_family": "train",
+  "teacher": "geometry_no_goal"
+ },
+ "roots": {
+  "train": [
+   9000,
+   9015
+  ],
+  "holdout_pool": [
+   9032,
+   9099
+  ],
+  "diag": [
+   9100,
+   9111
+  ],
+  "dev_a": [
+   9200,
+   9231
+  ],
+  "dev_b": [
+   9232,
+   9263
+  ]
+ },
+ "lineage": {
+  "reserved_for_this_ticket": [
+   [
+    9200,
+    9263
+   ]
+  ],
+  "never_opened_in_this_batch": [
+   [
+    9200,
+    9263
+   ]
+  ],
+  "prior_uses": {
+   "9000-9015": "V900-02/03/04 frozen training roots",
+   "9000-9031": "V900-02/b3 capacity, V900-03 consequence continuation",
+   "9032-9099": "V900-04/b6 family-matched holdout pool, b4 calibration 9032-9048",
+   "9100-9111": "frozen evaluation panel since V900-02 (diagnostic on this ticket)"
+  }
+ },
+ "evaluation": {
+  "roots": "diag",
+  "families": [
+   "train",
+   "holdout"
+  ],
+  "arms": [
+   "base74",
+   "dup4",
+   "history4"
+  ],
+  "inits": [
+   0
+  ],
+  "record_actions": true,
+  "references": []
+ },
+ "wiring_audit": {
+  "roots": [
+   9000,
+   9100
+  ],
+  "families": [
+   "train",
+   "holdout"
+  ],
+  "checks": [
+   "first_four_inputs",
+   "episode_reset",
+   "no_future_leak",
+   "dup4_blocks_equal",
+   "history_blocks_differ"
+  ]
+ },
+ "budget": {
+  "limit_decisions": 20000,
+  "batch_cap_decisions": 20000,
+  "cpu_minutes": 60,
+  "real_engine_episodes": 0,
+  "note": "A 批的两次失败启动（fit_policy 参数错误 1,282 决策、报告组装 NameError 1,890 决策）已按工单要求入账，占 A 批 20,000 上限的 15.9%；余量 14,901 不足以同时覆盖教师参考（24 局 = 2,592）。教师参考在 b6/b7 已有同面板 9100-9111 的冻结实测（geometry_no_goal 12/12 两族），故 A 批不重测该诊断项，只做复现、接线与成本实测。该项为信息性诊断，不进任何能力门。",
+  "trimmed_diagnostics": [
+   "geometry_no_goal reference re-measurement (2,592 decisions) dropped: frozen b6/b7 value stands"
+  ]
+ },
+ "gate": {
+  "adjudicate": false,
+  "reason": "batch A is reproduction/wiring; the capability gate is adjudicated on batch C dev_b only"
+ },
+ "expected": {
+  "base74_reproduction": {
+   "source": ".tmp_v900_V900-04_b7/single_best.json",
+   "note": "b7 single_best == b6 train_only, bitwise; base74 must replay the same chain on init 0",
+   "per_init": {
+    "0": {
+     "pool_rows": [
+      1728,
+      2223,
+      2732,
+      3353
+     ],
+     "digests": [
+      "64c8be6fcf5c06aeaa7c2d187a46135b630ac0b3e02fc2b601fa6c06d78993d7",
+      "2f48dc530bac81ba3d20c5b765060ab20131f2a4336c88d5dd40b688ee588c09",
+      "87f13ab9a0d5f2f26294f49b8e8a2c306a0d82054f043c3917043ce341c3ed7f",
+      "1396c7b7fb9de251801902c139dbb034300bac9cc264cdb9b5ed7ca45c3a8f65"
+     ],
+     "successes": {
+      "train": 10,
+      "holdout": 0
+     },
+     "panel_decisions": 1636
+    }
+   }
+  },
+  "old_panel_reference": {
+   "geometry_no_goal": {
+    "train": 12,
+    "holdout": 12
+   },
+   "geometry_full": {
+    "train": 12,
+    "holdout": 12
+   },
+   "source": "V900-04/b6 and b7 reference block, panel 9100-9111"
+  }
+ }
+}

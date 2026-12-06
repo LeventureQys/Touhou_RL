@@ -1,0 +1,473 @@
+{
+ "schema": "v830-bombpol-preflight/1",
+ "producer": "tools/rl/v830_bombpol.py (live engine, HarnessClient role=shadow)",
+ "created_at": "2026-11-22T09:08:19+0800",
+ "prereg": "Document/Update/Alpha/v8.3.0/PREREGISTRATION_BOMBPOL_001.md",
+ "pins": {
+  "pinned": {
+   "tools/rl/v450_cf_label.py": {
+    "sha256": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "expected": "b7ab0ebeee38df4fcbb5bbbdf5e453edc8e5547abb702473b0c09cb4e90d9947",
+    "match": true
+   },
+   "tools/rl/v432_fork_arm.py": {
+    "sha256": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "expected": "33235506077308549f7657e359381d8c38b1bf45ba4ede0d802448f2dbf0cede",
+    "match": true
+   },
+   "tools/rl/v431_arm_a.py": {
+    "sha256": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "expected": "96923930fed5d1df6ea398e858aa9fb123ed39a455c3ad7e2706230432445503",
+    "match": true
+   },
+   "tools/rl/v431_dense_driver.py": {
+    "sha256": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "expected": "1079d93a46ed77c72c9d684112da9ed8d6810797f8e16fc9e789c2fed3fb4f25",
+    "match": true
+   },
+   "tools/rl/v600_obs_pipe.py": {
+    "sha256": "edf02c6831bbb896e30c115b6f6805bde16c417b69a0e201308ffe3fe9c4fae4",
+    "expected": "edf02c6831bbb896e30c115b6f6805bde16c417b69a0e201308ffe3fe9c4fae4",
+    "match": true
+   },
+   "tools/rl/v800_bomb.py": {
+    "sha256": "f884a4be1abebb2bc55ce93bd5d3cb1bea31b26dc3c26b2d98cdbfa15a0bb918",
+    "expected": "f884a4be1abebb2bc55ce93bd5d3cb1bea31b26dc3c26b2d98cdbfa15a0bb918",
+    "match": true
+   },
+   "touhou_rl/v420/contracts.py": {
+    "sha256": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "expected": "1357c69c32a74fda20553a3e6b290ca2102b7cc5c52e47e9fdc6eb9e08c946c1",
+    "match": true
+   },
+   "touhou_rl/v400/gym/actions.py": {
+    "sha256": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "expected": "a67145b2bec7c96b3aacaa2514e78cdadf50b056473d15b4ae8122c19c393eff",
+    "match": true
+   }
+  },
+  "all_match": true,
+  "v600_labels": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v600_obsp/labels_pipe.jsonl",
+   "sha256": "eeb2f9d6429dbc1430d48b1d18d0b1c127e851d86e476fa26a70124e94e04260",
+   "expected": "eeb2f9d6429dbc1430d48b1d18d0b1c127e851d86e476fa26a70124e94e04260",
+   "bytes": 41374900,
+   "match": true
+  }
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "action_space": {
+  "candidates": 18,
+  "bombs": [
+   0,
+   1
+  ],
+  "actions": 36,
+  "encoding": "action = cand * 2 + bomb",
+  "bomb1_semantics": "cand_to_mask(cand, 1) on the label's first frame, cand_to_mask(cand, 0) afterwards (prereg §1)"
+ },
+ "frozen": {
+  "TRAIN_WINDOWS": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "DEV_WINDOWS": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "train_seeds": [
+   0,
+   1,
+   2
+  ],
+  "rounds": [
+   0,
+   1,
+   2
+  ],
+  "H_default": 120,
+  "H_selfcheck": 600,
+  "budgets_decisions": [
+   300,
+   600,
+   900
+  ],
+  "decisions_cap": 300,
+  "decision_frames": 2,
+  "episodes_per_window": 300,
+  "lr": 0.001,
+  "batch": 256,
+  "epochs": 200,
+  "hidden": 64,
+  "temperature": 1.0,
+  "feature_dim": 106
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern"
+ },
+ "v600_states": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v600_obsp/labels_pipe.jsonl",
+  "states_expected": 5166
+ },
+ "v600_recount": {
+  "states": 5166,
+  "groups": 36,
+  "per_group": {
+   "s0_r0_w13": 76,
+   "s0_r0_w14": 61,
+   "s0_r0_w15": 56,
+   "s0_r0_w16": 69,
+   "s0_r1_w13": 138,
+   "s0_r1_w14": 145,
+   "s0_r1_w15": 141,
+   "s0_r1_w16": 121,
+   "s0_r2_w13": 62,
+   "s0_r2_w14": 196,
+   "s0_r2_w15": 114,
+   "s0_r2_w16": 123,
+   "s1_r0_w13": 117,
+   "s1_r0_w14": 39,
+   "s1_r0_w15": 89,
+   "s1_r0_w16": 300,
+   "s1_r1_w13": 201,
+   "s1_r1_w14": 177,
+   "s1_r1_w15": 247,
+   "s1_r1_w16": 293,
+   "s1_r2_w13": 46,
+   "s1_r2_w14": 154,
+   "s1_r2_w15": 129,
+   "s1_r2_w16": 300,
+   "s2_r0_w13": 102,
+   "s2_r0_w14": 101,
+   "s2_r0_w15": 92,
+   "s2_r0_w16": 100,
+   "s2_r1_w13": 163,
+   "s2_r1_w14": 147,
+   "s2_r1_w15": 127,
+   "s2_r1_w16": 177,
+   "s2_r2_w13": 201,
+   "s2_r2_w14": 243,
+   "s2_r2_w15": 150,
+   "s2_r2_w16": 169
+  },
+  "windows": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "rounds": [
+   0,
+   1,
+   2
+  ],
+  "states_expected_match": true,
+  "labels_per_state": [
+   18
+  ],
+  "H": [
+   120
+  ],
+  "bytes_match": true
+ },
+ "action_table": [
+  {
+   "action": 0,
+   "cand": 0,
+   "bomb": 0,
+   "first_frame_mask": 1,
+   "remaining_frame_mask": 1
+  },
+  {
+   "action": 1,
+   "cand": 0,
+   "bomb": 1,
+   "first_frame_mask": 3,
+   "remaining_frame_mask": 1
+  },
+  {
+   "action": 2,
+   "cand": 1,
+   "bomb": 0,
+   "first_frame_mask": 17,
+   "remaining_frame_mask": 17
+  },
+  {
+   "action": 3,
+   "cand": 1,
+   "bomb": 1,
+   "first_frame_mask": 19,
+   "remaining_frame_mask": 17
+  },
+  {
+   "action": 4,
+   "cand": 2,
+   "bomb": 0,
+   "first_frame_mask": 145,
+   "remaining_frame_mask": 145
+  },
+  {
+   "action": 5,
+   "cand": 2,
+   "bomb": 1,
+   "first_frame_mask": 147,
+   "remaining_frame_mask": 145
+  },
+  {
+   "action": 6,
+   "cand": 3,
+   "bomb": 0,
+   "first_frame_mask": 129,
+   "remaining_frame_mask": 129
+  },
+  {
+   "action": 7,
+   "cand": 3,
+   "bomb": 1,
+   "first_frame_mask": 131,
+   "remaining_frame_mask": 129
+  },
+  {
+   "action": 8,
+   "cand": 4,
+   "bomb": 0,
+   "first_frame_mask": 161,
+   "remaining_frame_mask": 161
+  },
+  {
+   "action": 9,
+   "cand": 4,
+   "bomb": 1,
+   "first_frame_mask": 163,
+   "remaining_frame_mask": 161
+  },
+  {
+   "action": 10,
+   "cand": 5,
+   "bomb": 0,
+   "first_frame_mask": 33,
+   "remaining_frame_mask": 33
+  },
+  {
+   "action": 11,
+   "cand": 5,
+   "bomb": 1,
+   "first_frame_mask": 35,
+   "remaining_frame_mask": 33
+  },
+  {
+   "action": 12,
+   "cand": 6,
+   "bomb": 0,
+   "first_frame_mask": 97,
+   "remaining_frame_mask": 97
+  },
+  {
+   "action": 13,
+   "cand": 6,
+   "bomb": 1,
+   "first_frame_mask": 99,
+   "remaining_frame_mask": 97
+  },
+  {
+   "action": 14,
+   "cand": 7,
+   "bomb": 0,
+   "first_frame_mask": 65,
+   "remaining_frame_mask": 65
+  },
+  {
+   "action": 15,
+   "cand": 7,
+   "bomb": 1,
+   "first_frame_mask": 67,
+   "remaining_frame_mask": 65
+  },
+  {
+   "action": 16,
+   "cand": 8,
+   "bomb": 0,
+   "first_frame_mask": 81,
+   "remaining_frame_mask": 81
+  },
+  {
+   "action": 17,
+   "cand": 8,
+   "bomb": 1,
+   "first_frame_mask": 83,
+   "remaining_frame_mask": 81
+  },
+  {
+   "action": 18,
+   "cand": 9,
+   "bomb": 0,
+   "first_frame_mask": 5,
+   "remaining_frame_mask": 5
+  },
+  {
+   "action": 19,
+   "cand": 9,
+   "bomb": 1,
+   "first_frame_mask": 7,
+   "remaining_frame_mask": 5
+  },
+  {
+   "action": 20,
+   "cand": 10,
+   "bomb": 0,
+   "first_frame_mask": 21,
+   "remaining_frame_mask": 21
+  },
+  {
+   "action": 21,
+   "cand": 10,
+   "bomb": 1,
+   "first_frame_mask": 23,
+   "remaining_frame_mask": 21
+  },
+  {
+   "action": 22,
+   "cand": 11,
+   "bomb": 0,
+   "first_frame_mask": 149,
+   "remaining_frame_mask": 149
+  },
+  {
+   "action": 23,
+   "cand": 11,
+   "bomb": 1,
+   "first_frame_mask": 151,
+   "remaining_frame_mask": 149
+  },
+  {
+   "action": 24,
+   "cand": 12,
+   "bomb": 0,
+   "first_frame_mask": 133,
+   "remaining_frame_mask": 133
+  },
+  {
+   "action": 25,
+   "cand": 12,
+   "bomb": 1,
+   "first_frame_mask": 135,
+   "remaining_frame_mask": 133
+  },
+  {
+   "action": 26,
+   "cand": 13,
+   "bomb": 0,
+   "first_frame_mask": 165,
+   "remaining_frame_mask": 165
+  },
+  {
+   "action": 27,
+   "cand": 13,
+   "bomb": 1,
+   "first_frame_mask": 167,
+   "remaining_frame_mask": 165
+  },
+  {
+   "action": 28,
+   "cand": 14,
+   "bomb": 0,
+   "first_frame_mask": 37,
+   "remaining_frame_mask": 37
+  },
+  {
+   "action": 29,
+   "cand": 14,
+   "bomb": 1,
+   "first_frame_mask": 39,
+   "remaining_frame_mask": 37
+  },
+  {
+   "action": 30,
+   "cand": 15,
+   "bomb": 0,
+   "first_frame_mask": 101,
+   "remaining_frame_mask": 101
+  },
+  {
+   "action": 31,
+   "cand": 15,
+   "bomb": 1,
+   "first_frame_mask": 103,
+   "remaining_frame_mask": 101
+  },
+  {
+   "action": 32,
+   "cand": 16,
+   "bomb": 0,
+   "first_frame_mask": 69,
+   "remaining_frame_mask": 69
+  },
+  {
+   "action": 33,
+   "cand": 16,
+   "bomb": 1,
+   "first_frame_mask": 71,
+   "remaining_frame_mask": 69
+  },
+  {
+   "action": 34,
+   "cand": 17,
+   "bomb": 0,
+   "first_frame_mask": 85,
+   "remaining_frame_mask": 85
+  },
+  {
+   "action": 35,
+   "cand": 17,
+   "bomb": 1,
+   "first_frame_mask": 87,
+   "remaining_frame_mask": 85
+  }
+ ],
+ "references": {
+  "nobomb": {
+   "arm": "v4.5.0 `S`, 18 actions, bomb never pressed (v8.0.0 arm A0)",
+   "episodes": 3600,
+   "survived": 484,
+   "rate": 0.134444,
+   "mean_alive": 216.9714,
+   "median_alive": 107.0,
+   "budget_decisions": 300,
+   "source": "Document/Update/Alpha/v8.0.0/evidence/BOMB/RUN.md §4"
+  },
+  "rule_80px": {
+   "arm": "v8.0.0 A3 / v8.1.0 A3 — script rule `nearest_px < 80 and bombs > 0`",
+   "budget_decisions": [
+    300,
+    600,
+    900
+   ],
+   "episodes_per_budget": 3600,
+   "survived": {
+    "300": 3600,
+    "600": 3422,
+    "900": 2322
+   },
+   "rate": {
+    "300": 1.0,
+    "600": 0.9505,
+    "900": 0.6451
+   },
+   "source": "300 decisions: Document/Update/Alpha/v8.0.0/evidence/BOMB/RUN.md §4 (3,600/3,600).  600/900 decisions: **quoted from** Document/Update/Alpha/v8.3.0/PREREGISTRATION_BOMBPOL_001.md §0 (v8.1.0 BOMBFAR, still '收尾中' — its raw run in .tmp_v810_bomb was interrupted, no complete summary exists on disk, so these two numbers are NOT recomputed here)"
+  }
+ },
+ "all_pass": true
+}

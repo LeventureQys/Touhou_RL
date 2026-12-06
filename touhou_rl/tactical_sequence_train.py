@@ -97,7 +97,7 @@ def _fp32_mode(device):
 
 def _source_hashes():
     names = ('tactical_feature_cache.py', 'tactical_sequence_train.py', 'tactical_train.py',
-             'tactical_data.py', 'vmodels.py', 'vmodels3.py')
+             'tactical_data.py', 'f2_labels.py', 'f2_dataset.py', 'vmodels.py', 'vmodels3.py')
     return {name: file_sha(Path(__file__).with_name(name)) for name in names}
 
 
@@ -157,7 +157,7 @@ def prepare(manifest, cache_index, baseline):
     manifest, cache_index, baseline = map(Path, (manifest, cache_index, baseline))
     obj = validate_training_gate(manifest)
     audit = audit_manifest(manifest)
-    if not audit.get('passed') or audit.get('manifest_sha256') != file_sha(manifest):
+    if audit.get('passed') is not True or audit.get('manifest_sha256') != file_sha(manifest):
         raise ValueError('manifest audit rejected')
     index = json.loads(cache_index.read_text(encoding='utf-8'))
     sha = file_sha(baseline)
@@ -249,6 +249,12 @@ def prepare(manifest, cache_index, baseline):
                 raise ValueError('history must reflect acknowledged actual execution')
             if actual is not None and (history['previous_candidate'][i].item() != actual or history['previous_hold'][i].item() != row['previous_actual_hold'] or history['frame_delta'][i].item() != row['frame']-row['previous_effective_frame']):
                 raise ValueError('cached actual history mismatch')
+            if obj['schema'] == 'v376-f2-bc-events/1':
+                if actual is None and any(not torch.equal(history[k][i], sample[0, i]) for k, sample in required.items()):
+                    raise ValueError('F2 unknown previous execution requires BOS history')
+                if (history['previous_option'][i].item() != 3 or bool(history['target_valid'][i])
+                        or history['previous_target'][i].tolist() != [0., 0.]):
+                    raise ValueError('F2 BC history requires BOS option and invalid zero target')
             # Option/target cannot be inferred from teacher labels.
             if actual is not None:
                 for key in ('previous_actual_option', 'previous_actual_target', 'previous_target_valid'):
@@ -261,7 +267,7 @@ def prepare(manifest, cache_index, baseline):
             raise ValueError('labels require independent event row tensors')
         data[e['split']].append(dict(event_id=eid, features=features, base_logits=logits, history=history, labels=labels))
         summaries.append(dict(event_id=eid, split=e['split'], rows=t, pixels_sha256=expected['pixel_sha256'], cache_sha256=refs[eid]['sha256'], source=SOURCE))
-    return backbone.cpu(), data, dict(compute_protocol=protocol, cache_report_sha256=index['report']['sha256'], baseline_sha256=sha, manifest_sha256=file_sha(manifest), cache_index_sha256=file_sha(cache_index), sources=summaries)
+    return backbone.cpu(), data, dict(objective='f2_behavior_cloning' if obj['schema'] == 'v376-f2-bc-events/1' else 'legacy_structural_research', original_G4=False, dataset_schema=obj['schema'], compute_protocol=protocol, cache_report_sha256=index['report']['sha256'], baseline_sha256=sha, manifest_sha256=file_sha(manifest), cache_index_sha256=file_sha(cache_index), sources=summaries)
 
 
 def windows(events):

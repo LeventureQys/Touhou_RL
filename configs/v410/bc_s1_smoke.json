@@ -1,0 +1,47 @@
+{
+  "schema": "v410-bc-s1-smoke/1",
+  "purpose": "WP04.0 diagnostic probe only; this config never drives the formal 20-epoch four-arm training",
+  "seed": 0,
+  "device": "auto",
+  "model": {
+    "play_width": 24,
+    "hud_width": 16,
+    "hist_hidden": 64,
+    "readout": 128,
+    "trunk": 128,
+    "groups": 8,
+    "parameter_budget": [400000, 800000]
+  },
+  "selection": {
+    "n_samples": 256,
+    "per_action_cap": 32,
+    "raw_gap_min": 1.0,
+    "geo_gap_min": 0.1
+  },
+  "train": {
+    "epochs": 20,
+    "batch_size": 128,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "augmentation": false,
+    "shuffle": true,
+    "extend_steps": 800,
+    "extend_until_accuracy": 0.95
+  },
+  "label_signal": {
+    "taus": [0.5, 1.0, 2.0, 5.0],
+    "primary_tau": 1.0
+  },
+  "sensitivity": {
+    "pairs": 12,
+    "roll": [3, 8],
+    "occlusion": [16, 12],
+    "bullet_shift": [4, 6],
+    "bullet_delta": 10
+  },
+  "determinism": {
+    "batch_check_size": 8,
+    "atol": 1e-05
+  },
+  "disclosure": "diagnostic-only probe on D410-S1 train seeds 1-20; no dev/confirm seed, no data collection, no game launch, no formal model"
+}

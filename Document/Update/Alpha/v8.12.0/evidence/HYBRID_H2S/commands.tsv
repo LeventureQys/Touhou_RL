@@ -1,0 +1,20 @@
+compile	0	0.309	2026-11-22T12:35:38+08:00	2026-11-22T12:35:39+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python -m compileall -q tools/rl/v8d0_h2s.py
+assert-start	0	0.989	2026-11-22T12:35:39+08:00	2026-11-22T12:35:40+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode assert-ckpt --phase start --out /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/ckpt_assertions_start.json --log /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/logs/assert-start.log
+d3	0	12.549	2026-11-22T12:35:42+08:00	2026-11-22T12:35:55+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode d3 --log /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/logs/d3.log
+smoke	0	25.159	2026-11-22T12:36:00+08:00	2026-11-22T12:36:25+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode smoke --policy-seed 0 --windows 11 --decisions 600 --episodes 1 --out /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/smoke.json --log /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/logs/smoke.log
+compile2	0	0.373	2026-11-22T12:52:48+08:00	2026-11-22T12:52:49+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python -m compileall -q tools/rl/v8d0_h2s.py
+smoke2	0	25.892	2026-11-22T12:52:49+08:00	2026-11-22T12:53:15+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode smoke --policy-seed 0 --windows 11 --decisions 600 --episodes 1 --out /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/smoke.json --log /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/logs/smoke.log
+summary	0	0.460	2026-11-22T13:17:06+08:00	2026-11-22T13:17:06+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode summary --out /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/summary.json
+audio-audit	0	0.502	2026-11-22T13:17:06+08:00	2026-11-22T13:17:07+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode audio-audit --out /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/audio_audit.json
+process-audit	0	0.292	2026-11-22T13:17:07+08:00	2026-11-22T13:17:07+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode process-audit --out /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/process_residue.json
+assert-final	0	0.772	2026-11-22T13:17:07+08:00	2026-11-22T13:17:08+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode assert-ckpt --phase final --out /mnt/d/WorkShop/Touhou_RL/.tmp_v8d0_h2s/ckpt_assertions_final.json
+publish-v1	0	1.036	2026-11-22T13:17:30+08:00	2026-11-22T13:17:31+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode publish
+eval-s0-attempt1	4	660	2026-11-22T12:53:20+08:00	2026-11-22T13:04:20+08:00	bash .tmp_v8d0_h2s/run_eval.sh 0  # aborted at seed0/w12 ep10 by an over-strict audit check
+eval-s2-attempt1	4	936	2026-11-22T12:53:20+08:00	2026-11-22T13:08:56+08:00	bash .tmp_v8d0_h2s/run_eval.sh 2  # aborted at seed2/w17 ep6 by the same check
+eval-s1-attempt1	130	950	2026-11-22T12:53:20+08:00	2026-11-22T13:09:10+08:00	bash .tmp_v8d0_h2s/run_eval.sh 1  # SIGINT (my own stop) after the check was fixed
+eval-s0	0	1385	2026-11-22T12:52:49+08:00	2026-11-22T13:15:54+08:00	PATH=/root/v400-venv/bin:/usr/bin:/bin bash .tmp_v8d0_h2s/run_eval.sh 0  # -> python tools/rl/v8d0_h2s.py --mode eval --policy-seed 0 --windows 11,12,17,18 --episodes 20 --decisions 600
+eval-s1	0	1389	2026-11-22T12:52:49+08:00	2026-11-22T13:15:58+08:00	bash .tmp_v8d0_h2s/run_eval.sh 1  # --policy-seed 1
+eval-s2	0	1378	2026-11-22T12:52:49+08:00	2026-11-22T13:15:47+08:00	bash .tmp_v8d0_h2s/run_eval.sh 2  # --policy-seed 2
+determinism-v1	1	0.2	2026-11-22T13:16:47+08:00	2026-11-22T13:16:47+08:00	python .tmp_v8d0_h2s/determinism_check.py  # strict key-set compare flagged the added audit key
+determinism-v2	0	0.2	2026-11-22T13:17:00+08:00	2026-11-22T13:17:00+08:00	python .tmp_v8d0_h2s/determinism_check.py  # shared-key compare: 60/60 w11 rows identical
+publish-v2	0	1.217	2026-11-22T13:18:58+08:00	2026-11-22T13:18:59+08:00	cd /mnt/d/WorkShop/Touhou_RL && /root/v400-venv/bin/python tools/rl/v8d0_h2s.py --mode publish

@@ -1,0 +1,104 @@
+{
+  "schema": "v420-counterfactual-student/1",
+  "purpose": "T03s / WP420-02 §5 second leg: replace the fixed-teacher continuation with the frozen 20k student on 20+ failure-related states (states 0.5-5 s before that student's first death), 2-4 first actions per state, H=120, role=env (pixels are required and a forked child cannot produce them)",
+  "owner": "T03",
+  "local_config": "configs/v420/local.json",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/root/v400-data/game",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "engine_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+
+  "contract": "v420-contract/1",
+  "obs_contract": "obs-v420-2f",
+  "action_contract": "action-v420-2f",
+  "decision_frames": 2,
+  "frames_per_decision": 2,
+
+  "rollout_policy": "student",
+  "horizon_frames": 120,
+  "contrast_states": 20,
+  "contrast_arms_max": 4,
+  "plan_target_states": 50,
+  "contrast_note": "WP420-02 §5 asks for 50 failure states; this round covers 20+ on the same rule and writes '20/50' wherever it reports, never '50'",
+
+  "contrast_death_offsets": [30, 60, 90, 120, 165, 210, 255, 300],
+  "offsets_note": "the 8-offset grid inside the 0.5-5 s window; the T03 pilot froze 30/165/300, so those nine states are reproduced exactly by the grid and the other five offsets per seed apply the same rule at a finer spacing (>= 30 frames apart, above the 20-frame dedup gap)",
+  "death_window_frames": [30, 300],
+  "death_window_note": "0.5 s .. 5 s at 60 fps before the frozen student's first death; an offset outside the window is refused, not rounded",
+  "dedup_min_gap_frames": 20,
+  "max_prefix_frames": 4000,
+
+  "seeds": [10, 11, 12],
+  "seed_purpose": "train",
+  "seed_note": "seed 10/11/12 are D410-S1 corpus train seeds (train split 1-14); dev 1000-1099, the legacy confirm split 60000-60199 and the v4.2.0 confirm window 61000-61499 are never read",
+  "shard_root": "/mnt/d/WorkShop/Touhou_RL/.tmp_v410_s1c/d1/shards",
+  "shard_note": "read-only corpus: labels.jsonl supplies the teacher's recorded chosen action per decision block and the per-row verified_mask census; the contrast states themselves sit on the recorded student traces",
+  "source_env_root": "/root/v400-data/s1c",
+  "source_env_note": "the engine data directory is copied per process (`cp -a` semantics, the engine writes only into the copy); /root/v400-data and .tmp_v410_* stay read-only",
+  "t04_dataset_root": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T04/dataset",
+
+  "stage": 0,
+  "difficulty": 1,
+  "team": 0,
+  "difficulty_index_note": "difficulty is the engine's own integer index (1 = normal), the same value the corpus recorded",
+  "terminals": ["first_death", "stage_clear", "horizon"],
+  "terminals_note": "reaching H, the first death, or a local stage clear are all valid completions (WP420-02 §4); a timeout, a lost frame or a process failure is unknown and is never counted as a death",
+
+  "student_trace_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T03/student_traces",
+  "student_checkpoint": ".tmp_v410_wp05_train_beta05_20k/b0_s0_dagger_step20000.pt",
+  "student_checkpoint_sha256": "15ae1fd5b9a6e0cbbddfd668bb342444bdb44db123b5f7e56abf3c5e7215bd95",
+  "student_checkpoint_note": "the frozen v4.1.0 20k student (731,802 parameters, arm B0, obs-v3): the model whose first death defines these states. Loaded through the frozen v4.1.0 loader, never re-implemented; argmax over the 18 move logits with bomb pinned to 0, exactly the frozen evaluator's actuation rule",
+  "student_probe": {
+    "max_frames": 6000,
+    "device": "cpu",
+    "role": "env",
+    "xvfb": "xvfb-run -a -s \"-screen 0 1024x768x24\"",
+    "reason": "the pre-death states are the student's own trajectory, and obs-v3 needs pixels; the teacher corpus is a different trajectory from the same RESET"
+  },
+  "probe_seeds": [10, 11, 12],
+
+  "teacher_reference": "Document/Update/Alpha/v4.2.0/evidence/T03/counterfactual_pilot.json",
+  "teacher_reference_note": "read-only: the T03 18-candidate teacher-continuation verdicts at H=120 supply (a) the same-state reference for the 2x2 table and (b) the engine-verified alternative arm where it exists. This pass issues ZERO teacher queries",
+  "frozen_states_file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T03/states_frozen.json",
+  "frozen_states_note": "the T03 pilot's frozen 20 states; the nine failure-related ones are marked in this pass' state list and kept verbatim",
+
+  "repeat_arms": [[6, "teacher"], [8, "t03_engine_verified"], [5, "teacher_ranked", 8]],
+  "repeat_note": "three (state, arm[, candidate]) triples are run twice in the same process: the per-frame HASH trace digest and the verdict must match, which is the pilot-scale repeat-agreement check. The third one repeats the *death* arm of the first state where the arms disagree",
+
+  "role": "env",
+  "role_note": "obs-v3 needs pixels; PARK/BRANCH are shadow-only and a forked child cannot produce pixels (evidence/T03/PILOT_COST.md §9.3), so the student continuation replays in role=env under xvfb-run and every arm pays its own RESET plus prefix replay",
+
+  "cost_model": {
+    "engine_start_s": 5.89,
+    "reset_s": 1.65,
+    "env_us_per_frame": 13280.0,
+    "student_us_per_forward": 1100.0,
+    "source": "evidence/T03/PILOT_COST.md §3/§8 (env 73.18-77.55 fps, RESET 1.63-1.70 s, engine start 5.89 s, student p50 1.035-1.500 ms); re-measured in evidence/T03/STUDENT_CONTINUATION.md"
+  },
+  "budget": {
+    "outer_branch_frames_cap": 1500000,
+    "teacher_queries_cap": 650000,
+    "teacher_internal_frames_cap": 64000000,
+    "note": "v4.2.0 README §8. This pass spends zero teacher queries; its outer branch frames are 20+ states x 2-4 arms x 120 frames, i.e. a few thousand"
+  },
+  "shard_advice": "keep a command under the 10-minute cap: 2-3 states (5-9 arms) per command at these numbers",
+
+  "required_in_evidence": [
+    "per state x per arm: outcome (engine_death / engine_alive / unknown), death frame, lives",
+    "the safe set under this round's definition, the empty/all-safe counts and the 'death and survival among the tested arms' count",
+    "the 2x2 table against the teacher-continuation round: same state, teacher all-alive, does the student continuation die",
+    "G420-1 as 'not passed' with the concrete numbers and what is still missing for 200 states x 18 candidates",
+    "the verified_mask census that makes the third arm n/a, and every unknown with its reason",
+    "student forwards, engine frames and wall clock; teacher queries must be 0"
+  ],
+
+  "notes": [
+    "dry run by default; only --execute starts an engine",
+    "this leg runs in role=env and needs a display: xvfb-run -a -s \"-screen 0 1024x768x24\"",
+    "one arm = RESET -> replay the recorded prefix (per-frame HASH checked) -> the candidate's two frames -> {student forward -> two frames} until H, the first death or a local stage clear",
+    "unknown never becomes engine_death and never joins a safe set",
+    "the third arm's pre-registered source (the corpus verified_mask) has no alternative candidate; an engine-verified alternative from the T03 pass is used where it exists, otherwise the arm is n/a and says why"
+  ]
+}

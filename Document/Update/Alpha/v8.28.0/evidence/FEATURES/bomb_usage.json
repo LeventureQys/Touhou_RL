@@ -1,0 +1,162 @@
+{
+ "schema": "v8u0-features-bomb-usage/1",
+ "producer": "tools/rl/v8u0_features.py (live engine, HarnessClient role=shadow, episode loop = tools/rl/v830_bombpol.py::run_episode36)",
+ "created_at": "2026-11-22T18:51:30+0800",
+ "P4": {
+  "requirement": "P4 (prereg §1.2): report the bomb-usage distribution and, the mean bombs used **on the episodes that survived** (plus `bomb_emits` per episode); descriptive, no pass/fail gate",
+  "survived": {
+   "episodes": 150,
+   "bombs_used_mean": 3.0,
+   "bombs_used_total": 450,
+   "counts": {
+    "3": 150
+   },
+   "bombs_used_zero": 0,
+   "bombs_used_one_or_two": 0,
+   "bomb_emits_mean": 13.3867,
+   "bomb_emits_total": 2008,
+   "first_bomb_decision": {
+    "n": 150,
+    "mean": 0.0,
+    "median": 0.0,
+    "q1": 0.0,
+    "q3": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "stdev": 0.0
+   },
+   "alive_frames_mean": 1800.0
+  },
+  "never_survived": {
+   "episodes": 0,
+   "bombs_used_mean": null,
+   "bombs_used_total": 0,
+   "counts": {},
+   "bombs_used_zero": 0,
+   "bombs_used_one_or_two": 0,
+   "bomb_emits_mean": null,
+   "bomb_emits_total": 0,
+   "first_bomb_decision": {
+    "n": 0
+   },
+   "alive_frames_mean": null
+  },
+  "all_episodes": {
+   "episodes": 1800,
+   "counts": {
+    "0": 0,
+    "1": 0,
+    "2": 37,
+    "3": 1763
+   },
+   "rate_by_count": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.020556,
+    "3": 0.979444
+   },
+   "mean": 2.9794,
+   "median": 3.0,
+   "stdev": 0.1419,
+   "bombs_used_total": 5363,
+   "episodes_exhausted": 1763,
+   "episodes_never_bombed": 0,
+   "episodes_one_or_two": 37,
+   "bomb_emits_total": 42038,
+   "first_bomb_decision": {
+    "n": 1800,
+    "mean": 0.0,
+    "median": 0.0,
+    "q1": 0.0,
+    "q3": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "stdev": 0.0
+   },
+   "last_bomb_decision": {
+    "n": 1800,
+    "mean": 552.5056,
+    "median": 555.0,
+    "q1": 502.75,
+    "q3": 629.25,
+    "min": 106.0,
+    "max": 845.0,
+    "stdev": 109.7265
+   },
+   "alive_frames": {
+    "n": 1800,
+    "mean": 1383.8989,
+    "median": 1336.0,
+    "q1": 1207.0,
+    "q3": 1605.0,
+    "min": 601.0,
+    "max": 1800.0,
+    "stdev": 244.9383
+   },
+   "min_nearest_px": {
+    "n": 1800,
+    "mean": 2.5909,
+    "median": 2.2865,
+    "q1": 1.3587,
+    "q3": 3.1228,
+    "min": 0.1223,
+    "max": 9.611,
+    "stdev": 1.8145
+   },
+   "bomb_prob_mean": 0.036923
+  },
+  "reference_v8_21": {
+   "10s": 1.315,
+   "20s": 2.964,
+   "30s": 2.962,
+   "label": "v8.21.0 BOMBRL (600-decision training episodes)"
+  },
+  "reported": true,
+  "passed": null
+ },
+ "P3": {
+  "requirement": "P3: the median of `first_bomb_decision` must be > 10 (the head must stop bombing at decision 0)",
+  "definition": "`first_bomb_decision` = the decision index of the episode's first honoured bomb emission; median taken over the episodes that bombed at least once",
+  "episodes": 1800,
+  "episodes_bombed": 1800,
+  "episodes_never_bombed": 0,
+  "bombed_fraction": 1.0,
+  "median": 0.0,
+  "mean": 0.0,
+  "q1": 0.0,
+  "q3": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "stdev": 0.0,
+  "n": 1800,
+  "median_with_never_bombed_at_budget": 0.0,
+  "distribution": {
+   "0": 1800,
+   "1-5": 0,
+   "6-10": 0,
+   "11-20": 0,
+   "21-50": 0,
+   "51-100": 0,
+   "101-300": 0,
+   ">300": 0
+  },
+  "distribution_fraction": {
+   "0": 1.0,
+   "1-5": 0.0,
+   "6-10": 0.0,
+   "11-20": 0.0,
+   "21-50": 0.0,
+   "51-100": 0.0,
+   "101-300": 0.0,
+   ">300": 0.0
+  },
+  "at_decision_zero": 1800,
+  "at_decision_zero_fraction": 1.0,
+  "within_10": 1800,
+  "after_10": 0,
+  "threshold": 10.0,
+  "median_gt_threshold": false,
+  "degenerate_low_bomb_fraction": false,
+  "passed": false
+ }
+}

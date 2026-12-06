@@ -1,462 +1,173 @@
 # Touhou_RL
 
-> 用像素学会玩东方 Project · Teaching an agent to play Touhou Project from pixels alone
+在《东方永夜抄》（TH08）的真实关卡逻辑中训练策略，当前第一期目标是**稳定完成整个 Normal 主线**。
 
-**状态** Alpha / 研究阶段 · **最新记录版本** v3.7.4 · **当前清理计划** v3.7.5 · **测试** 1958 passed, 1 xfailed（2026-11-02 实测 127 s）· **环境** Windows 10/11 + Python 3.12 + PyTorch CUDA
+**最新存档为 2026 年 12 月 4 日，已审计的正式开发最高为 26/32。** 本机 R28 采集并独立重放 181 条完整后缀，路线模型执行 5,850 次更新，整颗种子留出 5/10，与原 Phi 持平。下一轮继续补阶段 61、67 的整局胜负对照，独立验证前段保资源与 6B 走位，推进 30/32 开发门。最终验收尚未分配新种子。旧 WP05 独立暂停。
 
-**导航** [中文](#中文) · [English](#english) · [先读：真机数据获取能力说明](<DATA-ACQUISITION.md>) · [当前版本状态](<Document/Update/Alpha/v3.7.4/README.md>) · [v3.7.5 清理计划](<Document/Update/Alpha/v3.7.5/README.md>) · [过程日志](<Document/Dialogs/>)
+[2026-12-04 进度存档](Document/Update/Alpha/v9.0.0/PROJECT_ARCHIVE_2026_12_04.md) · [R28 本机执行](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/WORK_ORDER_NORM_R28.md#本机执行结果) · [此前正式开发](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_25.md) · [终局回报训练](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_06.md) · [2026-12-01 进度存档](Document/Update/Alpha/v9.0.0/PROJECT_ARCHIVE_2026_12_01.md) · [当前进度](#当前进度) · [下一步目标](#下一步目标) · [模拟器说明](tools/simulator/README.md) · [完整训练记录](Document/Update/Alpha/v9.0.0/NORMAL_STABILITY_2026_11_30.md) · [资产与证据索引](ASSET_SYNC.md) · [English](#english)
 
-> **一句话**：基础设施已经跑通并能被审计；**"会玩"还没有做到**。本文把已成立与未成立的分开写，每条都带证据路径。
+## 当前目标与验收
 
----
+第一期采用**无渲染真实逻辑模拟器和状态策略**，先解决网络学习、策略决策和跨种子泛化。视觉部署与跨作品迁移保留为后续目标。
 
-## 中文
+完整 Normal 指从第一关自然开局，按当前 `team 0` 路线完成 **1 → 2 → 3 → 4B → 5 → 6B**，以原生最终通关标志和 Ending 状态确认成功。只通过第一关、进入下一关或进程结束，均不能算完整通关。
 
-### 0. 三十秒版本
+验收口径已经固定：
 
-这是一个「**只通过画面学会玩东方永夜抄（TH08 1.00d）**」的研究项目。
+- 同一个冻结 checkpoint，从自然初始资源开始，关卡间正常继承资源，不续关、不使用练习模式、不修改生命或 Bomb。
+- 开发资格门：完整自然冷启动的 32 个开发种子至少 **30/32**，并独立重算实际网络动作及原生状态。
+- 最终验收：两批各 32 个全新种子，总计至少 **61/64**，且每批至少 **30/32**。最终种子不参与训练或开发。
+- 最终网络动作需要独立审计，另取两条完整实际输入与绘制参考做逐帧逻辑核验。
 
-- **部署形态**只允许输入框选出的游戏区域像素：不读内存、不注入、不依赖具体游戏版本。
-- **训练期**可以读游戏内存，但它只是**特权教师**——产出标签、参照系与审计证据，其结果永远不许进入部署观测。
-- **终极目标**是可迁移的基模：换一作东方，给定框选区域，它自己学规则、自己微调自己。
-- **现在**没有任何"会玩"的可部署模型（默认模型从未被替换）。已经成型的是一条**可审计的真实游戏实验基础设施** + 一条**被反复证否后变得清晰的卡点清单**。
+**目前没有通过这一验收。** 已经出现完整 Normal 通关，但尚未做到要求的稳定性。
 
-### 1. 目标与边界
+## 当前进度
 
-| | 内容 |
-| --- | --- |
-| **终极目标** | 只从框选画面完成游戏，并能迁移到东方系列其它作品：换一作、给一个框，自己学规则、自己微调。 |
-| **特权的定位** | 内存特权状态 →（教师/标注/参照系）→ 视觉学生 →（部署）→ 只看画面。读内存不是最终形态，是生产监督信号的手段。 |
-| **明确不做** | 不注入 DLL、不 hook `Present`、不改目标字节、不写游戏进程内存；不靠改阈值/改视界/改主指标方向让某个门"通过"；不把未实测的门写成通过。 |
-| **成功声明的边界** | 合成门通过只叫"受控场景中可行"；真机门通过才叫"改善指定协议下的效果"；视觉门通过才叫"该能力可视觉部署"。三者不可互相冒充。 |
+下表来自本机Codex/WSL历史运行及实际实验。12月2日用户已明确恢复复盘路线，最新进展见执行记录；旧暂停档案保持历史时点不变。训练集用于学习与方案选择；32 个开发种子已经曝光，不能当作全新最终验收。
 
-### 2. 路线图
-
-**已完成（按时间顺序，判定都来自预注册门禁）**
-
-| 阶段 | 版本 | 交付 | 判定 |
+| 策略或实验 | 训练侧完整 Normal | 自然冷启动开发 | 当前结论 |
 | --- | --- | --- | --- |
-| 真机访问基础设施 | v1.0.0–v1.0.2 | 只读内存、位图抓帧、按键发送、菜单/会话管理、回放采集 | ✅ 成立并长期使用 |
-| 视觉表征与策略 | v1.0.2–v1.0.4 | 框选→裁剪→缩放的帧契约、共享 CNN、18 路价值头、两阶段蒸馏 | 🟡 表征成立（2.41 px / 相关 0.82）；闭环 fail（1627.7 帧 < 4000） |
-| 数据流水线 | v1.0.3 | `collect → process → train`，`manifest.json` 交接与漂移审计 | ✅ 成立，至今仍在用 |
-| PPO + 安全教师 | v2.0.0 | 18 动作 PPO、候选×持续时间安全教师、episode holdout | 🟡 r11 通过 19 项**有限离线**门；不是真机证明 |
-| 特权阶梯 | v3.1–v3.3 | BC18 / 多轮 PPO / 加权诊断 | ❌ 未达 A-04 |
-| 离线信息门 | v3.4–v3.5 | Stage 0 的 V/Q 门、S0 状态契约、区域探针 | ❌ S1 fail → S2 不启动 |
-| 战术消融 | v3.6.0 / v3.6.1 | 七策略离线消融 + 两条策略的真机配对 | ❌ ENEMY +3.63%（门槛 15%）、POWER 死亡 1.95→4.60；无策略接入控制环 |
-| 时空选路（撤离） | v3.7.0 | `escape` 包：逐帧 AABB、分时危险、路线搜索、意图状态机、trace | 🟡 合成 A 门 7 项通过（117/117、可避免封死 −92.3%）；真机 B-01/B-02/B-03 fail |
-| 合成课程审计 | v3.7.1–v3.7.3 | 28 个有效世界、教师 V2 28/28、蒸馏负结果、像素信息探针、特权审计 | 🟡 卡点从"信息缺失"改写为"目标缺失" |
-| 同帧证明 | v3.7.4 | 帧栅栏变体（ticket + hold + 摘要/后台缓冲复读）+ 采集工具 | ✅ 240/240 帧通过；canonical 镜像未改 |
+| 保留状态策略 `e11c5a46…` | 原参考 86/128 | **26/32** | 仍保留为比较基准，未达稳定通关目标 |
+| 加宽介入判定 `74e3f192…` | 91/128 | 26/32 | 与保留策略持平，未替换 |
+| 保留已知胜局的终关策略 `83dbc10d…` | **100/128** | 25/32 | 原有 86 个胜局全部保住，新增 14 个胜局；泛化仍未改善 |
+| 统一 4B / 5 / 6B 策略 | **102/128**；恢复后补完全部128局 | **25/32，已独立审计** | 训练收益未迁移为稳定开发通关，未替换保留模型 |
+| 新增16根数据后的动作体及门控 `daf9aaab…` | **96/128** | **25/32，已独立审计** | 全部2,052,221次开发动作复核通过，未超过保留策略 |
+| 保留胜局的17,000步门控 `633a4641…` | **123/128** | **23/32，已独立审计** | 高训练成绩未迁移到开发；未采用 |
+| 新增32根数据后的门控 `0b61e7b5…` | **114/128** | **22/32，已独立审计** | 未采用 |
+| 整局通关奖励 PPO `4c1f90b1…` | 真实完成 **6,108次更新**；更新后首16训练局 **10/16**，更新前同组13/16 | 未进入开发 | 筛选失败，全部1,022,680次实际动作已独立复核，未采用 |
+| 固定48根增量数据的新动作体 `6e822eac…` | 动作体 **42,000步**、门控20,000步均已审计；所选阈值首16训练根 **16/16** | **20/32，已独立审计** | 未采用；开发已无达标可能后结束重复128训练对照，完成的产物保留 |
+| 带胜局约束的整局奖励 PPO `4aaa4273…` | **6,000次真实更新**、193,304个保留输入动作回归0；首16训练15/16 | **22/32，已独立审计** | 保留了已覆盖动作，但未改善泛化，未采用 |
+| 37动作选项与8帧持续控制 `53a766ad…` | **6,000次监督更新**，按预留训练根误差选中5,750步；内部验证 **12/16** | 尚未进入开发 | 1,031,546次实际控制、计划记忆与原生奖励审计通过 |
+| 37选项整局奖励PPO `04bf0217…` | **224次策略更新＋500次价值头更新**；同组内部验证 **12/16**，原Phi10/16 | 尚未进入开发 | 救回4个原Phi失败，丢掉2个原胜局；总2,039,182次对照控制全部审计通过，PPO未超过监督模型12/16 |
+| 选项置信度校准 `eaad022e…` | 只用8个预留训练根选0.3阈值，无SGD；内部验证 **10/16** | 未进入开发 | 保守限制未改善整局表现，未采用 |
+| 连续训练首轮候选 `e128b355…` | 360次策略更新，完整内部验证 **14/16** | **20/32，已独立审计** | 2,039,687次实际控制和74,179个选项边界核验通过；未超过旧模型，不具备最终资格 |
+| 对齐8帧执行的新数据训练 | 几何/时序两个分支各实际6,000次新更新，内部 **7/16、6/16** | 未进入开发 | 时序分支虽降低短期预测误差，未改善完整通关，两个分支均未采用 |
+| 完整结局价值头 `7495aa68…` | **4,000次真实更新**；内部初值9/16、训练后 **7/16** | 未进入开发 | 2,022,527次对照控制及原生重放通过；未采用 |
+| 对齐原策略后续的价值头 `8d86836b…` | **4,000次真实更新**，选2,400步；内部初值10/16、训练后 **9/16** | 未进入开发 | 2,023,273次对照控制及原生重放通过；未采用 |
+| 最后一命、32帧计划 `7f6193a6…` | 复用已训练风险头，**本次0次梯度更新**；完整内部 **10/16，全部实际控制审计通过** | 未进入开发 | 关闭介入的64,128次完整基准动作、原522观测/终局及另一次576原生重放完全一致 |
+| 最后一命风险校准 `cfc9f69b…` | **6,000次真实更新，选250步**；同组初值9/16、训练后 **10/16** | 未进入开发 | 与原Phi10/16持平，未采用；2,026,195次对照控制、分支标签和原生重放审计通过 |
+| 十轮整局回报训练所选候选 `5bb6e44a…` | 十轮已完成；所选候选内部11/16 | **23/32，已独立审计** | 未超过原策略，未采用 |
+| 配对回报训练候选 `36ff7001…` | 32条真实配对轨迹、3,104次策略更新；内部11/16 | **24/32，已独立审计** | 未超过原策略，未采用 |
+| 原始576状态残差 `3d10ffc5…` | 3,104次真实更新；完整内部 **9/16，已独立审计** | 未进入开发 | 未改善，未采用 |
+| 独立介入门与36动作 `15780fcb…` | 3,208次历史策略更新；完整内部 **11/16**，原Phi10/16，救回1、回退0；全动作/重放审计通过 | 未进入开发 | 保留为候选，正式泛化尚未证明 |
+| 单次4B向左8帧门控 `db2d9f44…` | 2,000次监督更新；保留集10/16、Phi9/16；审计通过 | 未进入开发 | 比较记录见复盘执行文档 |
+| 4B单次门控所选 `30a5b517…` | 保留11/16对Phi9/16，0回退 | **26/32，已全动作审计** | 救回4、回退4，未采用 |
+| 实际介入补数据 `10474b32…` | 2,000次新监督，保留13/16对9/16 | **23/32，已全动作审计** | 救回3、回退6，未采用 |
+| 扩样与胜局上界约束 | 梯度39状态/21独立种子；两臂各2,000、约束另500步；自然选择均3/6对Phi3/6 | 未进入新开发 | 未获净增，新验证组未运行 |
+| 显式比较两个动作风险的新判定器 | 已完成 20,000 步门控优化；首阈值训练示范 15/15 | 尚未进行 | 示范复现通过；该旧实验的整组评测尚未恢复 |
+| 第 5 关接力监督版 `9f29e3e6…` | 新筛选 4/8、Phi 3/8 | **24/32，已独立重放全部 32 局** | 救回两局、回退四局，未进入最终验收 |
+| 第 5 关匹配终局两版 | 共 8,000 步，新筛选 4/12、6/12，Phi 7/12 | 未进入 | 终局排序版回退三局，胜局保留版回退一局，两版均无救回 |
+| 第 5 关状态 3 在线时钟 | 共 14,000 步，新筛选三版均 9/12 | 未进入 | 两个候选在 24 局均选择沿用 Phi，校验了 72 次实时计时查询 |
+| 第 5 关进度与相对资源 | 共 22,400 次实际更新，实时进度已通过原生重放 | 未进入 | 最新两版均救回两局、丢掉三局，新的筛选面板保留 |
+| 第 5 关全动作覆盖与回退权重 | 共 10,800 次实际更新，41 颗训练种子、558 条终局和资源标签 | 未进入 | 171 条原生后缀审计通过，四版首次动作均实测，均救回一局、丢掉三到四局 |
+| 第 5 关学习二次纠错 | 13 条实际变化路径及 142 条终局标签，已完成 21,450 次实际更新 | 未进入 | 16 局训练种子自然开局对照中，Phi 和一次介入均为 11/16，最好的二次介入为 14/16 |
+| 第 5 关二次介入 | 首批训练对照 14/16，另一批为 8/16；预留筛选 9/12 对 Phi 8/12 | 26/32 对 Phi 26/32 | 正式 32 局独立重放均通过，救回两局、回退两局 |
+| 第 5 关共享移动评分 | 早期预留 10/12 对 Phi 7/12，扩充版新预留 12/16 对 Phi 12/16 | 早期版 20/32 | 早期版正式回退八局，扩充版新筛选回退一局。两批完整重放均通过 |
 
-**正在做（v3.7.5 清理版本）**
+此前保留胜局的候选在开发集上救回了原策略的一局失败，同时丢掉两局原有胜局；统一策略及新增数据后的完整候选也都只有25/32。提高训练成功率、拟合纠错动作，目前尚未改善最好开发成绩。另一个调高介入阈值的历史诊断在暂停时为27局21胜，已经不可能达到30/32，没有获得最终验收资格。
 
-1. 按 v3.7.5 清理计划收口所有未完成目标；
-2. 先完成 exact 采集接入、manifest、F2 标签预注册、契约和 CLI；
-3. 再执行关系型目标、P4 训练和 P5 因果闭环；
-4. 游戏缺失时，P3 真实采集、P6 真机配对和 P7 发布保持 blocked/not_run，不使用合成或工程冒烟替代。
+目前的主要缺口是：**训练收益尚未稳定迁移到未用于梯度训练的种子上。** 局部动作拟合、短期安全、训练示范通关，都不能代替完整 Normal 的跨种子表现。
 
-**之后**
+### 模拟器与训练接口
 
-真实像素战术训练（等预注册数据集）→ 真机公平配对（严格等曝光 + AB/BA 顺序）→ 视觉部署门（只像素）→ 跨作品输入层（框选归一化，分辨率/画风无关）→ 可迁移基模。
+- 使用独立 `th08-sim` 进程直接运行实际游戏脚本、敌机、弹体、激光、碰撞、射击、Bomb、掉落、资源和跨关逻辑，环境推进不依赖画面渲染。
+- 基础接口是 `LogicEnv` / `LogicVector`；当前 Normal 数值观测训练使用 `PhaseLogicEnv` / `CampaignLogicEnv` 等派生接口，多实例可通过共享内存并行推进。
+- 当前训练使用 522 / 576 维状态与危险物编码。辅助 H16 / H32 几何风险来自当前状态的计算；**学生推理不查询原生未来分支**。
+- 教师采集可以使用原生未来分支做动作比较，再将实际成功轨迹用于监督学习。教师结果与冻结学生结果分别记账。
+- 固定构建及多条真实输入已经完成逐帧状态、观测、动作和绘制参考核验；这些证据有明确覆盖范围，尚不构成所有种子、所有操作与零售版的全面等价证明。
 
-### 3. 技术架构
+基础发布、构建及接口用法见 [模拟器说明](tools/simulator/README.md)，最初验证范围见 [逻辑模拟器报告](Document/Update/Alpha/v9.0.0/LOGIC_SIMULATOR_2026_11_29.md)。当前原生观测构建、教师分支构建和 checkpoint 的具体路径、SHA 见 [ASSET_SYNC.md](ASSET_SYNC.md)。
+
+### 数据与最新训练位置
+
+- **2026-12-02复盘执行已完成本轮验证。** 新产物为`.tmp_v1506`—`.tmp_v1538`对应目录，当前结论见[执行记录](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_01.md)。`.tmp_v1530_diverse_refinement_protocol_20261202/round_summary.json`记录实际更新、审计、资格拒绝、未消耗验证组及无存活作业。以下各项保留对应历史阶段口径。
+- 最新风险校准位于`.tmp_v1416_lastlife_risk_training_20261201/`，6,000次新更新选250步，`cfc9f69b…`；完整内部初值9/16、训练后10/16，与原Phi10/16持平，未采用。已补72状态全部37真实方案，并核验113,958分支控制及实际未来标签。
+- 更广的128局自然参考已完成77/128，并核验全部8,175,269次实际控制；采前固定112个梯度根和16个留出根。扩展采集最终为568状态、21,016种真实原生结果，另有112,050个实际Phi未来风险状态。新模型实际6,000次更新、选900步，内部仍10/16；全部优化器、冻结基底、导出及实际标签已核验，未采用。数据与证明分别位于`.tmp_v1423_expanded_lastlife_cohort_20261201/`、`.tmp_v1425_expanded_lastlife_training_20261201/`和`.tmp_v1426_expanded_risk_audit_20261201/`。
+- 十轮整局回报路线`.tmp_v1464_soft_actor_longrun_20261201/`已经结束，不能继续记作运行中。累计11,680次策略更新包含首批同经验续训3,328次；80条真实训练采样不等于80个独立冻结评测。所选`5bb6e44a…`完整32开发23/32；另一组32条配对轨迹、3,104次更新后的`36ff7001…`完整开发24/32，均完成全动作与原生重放审计，未采用。
+- 原始状态共享评分网络`3d10ffc5…`实际3,104次更新后完整内部9/16，全部1,013,238次实际控制和一条完整576原生重放核验通过，未采用。新结构改为直接训练状态介入门与36种动作，位于`.tmp_v1498_factorized_state_actor_initial_20261201/`和`.tmp_v1500_factorized_group_training_20261201/`。首批8个训练种子、每种4个独立动作随机流，共32条实际自然整局，采样17/32；这是随机训练数据，不能作为训练后冻结策略成绩。实际3,208次策略更新、500次价值头预热，导出`15780fcb…`。新审计重建全部2,019,950次实际源控制、208,557次随机抽样及真实Phi回报基准，冻结基底/优化器/导出/原1e-4概率门均通过。
+- 新结构在12月1日暂停前仅完成前8局5胜；12月2日已补齐完整16局11胜（Phi10胜），全动作与原生重放审计通过。首轮旧审计误把禁用包装器文件SHA当成原Phi文件SHA而退出；失败现场保留，经独立核验包装器禁用、全部reference张量及500,814次源动作等价后，用新目录完成加强后的训练审计，没有改标签、权重或补造训练。控制器与修正审计位于`.tmp_v1504_factorized_state_resume_20261201/`，原32条采样和更新不重做、不覆盖。四批共128条轨迹只是预定计划，目前仅首批32条完成。
+- 两轮完整结局价值训练已经完成并得到负结果。第一轮使用32,110个实际选中动作终局标签和两个状态的74种真实后续结果，4,000次更新后内部7/16，低于同初值9/16。第二轮改为原Phi后续，数据包含58,091个已观测动作标签（其中25,048个真实Phi胜局锚点）和7个状态的259种完整后续；7个状态只有1个存在成功替代，其余全失败也保留。第二轮实际4,000次更新、选中2,400步，内部9/16，低于同初值10/16。全部优化器、冻结基底、导出、实际对照动作和原生重放已独立核验；拟合教师标签未转化为完整闭环改善。
+- 历史32帧控制实验位于`.tmp_v1405_lastlife_plan_policy_20261201/`和`.tmp_v1408_lastlife_plan_validation_20261201/`，复用`53a766ad…`的32帧固定输入／后续Phi至96帧风险预测。常态每2帧重算原Phi；仅6B最后一命、零Bomb且预测Phi危险、存在明显更好方案时选择固定输入32帧，离开既有作用范围取消。该实验没有新SGD，也不是已确认的改进。关闭介入后的完整基准等价证明在`.tmp_v1407_lastlife_disabled_audit_20261201/verification.json`，16个内部验证根不进入梯度，候选实际动作与计划记忆仍须全部独立核验。
+- 最新选项策略位于`.tmp_v1347_temporal_option_training_20261201/policy.ts`，SHA为`53a766ad…`。用40个训练根拟合全部37种真实分支结果，另8个训练根只做本轮预测验证；原16个内部验证根及开发/最终标签不入梯度。模型共享几何评分，预测首8帧风险及32/96帧辅助风险；安全锚点只监督已实际观测的动态基准选项，不伪造其余动作答案。独立审计重开选中与最终Adam状态、冻结基底、全部导出张量，4,265个真实输入Python/JIT差异0；预留8根的首8帧安全选项由基准589/678变为628/678，这是短期分支选择结果。
+- 新控制器将37种选项独立解码为原72种输入，每个实例保存自己的8帧计划，始终以原生2帧步骤执行；离开原零Bomb作用范围即回到原策略。基准选项在种子36402的完整64,128次动作、原522观测及最终状态与原Phi逐位一致，另一次完整原生576观测重放也一致。初版结束检测比原每32步轮询早36帧结束，动作/观测公共前缀完全相等；已保留该现场，并用原轮询节奏的新版本完成全轨迹证明。监督模型完整16根内部验证12/16，全部1,031,546次动作及38,716个选项边界独立核对，另一次完整576原生重放通过。
+- 新PPO使用36732—36739八局真实采样、终局通关1/其他0，gamma/lambda均1；479,723次实际控制与7,161次RNG抽样独立重现，logp差0。CUDA更新前全部概率先通过原1e-4门，最大7.867813e-6。实际224次策略更新、500次仅价值头预热后，独立重开所有Adam计数、冻结基底、导出张量及7,161个真实输入全部通过。新checkpoint为`04bf0217…`，位于`.tmp_v1356_temporal_option_terminal_ppo_20261201/`；同组16根Phi10/16、新PPO12/16，两者共2,039,182次动作全部核验。PPO救回4个原失败、丢掉2个原胜局，没有超过监督模型同组12/16。置信度校准版本仅10/16，未采用，没有新开发或最终面板。
+- 连续8轮工作包位于`.tmp_v1365_temporal_option_longrun_20261201/`，已实际结束。64个新训练根36740—36803均完成真实采样与行为审计；5批有胜负差异，共实际1,400次策略更新，3批回报全失败，明确0更新。内部最好仍首轮`e128b355…`的14/16，其他完成更新的候选分别13/16、11/16、11/16、13/16；退步权重均未用于下一轮。该首轮候选的完整正式32开发只有20/32，全部2,039,687次控制独立审计通过，未采用。工作包完成不等于总目标完成。
+- 新增32个真实学生决策状态，每个实际运行37种8帧方案后跟随冻结学生至96帧，共1,184条原生结果；每个状态都核验原观测、计划前缀、父实例不变及两次独立普通逻辑重放。几何与加入当前128维脚本/激光时序状态的模型各实际训练6,000步，按原8个预留训练根误差选择500/4,250步，独立优化器/导出审计通过。但完整内部16只有7/16、6/16，均未采用；短期loss改善不代表通关能力。旧审计器重建随机初始分支时遗漏固定种子，保留失败现场，新版本恢复原种子后完整重做审计，没有改动训练权重或结果。
+- 完整结局教师现在使用独立普通`th08-sim`实例重放实际输入前缀，对初始8帧方案进行干预，再由同一冻结学生一直运行到原生Ending或失败，不用96帧安全代替成功。一个随机行为前缀的37个方案中有5个通关；另一个**学生确定性执行也失败**的真实训练状态，全部37个方案中有6个通关，原学生所选方案及整个失败后缀逐位重现，所有方案实际动作/记忆/终局和两条完整576重放核验通过。这是完整结局价值训练数据，不能当作37个独立种子的通关率。
+- 原有训练数据已覆盖原参考的 42 个失败训练根，包含多种成功教师路径；这不代表同一个冻结学生已经 42/42 通关。
+- 固定64个训练侧种子的教师采集已 **64/64** 自然开局完成Normal，并通过三构建完整实际输入核验，其中16条为暂停前已完成、48条为恢复后新增。这是特权教师采集成绩，不能记作同一冻结学生64/64。
+- 固定48个梯度训练根已全部完成当前特征重放并合并：**682,611行576维数据、12,725个实际纠错标签**，其中保留254,288个原安全锚点，48条新教师路径全部成功并通过证明。首16根、首32根的历史数据保持不变。
+- 新增种子划分为 48 个梯度训练根和 16 个训练侧验证根，后 16 个标签不进入梯度。准确划分时序和修正说明保留在完整训练记录中。
+- 恢复后的动作体已依次续训至26,000、34,000，再从实际Adam继续8,000步到 **42,000步**，CPU拟合 **12,725/12,725** 个纠错动作，最小分差2.3811；16,682个实际输入、优化器计数、冻结基底及导出张量的独立审计退出0。新checkpoint为`6e822eac…`，位于`.tmp_v1319_incremental48_body_training_20261201/`。完整胜局缓存覆盖123条轨迹的1,239,394个作用状态；新动作体筛出72,274个潜在改动点，合并为754,885行门控数据，已完成20,000步及16,753输入独立审计。该门控末点仍漏掉40个0.95正例，原候选正在实际关卡验证；另从保存的18,000步继续4,000次决策间隔更新后仍有1个误介入，未通过保留检查，因此该续训分支未进入整局评测。不能称全部判定标签已拟合。原暂停现场、各步checkpoint与数据全部保留。
+- 以完整Normal成功1/其他0为目标的概率门PPO已实际更新 **6,108次**，使用1,042,060次真实决策、其中552,428次随机采样，权重及导出独立审计通过。但更新后首16个固定训练根只有 **10/16**，低于更新前同组13/16；全部1,022,680次实际动作、原生标志和奖励已按原CPU1口径独立复核，未采用，也未进入开发或最终验收。三条退步胜局在首个动作分歧前输入完全一致，更新后门控选择改变；记录中的绝对帧数修正另保留在原审计旁的erratum中。
+- 新PPO从`633a4641…`起步，16个额外训练根采样11/16成功；1,023,714次实际决策、539,109个RNG抽样按原CPU2批次全部重现。该学生完整128训练局中的123条胜局，另有1,346,178个作用状态动作核对通过，与原纠错/胜局数据构成 **193,304个保留约束输入、7,579个正例**。失败结局保留，验证及开发标签不进入梯度。
+- 新一轮PPO已经实际完成 **6,000次更新**，checkpoint为`4aaa4273…`，位于`.tmp_v1336_cpu_canonical_retained_ppo_20261201/`。全部18个Adam计数、冻结专家与导出张量独立复核通过；11,528个实际输入Python/导出差异0，全部193,304个保留动作按CPU1口径回归0。使用同一实际整局成功1/其他0奖励，原1e-4行为概率门不变。更新前修正了一处GPU冻结专家近并列支持差异，并重算全部539,109个概率后才允许更新。最终完整冷开发仅22/32，2,044,710次实际动作审计通过，未采用；42k监督候选也仅20/32，2,026,123次动作审计通过。没有新最终面板。
+- 新增多动作数据已完成：固定48梯度根共有4,288个实际查询状态、154,368条替代动作结果；其中符合当前零Bomb作用范围的4,265个状态，已重新加载原输入验证原522维完全一致，并只读附加当前H32，得到 **153,540条替代动作结果及4,265条动态Phi基准结果**。每个状态保留全部37个原生结果，未按成败筛选。2,285个状态有多种安全移动选择，1,602个状态没有96帧安全替代，仍全部保留。
+- 实际数据中有2,507个状态的首个输入相同、后续持续控制不同，物理结果不同；90个状态的首8帧、1,536个状态的首32帧结果可因此改善。4,265个初始基准动作已按原CPU1单查询布局另行核对，差异0。这支持下一轮检验动作选项与持续控制；**分支测试为32帧固定输入后跟随Phi、总计96帧，教师实际只承诺8帧后重新规划，不能把这些分支结果当成新的完整Normal能力。**
+- 稀疏边界实现已在22,618个真实输入及65行反向中核验，CUDA512批次前向实测约2.94倍加速；这不是通关成绩或完整训练吞吐率。
+- 旧20,000步保留门控的评测进程被系统OOM终止，退出信号9；已保存模型、已完成episode及失败现场保留，不将不完整面板计作完整成绩。当前主要候选按每批8局推进。
+
+第一轮历史最终面板在已观测 25 局中为 19 次通关，因失败数已超过验收允许值而退役；该面板分配的全部 64 个种子均不再用于新的最终验收。本轮候选未达到开发资格门，**没有新分配最终面板**。
+
+## 下一步目标
+
+原策略 `e11c5a46…` 提供 26/32 的正式开发基准。两条完全相同前五关的原败局已验证 6B 独立纠错能够恢复完整通关。
+
+1. **减少两次介入的回退。** 对真实第一次介入轨迹采集第二动作的配对终局，分别核对首次和二次介入造成的失分。
+2. **验证下一版的完整通关与回退。** 固定新权重后使用新的锁定自然开局筛选。胜负变化逐局重放，进入 6B 后对照原 Phi 的实际控制。
+3. **保护独立验证。** 各轮锁定的训练侧选择种子、37112–37127、37900–37907、38200–38207、38300–38307、38400–38407、38500–38507、38700–38707、38800–38807、39000–39007、39100–39107、39200–39207、39300–39311、39400–39411 和 39500–39511 不入梯度。37200–37231、37500–37531、37600–37631、37800–37807 永久排除于梯度和候选选择。
+4. **按原标准验收。** 完整自然冷启动 32 局开发至少通关 30 局且通过控制和重放审计，才能分配全新最终种子。最终要求 61/64 且每批至少 30/32，并完成两条绘制参考。
+5. **状态策略达标后再推进视觉迁移。** 当前仍围绕真实无渲染逻辑中的学习与策略决策。
+
+## 文档与证据入口
+
+| 需要了解的内容 | 入口 |
+| --- | --- |
+| 最新 Normal 训练、负结果和审计边界 | [完整训练记录](Document/Update/Alpha/v9.0.0/NORMAL_STABILITY_2026_11_30.md) |
+| 无渲染模拟器、并行接口与构建 | [tools/simulator/README.md](tools/simulator/README.md) |
+| 资产位置、构建与 checkpoint 身份 | [ASSET_SYNC.md](ASSET_SYNC.md)、[SHA 清单](ASSET_SYNC.sha256) |
+| 代码协作、静音和资产保护规则 | [AGENTS.md](AGENTS.md) |
+| 早期完整 Normal 训练过程 | [Normal 主线报告](Document/Update/Alpha/v9.0.0/NORMAL_CAMPAIGN_2026_11_30.md) |
+| 当前开发与最终种子协议 | [开发协议](configs/normal/stability_expanded_protocol.json)、[最终验收程序](tools/rl/v1010_native_acceptance.py) |
+| 早期视觉、真机采集与历史路线 | [原 README 完整存档](Document/Update/Alpha/v9.0.0/README_LEGACY_V3_7.md)、[数据采集说明](DATA-ACQUISITION.md)、[环境说明](ENVIRONMENT.md) |
+
+本次暂停现场保留在`.tmp_v1505_user_pause_20261201_200340/`：`pause_report.json`记录已停止10个经身份核对的任务链进程，核验剩余自有任务进程为0；`progress_snapshot.json`记录实际训练证明、checkpoint及已完成8局的SHA。旧暂停快照`.tmp_v1288_user_pause_20261201/`保持不变。这些是本机证据，不随Git同步。
+
+## 仓库与本机资产
 
 ```text
-┌─ 数据获取（真机，只读） ─────────────────────────────────────────┐
-│ 内存: OpenProcess + ReadProcessMemory（无注入/无写）              │
-│ 画面: GetDC + BitBlt → RGB 640×480（中位 2.46 ms/帧）             │
-│ 输入: SendInput / PostMessage（实测"发送→生效"约 1 逻辑帧）       │
-│ 同帧: 帧栅栏变体 ticket + hold + 摘要/后台缓冲复读（仅研究镜像）  │
-└──────────────────────────────┬───────────────────────────────────┘
-                               ▼
-┌─ 特权层（训练期专用） ───────────────────────────────────────────┐
-│ state.py 状态/弹池(0x601 槽)/敌人(481 槽)/资源/输入/replay 游标    │
-│ escape: 逐帧 AABB 碰撞、分时危险、参考求解器、路线搜索、意图状态机 │
-└──────────────────────────────┬───────────────────────────────────┘
-                               ▼
-┌─ 数据流水线 ─────────────────────────────────────────────────────┐
-│ collect（唯一占用真机的阶段）→ process（校验/打标/冻结划分）      │
-│ → train（只认 manifest）→ inspect（manifest 与磁盘是否仍一致）    │
-└──────────────────────────────┬───────────────────────────────────┘
-                               ▼
-┌─ 学习与控制 ─────────────────────────────────────────────────────┐
-│ 表征: 共享 CNN 主干 → 状态头 + 18 路价值头（vmodels*.py）         │
-│ 策略: BC / 蒸馏 / PPO18 / 宏观路线层（v3.7.2）                    │
-│ 基线: pilot.py 的 20 帧首动作束搜索（冻结，作为对照）             │
-└──────────────────────────────┬───────────────────────────────────┘
-                               ▼
-┌─ 验收与证据 ─────────────────────────────────────────────────────┐
-│ 预注册 → 门禁判据 → 报告 → SHA-256 证据清单 → 双跑逐行可复现     │
-└──────────────────────────────────────────────────────────────────┘
+touhou_rl/training_arena/   逻辑环境、数值观测与验收支持
+tools/simulator/            无渲染模拟器构建、验证和接口说明
+tools/rl/                   采集、学习、评测与独立审计脚本
+configs/normal/             Normal 训练和验收协议
+tests/                     工程测试
+Document/Update/Alpha/      阶段报告、历史与证据说明
+ASSET_SYNC.md / .sha256     本机资产位置和身份索引
 ```
 
-规模：`touhou_rl/` 127 文件 31,175 行、`touhou_rl/escape/` 35 文件 11,387 行、`touhou_rl/pipeline/` 7 文件 935 行、测试 141 文件 25,651 行、`tools/` 89 文件 32,562 行。
+引擎、游戏数据、训练数据、checkpoint 和 `.tmp_*` 运行目录保存在本机，不上传 Git。仅有仓库代码并不等于具备运行所需资产；路径和身份应按资产索引核对。旧 WP05 仍保持暂停，现有数据与失败现场不删除、不覆盖。
 
-### 4. 技术经历
+所有游戏进程始终静音：每实例使用合法的 60 字节私有 `th08.cfg`，四个音频字段置零，显式设置 `SDL_AUDIODRIVER=dummy` 并核验。详见 [AGENTS.md §9](AGENTS.md#9-游戏进程与声音默认且始终静音全局硬约束)。
 
-这条线不是一次做成的。下面每一项都是**先做、被数据推翻、再改**留下的结论，而不是设计时就知道的事。
+## 离线检查
 
-**4.1 版本演进与被推翻的判断**
-
-| 版本 | 做了什么 | 被数据推翻了什么 |
-| --- | --- | --- |
-| v1.0.2 | 第一批视觉落地：帧契约、视觉分片、CNN、两阶段训练、只像素部署 | "能看"成立但没用：真机 1,239 帧 **低于**随机策略的 2,418 帧 |
-| v1.0.3 | 原生分辨率分区录制、多流视觉模型 | 定位到真实故障：数据被冻结 + 解码错配（[根因分析](<Document/Update/Alpha/v1.0.3/根因分析-数据冻结与解码错配.md>)） |
-| v1.0.4 | 空间网络 v3 拿下 A-01/A-02 | 离线达标 ≠ 闭环可用：教师后悔值 1.27 px，但真机 1627.7 帧、**逐帧 argmax 翻转 50.7%** |
-| v2.0.0 | PPO18 + 候选×持续时间安全教师 + episode holdout | 只通过"有限离线门"，转成真机能力没有成功（v2.0.0 记录在本机文档目录，含 18 GB 会话数据，未入库） |
-| v3.1–v3.5 | 特权阶梯、离线信息门、区域探针 | 区域探针 S1 fail，按停止线不启动 S2——**不硬推** |
-| v3.6.x | 七策略离线消融 + 两条策略真机配对 | 单指标陷阱：CollectPower 功率 +1069% 却让死亡 1.95→4.60；六处结论自我更正 |
-| v3.7.0 | 时空选路（提前撤离而非近弹微操） | 合成 117/117 通过，真机反而更差（1.333 vs 1.033 死/局）、弹量 2.1 vs 0.1 |
-| v3.7.1–v3.7.3 | 查真机实验是否公平、重造有效课程、测"信息在不在像素里" | 旧合成世界可被**单一恒定动作**通过 → R11/R13/R15/R16 聚合结论作废；蒸馏离线 0.92 而闭环 14–29% |
-| v3.7.4 | 把"画面与状态是否同帧"从不可证明变成可证明 | 旧读法在 120 次读取里 20.83% 跨 ticket、至少 4.17% 可证明不是该帧 |
-
-**4.2 六条被数据逼出来的硬结论**
-
-1. **"能看"很容易，"用得对"很难。** v1.0.2：危险图相关 0.82、格子命中 0.90，自机位置误差却 48 px；教师 top1 只有 0.13。v1.0.4 把位置压到 2.41 px 后，闭环仍打不过随机——感知不是瓶颈。
-2. **离线准确率不是能力。** v3.7.3：合成像素 masked 准确率 0.913–0.942，闭环留出只有 26.2% / 19.0%，且行为形态是"恒定 0/84、两段式 84/84"。高准确率可以和"根本不会用这个信息"共存。
-3. **聚合指标会说谎。** 旧合成世界里有大量可被**单一恒定动作**通过的例子（F1 恒 right/left 各 8/8）；CollectPower 的功率提升是真的，死亡翻倍也是真的。所以现在每个结论都要求**六条非学习基线全灭 + 独立参考见证**才承认有效。
-4. **采到截图 ≠ 采到这一帧。** 窗口不被合成时 `BitBlt` 会一直成功返回旧画面，仓库曾因此产出 52,888 张完全相同的图（占某数据集 73%）；读内存的"读到 0"也曾被当成事实（实际是按 +2 而非 +4 读到了 padding）。现在"读到 0 / 重复帧"一律先当可疑。
-5. **几何与时序必须按游戏实际，不能按直觉。** 碰撞是**逐帧 AABB**，连续扫掠会多报约 34%；旧 pilot 的圆近似在 45° 盒接触时仍报 +0.67 px 余量；按键后第 1 帧仍用旧速度（输入沉降 1 帧，2,903 对快照中 96.62% 可精确重建）；旧 pilot 的 20 帧视界可退化为 8 帧，并整体丢弃 300 px 外的静止弹墙。
-6. **实验设计比调参重要。** 曾存在两个**伪参数**（`--seed`、`--w-coord`，改与不改结果逐位相同），现用 AST 网锁死；真机配对曾按"决策次数"而非"游戏帧"终止，导致两臂曝光不等；一个 (0,0) 幽灵弹曾让"首步完整"检查假通过。修这些的收益大于调任何超参。
-
-### 5. 已达成
-
-**5.1 真机数据获取（可复现、有实测数字）**
-
-| 能力 | 实测 |
-| --- | --- |
-| 只读内存 | 弹池 `0x601` 槽、敌人 481 槽、自机/资源/输入/replay 游标；只读，不注入、不写字节 |
-| 抓帧 | 640×480 客户区，单帧中位 **2.46 ms**（最大 6.56 ms）；290 张连续采样跨 122 个逻辑帧 |
-| 发键与读回 | SendInput / PostMessage；实测"发送→生效"约 **1 逻辑帧**；边界 x[8,376]、y[16,432]，普通 4 px/帧、聚焦 2 px/帧 |
-| 会话管理 | 启动 → 标题 → 菜单 → 实战 → reset（4.1–4.4 s），60 fps |
-| **同帧证明** | 帧栅栏变体：**240/240** 帧通过 13 项检查（3120/3120），GDI 截图与游戏后台缓冲**逐字节相同**，保证期间 59.87 Hz，hold 中位 7.44 ms |
-| 对照 | 不 hold 的旧读法：120 次读取中 **20.83%** 跨 ticket、至少 **4.17%** 可证明不是该帧 |
-
-细节与边界见 [DATA-ACQUISITION.md](<DATA-ACQUISITION.md>)、[帧栅栏报告](<Document/Update/Alpha/v3.7.4/reports/P0-frame-fence-round1.md>)、[FRAME_FENCE.md 快照](<Document/Update/Alpha/v3.7.4/FRAME_FENCE-镜像.md>)。
-
-**5.2 数据资产与流水线**
-
-- 回放库 **148 份**：本项目新入库 40 份（4,581,131 输入帧 ≈ **21.2 小时**，结构与真机回放 40/40 通过、二进制重复 0）+ 重建仓库自带 108 份。Lunatic 语料由 24 份扩到 **39 份（+77%）**。
-- 三段式流水线 + `manifest.json` 契约：`train` **不认没有 manifest 的数据集**，并核对分片字节数、总帧数、以及"磁盘上多出来的分片"（等于数据漂移）；验证集索引用 `(seed, val_fraction)` 推导并**记录索引哈希**，改数据不重跑 `process` 会直接失败。见 [pipeline/README.md](<touhou_rl/pipeline/README.md>)。
-
-**5.3 学习与策略（能做什么、到哪一步）**
-
-| 能力 | 最好成绩 | 判定 |
-| --- | --- | --- |
-| 视觉表征（位置/危险） | 位置误差 **2.41 px**、危险图逐帧相关 **0.82** | ✅ 达成 |
-| 视觉策略排序 | 0–15 px 危险桶后悔值 **1.27 px** | ✅ 离线达成；闭环 ❌ |
-| 合成时空选路 | 有解专项 **117/117**、可避免封死 **−92.3%**、入坑 0 帧 | ✅ 合成达成 |
-| 实时性 | 控制回路 P95 **17.4–18.9 ms**、超时率 **0.11–0.22%** | ✅ 达标 |
-| 真机主效果 | 死亡 1.333 vs 基线 1.033 死/局 | ❌ 未达成 |
-| 真机资源约束 | bomb 2.1 vs 基线 0.1 颗/局 | ❌ 未达成 |
-| 视觉学生接管 | 移动准确率 **9.75%**（随机 11.11%） | ❌ 未达成 |
-
-**5.4 工程与验收纪律（这才是这个仓库最硬的部分）**
-
-- **预注册**：八份预注册写定后才跑，阈值不看结果改（[v3.6.0 总索引](<Document/Update/Alpha/v3.6.0/总索引.md>)）。
-- **作废声明**：v1 formal 评估、R11–R16 的聚合结论都**公开作废并留档**，而不是悄悄覆盖。
-- **可复现性实测**：同一条命令连跑两次逐行比对（排除计时字段），并因此抓出"提交的数据是用旧门禁代码生成的"这一真实漂移。
-- **机器可读结算**：门禁表由代码从评估数据生成（`evaluate.settle()`），避免手抄数字漂移。
-- **测试**：1958 passed / 1 xfailed / 4 subtests（127 s），全部**不需要启动游戏**。
-
-### 6. 未达成与当前卡点
-
-1. **没有任何可部署的"会玩"模型**：默认网络从未被替换；v3.6.x 的可复现产物是"配置 + 种子 + trace"（无 checkpoint）。
-2. **真机主效果不成立**：v3.7.0 的 30 对确认集点估计更差，且 v3.7.1 明确指出该实验**未严格等曝光**（按决策次数而非游戏帧终止），所以"劣化 29%"这个数字本身也不能当因果结论。
-3. **真实像素战术训练尚未开始**：同帧能力刚打通（v3.7.4），还没接进正式采集与标签预注册。
-4. **合法标签源很窄**：特权审计显示 28 个有效世界里只有 **F2 类 4 例**同时满足"教师不读世界参数"与"对象在真机可观测"。
-5. **卡点已定位但未解决**：像素里**有**方向信息（预告渲染上直读 12/12 + 480/480，遮挡后 0/492），小 CNN 两朝向训练也能到 0.896–0.917；失败原因是**目标没有要求模型做"缺口相对自机"的比较**，而不是信息缺失。
-6. **跨作品输入层未做**：目前只有 `PlayfieldBox` 一个参数，没有自动框选/分辨率自适应。
-
-### 7. 快速开始
-
-不需要启动游戏即可验证绝大部分内容：
+下面的专项测试不启动游戏，也不启动采集或训练。在 Windows 项目根执行：
 
 ```powershell
-# 1) 全量测试（1958 passed，约 2 分钟，不需要游戏进程）
-python -m pytest touhou_rl/tests tests -q
-
-# 2) 合成场景八门离线评估（A 门）
-python -m touhou_rl.escape evaluate --split dev --workers 16 --dev-seeds 12 `
-    --out Document/Update/Alpha/v3.7.0/data/d7-dev-eval-12x2-seeds12.json
-
-# 3) 流水线自检：manifest 与磁盘是否还一致
-python -m touhou_rl.pipeline inspect --manifest <dataset>/manifest.json
-
-# 4) 只读探针：真机回放可用性（需要 TH08 与一份 .rpy）
-python tools/probes/check_replays.py --dir th08_replay --seconds 4
+$env:PYTHONPATH='D:\WorkShop\Touhou_RL'
+python -m pytest -p no:cacheprovider --basetemp .tmp_readme_pytest_run -q tests/test_stability_panels.py
 ```
 
-需要真机时：准备一份 **TH08 1.00d（日版）** 于运行目录（`th08.exe` / `th08.dat` / `thbgm.dat`），前台窗口 + SendInput 是能走通菜单的后端（PostMessage 会在菜单导航失败）。同帧采集需要**非 canonical 的帧栅栏变体**（`build_fence/`），读取方走共享节 ack，对游戏进程仍然只读。
-
-依赖：Windows 10/11、Python 3.12、PyTorch（CUDA，已在 RTX 4070 SUPER 12GB / i5-14600KF / 32GB 上实测）、NumPy、Pillow、pytest。
-
-### 8. 仓库结构
-
-| 路径 | 作用 |
-| --- | --- |
-| `touhou_rl/` | 核心：状态读取、抓帧、输入、环境、模型、训练、评估 |
-| `touhou_rl/escape/` | v3.7.x 时空选路：逐帧 AABB、分时危险、路线搜索、意图状态机、trace |
-| `touhou_rl/pipeline/` | `collect / process / train / inspect` 三段式流水线 + manifest 契约 |
-| `touhou_rl/tests/`、`tests/` | 1959 项测试（141 文件 25,651 行） |
-| `tools/probes/`、`tools/rl/` | 探针与实验驱动（89 文件 32,562 行） |
-| `Document/Update/Alpha/<version>/` | 21 个版本的正式文档：需求、设计、预注册、报告、数据、证据清单 |
-| `Document/Dialogs/` | 33 份增量过程日志（教学/追溯用途，超 100 KB 归档到 `Archived/`） |
-| `th08_replay/` | 本项目新入库的 40 份录像 |
-| `third_party/th08/` | TH08 逆向重建工程（git submodule），用于地址/语义研究与变体构建 |
-
-### 9. 文档与证据地图
-
-按"想回答什么问题"来找：
-
-| 问题 | 入口 |
-| --- | --- |
-| 到底能拿到什么数据、边界在哪 | [DATA-ACQUISITION.md](<DATA-ACQUISITION.md>) |
-| 现在整体到哪一步、下一步做什么 | [v3.7.4 状态](<Document/Update/Alpha/v3.7.4/README.md>)、[v3.7.3 状态与下一任务卡](<Document/Update/Alpha/v3.7.3/README.md>) |
-| 七条战术为什么全被否决 | [v3.6.0/3.6.1 总索引](<Document/Update/Alpha/v3.6.0/总索引.md>) |
-| 撤离能力的逐门判定（含 fail） | [v3.7.0 版本结算](<Document/Update/Alpha/v3.7.0/reports/版本结算.md>) |
-| 同帧证明怎么做的、边界在哪 | [帧栅栏报告](<Document/Update/Alpha/v3.7.4/reports/P0-frame-fence-round1.md>) |
-| 每条声称的状态与证据 | [能力台账](<Document/Update/Alpha/v3.7.3/reports/ledger-round17.md>) |
-| 合成学习线为什么卡住 | [收敛结论](<Document/Update/Alpha/v3.7.3/reports/synthesis-round25.md>) |
-| 项目解剖（数据流/控制流/陷阱） | [交接文档](<Document/Update/Alpha/v1.0.4/交接文档-项目解剖.md>) |
-| 最初的"需求文档"原文 | [存档](<Document/Update/Alpha/v1.0.2/需求文档-原始README存档.md>) |
-
-### 10. 工程纪律（读代码前先读这段）
-
-1. **未实测的门一律写"未实测"**，不写成通过；分母一并写出。
-2. **作废要留档**，不静默改数；改结论写在新版本目录，不回写旧结果。
-3. **单指标不足以判定**：主指标仍是固定逻辑帧窗口内的死亡数/首死时间，局部安全率不能替代它。
-4. **反伪通过**：一个世界/场景必须"六条非学习基线全灭 + 独立参考见证"才算有效；参考求解器要区分 `no_solution_certified` / `budget_exhausted` / `model_unknown` / `feasible`。
-5. **测试数不是效果门**：不删失败测试求绿，也不拿测试数当能力证据。
-
-### 11. 致谢与声明
-
-- 东方 Project 及其角色、素材版权归 **ZUN / 上海アリス幻樂団** 所有。本仓库**不附带**任何游戏本体文件（`th08.exe` / `th08.dat` / `thbgm.dat`），使用前请自备合法副本。
-- `third_party/th08` 是社区维护的 TH08 逆向重建工程（git submodule），本仓库用它做地址/语义研究与**非 canonical** 的研究变体构建；变体不能用于 exact-match 或版本一致性声明。
-- 本仓库记录的所有"实测"数字都对应 `Document/Update/Alpha/<version>/evidence/` 下的落盘证据；没有证据的数字不应被当作结论引用。
-
----
+它检查最终面板并发分配时种子不重叠、历史分配不被覆盖。历史运行记录为 1 passed、退出码 0；本文更新没有重新运行全量测试，旧 README 的全量测试数字仅属于对应历史版本。模型是否会通关仍以真实完整关卡评测为准。
 
 ## English
 
-### 0. Thirty-second version
+The milestone remains a frozen state policy completing the full natural Normal route 1 → 2 → 3 → 4B → 5 → 6B without continues. The best formal development result is 26/32.
 
-This is a research project on **learning to play Touhou 8 (Imperishable Night, TH08 1.00d) from pixels alone**.
+The baseline cleared 23/32 on a newly audited training cohort. All nine losses reached 6B. Short stage-five interventions rescued four of those losses in measured branches. The terminal-return policy scored 11/14 in selection and 21/32 in formal development, compared with 26/32 for the baseline. The baseline remains the best audited policy.
 
-- **Deployment** may only consume pixels of a user-selected playfield box: no memory reads, no injection, no dependency on a specific game build.
-- **Training** may read game memory, but only as a **privileged teacher** — it produces labels, reference frames and audit evidence, and never feeds the deployed policy.
-- **The end goal** is a transferable base model: swap in another Touhou title, give it a box, and it learns the rules and fine-tunes itself.
-- **Today** there is no deployable "plays the game" model (the default model has never been replaced). What exists is an **auditable real-game experiment infrastructure** plus a **sharply defined list of blockers**, each one obtained by disproving an earlier hypothesis.
+The original follow-up policy completed formal development at 26/32. The first shared movement scorer cleared 10/12 in screening and 20/32 in formal development. The expanded scorer tied Phi at 12/16 in a separate screen, with one rescue and one regression. Final acceptance requires audited development at 30/32 or better, then 61/64 fresh final seeds with at least 30/32 in each batch and two complete draw-reference traces. WP05 remains paused. [Latest execution record](Document/Update/Alpha/v9.0.0/2026-12-02_Normal稳定通关复盘/EXECUTION_25.md)
 
-### 1. Goal and boundaries
+## 致谢与声明
 
-| | Content |
-| --- | --- |
-| **End goal** | Play from the boxed screen region only, and transfer to other Touhou titles: new game, one box, self-learned rules, self fine-tuning. |
-| **Role of privilege** | Memory state → (teacher / labels / reference) → vision student → (deploy) → pixels only. Reading memory is a means of producing supervision, not the product. |
-| **Explicitly out of scope** | No DLL injection, no `Present` hooks, no patching target bytes, no writes into the game process; never move a threshold, horizon or metric direction to make a gate pass; never write an unmeasured gate as passing. |
-| **Claim boundaries** | A synthetic gate passing means "feasible in a controlled scenario"; a live gate means "improved under a specified protocol"; a vision gate means "this ability is visually deployable". They may not stand in for each other. |
-
-### 2. Roadmap
-
-**Done (in order; every verdict comes from a pre-registered gate)**
-
-| Stage | Version | Delivered | Verdict |
-| --- | --- | --- | --- |
-| Real-game access | v1.0.0–v1.0.2 | Read-only memory, bitmap capture, key sending, menu/session management, replay capture | ✅ Works, used ever since |
-| Vision representation and policy | v1.0.2–v1.0.4 | Box→crop→resize frame contract, shared CNN, 18-way value head, two-stage distillation | 🟡 Representation works (2.41 px / corr 0.82); closed loop fails (1627.7 frames < 4000) |
-| Data pipeline | v1.0.3 | `collect → process → train` with `manifest.json` hand-off and drift audit | ✅ Works, still in use |
-| PPO + safety teacher | v2.0.0 | 18-action PPO, candidate × duration safety teacher, episode holdout | 🟡 r11 passed 19 **offline-only** gates; not a live proof |
-| Privileged ladder | v3.1–v3.3 | BC18, repeated PPO, weighted diagnostics | ❌ A-04 not reached |
-| Offline information gates | v3.4–v3.5 | Stage 0 V/Q gates, S0 state contract, region probe | ❌ S1 failed → S2 not started |
-| Tactical ablations | v3.6.0 / v3.6.1 | Seven-strategy offline ablation + two live paired comparisons | ❌ ENEMY +3.63% (threshold 15%), POWER deaths 1.95→4.60; nothing wired into the control loop |
-| Space-time routing (escape) | v3.7.0 | `escape` package: per-frame AABB, time-indexed danger, route search, intent state machine, traces | 🟡 7 synthetic A-gates pass (117/117, avoidable sealing −92.3%); live B-01/B-02/B-03 fail |
-| Synthetic curriculum audit | v3.7.1–v3.7.3 | 28 valid worlds, teacher V2 28/28, distillation negative result, pixel-information probe, privilege audit | 🟡 Blocker redefined from "information missing" to "objective missing" |
-| Same-frame proof | v3.7.4 | Frame-fence variant (ticket + hold + digest/back-buffer re-read) + capture tooling | ✅ 240/240 frames pass; canonical image untouched |
-
-**In progress (v3.7.4 → next)**
-
-1. Wire the fence into the official capture path: `capture_dataset.py` uses `FenceFrameSampler` and stamps `frame_proof=exact` plus variant/address-table hashes.
-2. Pre-register the `frame_proof=exact` manifest fields — no P3 dataset is declared valid before that.
-3. Change the **objective** per the pixel-information probe: regress `gap_center − player_x` directly (relational read-out), with both orientations and edge positions covered by the training distribution.
-4. Narrow P3's legal label source to the F2 family (objects observable in the real game) — or narrow the version scope and say so explicitly.
-
-**Later**
-
-Real-pixel tactical training (waiting on a pre-registered dataset) → fair live paired comparison (strictly equal frame exposure, AB/BA order) → vision deployment gate (pixels only) → cross-title input layer (box normalisation, resolution/style independent) → transferable base model.
-
-### 3. Architecture
-
-```text
-┌─ Data acquisition (real game, read-only) ────────────────────────┐
-│ memory: OpenProcess + ReadProcessMemory (no injection, no write) │
-│ frames: GetDC + BitBlt → RGB 640×480 (median 2.46 ms/frame)      │
-│ input : SendInput / PostMessage (measured ~1 logic frame lag)    │
-│ fence : variant ticket + hold + digest/back-buffer re-read       │
-└──────────────────────────────┬───────────────────────────────────┘
-                               ▼
-┌─ Privileged layer (training only) ───────────────────────────────┐
-│ state.py: player / bullet pool (0x601 slots) / enemies (481) /   │
-│ resources / input / replay cursor                                │
-│ escape : per-frame AABB, time-indexed danger, reference solver,  │
-│ route search, intent state machine                               │
-└──────────────────────────────┬───────────────────────────────────┘
-                               ▼
-┌─ Data pipeline ──────────────────────────────────────────────────┐
-│ collect (only stage that occupies the game) → process (validate, │
-│ label, freeze split) → train (manifest required) → inspect       │
-└──────────────────────────────┬───────────────────────────────────┘
-                               ▼
-┌─ Learning and control ───────────────────────────────────────────┐
-│ representation: shared CNN trunk → state head + 18-way value head│
-│ policies: BC / distillation / PPO18 / macro route layer          │
-│ baseline: pilot.py 20-frame first-action beam search (frozen)    │
-└──────────────────────────────┬───────────────────────────────────┘
-                               ▼
-┌─ Acceptance and evidence ────────────────────────────────────────┐
-│ pre-registration → gate criteria → reports → SHA-256 manifests → │
-│ double-run line-by-line reproducibility                          │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-Scale: `touhou_rl/` 127 files / 31,175 lines, `touhou_rl/escape/` 35 files / 11,387 lines, `touhou_rl/pipeline/` 7 files / 935 lines, tests 141 files / 25,651 lines, `tools/` 89 files / 32,562 lines.
-
-### 4. Technical journey
-
-None of this was designed up front. Each item below is a conclusion that survived being disproved by data.
-
-**4.1 Version history and what overturned earlier beliefs**
-
-| Version | What was built | What the data overturned |
-| --- | --- | --- |
-| v1.0.2 | First vision batch: frame contract, vision shards, CNN, two-stage training, pixels-only deployment | "It can see" held, but was useless: 1,239 live frames — **worse** than a random policy's 2,418 |
-| v1.0.3 | Native-resolution partitioned capture, multi-stream vision model | Found a real fault: frozen data plus decode mismatch ([root-cause analysis](<Document/Update/Alpha/v1.0.3/根因分析-数据冻结与解码错配.md>)) |
-| v1.0.4 | Spatial network v3 met A-01/A-02 | Offline numbers are not closed-loop skill: teacher regret 1.27 px, but 1627.7 live frames and **50.7% per-frame argmax flips** |
-| v2.0.0 | PPO18 + candidate × duration safety teacher + episode holdout | Passed only "limited offline gates"; never became live capability (v2.0.0 records stay in the local doc tree — 18 GB of session data — and are not published) |
-| v3.1–v3.5 | Privileged ladder, offline information gates, region probe | Region probe failed at S1 and S2 was never started — a stop line, honoured |
-| v3.6.x | Seven-strategy offline ablation + two live paired runs | The single-metric trap: CollectPower gained +1069% power while deaths went 1.95→4.60; six conclusions self-corrected |
-| v3.7.0 | Space-time routing (leave early instead of micro-dodging late) | Synthetic 117/117, yet live got worse (1.333 vs 1.033 deaths/episode) and bombs 2.1 vs 0.1 |
-| v3.7.1–v3.7.3 | Checked whether the live experiment was even fair; rebuilt valid curricula; measured whether direction lives in pixels | Old synthetic worlds were passable by a **single constant action** → R11/R13/R15/R16 aggregates voided; distillation 0.92 offline vs 14–29% closed loop |
-| v3.7.4 | Turned "are pixels and state the same frame?" from unprovable into provable | The old read path crossed tickets in 20.83% of 120 reads, and ≥4.17% provably belonged to another frame |
-
-**4.2 Six hard lessons**
-
-1. **Seeing is easy; using it is hard.** v1.0.2 got danger-map correlation 0.82 and cell hit rate 0.90, yet player position error was 48 px and teacher top-1 only 0.13. v1.0.4 cut position error to 2.41 px and the closed loop *still* lost to random — perception was never the bottleneck.
-2. **Offline accuracy is not capability.** v3.7.3: masked accuracy 0.913–0.942 offline, but held-out closed loop 26.2% / 19.0%, with behaviour shapes of "constant 0/84" and "two-phase 84/84". High accuracy coexists with "cannot use the information".
-3. **Aggregate metrics lie.** Many old synthetic worlds were passable by a **single constant action** (F1: constant right/left 8/8). CollectPower's power gain was real, and so was the doubled death rate. That is why a world now only counts when **six non-learning baselines all fail and an independent reference finds a witness**.
-4. **A captured screenshot is not a captured frame.** When the window is not composited, `BitBlt` keeps returning the last picture and still reports success — one dataset was 52,888 identical images (73% of it). Reading "0" from memory was once taken as fact (wrong stride read padding). Today, zeros and duplicate frames are treated as suspicious first.
-5. **Geometry and timing follow the game, not intuition.** Collisions are **per-frame AABB**; continuous sweeps over-report by ~34%. The old pilot's circle approximation still reported +0.67 px margin on a 45° box contact. The first frame after a key press keeps the old velocity (1-frame input settling; 96.62% of 2,903 snapshots reconstructed exactly). The old 20-frame horizon could degenerate to 8 and drop a whole static 300 px wall.
-6. **Experiment design beats hyper-parameters.** Two **fake flags** existed (`--seed`, `--w-coord`: results bit-identical either way) and are now locked down by an AST net. Live pairing once terminated on decision count instead of game frames, giving the two arms unequal exposure. A (0,0) ghost bullet made the "first snapshot complete" check pass falsely. Fixing these paid more than any tuning.
-
-### 5. What has been achieved
-
-**5.1 Real-game data access (measured, reproducible)**
-
-| Capability | Measured |
-| --- | --- |
-| Read-only memory | Bullet pool `0x601` slots, 481 enemy slots, player/resources/input/replay cursor; read-only, no injection, no byte writes |
-| Frame capture | 640×480 client area, median **2.46 ms** per frame (max 6.56 ms); 290 consecutive samples across 122 logic frames |
-| Input and read-back | SendInput / PostMessage; measured ~**1 logic frame** from send to effect; bounds x[8,376], y[16,432], 4 px/frame normal and 2 px/frame focused |
-| Session management | Boot → title → menu → gameplay → reset (4.1–4.4 s), 60 fps |
-| **Same-frame proof** | Frame-fence variant: **240/240** frames pass 13 checks (3120/3120), GDI screenshots **byte-identical** to the game's back buffer, 59.87 Hz sustained, hold median 7.44 ms |
-| Control group | Old read path without hold: **20.83%** of 120 reads crossed tickets, ≥**4.17%** provably not that frame |
-
-Details and limits: [DATA-ACQUISITION.md](<DATA-ACQUISITION.md>), [frame-fence report](<Document/Update/Alpha/v3.7.4/reports/P0-frame-fence-round1.md>), [FRAME_FENCE.md snapshot](<Document/Update/Alpha/v3.7.4/FRAME_FENCE-镜像.md>).
-
-**5.2 Data assets and pipeline**
-
-- **148 replays**: 40 newly added (4,581,131 input frames ≈ **21.2 hours**; 40/40 pass both structural and live-replay checks; zero binary duplicates) plus 108 bundled fixtures. The Lunatic corpus grew from 24 to **39 replays (+77%)**.
-- Three-stage pipeline with a `manifest.json` contract: `train` **refuses datasets without a manifest** and cross-checks shard byte sizes, total frames and shards present on disk but absent from the manifest (data drift). Validation indices are derived from `(seed, val_fraction)` and their **hash is recorded**, so changing data without re-running `process` fails loudly. See [pipeline/README.md](<touhou_rl/pipeline/README.md>).
-
-**5.3 Learning results (what works, and how far)**
-
-| Capability | Best result | Verdict |
-| --- | --- | --- |
-| Vision representation | Position error **2.41 px**, per-frame danger correlation **0.82** | ✅ Achieved |
-| Vision policy ranking | Regret **1.27 px** in the 0–15 px danger bucket | ✅ Offline; ❌ closed loop |
-| Synthetic space-time routing | Solvable cases **117/117**, avoidable sealing **−92.3%**, 0 frames inside pockets | ✅ Achieved in synthetic |
-| Real-time budget | Control loop P95 **17.4–18.9 ms**, timeout rate **0.11–0.22%** | ✅ Achieved |
-| Live main effect | 1.333 vs baseline 1.033 deaths/episode | ❌ Not achieved |
-| Live resource constraint | 2.1 vs baseline 0.1 bombs/episode | ❌ Not achieved |
-| Vision student takeover | Move accuracy **9.75%** (random 11.11%) | ❌ Not achieved |
-
-**5.4 Engineering and acceptance discipline (the strongest part of this repo)**
-
-- **Pre-registration**: eight plans frozen before running; thresholds never moved after seeing results ([v3.6.0 index](<Document/Update/Alpha/v3.6.0/总索引.md>)).
-- **Void declarations**: the v1 formal evaluation and the R11–R16 aggregates were publicly **voided and archived**, not quietly overwritten.
-- **Reproducibility tested**: the same command run twice and compared line by line (timing fields excluded) — which caught the real drift "committed data came from older gate code".
-- **Machine-readable settlement**: gate tables are generated from evaluation data by `evaluate.settle()`, so numbers cannot drift through manual copying.
-- **Tests**: 1958 passed / 1 xfailed / 4 subtests in 127 s, **none of which need the game running**.
-
-### 6. What has not been achieved
-
-1. **No deployable model that plays.** The default network has never been replaced; the reproducible artefact of v3.6.x is "config + seeds + traces" (no checkpoint).
-2. **The live main effect does not hold.** The v3.7.0 30-pair confirmation set is a worse point estimate, and v3.7.1 showed the experiment was **not strictly equal-exposure** (it terminated on decision count, not game frames) — so even "29% worse" cannot be claimed as causal.
-3. **Real-pixel tactical training has not started.** Same-frame capture only just became possible (v3.7.4) and is not yet wired into capture and label pre-registration.
-4. **The legal label source is narrow.** The privilege audit shows only **4 F2-family worlds** out of 28 valid worlds satisfy both "teacher does not read world parameters" and "object exists in the real game".
-5. **The blocker is located but unsolved.** Direction information **is** in the pixels (12/12 + 480/480 on telegraph renders, 0/492 when occluded; a small CNN reaches 0.896–0.917 when trained on both orientations). The failure is that **the objective never asks the model to compare the gap against the player**, not that information is missing.
-6. **No cross-title input layer.** Only a single `PlayfieldBox` parameter exists; there is no auto-boxing or resolution adaptation.
-
-### 7. Quick start
-
-Most of the project is verifiable without launching the game:
-
-```powershell
-# 1) Full test suite (1958 passed, ~2 min, no game process needed)
-python -m pytest touhou_rl/tests tests -q
-
-# 2) Offline synthetic A-gates
-python -m touhou_rl.escape evaluate --split dev --workers 16 --dev-seeds 12 `
-    --out Document/Update/Alpha/v3.7.0/data/d7-dev-eval-12x2-seeds12.json
-
-# 3) Pipeline self-check: does the manifest still match the disk?
-python -m touhou_rl.pipeline inspect --manifest <dataset>/manifest.json
-
-# 4) Read-only probe: are the replays usable in the real game?
-python tools/probes/check_replays.py --dir th08_replay --seconds 4
-```
-
-For real-game work you need a **TH08 1.00d (Japanese)** copy in the run directory (`th08.exe`, `th08.dat`, `thbgm.dat`); a foreground window plus SendInput is the backend that navigates menus (PostMessage fails there). Exact-frame capture requires the **non-canonical frame-fence variant** (`build_fence/`); the reader acknowledges through a shared section and still has no write access to the game process.
-
-Requirements: Windows 10/11, Python 3.12, PyTorch (CUDA; measured on RTX 4070 SUPER 12 GB / i5-14600KF / 32 GB), NumPy, Pillow, pytest.
-
-### 8. Repository layout
-
-| Path | Purpose |
-| --- | --- |
-| `touhou_rl/` | Core: state reading, capture, input, environment, models, training, evaluation |
-| `touhou_rl/escape/` | v3.7.x space-time routing: per-frame AABB, time-indexed danger, route search, intent machine, traces |
-| `touhou_rl/pipeline/` | Three-stage `collect / process / train / inspect` pipeline plus the manifest contract |
-| `touhou_rl/tests/`, `tests/` | 1959 tests (141 files, 25,651 lines) |
-| `tools/probes/`, `tools/rl/` | Probes and experiment drivers (89 files, 32,562 lines) |
-| `Document/Update/Alpha/<version>/` | Official records for 21 versions: requirements, design, pre-registration, reports, data, evidence manifests |
-| `Document/Dialogs/` | 33 incremental process logs (teaching/traceability; archived past 100 KB) |
-| `th08_replay/` | The 40 replays newly added by this project |
-| `third_party/th08/` | TH08 reverse-engineering project (git submodule) used for address/semantics research and variant builds |
-
-### 9. Docs and evidence map
-
-| Question | Entry point |
-| --- | --- |
-| What data can we actually get, and where are the limits? | [DATA-ACQUISITION.md](<DATA-ACQUISITION.md>) |
-| Where are we, and what is next? | [v3.7.4 status](<Document/Update/Alpha/v3.7.4/README.md>), [v3.7.3 status and next-task card](<Document/Update/Alpha/v3.7.3/README.md>) |
-| Why were all seven tactics rejected? | [v3.6.0/3.6.1 index](<Document/Update/Alpha/v3.6.0/总索引.md>) |
-| Gate-by-gate verdicts for escape (including failures) | [v3.7.0 settlement](<Document/Update/Alpha/v3.7.0/reports/版本结算.md>) |
-| How same-frame proof works and where it stops | [frame-fence report](<Document/Update/Alpha/v3.7.4/reports/P0-frame-fence-round1.md>) |
-| Status of every claim, with evidence | [capability ledger](<Document/Update/Alpha/v3.7.3/reports/ledger-round17.md>) |
-| Why the synthetic learning line is stuck | [convergence conclusion](<Document/Update/Alpha/v3.7.3/reports/synthesis-round25.md>) |
-| Project anatomy (data flow / control flow / traps) | [hand-off document](<Document/Update/Alpha/v1.0.4/交接文档-项目解剖.md>) |
-| The original requirement statement | [archive](<Document/Update/Alpha/v1.0.2/需求文档-原始README存档.md>) |
-
-### 10. Engineering discipline (read before reading the code)
-
-1. **Any unmeasured gate is written "not measured"**, never "passed"; denominators are always printed.
-2. **Voids are archived**, never silent edits; corrections live in the new version directory and never rewrite old results.
-3. **One metric is never enough**: the main metric stays deaths / time-to-first-death inside a fixed logic-frame window; local safety rates cannot replace it.
-4. **Anti-false-pass**: a world or scenario only counts when six non-learning baselines all fail and an independent reference finds a witness; the reference solver must separate `no_solution_certified` / `budget_exhausted` / `model_unknown` / `feasible`.
-5. **Test counts are not effect gates**: failing tests are never deleted to get green, and test counts are never used as capability evidence.
-
-### 11. Credits and notices
-
-- Touhou Project, its characters and assets are © **ZUN / Team Shanghai Alice**. This repository ships **no** game files (`th08.exe`, `th08.dat`, `thbgm.dat`); you must own a legitimate copy to run anything live.
-- `third_party/th08` is a community reverse-engineering / reconstruction project (git submodule). It is used here for address and semantics research and to build a **non-canonical** research variant; that variant may not be used for exact-match or version-consistency claims.
-- Every "measured" number in this repository has on-disk evidence under `Document/Update/Alpha/<version>/evidence/`. A number without evidence should not be quoted as a conclusion.
+东方 Project 及相关角色、游戏资产归 ZUN / 上海爱丽丝幻乐团所有。游戏文件由使用者在本机提供，不随本仓库分发；重建引擎及依赖的许可见对应源码与发布包。实测结论以固定构建、协议及原始证据的覆盖范围为准。

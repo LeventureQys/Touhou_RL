@@ -1,0 +1,182 @@
+{
+ "schema": "v900.long02.batch/1",
+ "ticket": "LONG-02",
+ "batch": "c2",
+ "title": "independent verification on reserved development roots B2, opened exactly once",
+ "task": "window",
+ "difficulty": 1,
+ "quota": 39,
+ "goal_dims": 3,
+ "families": [
+  "train",
+  "holdout"
+ ],
+ "arms": {
+  "base74w": {
+   "kind": "current",
+   "features": 74,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  },
+  "goal_zero": {
+   "kind": "zero_padding",
+   "features": 77,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  },
+  "goal_rel": {
+   "kind": "goal_offset",
+   "features": 77,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  }
+ },
+ "arm_order": [
+  "base74w",
+  "goal_zero",
+  "goal_rel"
+ ],
+ "learner": {
+  "inits": [
+   0,
+   1,
+   2
+  ],
+  "lr": 0.003,
+  "batch": 128,
+  "dagger_rounds": 3,
+  "rollout_roots_per_round": 6,
+  "train_family": "train",
+  "teacher": "geometry_full"
+ },
+ "roots": {
+  "train": [
+   9000,
+   9015
+  ],
+  "holdout_pool": [
+   9032,
+   9099
+  ],
+  "diag": [
+   9100,
+   9111
+  ],
+  "dev_a2": [
+   9300,
+   9331
+  ],
+  "dev_b2": [
+   9332,
+   9363
+  ]
+ },
+ "lineage": {
+  "reserved_for_this_ticket": [
+   [
+    9300,
+    9363
+   ]
+  ],
+  "never_opened_in_this_batch": [
+   [
+    9300,
+    9363
+   ]
+  ],
+  "prior_uses": {
+   "9000-9015": "V900-02/03/04 frozen training roots",
+   "9032-9099": "V900-04/b6 family-matched holdout pool; never used by LONG-02",
+   "9100-9111": "frozen evaluation panel since V900-02 (diagnostic on this ticket)",
+   "9200-9263": "LONG-01 reserved development roots; MUST NOT be reused by LONG-02"
+  },
+  "opened_in_this_batch": [
+   [
+    9332,
+    9363
+   ]
+  ]
+ },
+ "evaluation": {
+  "roots": "dev_b2",
+  "families": [
+   "train",
+   "holdout"
+  ],
+  "arms": [
+   "base74w",
+   "goal_zero",
+   "goal_rel"
+  ],
+  "inits": [
+   0,
+   1,
+   2
+  ],
+  "references": [
+   "geometry_full",
+   "geometry_no_goal"
+  ]
+ },
+ "observability_audit": {
+  "roots": [
+   9000,
+   9100
+  ],
+  "families": [
+   "train",
+   "holdout"
+  ]
+ },
+ "freeze": {
+  "write": false,
+  "read_from": ".tmp_v900_LONG_02_b/freeze",
+  "require_sha_match": true
+ },
+ "budget": {
+  "limit_decisions": 120000,
+  "batch_cap_decisions": 120000,
+  "cpu_minutes": 120,
+  "real_engine_episodes": 0
+ },
+ "gate": {
+  "adjudicate": true,
+  "roots": "dev_b2",
+  "main_family": "holdout",
+  "denominator": 32,
+  "min_inits_passing": 2,
+  "of_inits": 3,
+  "H1": {
+   "contrast": "goal_rel_minus_goal_zero",
+   "family": "holdout",
+   "statistic": "root-level paired mean success difference",
+   "interval": "percentile bootstrap 95%",
+   "require": "lower > 0"
+  },
+  "H2": {
+   "contrast": "base74w_minus_goal_rel",
+   "family": "train",
+   "statistic": "success count difference",
+   "require": "<= +2"
+  },
+  "bootstrap": {
+   "resamples": 20000,
+   "seed": 9004,
+   "init_stride": 17,
+   "family_offset_holdout": 1
+  }
+ },
+ "open_once": {
+  "marker": "dev_b2_opened.json",
+  "refuse_second_open": true
+ }
+}

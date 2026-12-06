@@ -1,0 +1,514 @@
+{
+ "schema": "v550-thresh-manifest/1",
+ "prereg": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/PREREGISTRATION_THRESH_001.md",
+  "sha256": "d9978d1b1e59e58f554d50de4db95bac7e12cd037084e5e0a1a38740774a4365"
+ },
+ "created_at": "2026-11-21T22:55:12.023849+08:00",
+ "round": {
+  "name": "v5.5.0 THRESH-001",
+  "factor": "reward only: r_t = 0 on every decision, +1 the first time the episode's decision count reaches 300, +1 again at 600",
+  "learner": "--learner thresh (new in v5.5.0; default stays frozen)",
+  "decisions": 600,
+  "decision_frames": 2,
+  "train_windows": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "dev_windows": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "policy_seeds": [
+   0,
+   1,
+   2
+  ],
+  "train_episodes_per_policy_seed": 4000,
+  "dev_episodes_per_policy_seed": 1200,
+  "statistics": "none — this round reports raw counts only; no test, no interval, no p-value, no P1/P2/S-ok/S-fail verdict"
+ },
+ "runner": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+  "sha256": "cf8d38a42ecff34b9c734dc7d3ef359b57e6998a876fde299e8c164c212342fa",
+  "sha256_before_this_round": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+  "before_copy": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/before_run/v432_fork_arm.py",
+  "before_copy_sha256": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+  "before_copy_matches_before_sha": true,
+  "modified_this_round": true,
+  "learners": [
+   "frozen",
+   "repair",
+   "terminal",
+   "thresh"
+  ],
+  "default_learner": "frozen",
+  "thresh_constants": {
+   "marks": [
+    300,
+    600
+   ],
+   "reward_per_mark": 1.0,
+   "min_decisions": 600,
+   "ema_span": 200,
+   "ema_alpha": 0.009950248756218905,
+   "ema_init": 0.5,
+   "degenerate_std": 1e-08,
+   "sparse_threshold": 0.8,
+   "gamma": 0.99,
+   "entropy_beta": 0.01,
+   "lr": 0.003,
+   "clip": 1.0,
+   "gnorm_eps": 1e-08,
+   "gnorm_std_unbiased": true
+  },
+  "diff": "runner.diff (unified, pre-change copy vs post-change file)"
+ },
+ "ab_equivalence": {
+  "verdict": "PASS",
+  "requirement": "adding --learner thresh must not move the frozen, repair or terminal path: the pre-change file and the post-change file, on the same 60-episode / 600-decision command, must produce identical episode records (timing fields excepted, engine pid normalised) and identical weights",
+  "episodes_per_command": 60,
+  "decisions": 600,
+  "per_learner": {
+   "frozen": {
+    "records": "60/60",
+    "all_identical": true,
+    "ckpt_tensors": "4/4",
+    "ckpt_max_abs_diff": 0.0,
+    "ckpt_payloads_identical": true,
+    "done_equal": true,
+    "verdict": "PASS"
+   },
+   "repair": {
+    "records": "60/60",
+    "all_identical": true,
+    "ckpt_tensors": "4/4",
+    "ckpt_max_abs_diff": 0.0,
+    "ckpt_payloads_identical": true,
+    "done_equal": true,
+    "verdict": "PASS"
+   },
+   "terminal": {
+    "records": "60/60",
+    "all_identical": true,
+    "ckpt_tensors": "4/4",
+    "ckpt_max_abs_diff": 0.0,
+    "ckpt_payloads_identical": true,
+    "done_equal": true,
+    "verdict": "PASS"
+   }
+  }
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "matches_prereg": true
+ },
+ "python": {
+  "executable": "/root/v400-venv/bin/python",
+  "version": "3.10.12",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.2.6"
+ },
+ "audio": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null,
+  "cfg_rule": "tools/rl/v400_make_cfg.py --out then --inspect per private data dir, fail-closed on any non-zero field, before every engine start",
+  "self_audit": "audio_cfg_audit_self.json",
+  "audible_cfg": 0
+ },
+ "headline_counts": {
+  "dev_pooled": {
+   "n": 3600,
+   "mean": 93.4347,
+   "median": 74.0,
+   "ge300": 49,
+   "ge300_rate": 0.013611,
+   "ge300_percent": 1.3611,
+   "ge600": 0,
+   "full_segment": 0,
+   "distinct_returns": 296,
+   "degenerate": 3551,
+   "degenerate_fraction": 0.986389,
+   "s_sparse_triggered": true,
+   "invalid": 0
+  },
+  "criteria_raw": {
+   "note": "the numbers P1/P2/P3 are written against, placed next to the frozen thresholds.  No test is run here (this round does not do inference): a strict '>' comparison of two rates is a count, not a p-value.",
+   "P1_ge300_rate": 0.013611,
+   "P1_ge300_percent": 1.3611,
+   "P1_threshold_cfair": 0.0125,
+   "P1_threshold_v530": 0.005,
+   "P1_gt_cfair": true,
+   "P1_gt_v530": true,
+   "P2_mean": 93.4347,
+   "P2_threshold": 74.8575,
+   "P2_ge_threshold": true,
+   "P3_full_segment": 0,
+   "P3_median": 74.0,
+   "S_sparse_degenerate_fraction": 0.986389,
+   "S_sparse_threshold": 0.8,
+   "S_sparse_triggered": true,
+   "side_by_side": {
+    "cfair_baseline": {
+     "n": 1200,
+     "mean": 74.8575,
+     "median": 54.0,
+     "ge300_percent": 1.25,
+     "full_segment": 0
+    },
+    "v530_armA": {
+     "n": 3600,
+     "mean": 112.2333,
+     "median": 92.0,
+     "ge300_percent": 0.5,
+     "full_segment": 0
+    },
+    "v550_thresh": {
+     "n": 3600,
+     "mean": 93.4347,
+     "median": 74.0,
+     "ge300_percent": 1.3611,
+     "full_segment": 0
+    }
+   }
+  },
+  "train_pooled": {
+   "n": 12000,
+   "mean": 157.2656,
+   "median": 146.0,
+   "ge300": 911,
+   "ge300_percent": 7.5917,
+   "ge600": 13,
+   "full_segment": 13,
+   "degenerate": 11089,
+   "degenerate_fraction": 0.924083
+  }
+ },
+ "published": [
+  {
+   "label": "train_seed0.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/train_seed0.jsonl",
+   "bytes": 3488953,
+   "sha256": "cf956b62583c8161681ccdc9c49e857830895656d62a94165180a6377044fa73",
+   "source_sha256": "cf956b62583c8161681ccdc9c49e857830895656d62a94165180a6377044fa73",
+   "copy_verified": true,
+   "already_published_identical": true
+  },
+  {
+   "label": "train_seed1.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/train_seed1.jsonl",
+   "bytes": 3490804,
+   "sha256": "7d17ca225a888a3fe2e7800be5dbdd42a37d4299dad3303a918ad6db9a3d9d01",
+   "source_sha256": "7d17ca225a888a3fe2e7800be5dbdd42a37d4299dad3303a918ad6db9a3d9d01",
+   "copy_verified": true,
+   "already_published_identical": true
+  },
+  {
+   "label": "train_seed2.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/train_seed2.jsonl",
+   "bytes": 3488580,
+   "sha256": "23e9b4c21ed49457f266b00df060dcbb1db7e3db3cfb408da8ed6a29adc20527",
+   "source_sha256": "23e9b4c21ed49457f266b00df060dcbb1db7e3db3cfb408da8ed6a29adc20527",
+   "copy_verified": true,
+   "already_published_identical": true
+  },
+  {
+   "label": "eval_armA_seed0.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/eval_armA_seed0.jsonl",
+   "bytes": 1043652,
+   "sha256": "46125e731e7ed0d9075320fe14245ad6eac4b33cdf2b90cd64ccbba8dd86a205",
+   "source_sha256": "46125e731e7ed0d9075320fe14245ad6eac4b33cdf2b90cd64ccbba8dd86a205",
+   "copy_verified": true,
+   "already_published_identical": true
+  },
+  {
+   "label": "eval_armA_seed1.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/eval_armA_seed1.jsonl",
+   "bytes": 1041483,
+   "sha256": "b627ddb1b4b192e17fe22abf30070e4e49716d6cfd8657a6d2b5403805a2dbd2",
+   "source_sha256": "b627ddb1b4b192e17fe22abf30070e4e49716d6cfd8657a6d2b5403805a2dbd2",
+   "copy_verified": true,
+   "already_published_identical": true
+  },
+  {
+   "label": "eval_armA_seed2.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/eval_armA_seed2.jsonl",
+   "bytes": 1041847,
+   "sha256": "496956631118c8f9a84927f8fd802d4c7f46f46aed016f6355d575f72cdfb927",
+   "source_sha256": "496956631118c8f9a84927f8fd802d4c7f46f46aed016f6355d575f72cdfb927",
+   "copy_verified": true,
+   "already_published_identical": true
+  },
+  {
+   "label": "diagnostics.json",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/diagnostics.json",
+   "bytes": 41485,
+   "sha256": "235970dcad5f10268ab996a5adcc037f0de875aae75831c0392fe00fe907dcc5",
+   "source_sha256": "235970dcad5f10268ab996a5adcc037f0de875aae75831c0392fe00fe907dcc5",
+   "copy_verified": true,
+   "already_published_identical": true
+  },
+  {
+   "label": "RUN.md",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/RUN.md",
+   "bytes": 28702,
+   "sha256": "d3bc2597b178c2dd670b1df4c0f41d19a44da519117fec3cf0da19b201b3fa7b",
+   "source_sha256": "d3bc2597b178c2dd670b1df4c0f41d19a44da519117fec3cf0da19b201b3fa7b",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "audio_cfg_audit_self.json",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/audio_cfg_audit_self.json",
+   "bytes": 13071,
+   "sha256": "d3fc88b8d0c34324dba41ff13a63b9993569c00da5c521335558389bc3ec952c",
+   "source_sha256": "d3fc88b8d0c34324dba41ff13a63b9993569c00da5c521335558389bc3ec952c",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "ab_compare.json",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/ab_compare.json",
+   "bytes": 14944,
+   "sha256": "a49c9390bff1a11122985ee8a266e004cda6bce9fbf49d348827b61d02eec433",
+   "source_sha256": "a49c9390bff1a11122985ee8a266e004cda6bce9fbf49d348827b61d02eec433",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "selfcheck_thresh.json",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/selfcheck_thresh.json",
+   "bytes": 8675,
+   "sha256": "25e35970369b58e094af07a09513297934439ad531eb86ec54eba6d9dfc167fd",
+   "source_sha256": "25e35970369b58e094af07a09513297934439ad531eb86ec54eba6d9dfc167fd",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "runner.diff",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/runner.diff",
+   "bytes": 20465,
+   "sha256": "e74591563b00426121b6e0c198803cfe1d43202212ec42c1569b5b2e1b3f2d14",
+   "source_sha256": "e74591563b00426121b6e0c198803cfe1d43202212ec42c1569b5b2e1b3f2d14",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "fidelity_v550.json",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/fidelity_v550.json",
+   "bytes": 26638,
+   "sha256": "dc9272e700f2798a725e52a878a74bdeeb7bea9b8c3c4e2d5f4a294254fff8a4",
+   "source_sha256": "dc9272e700f2798a725e52a878a74bdeeb7bea9b8c3c4e2d5f4a294254fff8a4",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "preflight.json",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/preflight.json",
+   "bytes": 2657,
+   "sha256": "9a891781733c7a2139f62040918733e96726e1aac1ab58f78c18599fab95cddd",
+   "source_sha256": "9a891781733c7a2139f62040918733e96726e1aac1ab58f78c18599fab95cddd",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "commands.tsv",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/commands.tsv",
+   "bytes": 6050,
+   "sha256": "f97391161f12caf0d3a9281ff011f520ea0ebd1f99378f6e9a262df902d86f91",
+   "source_sha256": "f97391161f12caf0d3a9281ff011f520ea0ebd1f99378f6e9a262df902d86f91",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "show.py",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/show.py",
+   "bytes": 3450,
+   "sha256": "a6d0b93bc57669b26b781a7701e20ed98cc67cd4319bd8f2e463ac62cdc7d38b",
+   "source_sha256": "a6d0b93bc57669b26b781a7701e20ed98cc67cd4319bd8f2e463ac62cdc7d38b",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "done.sh",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/done.sh",
+   "bytes": 597,
+   "sha256": "49d000932901f30ff9db9de2dc87ff2ea78dcbebe0cf9b327f0bb705dd24e5bb",
+   "source_sha256": "49d000932901f30ff9db9de2dc87ff2ea78dcbebe0cf9b327f0bb705dd24e5bb",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "exec.sh",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/exec.sh",
+   "bytes": 3691,
+   "sha256": "024f3841393ec7dedf31f73322978e54fb87e32692b4fe8f7921bad94adab44b",
+   "source_sha256": "024f3841393ec7dedf31f73322978e54fb87e32692b4fe8f7921bad94adab44b",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "preflight.py",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/preflight.py",
+   "bytes": 5693,
+   "sha256": "54c8a21719b206110ad8872f5ceee18ceb36c15f84f599f3f3e31630d671bbd4",
+   "source_sha256": "54c8a21719b206110ad8872f5ceee18ceb36c15f84f599f3f3e31630d671bbd4",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "diagnostics.py",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/diagnostics.py",
+   "bytes": 18989,
+   "sha256": "455f35a017c8cc2569d4f7555714a736449fd794b6ee63acf2135926dc76b1e5",
+   "source_sha256": "455f35a017c8cc2569d4f7555714a736449fd794b6ee63acf2135926dc76b1e5",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "make_run_md.py",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/make_run_md.py",
+   "bytes": 33492,
+   "sha256": "f8036a0aa6e5439f543549b0d720b5e8897c008d9c685f3107e0afe2a0f7d410",
+   "source_sha256": "f8036a0aa6e5439f543549b0d720b5e8897c008d9c685f3107e0afe2a0f7d410",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "audit_audio_self.py",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/audit_audio_self.py",
+   "bytes": 5688,
+   "sha256": "97e57c7dfadaf38e6ec362daa6646241e6e944506fddf9b2c7388647950bc330",
+   "source_sha256": "97e57c7dfadaf38e6ec362daa6646241e6e944506fddf9b2c7388647950bc330",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "compare_ab.py",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/compare_ab.py",
+   "bytes": 12037,
+   "sha256": "9b1b59cad994463bb994afaab204243848c839fdd95f8fba7a10e801f7356f78",
+   "source_sha256": "9b1b59cad994463bb994afaab204243848c839fdd95f8fba7a10e801f7356f78",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "selfcheck_thresh.py",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/selfcheck_thresh.py",
+   "bytes": 9230,
+   "sha256": "12e99b1f4b4c4a70e0c4ab796251ff7277c09bbc1f9c1eaa1888046da5bee2e0",
+   "source_sha256": "12e99b1f4b4c4a70e0c4ab796251ff7277c09bbc1f9c1eaa1888046da5bee2e0",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "publish.py",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/publish.py",
+   "bytes": 12173,
+   "sha256": "31ffd749c4d912b35ea7842be46e43dd11b9723d089e8d38b0c6a990ba71652f",
+   "source_sha256": "31ffd749c4d912b35ea7842be46e43dd11b9723d089e8d38b0c6a990ba71652f",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "verify.sh",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/verify.sh",
+   "bytes": 11560,
+   "sha256": "545a90ee4679fa1b23bd83043eedd0340b8d5d2aa8cd24a22670b88ab834c672",
+   "source_sha256": "545a90ee4679fa1b23bd83043eedd0340b8d5d2aa8cd24a22670b88ab834c672",
+   "copy_verified": true,
+   "already_published_identical": false
+  },
+  {
+   "label": "recheck.py",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.5.0/evidence/THRESH/recheck.py",
+   "bytes": 2805,
+   "sha256": "67a4ef70d455289f1d9c39f51a9c10b79b995a907deb776bbdb34a02a1b9d64b",
+   "source_sha256": "67a4ef70d455289f1d9c39f51a9c10b79b995a907deb776bbdb34a02a1b9d64b",
+   "copy_verified": true,
+   "already_published_identical": false
+  }
+ ],
+ "refreshed_in_place": [
+  {
+   "label": "RUN.md",
+   "sha256_before": "8a9f581b30fa0aab25a9082aabb639e5d4a2e88e6b6d3f2bd087f93d7579778c",
+   "sha256_after": "d3bc2597b178c2dd670b1df4c0f41d19a44da519117fec3cf0da19b201b3fa7b",
+   "reason": "this round revised its own artifact after the first publish pass"
+  },
+  {
+   "label": "make_run_md.py",
+   "sha256_before": "5848e3a377635f4b78627aa66a87546bfc83fa54249ab55979ee8af9d1442303",
+   "sha256_after": "f8036a0aa6e5439f543549b0d720b5e8897c008d9c685f3107e0afe2a0f7d410",
+   "reason": "this round revised its own artifact after the first publish pass"
+  },
+  {
+   "label": "publish.py",
+   "sha256_before": "575ff0c39bab86dad21d21a7866478a928893da28ef0ca00a7de465accc5ed8d",
+   "sha256_after": "31ffd749c4d912b35ea7842be46e43dd11b9723d089e8d38b0c6a990ba71652f",
+   "reason": "this round revised its own artifact after the first publish pass"
+  }
+ ],
+ "refreshed_in_place_note": "files replaced during the MOST RECENT publish pass, with the previous bytes' sha256; every one is this round's own artifact, never a pre-existing file.  RUN.md §10.1 narrates every pass; `manifest_history` lists the sha256 of the manifests this one supersedes (from the pass that first recorded the field onward).",
+ "publish_passes_note": "this directory was written in successive passes while the round was finalising.  No pass ever overwrote a file that existed before this round; every replaced file was one this round had itself created minutes earlier, and each replacement's previous sha256 is recorded in `refreshed_in_place`.",
+ "companions": {
+  "verify.out": "the log of this round's last .tmp_v550_th/verify.sh run, copied in beside the manifest.  It rewrites itself on every run, so it is deliberately NOT in `published` and NOT hashed here; read its own `VERDICT:` line."
+ },
+ "kept_in_tmp": [
+  {
+   "label": "thresh_seed0.pt",
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/thresh_seed0.pt",
+   "bytes": 34639,
+   "sha256": "b5132dfd422f9d337648b2a93b852a8255c65535dd021c97025c84232e19272c"
+  },
+  {
+   "label": "thresh_seed1.pt",
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/thresh_seed1.pt",
+   "bytes": 34639,
+   "sha256": "8868b4ed39742d9d78e22b3ed9be7512af6416dde923082011e4ef86c31454a6"
+  },
+  {
+   "label": "thresh_seed2.pt",
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v550_th/thresh_seed2.pt",
+   "bytes": 34639,
+   "sha256": "c186c73db7a1d6c0e4c432aea5d7931667661168ab4a79bc2665b964b5ee24e1"
+  }
+ ],
+ "read_only_references": [
+  {
+   "label": "cfair_1200.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/cfair_1200.jsonl",
+   "bytes": 1044678,
+   "sha256": "0f612abd620ef39759554d4a809de135d2e4ec070f3d1c12244d6cc5bf864632"
+  },
+  {
+   "label": "eval_armA_seed0.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.3.0/evidence/T20/eval_armA_seed0.jsonl",
+   "bytes": 1043575,
+   "sha256": "bec5a16428b2955ba14b469cae142aba89ab4e3a0cd05516f67df927a08c610c"
+  },
+  {
+   "label": "eval_armA_seed1.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.3.0/evidence/T20/eval_armA_seed1.jsonl",
+   "bytes": 1040930,
+   "sha256": "036fe651b1ae3c3caba4b8da3538747d8ee84db5a1aec4c6612c3c122b301a92"
+  },
+  {
+   "label": "eval_armA_seed2.jsonl",
+   "path": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v5.3.0/evidence/T20/eval_armA_seed2.jsonl",
+   "bytes": 1041108,
+   "sha256": "757ce195d3ad998a78e3e2cf95c9531940ef47cf469b8c724e4da14d9a7a9dfd"
+  }
+ ],
+ "supersedes_manifest_sha256": "d9060369749d5a2e979c03d77639ee401ccb780367d9545b96ebc557477270d1",
+ "manifest_history": [
+  "10eec68aa1a8096b83c61235adb41915cc9b9a4ddef52ca9434bad5fa6682321",
+  "d9060369749d5a2e979c03d77639ee401ccb780367d9545b96ebc557477270d1"
+ ]
+}

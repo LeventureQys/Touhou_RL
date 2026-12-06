@@ -1,0 +1,113 @@
+{
+ "schema": "v8a0-hazfix-reconciliation/1",
+ "producer": "tools/rl/v8a0_hazfix.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged, replayed to record the hazard fields v8.6.0 did not store)",
+ "created_at": "2026-11-22T12:01:50+0800",
+ "prereg": "Document/Update/Alpha/v8.10.0/PREREGISTRATION_HAZFIX_001.md",
+ "requirement": "P0 #1: every replayed state must reproduce the v8.6.0 label row's features_sha256_k12; hit rate >= 0.99",
+ "v860_labels": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v860_bombdag/labels_bombdag.jsonl",
+  "sha256": "e1f47805efdd37bb92d15c51898aacbef0ca13995a200d7d2e087cd919543c68",
+  "states": 5040
+ },
+ "replay_cells": {
+  "seed0_w13.jsonl": {
+   "rows": 420,
+   "sha256": "ee824bb448b9e7928a565573ef5b2e9867fbdce0ffa8a62e16a1a703fb42329b"
+  },
+  "seed0_w14.jsonl": {
+   "rows": 420,
+   "sha256": "153b9200e00fb957e9908b837559939679f9e45cb9d0f594302abc563ee911ef"
+  },
+  "seed0_w15.jsonl": {
+   "rows": 420,
+   "sha256": "a1af0e99ed05b1b7ef71bb3e7c92b94846328736922a5bb67044c8b3a104c1ae"
+  },
+  "seed0_w16.jsonl": {
+   "rows": 420,
+   "sha256": "af4c90ea789bb72f6f298774bd8081a41bbfee9163287470ee950a7ca6834fc4"
+  },
+  "seed1_w13.jsonl": {
+   "rows": 420,
+   "sha256": "0e3828d8e55be0ca7b81457b147ba786e324adde05b41559dbab704fd2ebffbb"
+  },
+  "seed1_w14.jsonl": {
+   "rows": 420,
+   "sha256": "701eb508a8da8d028faa628bf7d9ccfe46eada9789aa82721c33949eeae51a8e"
+  },
+  "seed1_w15.jsonl": {
+   "rows": 420,
+   "sha256": "46df57dfdce9b8b3c399bdf9bb34bb76a7fbc2822e45b0efb27a2da53b52e156"
+  },
+  "seed1_w16.jsonl": {
+   "rows": 420,
+   "sha256": "28c8695be74efb9dfb622cdfabe00bb1e9b861c9c783b2f4e43342e63414708b"
+  },
+  "seed2_w13.jsonl": {
+   "rows": 420,
+   "sha256": "e7017ab25f71538845b5af09a3cb71c487f7fbfd3b81f043bc41eaf476c3a0f8"
+  },
+  "seed2_w14.jsonl": {
+   "rows": 420,
+   "sha256": "5f8d3413f5ddcc423d6ee482747b8de37b0b308abe3cd1733da72a42efa999fa"
+  },
+  "seed2_w15.jsonl": {
+   "rows": 420,
+   "sha256": "93964d3950c2ed000b0ec4a3a604c09195ce00b418726b0c070e28712610fbce"
+  },
+  "seed2_w16.jsonl": {
+   "rows": 420,
+   "sha256": "335deb0620eaf3df4f269004228b7af9542e08835bb7074fca65a41218316b23"
+  }
+ },
+ "states_replayed": 5040,
+ "states_matched": 5040,
+ "features_sha256_k12": {
+  "hits": 5040,
+  "states": 5040,
+  "hit_rate": 1.0,
+  "threshold": 0.99,
+  "pass": true
+ },
+ "frame_equal": {
+  "hits": 5040,
+  "states": 5040,
+  "rate": 1.0
+ },
+ "bombs_remaining_equal": {
+  "hits": 5040,
+  "states": 5040,
+  "rate": 1.0
+ },
+ "nearest_all_px_vs_v860_behaviour_field": {
+  "compared": 5040,
+  "equal_1e-3": 5040,
+  "rate": 1.0,
+  "abs_delta_px": {
+   "n": 5040,
+   "mean": 0.0,
+   "median": 0.0,
+   "q1": 0.0,
+   "q3": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "stdev": 0.0
+  }
+ },
+ "per_segment": {
+  "3": {
+   "n": 624,
+   "feature_hits": 624
+  },
+  "2": {
+   "n": 3378,
+   "feature_hits": 3378
+  },
+  "1": {
+   "n": 1038,
+   "feature_hits": 1038
+  }
+ },
+ "missing_keys": [],
+ "feature_misses": [],
+ "note": "the v8.6.0 rows carry `behaviour.nearest_all_px`, computed at collection time by v800_bomb.nearest_bullet_distances over the whole HAZARDS list; the replayed value is measured independently and compared here, but it is NOT the P0 condition"
+}

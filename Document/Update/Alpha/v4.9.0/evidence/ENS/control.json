@@ -1,0 +1,162 @@
+{
+ "schema": "v490-ens-control/1",
+ "producer": "tools/rl/v490_ens_eval.py (live engine, HarnessClient role=shadow)",
+ "created_at": "2026-11-21T20:30:35+0800",
+ "purpose": "harness check, not an endpoint: seed0's greedy returns on the four dev windows must equal the frozen v4.5.0 §5.1 numbers, otherwise this harness is not comparable with v4.5.0",
+ "source": "Document/Update/Alpha/v4.5.0/evidence/CF/RUN.md §5.1 (seed0 greedy: 0/300 mean 102.0, 300/300, 300/300, 0/300 mean 32.0)",
+ "expected": {
+  "11": {
+   "return_decisions": 102.0,
+   "survived": false
+  },
+  "12": {
+   "return_decisions": 300.0,
+   "survived": true
+  },
+  "17": {
+   "return_decisions": 300.0,
+   "survived": true
+  },
+  "18": {
+   "return_decisions": 32.0,
+   "survived": false
+  }
+ },
+ "member": {
+  "seed": 0,
+  "round": 2,
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed0/round2.pt",
+  "bytes": 34387,
+  "sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+  "registered_sha256": "4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc",
+  "registered_key": "runs.seed0_round2.ckpt.sha256",
+  "registered_in": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.5.0/evidence/CF/train_index.json",
+  "match": true
+ },
+ "d3_gate": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v490_ens/d3/fidelity.json",
+  "sha256": "cbf104d64afdc787bb18d50fb8409207128b7ef0b30d7c3c8b8517139bde7bed",
+  "created_at": "2026-11-21T20:13:56+0800",
+  "all_pass": true,
+  "assertions": {
+   "1_hello_role_shadow": true,
+   "2_debug_threads_1": true,
+   "3_prefix_2165_checkpoints": true,
+   "4_r24_18_constants": true,
+   "5_park_frame_8663": true
+  },
+  "verdict": "PASS: §2.1-§2.5 hold on this binary and data dir",
+  "mode": "fidelity"
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "windows": [
+  11,
+  12,
+  17,
+  18
+ ],
+ "episodes_per_window": 1,
+ "per_window": {
+  "11": {
+   "window": 11,
+   "return_decisions": 102.0,
+   "survived": false,
+   "first_death_offset": 205,
+   "first_death_frame": 8869,
+   "terminal": "first_death",
+   "frames": 206,
+   "expected": {
+    "return_decisions": 102.0,
+    "survived": false
+   },
+   "match": true,
+   "cfg_muted": true,
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   }
+  },
+  "12": {
+   "window": 12,
+   "return_decisions": 300.0,
+   "survived": true,
+   "first_death_offset": null,
+   "first_death_frame": null,
+   "terminal": null,
+   "frames": 600,
+   "expected": {
+    "return_decisions": 300.0,
+    "survived": true
+   },
+   "match": true,
+   "cfg_muted": true,
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   }
+  },
+  "17": {
+   "window": 17,
+   "return_decisions": 300.0,
+   "survived": true,
+   "first_death_offset": null,
+   "first_death_frame": null,
+   "terminal": null,
+   "frames": 600,
+   "expected": {
+    "return_decisions": 300.0,
+    "survived": true
+   },
+   "match": true,
+   "cfg_muted": true,
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   }
+  },
+  "18": {
+   "window": 18,
+   "return_decisions": 32.0,
+   "survived": false,
+   "first_death_offset": 65,
+   "first_death_frame": 8729,
+   "terminal": "first_death",
+   "frames": 66,
+   "expected": {
+    "return_decisions": 32.0,
+    "survived": false
+   },
+   "match": true,
+   "cfg_muted": true,
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   }
+  }
+ },
+ "all_match": true,
+ "error": null,
+ "wall_s": 14.607
+}

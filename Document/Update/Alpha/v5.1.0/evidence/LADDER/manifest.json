@@ -1,0 +1,237 @@
+{
+ "schema": "v510-ladder-manifest/1",
+ "prereg": "Document/Update/Alpha/v5.1.0/PREREGISTRATION_LADDER_001.md",
+ "generated_at": "2026-11-21T21:14:59+0800",
+ "segment": {
+  "decisions": 600,
+  "frames": 1200,
+  "seconds": 20.0,
+  "start_frame": 8663
+ },
+ "runner": {
+  "path": "tools/rl/v432_fork_arm.py",
+  "sha256": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+  "modified_this_round": false
+ },
+ "engine": {
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6"
+ },
+ "verdict": {
+  "d3_fidelity_gate": "PASS (5/5, PARK frame=8663, R24 18/18)",
+  "cfair_1200_frames": "0/1200",
+  "s_floor": "TRIGGERED (prereg §2.3)",
+  "stopped_before": [
+   "train 3x4000",
+   "eval 3x1200"
+  ],
+  "training_episodes_produced": 0,
+  "checkpoints_produced": 0
+ },
+ "files": [
+  {
+   "path": "cfair_1200.jsonl",
+   "kind": "data",
+   "note": "C-fair, 4 dev windows x 300 episodes = 1,200 episodes, 1,200-frame cap (600 decisions), --decisions 600",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/cfair_1200.jsonl",
+   "sha256": "0f612abd620ef39759554d4a809de135d2e4ec070f3d1c12244d6cc5bf864632",
+   "bytes": 1044678
+  },
+  {
+   "path": "constants_1200.json",
+   "kind": "data",
+   "note": "18 candidates x 8 windows = 144 cells at 1,200 frames, deployable/oracle/determinism-vs-600-frame",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/constants_1200.json",
+   "sha256": "91ea70303afb712d7ab2c06231068db4d51c4cc86705b25e6e2d88477eb186ba",
+   "bytes": 38226
+  },
+  {
+   "path": "constants_train.jsonl",
+   "kind": "data",
+   "note": "the 72 train-window constant cells (raw JSONL behind constants_1200.json)",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/constants_train.jsonl",
+   "sha256": "103c70b5fce34bb8db78d00139c987704bf7f0e8bfab45532e59fd8e91be8db7",
+   "bytes": 65930
+  },
+  {
+   "path": "constants_dev.jsonl",
+   "kind": "data",
+   "note": "the 72 dev-window constant cells (raw JSONL behind constants_1200.json)",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/constants_dev.jsonl",
+   "sha256": "3a6026fe9a0ad377310b82294c48fe06829e0026264292efaf3bbe6504ba43f3",
+   "bytes": 65938
+  },
+  {
+   "path": "fidelity_v510.json",
+   "kind": "gate",
+   "note": "D3 fidelity gate: 5/5 assertions, PARK frame=8663, R24 18/18",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/fidelity_v510.json",
+   "sha256": "17ec03ecb3bfee6b1ebfb61fdd84dd5e07f5116a7ed3681863f3ca252f2316ab",
+   "bytes": 26642
+  },
+  {
+   "path": "diagnostics.json",
+   "kind": "analysis",
+   "note": "offline diagnostics: C-fair, constants, 600-frame reference, stop conditions",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/diagnostics.json",
+   "sha256": "9e14be8f7609a0a2c6daf05fd1b78a9bb8ece92f351baecf8e4ad29e3db24a4c",
+   "bytes": 16316
+  },
+  {
+   "path": "RUN.md",
+   "kind": "doc",
+   "note": "the round's run record (generated from these artefacts)",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/RUN.md",
+   "sha256": "03d6f91264af0c413ed20c0992c0b4be74189d5f3a5ab204d98701f4b258d21c",
+   "bytes": 24569
+  },
+  {
+   "path": "commands.tsv",
+   "kind": "provenance",
+   "note": "label / exit code / wall clock / argv of each command",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/commands.tsv",
+   "sha256": "e418f19f5231de49b886ce93a18534392120eab38033966fd9afe210aeb7c23c",
+   "bytes": 1713
+  },
+  {
+   "path": "preflight.json",
+   "kind": "provenance",
+   "note": "runner+engine sha256, data source, environment",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/preflight.json",
+   "sha256": "a3b52a245af0d8e353acf58d821dc3528cd965ab4f6eb819c6466fc2daf97fe8",
+   "bytes": 2265
+  },
+  {
+   "path": "audio_cfg_audit_self.json",
+   "kind": "compliance",
+   "note": "AGENTS.md §9.3 self-audit over .tmp_v510_ladder only",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/audio_cfg_audit_self.json",
+   "sha256": "297b4bbdfa59198014340b633a1b0ce59e82db9d67de8aa733a03967bb7765ad",
+   "bytes": 3875
+  },
+  {
+   "path": "status.txt",
+   "kind": "compliance",
+   "note": "process snapshot at the end: th08-modern_mine = 0",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/status.txt",
+   "sha256": "3a040de8fb83763611c15edbcc6f1edbd0fa0fda85b8e360470bb2567a6c03c7",
+   "bytes": 908
+  },
+  {
+   "path": "status_first.txt",
+   "kind": "compliance",
+   "note": "process snapshot taken while the round was running (all 14 th08-modern were another agent's .tmp_v500_reg evaluation; mine = 0)",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/status_first.txt",
+   "sha256": "d3369486f0cf44b3648d411dcec4902642bc5506ac6b1598c031232fe04acd8c",
+   "bytes": 3457
+  },
+  {
+   "path": "exec.sh",
+   "kind": "code",
+   "note": "execution harness (also holds the unrun `cfair-n <n>` branch)",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/exec.sh",
+   "sha256": "929ec8820d1e8543f9d8468ae246ee8b51f34ac5a5dc783dcd566c45372632c5",
+   "bytes": 3959
+  },
+  {
+   "path": "status.sh",
+   "kind": "code",
+   "note": "process snapshot script",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/status.sh",
+   "sha256": "c7b923b292c395970d3e96de0138b03c0cbb7822ba6d7bc97d1077eaa018c0e8",
+   "bytes": 1191
+  },
+  {
+   "path": "preflight.py",
+   "kind": "code",
+   "note": "preflight script",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/preflight.py",
+   "sha256": "15bc0be108a8b10a6b0e8858b1232cfe6a1aab1a556677db5cdaa718193ed740",
+   "bytes": 4733
+  },
+  {
+   "path": "build_constants.py",
+   "kind": "code",
+   "note": "builds constants_1200.json from the two JSONLs",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/build_constants.py",
+   "sha256": "ea9d8e01973d37e3b691bb707d6517472b10319cb8f36d8146d85b3a15e0c460",
+   "bytes": 11866
+  },
+  {
+   "path": "diagnostics.py",
+   "kind": "code",
+   "note": "builds diagnostics.json",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/diagnostics.py",
+   "sha256": "a91211fc0910a80bdf5c39b679b822923b78fce74b132a4eb515ec5f1ab87ab7",
+   "bytes": 31863
+  },
+  {
+   "path": "audit_audio_self.py",
+   "kind": "code",
+   "note": "audio self-audit (reuses v431 decode, no main())",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/audit_audio_self.py",
+   "sha256": "5688ae1a62873ff166923b87fa77d7166ab2c169d8bb6e0bc2d5ac794e5060a9",
+   "bytes": 4169
+  },
+  {
+   "path": "publish.py",
+   "kind": "code",
+   "note": "this publisher",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/publish.py",
+   "sha256": "df1948966a82666560ed980b3a0555e6360fdaf8ed37dae08f3eeb2f88f1159d",
+   "bytes": 6245
+  },
+  {
+   "path": "make_run_md.py",
+   "kind": "code",
+   "note": "generates RUN.md",
+   "source": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/make_run_md.py",
+   "sha256": "c8a8923e45adea8880f5c069b5b580424dda9321a0d9a2d487a0bb3257eed833",
+   "bytes": 34735
+  }
+ ],
+ "not_produced": [
+  {
+   "path": "train_seed0.jsonl",
+   "reason": "S-floor: prereg §2.3 stops the ladder run before step 4 (training) because C-fair has 0 successes at 1,200 frames"
+  },
+  {
+   "path": "train_seed1.jsonl",
+   "reason": "S-floor: training not run (see train_seed0.jsonl)"
+  },
+  {
+   "path": "train_seed2.jsonl",
+   "reason": "S-floor: training not run (see train_seed0.jsonl)"
+  },
+  {
+   "path": "eval_armA_seed0.jsonl",
+   "reason": "S-floor: dev evaluation not run (step 5 follows step 4)"
+  },
+  {
+   "path": "eval_armA_seed1.jsonl",
+   "reason": "S-floor: dev evaluation not run"
+  },
+  {
+   "path": "eval_armA_seed2.jsonl",
+   "reason": "S-floor: dev evaluation not run"
+  },
+  {
+   "path": "ladder_seed0.pt",
+   "reason": "S-floor: no policy was trained, so there is no checkpoint"
+  },
+  {
+   "path": "ladder_seed1.pt",
+   "reason": "S-floor: no checkpoint"
+  },
+  {
+   "path": "ladder_seed2.pt",
+   "reason": "S-floor: no checkpoint"
+  }
+ ],
+ "checkpoints": [],
+ "counts": {
+  "cfair_episodes": 1200,
+  "constant_cells": 144,
+  "train_episodes": 0,
+  "dev_episodes": 0
+ }
+}

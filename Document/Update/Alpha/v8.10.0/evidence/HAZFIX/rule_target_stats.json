@@ -1,0 +1,219 @@
+{
+ "schema": "v8a0-hazfix-rule-target-stats/1",
+ "producer": "tools/rl/v8a0_hazfix.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged, replayed to record the hazard fields v8.6.0 did not store)",
+ "created_at": "2026-11-22T12:01:51+0800",
+ "prereg": "Document/Update/Alpha/v8.10.0/PREREGISTRATION_HAZFIX_001.md",
+ "requirement": "P0 #2: each of the three R5 segments must hold >= 50 positives and >= 50 negatives",
+ "rule": {
+  "name": "staged",
+  "thresholds_px": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "gate": "nearest_all_px < threshold and bombs_remaining > 0",
+  "comparison": "strict <",
+  "source": "Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md 1 (tools/rl/v800_bomb.py::rule_gate / STAGED_THRESHOLDS)",
+  "distance_field": "nearest_all_px (all HAZARDS bullets)"
+ },
+ "states": 5040,
+ "empty_bullet_states": 0,
+ "states_with_laser": 0,
+ "invulnerable_states": 3416,
+ "player_state_counts": {
+  "ALIVE": 1624,
+  "INVULNERABLE": 3416
+ },
+ "segments": {
+  "3": {
+   "bombs_remaining": 3,
+   "n": 624,
+   "rule_pos": 24,
+   "rule_neg": 600,
+   "positive_rate": 0.038462,
+   "empty_bullets": 0,
+   "laser_rows": 0,
+   "invulnerable_rows": 0,
+   "nearest_all_px": {
+    "n": 624,
+    "mean": 147.9903,
+    "median": 154.2923,
+    "q1": 132.0202,
+    "q3": 182.0697,
+    "min": 22.4827,
+    "max": 195.0316,
+    "stdev": 37.3593
+   },
+   "nearest_lethal_px": {
+    "n": 624,
+    "mean": 147.9903,
+    "median": 154.2923,
+    "q1": 132.0202,
+    "q3": 182.0697,
+    "min": 22.4827,
+    "max": 195.0316,
+    "stdev": 37.3593
+   },
+   "distance_le_80_px": 24,
+   "distance_le_60_px": 18,
+   "distance_le_40_px": 18
+  },
+  "2": {
+   "bombs_remaining": 2,
+   "n": 3378,
+   "rule_pos": 118,
+   "rule_neg": 3260,
+   "positive_rate": 0.034932,
+   "empty_bullets": 0,
+   "laser_rows": 0,
+   "invulnerable_rows": 2464,
+   "nearest_all_px": {
+    "n": 3378,
+    "mean": 225.5968,
+    "median": 245.7441,
+    "q1": 150.2069,
+    "q3": 291.4143,
+    "min": 12.1391,
+    "max": 564.2277,
+    "stdev": 94.5182
+   },
+   "nearest_lethal_px": {
+    "n": 3006,
+    "mean": 242.2997,
+    "median": 245.3571,
+    "q1": 160.3975,
+    "q3": 307.4343,
+    "min": 56.5905,
+    "max": 459.4291,
+    "stdev": 102.1949
+   },
+   "distance_le_80_px": 259,
+   "distance_le_60_px": 118,
+   "distance_le_40_px": 95
+  },
+  "1": {
+   "bombs_remaining": 1,
+   "n": 1038,
+   "rule_pos": 11,
+   "rule_neg": 1027,
+   "positive_rate": 0.010597,
+   "empty_bullets": 0,
+   "laser_rows": 0,
+   "invulnerable_rows": 952,
+   "nearest_all_px": {
+    "n": 1038,
+    "mean": 283.7982,
+    "median": 239.2149,
+    "q1": 146.0968,
+    "q3": 412.4425,
+    "min": 4.6041,
+    "max": 572.7128,
+    "stdev": 171.8117
+   },
+   "nearest_lethal_px": {
+    "n": 525,
+    "mean": 225.0614,
+    "median": 201.5215,
+    "q1": 139.3623,
+    "q3": 289.0732,
+    "min": 78.4251,
+    "max": 478.2786,
+    "stdev": 98.4487
+   },
+   "distance_le_80_px": 82,
+   "distance_le_60_px": 72,
+   "distance_le_40_px": 11
+  }
+ },
+ "segments_pass": {
+  "3": {
+   "pos_ok": false,
+   "neg_ok": true,
+   "pass": false
+  },
+  "2": {
+   "pos_ok": true,
+   "neg_ok": true,
+   "pass": true
+  },
+  "1": {
+   "pos_ok": false,
+   "neg_ok": true,
+   "pass": false
+  }
+ },
+ "nearest_all_px_by_bombs": {
+  "3": {
+   "n": 624,
+   "mean": 147.9903,
+   "median": 154.2923,
+   "q1": 132.0202,
+   "q3": 182.0697,
+   "min": 22.4827,
+   "max": 195.0316,
+   "stdev": 37.3593
+  },
+  "2": {
+   "n": 3378,
+   "mean": 225.5968,
+   "median": 245.7441,
+   "q1": 150.2069,
+   "q3": 291.4143,
+   "min": 12.1391,
+   "max": 564.2277,
+   "stdev": 94.5182
+  },
+  "1": {
+   "n": 1038,
+   "mean": 283.7982,
+   "median": 239.2149,
+   "q1": 146.0968,
+   "q3": 412.4425,
+   "min": 4.6041,
+   "max": 572.7128,
+   "stdev": 171.8117
+  }
+ },
+ "nearest_lethal_px_by_bombs": {
+  "3": {
+   "n": 624,
+   "mean": 147.9903,
+   "median": 154.2923,
+   "q1": 132.0202,
+   "q3": 182.0697,
+   "min": 22.4827,
+   "max": 195.0316,
+   "stdev": 37.3593
+  },
+  "2": {
+   "n": 3006,
+   "mean": 242.2997,
+   "median": 245.3571,
+   "q1": 160.3975,
+   "q3": 307.4343,
+   "min": 56.5905,
+   "max": 459.4291,
+   "stdev": 102.1949
+  },
+  "1": {
+   "n": 525,
+   "mean": 225.0614,
+   "median": 201.5215,
+   "q1": 139.3623,
+   "q3": 289.0732,
+   "min": 78.4251,
+   "max": 478.2786,
+   "stdev": 98.4487
+  }
+ },
+ "all_segments_present": {
+  "needed": [
+   "3",
+   "2",
+   "1"
+  ],
+  "missing": [],
+  "pass": true
+ },
+ "p0_segment_pass": false
+}

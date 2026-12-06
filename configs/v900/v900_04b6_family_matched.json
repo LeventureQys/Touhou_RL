@@ -1,0 +1,162 @@
+{
+ "schema": "v900.family_matched.config/1",
+ "batch": "V900-04/b6",
+ "purpose": "Family-matched training on lure/1. The holdout family is a generation rule, not a batch of episodes, so training episodes can be regenerated under that rule on roots 9032-9099 and the frozen panel 9100-9111 can stay untouched. Question: does giving the student the holdout rule lift lure holdout from the train_only baseline (0/1/0) toward its train level (10/8/10)? Only the training-data family and the width may differ between arms; the student recipe is the frozen b3 one and is not a tuning knob.",
+ "measured_facts_from_prior_batches": {
+  "lure_train_only_student_b3": {
+   "recipe": {"hidden": [256, 256], "updates_per_fit": 2400, "dagger_rounds": 3, "rollout_roots_per_round": 6, "inits": [0, 1, 2]},
+   "train": [10, 8, 10],
+   "holdout": [0, 1, 0],
+   "source": ".tmp_v900_V900-04_b3/student_baseline_argmax@{0,1,2}.json"
+  },
+  "lure_holdout_coverage_b4": {
+   "holdout_to_train_median_nn": 1.634,
+   "in_distribution_median_nn": 0.121,
+   "transfer_multiplier": 13.47,
+   "source": ".tmp_v900_V900-04_b4/lure_separability.py"
+  },
+  "lure_bullet_density_b5": {"lure": [5.2, 6.7], "window": [6.8, 8.5], "edge": 12.24, "source": "V900-04/b5"},
+  "gate_transfer_multiplier_b4": 2.27,
+  "inference": "the student has only ever seen train-family generation rules; a 13.47x neighbour gap is the distribution-out-of-range signature, and gate at 2.27x still transfers at 8-11/12"
+ },
+ "arms": {
+  "train_only": {
+   "pool": "train",
+   "hidden": [256, 256],
+   "updates_per_fit": 2400,
+   "role": "control: the frozen b3 lure recipe on train-family roots only; must reproduce b3 bitwise (row counts, weight digests, 10/8/10 and 0/1/0)"
+  },
+  "family_matched": {
+   "pool": "matched",
+   "hidden": [256, 256],
+   "updates_per_fit": 2400,
+   "role": "the arm under test: train-family roots 9000-9015 plus holdout-family roots 9032-9099"
+  },
+  "holdout_only": {
+   "pool": "holdout",
+   "hidden": [256, 256],
+   "updates_per_fit": 2400,
+   "role": "isolates the difficulty of the holdout family itself, with no train-family data at all"
+  },
+  "family_matched_wide": {
+   "pool": "matched",
+   "hidden": [512, 512],
+   "updates_per_fit": 2400,
+   "role": "same data and same rollouts as family_matched, wider: is capacity what is missing?"
+  }
+ },
+ "arm_order": ["train_only", "family_matched", "holdout_only", "family_matched_wide"],
+ "priority_arms": ["train_only", "family_matched"],
+ "pool_driver": {"train": "train_only", "matched": "family_matched", "holdout": "holdout_only"},
+ "pool_families": {"train": ["train"], "matched": ["train", "holdout"], "holdout": ["holdout"]},
+ "pool_sharing": {
+  "matched": {
+   "shared_by": ["family_matched", "family_matched_wide"],
+   "driver": "family_matched",
+   "reason": "family_matched_wide must differ from family_matched only in width, so it refits the driver's own DAgger snapshots instead of rolling out its own states"
+  }
+ },
+ "roots": {
+  "train": [9000, 9015],
+  "holdout": [9032, 9099],
+  "eval": [9100, 9111],
+  "forbidden_for_training": [9100, 9111],
+  "note": "train and holdout training roots are disjoint from each other and from the evaluation panel; the panel is never trained on"
+ },
+ "tasks": {"lure": 1},
+ "teacher": {
+  "lure": "tools/rl/v900_dagger_arena.py::geometry_no_goal(NoGoalView) -- 18 per-action clearance scores, argmax, no goal term",
+  "excluded": "touhou_rl.training_arena.geometry_action (goal included) is worse on lure (10/12 + 11/12 versus 12/12 + 12/12) and is used only as a practical reference"
+ },
+ "learner": {
+  "features": 74,
+  "lr": 0.003,
+  "batch": 128,
+  "optimizer": "Adam",
+  "loss": "cross_entropy",
+  "updates_per_fit": 2400,
+  "dagger_rounds": 3,
+  "rollout_roots_per_round": 6,
+  "inits": [0, 1, 2],
+  "torch_threads": 1
+ },
+ "optional_arm_inits": {
+  "holdout_only": [0, 1],
+  "bc_only": [0, 1],
+  "reason": "the 120,000-decision ceiling cannot carry a third initialisation of the two most expensive optional blocks on top of 3 inits of train_only + family_matched + family_matched_wide; the CLI can raise them"
+ },
+ "bc_only": {
+  "pools": ["train", "matched"],
+  "hidden": [256, 256],
+  "updates_per_fit": 2400,
+  "dagger_rounds": 0,
+  "purpose": "same recipe, no DAgger: the same-family BC-only reference for the dual strict gate"
+ },
+ "panel": {"eval_roots": [9100, 9111], "families": ["train", "holdout"]},
+ "preregistration": {
+  "frozen_before_evaluation": true,
+  "question": "does family-matched training lift lure holdout from 0-1/12 to near the train level?",
+  "core_quantity": "family_matched holdout successes (mean over landed inits, /12) versus train_only holdout",
+  "P1_out_of_distribution": {
+   "rule": "family_matched holdout mean >= 8.0",
+   "reading": "the earlier failure was coverage: with the rule in the training set the student learns it",
+   "threshold": 8.0
+  },
+  "P2_other_obstacle": {
+   "rule": "family_matched holdout mean <= 3.0",
+   "reading": "the holdout stays unlearnable even with matched data: the obstacle is not the data family",
+   "threshold": 3.0
+  },
+  "partial": "3.0 < mean < 8.0 -> the data family helps but does not explain the whole gap",
+  "train_side_not_harmed": "family_matched train mean >= train_only train mean - 1.0",
+  "dual_strict_gate": {
+   "vs_same_family_bc_only": "purpose: learner-side criterion -- does DAgger beat BC-only on the same data family?",
+   "vs_train_only_arm": "purpose: data-side criterion -- does the training-data family move the holdout at all?",
+   "vs_geometry_no_goal": "purpose: ceiling only -- the goal-free teacher is 12/12 on lure, so this gate is unpassable by construction and must not be read as a failure"
+  },
+  "not_reinterpreted_after_the_fact": true
+ },
+ "expected_references": {
+  "lure": {
+   "geometry_no_goal": {"train": 12, "holdout": 12},
+   "geometry_full": {"train": 10, "holdout": 11},
+   "best_constant": {"train": 0, "holdout": 0},
+   "constant_0": {"train": 0, "holdout": 0},
+   "random": {"train": 0, "holdout": 0}
+  }
+ },
+ "frozen_b3_reproduction": {
+  "path": ".tmp_v900_V900-04_b3/student_baseline_argmax@{init}.json",
+  "arm": "baseline_argmax",
+  "note": "train_only re-runs this exact chain: same roots, same 6 rollouts per round, same fit seed and order, so the row counts and weight digests must match bitwise",
+  "per_init": {
+   "0": {"rows": [1728, 2223, 2732, 3353], "new_decisions": [0, 495, 509, 621],
+         "digests": ["64c8be6fcf5c06aeaa7c2d187a46135b630ac0b3e02fc2b601fa6c06d78993d7",
+                     "2f48dc530bac81ba3d20c5b765060ab20131f2a4336c88d5dd40b688ee588c09",
+                     "87f13ab9a0d5f2f26294f49b8e8a2c306a0d82054f043c3917043ce341c3ed7f",
+                     "1396c7b7fb9de251801902c139dbb034300bac9cc264cdb9b5ed7ca45c3a8f65"],
+         "successes": {"train": 10, "holdout": 0}},
+   "1": {"rows": [1728, 2192, 2714, 3362], "new_decisions": [0, 464, 522, 648],
+         "digests": ["aa9a08ab35ed7738879922eeb639f1a3ce87c4fba15aeac6f016d5e2f5f378fc",
+                     "4a56df35e169d06ff437519787ebf8ad9c75ae082e0a7cf91c1157618744b59d",
+                     "b853fe3d4b10cd2c75dc82c168085e771b891c78a019a5beaaedcdfd83e07390",
+                     "132e9a7436da3d50439c7b58c205182f12200078d184af56a178a25be079c0d5"],
+         "successes": {"train": 8, "holdout": 1}},
+   "2": {"rows": [1728, 2263, 2911, 3545], "new_decisions": [0, 535, 648, 634],
+         "digests": ["cfebd8a01543a336406322ae7101e4ee04cb9427af7fb99365f0953d7514499e",
+                     "b4606877d5ef98f66bbfd180015d0e70164a57f8a4fa52915bfe035e0196ce7b",
+                     "5c3026cca974d7dfab811f39aa9c3eb2c1ed5db81e9907bbb97796c95f0b1b37",
+                     "026edb5788581b54695b313afa13e95d4a116f7287f9b5374fd16d050877468d"],
+         "successes": {"train": 10, "holdout": 0}}
+  }
+ },
+ "class_views": {"views": [18, 17], "conclusion_uses": 17, "merged_action": 9,
+                 "merge_reason": "VELOCITIES[0] == VELOCITIES[9] == (0, 0)"},
+ "budget": {
+  "limit_decisions": 120000,
+  "limit_cpu_minutes": 90,
+  "real_engine_episodes": 0,
+  "single_ledger": "pilot and final runs of this batch are booked through .tmp_v900_V900-04_b6/ledger.json and --carried-decisions into the same 120,000-decision ledger; they are never re-spent",
+  "priority": "train_only and family_matched must land complete (3 inits) before family_matched_wide and holdout_only"
+ }
+}

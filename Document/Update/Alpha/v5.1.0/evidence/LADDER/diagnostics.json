@@ -1,0 +1,598 @@
+{
+ "schema": "v510-ladder-diagnostics/1",
+ "prereg": "Document/Update/Alpha/v5.1.0/PREREGISTRATION_LADDER_001.md",
+ "generated_at": "2026-11-21T21:10:59+0800",
+ "runner": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+  "sha256": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b"
+ },
+ "definitions": {
+  "segment": {
+   "decisions": 600,
+   "frames": 1200,
+   "seconds_at_60fps": 20.0
+  },
+  "success": "row['survived'] == True (the runner sets it when no death occurred and decisions_executed >= decisions); equivalently return_decisions == 600. Cross-checked per table (success_flags_agree).",
+  "sparse_credit": "under --learner terminal r_t = 0 on every decision and r_T = 1 iff the full segment was walked, so the returns-to-go are G_t = gamma^(T-t) != 0 for all 600 decisions of a success and G_t = 0 for all decisions of a failure. An episode that 'provides non-zero per-decision credit' is therefore exactly a success episode, and the fraction of decisions carrying non-zero credit is successes*600 / total decisions.",
+  "degenerate_block": "episodes of one training seed in file order, 500 per block; a block is 'same label' when it is all successes or all failures; the stop condition (prereg §2.3) is the fraction of such blocks.",
+  "degenerate_episode": "per episode, std(G) < 1e-8. With this reward that is structurally the failed episodes; counted here for reference only (prereg §2.2 item 4: only the block reading enters the stop condition).",
+  "quantiles": "statistics.quantiles(method='inclusive') through the runner's own quantiles() (tools/rl/v432_fork_arm.py:217)",
+  "no_inference": "raw counts and descriptive statistics only: no p-value, no interval, no Fisher/permutation, no P1/P2/P3 or S-* verdict in this file."
+ },
+ "inputs": {},
+ "missing_inputs": [
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/train_seed0.jsonl",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/train_seed1.jsonl",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/train_seed2.jsonl",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/eval_armA_seed0.jsonl",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/eval_armA_seed1.jsonl",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/eval_armA_seed2.jsonl"
+ ],
+ "constants": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/constants_1200.json",
+  "sha256": "91ea70303afb712d7ab2c06231068db4d51c4cc86705b25e6e2d88477eb186ba",
+  "cells": 144,
+  "survived_cells": 0,
+  "survived_cell_list": [],
+  "cell_max": {
+   "cand": 12,
+   "mask": 133,
+   "window": 15,
+   "split": "train",
+   "return_decisions": 275.0,
+   "survived": false,
+   "frames": 552,
+   "first_death_offset": 551,
+   "wall_s": 0.2324
+  },
+  "cell_min": {
+   "cand": 2,
+   "mask": 145,
+   "window": 18,
+   "split": "dev",
+   "return_decisions": 28.0,
+   "survived": false,
+   "frames": 58,
+   "first_death_offset": 57,
+   "wall_s": 0.0256
+  },
+  "deployable": {
+   "cand": 12,
+   "mask": 133,
+   "train_mean": 186.25,
+   "dev_mean": 172.25,
+   "survived_train": 0,
+   "survived_dev": 0,
+   "dev_by_window": {
+    "11": 258.0,
+    "12": 180.0,
+    "17": 221.0,
+    "18": 30.0
+   }
+  },
+  "best_dev_mean_descriptive": {
+   "rule": "descriptive only: the candidate with the highest mean over the four DEV windows at 1,200 frames (not the deployable rule)",
+   "cand": 15,
+   "dev_mean": 208.5,
+   "survived_dev": 0
+  },
+  "oracle": {
+   "rule": "per window, the best candidate (descriptive only, not deployable)",
+   "per_window": {
+    "13": {
+     "split": "train",
+     "cand": 16,
+     "return_decisions": 259.0,
+     "survived": false
+    },
+    "14": {
+     "split": "train",
+     "cand": 11,
+     "return_decisions": 247.0,
+     "survived": false
+    },
+    "15": {
+     "split": "train",
+     "cand": 12,
+     "return_decisions": 275.0,
+     "survived": false
+    },
+    "16": {
+     "split": "train",
+     "cand": 13,
+     "return_decisions": 224.0,
+     "survived": false
+    },
+    "11": {
+     "split": "dev",
+     "cand": 15,
+     "return_decisions": 272.0,
+     "survived": false
+    },
+    "12": {
+     "split": "dev",
+     "cand": 15,
+     "return_decisions": 260.0,
+     "survived": false
+    },
+    "17": {
+     "split": "dev",
+     "cand": 11,
+     "return_decisions": 245.0,
+     "survived": false
+    },
+    "18": {
+     "split": "dev",
+     "cand": 15,
+     "return_decisions": 257.0,
+     "survived": false
+    }
+   },
+   "dev_mean_of_oracle_choices": 258.5
+  },
+  "determinism_vs_600_frame": {
+   "reference": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.2/evidence/FORK/constants.json",
+   "checked": 144,
+   "identical": 144,
+   "differences": [],
+   "note": "all 144 constant cells die before decision 300 at 1,200 frames, so the 600-decision sweep must reproduce the 600-frame (300-decision) table bit for bit; cells that die at or after decision 300 would legitimately differ",
+   "all_identical": true,
+   "reference_sha256": "3313129d942ca199c6d5ba5abde76210230ab0f83c061d2a252346feac1a2890"
+  }
+ },
+ "cfair": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v510_ladder/cfair_1200.jsonl",
+  "sha256": "0f612abd620ef39759554d4a809de135d2e4ec070f3d1c12244d6cc5bf864632",
+  "overall": {
+   "n": 1200,
+   "invalid": 0,
+   "success": 0,
+   "success_rate": 0.0,
+   "return": {
+    "n": 1200,
+    "mean": 74.8575,
+    "median": 54.0,
+    "q1": 40.0,
+    "q3": 87.0,
+    "min": 28.0,
+    "max": 486.0
+   },
+   "distinct_returns": 195,
+   "most_common_returns": [
+    {
+     "value": 33.0,
+     "count": 35
+    },
+    {
+     "value": 30.0,
+     "count": 33
+    },
+    {
+     "value": 49.0,
+     "count": 31
+    }
+   ],
+   "success_flags_agree": true,
+   "per_window": {
+    "11": {
+     "n": 300,
+     "success": 0,
+     "success_rate": 0.0,
+     "return": {
+      "n": 300,
+      "mean": 71.7467,
+      "median": 52.0,
+      "q1": 44.0,
+      "q3": 80.0,
+      "min": 30.0,
+      "max": 348.0
+     },
+     "distinct_returns": 101
+    },
+    "12": {
+     "n": 300,
+     "success": 0,
+     "success_rate": 0.0,
+     "return": {
+      "n": 300,
+      "mean": 76.5033,
+      "median": 66.0,
+      "q1": 34.0,
+      "q3": 88.0,
+      "min": 29.0,
+      "max": 338.0
+     },
+     "distinct_returns": 110
+    },
+    "17": {
+     "n": 300,
+     "success": 0,
+     "success_rate": 0.0,
+     "return": {
+      "n": 300,
+      "mean": 96.1367,
+      "median": 70.0,
+      "q1": 48.75,
+      "q3": 108.0,
+      "min": 31.0,
+      "max": 396.0
+     },
+     "distinct_returns": 125
+    },
+    "18": {
+     "n": 300,
+     "success": 0,
+     "success_rate": 0.0,
+     "return": {
+      "n": 300,
+      "mean": 55.0433,
+      "median": 42.0,
+      "q1": 34.0,
+      "q3": 58.5,
+      "min": 28.0,
+      "max": 486.0
+     },
+     "distinct_returns": 80
+    }
+   }
+  },
+  "decisions_cap_seen": [
+   600
+  ],
+  "reached_decisions_at_least": {
+   "300": 15,
+   "360": 4,
+   "420": 1,
+   "480": 1,
+   "540": 0,
+   "600": 0
+  },
+  "survival_tail": {
+   "max_decisions_executed": 486,
+   "max_return_decisions": 486.0,
+   "returns_at_least_300": [
+    302.0,
+    312.0,
+    316.0,
+    323.0,
+    324.0,
+    334.0,
+    337.0,
+    338.0,
+    342.0,
+    345.0,
+    348.0,
+    386.0,
+    391.0,
+    396.0,
+    486.0
+   ],
+   "note": "descriptive only: how far down the segment the uniform-random arm got before dying"
+  },
+  "rng_note": "mode cfair draws from a single random.Random(policy_seed) stream, one randrange(18) per decision; a longer decisions cap keeps the first 300 decisions of episode 0 identical but shifts the stream as soon as the first episode runs past decision 300, so this 1,200-frame sample is a fresh sample, not an extension of the v4.3.2 600-frame one",
+  "no_observation_path": "mode cfair does not read HAZARDS (the runner skips it when the arm needs no observation)"
+ },
+ "runs": {
+  "v510-cfair": {
+   "tag": "v510-cfair",
+   "learner": null,
+   "decisions_cap": 600,
+   "episodes_requested": 1200,
+   "episodes_valid": 1200,
+   "episodes_invalid": 0,
+   "run_wall_s": 85.647,
+   "mean_wall_s": 0.0567,
+   "mean_frames": 151.16,
+   "mean_return": 74.8575,
+   "median_return": 54.0,
+   "survived": 0,
+   "gate": {
+    "all_pass": true,
+    "error": null,
+    "park_reply": "OK park=1 template=1 pid=189141 frame=8663",
+    "prefix": {
+     "hash_checks": 2165,
+     "hash_mismatches": 0,
+     "final_frame": 8663
+    },
+    "assertions": {
+     "1_hello_role_shadow": true,
+     "3_prefix_2165_checkpoints": true,
+     "2_debug_threads_1": true,
+     "5_park_frame_8663": true,
+     "4_r24_18_constants": true
+    },
+    "cfg_muted": true,
+    "cfg_fields": {
+     "musicMode": 0,
+     "playSounds": 0,
+     "musicVolume": 0,
+     "sfxVolume": 0
+    },
+    "r24_matched": 18,
+    "wall_s": 4.53
+   },
+   "terminal_counters": null
+  },
+  "v510-constants-train": {
+   "tag": "v510-constants-train",
+   "learner": null,
+   "decisions_cap": 600,
+   "episodes_requested": 72,
+   "episodes_valid": 72,
+   "episodes_invalid": 0,
+   "run_wall_s": 21.955,
+   "mean_wall_s": 0.0905,
+   "mean_frames": 203.61,
+   "mean_return": 101.0417,
+   "median_return": 84.5,
+   "survived": 0,
+   "gate": {
+    "all_pass": true,
+    "error": null,
+    "park_reply": "OK park=1 template=1 pid=189143 frame=8663",
+    "prefix": {
+     "hash_checks": 2165,
+     "hash_mismatches": 0,
+     "final_frame": 8663
+    },
+    "assertions": {
+     "1_hello_role_shadow": true,
+     "3_prefix_2165_checkpoints": true,
+     "2_debug_threads_1": true,
+     "5_park_frame_8663": true,
+     "4_r24_18_constants": true
+    },
+    "cfg_muted": true,
+    "cfg_fields": {
+     "musicMode": 0,
+     "playSounds": 0,
+     "musicVolume": 0,
+     "sfxVolume": 0
+    },
+    "r24_matched": 18,
+    "wall_s": 4.49
+   },
+   "terminal_counters": null
+  },
+  "v510-constants-dev": {
+   "tag": "v510-constants-dev",
+   "learner": null,
+   "decisions_cap": 600,
+   "episodes_requested": 72,
+   "episodes_valid": 72,
+   "episodes_invalid": 0,
+   "run_wall_s": 22.64,
+   "mean_wall_s": 0.0981,
+   "mean_frames": 224.38,
+   "mean_return": 111.4722,
+   "median_return": 88.0,
+   "survived": 0,
+   "gate": {
+    "all_pass": true,
+    "error": null,
+    "park_reply": "OK park=1 template=1 pid=189151 frame=8663",
+    "prefix": {
+     "hash_checks": 2165,
+     "hash_mismatches": 0,
+     "final_frame": 8663
+    },
+    "assertions": {
+     "1_hello_role_shadow": true,
+     "3_prefix_2165_checkpoints": true,
+     "2_debug_threads_1": true,
+     "5_park_frame_8663": true,
+     "4_r24_18_constants": true
+    },
+    "cfg_muted": true,
+    "cfg_fields": {
+     "musicMode": 0,
+     "playSounds": 0,
+     "musicVolume": 0,
+     "sfxVolume": 0
+    },
+    "r24_matched": 18,
+    "wall_s": 4.57
+   },
+   "terminal_counters": null
+  },
+  "v510-fidelity": {
+   "tag": "v510-fidelity",
+   "learner": null,
+   "decisions_cap": null,
+   "episodes_requested": null,
+   "episodes_valid": null,
+   "episodes_invalid": null,
+   "run_wall_s": null,
+   "mean_wall_s": null,
+   "mean_frames": null,
+   "mean_return": null,
+   "median_return": null,
+   "survived": null,
+   "gate": {
+    "all_pass": true,
+    "error": null,
+    "park_reply": "OK park=1 template=1 pid=188889 frame=8663",
+    "prefix": {
+     "hash_checks": 2165,
+     "hash_mismatches": 0,
+     "final_frame": 8663
+    },
+    "assertions": {
+     "1_hello_role_shadow": true,
+     "3_prefix_2165_checkpoints": true,
+     "2_debug_threads_1": true,
+     "5_park_frame_8663": true,
+     "4_r24_18_constants": true
+    },
+    "cfg_muted": true,
+    "cfg_fields": {
+     "musicMode": 0,
+     "playSounds": 0,
+     "musicVolume": 0,
+     "sfxVolume": 0
+    },
+    "r24_matched": 18,
+    "wall_s": 4.062
+   },
+   "terminal_counters": null
+  }
+ },
+ "train": null,
+ "dev": null,
+ "decay_vs_600_frames": {
+  "reference_600_frames": {
+   "source": {
+    "train": [
+     "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.4.0/evidence/TERM/train_seed0.jsonl",
+     "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.4.0/evidence/TERM/train_seed1.jsonl",
+     "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.4.0/evidence/TERM/train_seed2.jsonl"
+    ],
+    "eval": [
+     "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.4.0/evidence/TERM/eval_armA_seed0.jsonl",
+     "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.4.0/evidence/TERM/eval_armA_seed1.jsonl",
+     "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.4.0/evidence/TERM/eval_armA_seed2.jsonl"
+    ],
+    "cfair": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.2/evidence/FORK/eval_cfair.jsonl",
+    "constants": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.2/evidence/FORK/constants.json"
+   },
+   "files_present": {
+    "train": true,
+    "eval": true,
+    "cfair": true,
+    "constants": true
+   },
+   "dev": {
+    "n": 3600,
+    "success": 161,
+    "success_rate": 0.044722,
+    "ret": {
+     "n": 3600,
+     "mean": 89.3356,
+     "median": 46.0,
+     "q1": 34.0,
+     "q3": 109.0,
+     "min": 28.0,
+     "max": 300.0
+    }
+   },
+   "train": {
+    "n": 12000,
+    "success": 911,
+    "success_rate": 0.075917,
+    "block_degeneracy": {
+     "block_size": 500,
+     "blocks": 24,
+     "same_label_blocks": 1,
+     "same_label_fraction": 0.041667,
+     "all_success_blocks": 0,
+     "all_failure_blocks": 1,
+     "same_label_ranges": [
+      "2001-2500"
+     ],
+     "episodes_in_same_label_blocks": 500,
+     "threshold": 0.1,
+     "threshold_source": "prereg §2.3 S-degenerate (block unit = batch, 500 episodes, ≥10% of blocks all-one-label)"
+    },
+    "episodes_with_nonzero_credit": 911,
+    "sparse_credit_fraction": 0.075917
+   },
+   "cfair": {
+    "n": 1200,
+    "success": 14,
+    "success_rate": 0.011667
+   },
+   "constants": {
+    "cells": 144,
+    "survived_cells": 0,
+    "deployable_cand": 12,
+    "deployable_dev_mean": 172.25
+   },
+   "note": "the 600-frame numbers are recomputed from the frozen evidence (read-only), not copied from a document; success at 600 frames is return_decisions == 300"
+  },
+  "this_round_1200_frames": {
+   "cfair": {
+    "n": 1200,
+    "success": 0,
+    "rate": 0.0
+   },
+   "constants": {
+    "cells": 144,
+    "survived_cells": 0
+   }
+  },
+  "note": "same learner (--learner terminal), same windows, same seed count; only the segment length moved (300 -> 600 decisions). Different task difficulty: the two rates are not a like-for-like comparison and no test is applied.",
+  "raw_side_by_side": [
+   {
+    "arm": "C-fair",
+    "n_600": 1200,
+    "success_600": 14,
+    "rate_600": 0.011667,
+    "n_1200": 1200,
+    "success_1200": 0,
+    "rate_1200": 0.0
+   },
+   {
+    "arm": "terminal dev pooled",
+    "n_600": 3600,
+    "success_600": 161,
+    "rate_600": 0.044722,
+    "n_1200": null,
+    "success_1200": null,
+    "rate_1200": null
+   },
+   {
+    "arm": "terminal train pooled",
+    "n_600": 12000,
+    "success_600": 911,
+    "rate_600": 0.075917,
+    "n_1200": null,
+    "success_1200": null,
+    "rate_1200": null
+   },
+   {
+    "arm": "18 constants x 8 windows",
+    "cells_600": 144,
+    "survived_600": 0,
+    "cells_1200": 144,
+    "survived_1200": 0
+   }
+  ]
+ },
+ "stop": {
+  "rules_evaluated": [
+   "S-fork",
+   "S-floor",
+   "S-degenerate"
+  ],
+  "s_fork": {
+   "condition": "prereg §2.3: the §2 fidelity gate fails",
+   "gate_all_pass": true,
+   "triggered": false
+  },
+  "s_floor": {
+   "condition": "prereg §2.3: C-fair success count at 1,200 frames == 0",
+   "cfair_n": 1200,
+   "cfair_success": 0,
+   "cfair_rate": 0.0,
+   "triggered": true,
+   "action_if_triggered": "stop: there is no comparable random baseline; expand C-fair's n or switch baseline before asking whether A is better"
+  },
+  "s_degenerate": {
+   "condition": "prereg §2.3: ≥10% of 500-episode training blocks are all-one-label",
+   "evaluable": false,
+   "blocks": null,
+   "same_label_blocks": null,
+   "fraction": null,
+   "triggered": null,
+   "note": "not evaluable without training episodes; see 'not_run'"
+  },
+  "not_run": [
+   "step 4 train: --learner terminal --mode train --seeds 13,14,15,16 --episodes 4000 --decisions 600 (3 policy seeds)",
+   "step 5 eval: --learner terminal --mode eval --seeds 11,12,17,18 --episodes 1200 --decisions 600 (3 policy seeds)",
+   "the 1,200-frame S-degenerate block counts, which need those training episodes; the 600-frame reference block counts are computed above from the frozen v4.4.0 evidence, so the unit is implemented and exercised"
+  ],
+  "verdict": "S-floor"
+ },
+ "ok": true
+}

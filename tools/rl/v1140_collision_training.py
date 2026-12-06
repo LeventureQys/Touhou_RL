@@ -1,0 +1,120 @@
+"""Train native-outcome forecasts and evaluate current-state risk selection."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import sys
+import time
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+ROOT=Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+from tools.rl.v1139_collision_policy import CollisionForecastPolicy,phase_ids
+from tools.rl.v1058_terminal_branch_teacher import REFERENCE,BINARY,RECIPE
+from tools.rl.v904_logic_learning import save_json
+from tools.rl.v1005_phase_policy import export_phase
+from tools.rl.v985_fast_campaign import batch_campaigns
+from tools.rl.v912_normal_campaign import summary
+from touhou_rl.training_arena.phase_logic import PhaseLogicEnv
+from touhou_rl.training_arena.logic import sha256
+
+
+def main(args):
+    args.out.mkdir(exist_ok=False);torch.set_num_threads(1);torch.manual_seed(1140)
+    torch.backends.cuda.matmul.allow_tf32=False
+    for rel in ('tools/rl/v1140_collision_training.py','tools/rl/v1139_collision_policy.py','tools/rl/v985_fast_campaign.py'):
+        target=args.out/'sources'/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/rel,target)
+    with np.load('.tmp_v1128_mpc_only_distillation_20261130/dataset.npz',allow_pickle=False) as initial:
+        real=torch.from_numpy(initial['features'][:128].copy())
+    probe=CollisionForecastPolicy(REFERENCE,sha256(REFERENCE),sorted(set(phase_ids(real).tolist())))
+    export_phase(probe,args.out/'initial_policy.ts')
+    with torch.inference_mode():
+        assert torch.equal(probe(real)[0],probe.base(real)[0])
+        assert torch.equal(probe(real)[0],torch.jit.load(str(args.out/'initial_policy.ts'))(real)[0])
+    save_json(args.out/'preflight.json',{'script_compilation':True,'real_initial_unchanged_inputs':len(real),'before_any_optimizer_step':True})
+    deadline=time.monotonic()+1800
+    while not (args.data/'manifest.json').exists():
+        if time.monotonic()>deadline:raise TimeoutError('actual collision labels missing')
+        time.sleep(10)
+    meta=json.loads((args.data/'manifest.json').read_text())
+    assert meta['reference_sha256']==sha256(REFERENCE)
+    assert sha256(args.data/'baseline.npz')==meta['baseline_sha256'] and sha256(args.data/'macros.npz')==meta['macros_sha256']
+    with np.load(args.data/'baseline.npz',allow_pickle=False) as data:bx=torch.from_numpy(data['features'].copy());by=torch.from_numpy(data['unsafe32'].copy())
+    with np.load(args.data/'macros.npz',allow_pickle=False) as data:qx=torch.from_numpy(data['features'].copy());qy=torch.from_numpy(data['unsafe32'].copy())
+    phases=sorted(set(phase_ids(qx).tolist()))
+    model=CollisionForecastPolicy(REFERENCE,sha256(REFERENCE),phases)
+    frozen={k:v.clone() for k,v in model.base.state_dict().items()}
+    with torch.inference_mode():assert torch.equal(model(bx[:128])[0],model.base(bx[:128])[0])
+    save_json(args.out/'plan.json',{'data_manifest_sha256':sha256(args.data/'manifest.json'),'reference_sha256':sha256(REFERENCE),
+              'baseline_rows':len(bx),'baseline_positive':int(by.sum()),'macro_rows':len(qx),'macro_observed_actions':int((qy>=0).sum()),
+              'allowed_phases':phases,'optimizer_steps':args.steps,'head_context_features':482,
+              'head_raw_time_indices_omitted':[6,7,18,19],'scope':'learn actual32-frame outcomes; deployment is a current522-state neural policy; no future queries; all roots training'})
+    model.cuda();bx,by,qx,qy=[v.cuda() for v in (bx,by,qx,qy)]
+    positive=torch.nonzero(by>.5).flatten();negative=torch.nonzero(by<.5).flatten()
+    optimizer=torch.optim.AdamW(model.head.parameters(),lr=.00015,weight_decay=.001);metrics=[]
+    for step in range(args.steps):
+        b=torch.cat((positive[torch.randint(len(positive),(256,),device='cuda')],negative[torch.randint(len(negative),(256,),device='cuda')]))
+        q=torch.randint(len(qx),(128,),device='cuda')
+        _,adaptive=model.risk_predictions(bx[b]);macro,_=model.risk_predictions(qx[q])
+        baseline_loss=F.binary_cross_entropy_with_logits(adaptive,by[b])
+        observed=qy[q]>=0
+        macro_loss=F.binary_cross_entropy_with_logits(macro[observed],qy[q][observed])
+        loss=baseline_loss+macro_loss
+        optimizer.zero_grad(set_to_none=True);loss.backward();torch.nn.utils.clip_grad_norm_(model.head.parameters(),1.);optimizer.step()
+        if (step+1)%100==0:metrics.append({'step':step+1,'baseline_bce':float(baseline_loss.detach()),'macro_bce':float(macro_loss.detach())})
+        if (step+1)%1000==0:print('native collision forecast optimizer',step+1,metrics[-1],flush=True)
+    weights={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}
+    assert all(torch.equal(v,weights['base.'+k]) for k,v in frozen.items())
+    torch.save({'model':weights,'optimizer':optimizer.state_dict(),'steps':args.steps,'plan_sha256':sha256(args.out/'plan.json')},args.out/'optimizer.pt')
+    cpu=CollisionForecastPolicy(REFERENCE,sha256(REFERENCE),phases);cpu.load_state_dict(weights)
+    export_phase(cpu,args.out/'raw_policy.ts')
+    with torch.inference_mode():
+        ml,bl=cpu.risk_predictions(qx.cpu())
+        valid=qy.cpu()>=0;macro_fit=float(((ml[valid]>0)==(qy.cpu()[valid]>.5)).float().mean())
+        baseline_logits=torch.cat([cpu.risk_predictions(x)[1] for x in bx.cpu().split(512)])
+        sensitivity=float((baseline_logits[by.cpu()>.5]>0).float().mean());specificity=float((baseline_logits[by.cpu()<.5]<0).float().mean())
+    save_json(args.out/'update.json',{'optimizer_steps':args.steps,'macro_fit':macro_fit,'baseline_sensitivity':sensitivity,
+              'baseline_specificity_on_sampled_negatives':specificity,'metrics':metrics,'frozen_base_equal':True,
+              'checkpoint_sha256':sha256(args.out/'raw_policy.ts'),'scope':'forecast training diagnostics, not complete Normal performance'})
+    manifest=json.loads(Path('.tmp_v1089_diverse_training_reference_20261130/manifest.json').read_text());assert manifest['usable']
+    seeds=manifest['training_roots'];prefixes={r['seed']:(Path(r['folder']),REFERENCE) for r in manifest['prefixes']}
+    records=[]
+    for i,(trigger,safe) in enumerate(((.5,.3),(.8,.3),(.8,.5),(.95,.3))):
+        folder=args.out/f'candidate-{i}';folder.mkdir()
+        actor=CollisionForecastPolicy(REFERENCE,sha256(REFERENCE),phases,trigger,safe);actor.load_state_dict(weights)
+        checkpoint=folder/'policy.ts';export_phase(actor,checkpoint);rows=[]
+        for start in range(0,32,8):
+            rows.extend(batch_campaigns(BINARY,'/root/v400-data/game',folder/'training',seeds[start:start+8],checkpoint,RECIPE,
+                         env_class=PhaseLogicEnv,warm_prefixes=prefixes))
+            save_json(folder/'progress.json',{'summary':summary(rows)})
+        record={'checkpoint':str(checkpoint),'checkpoint_sha256':sha256(checkpoint),'trigger':trigger,'safe':safe,
+                'episodes':rows,'summary':summary(rows),'purpose':'first32 exposed training roots for scope selection'}
+        records.append(record);save_json(folder/'first32.json',record)
+    selected=max(records,key=lambda r:(r['summary']['normal_clears'],-r['summary']['deaths']))
+    save_json(args.out/'selection.json',{'selected':selected['checkpoint'],'candidates':records,'uses_training_only':True})
+    folder=Path(selected['checkpoint']).parent;rows=list(selected['episodes'])
+    for start in range(32,128,8):
+        rows.extend(batch_campaigns(BINARY,'/root/v400-data/game',folder/'training',seeds[start:start+8],selected['checkpoint'],RECIPE,
+                     env_class=PhaseLogicEnv,warm_prefixes=prefixes))
+        save_json(folder/'progress.json',{'summary':summary(rows)})
+    training={'episodes':rows,'summary':summary(rows)};save_json(folder/'results.json',training)
+    development=None
+    if training['summary']['normal_clears']>=manifest['reference_training_summary']['normal_clears']:
+        roots=json.loads(Path('configs/normal/stability_expanded_protocol.json').read_text())['development_roots'];rows=[]
+        for start in range(0,32,8):
+            rows.extend(batch_campaigns(BINARY,'/root/v400-data/game',args.out/'development',roots[start:start+8],selected['checkpoint'],RECIPE,env_class=PhaseLogicEnv))
+            save_json(args.out/'development-progress.json',{'summary':summary(rows)})
+        development={'episodes':rows,'summary':summary(rows)}
+    save_json(args.out/'results.json',{'selected':selected['checkpoint'],'selected_sha256':selected['checkpoint_sha256'],
+              'training_summary':training['summary'],'development':development,'goal_complete':False})
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--data',type=Path,default=Path('.tmp_v1138_collision_labels_20261130'))
+    parser.add_argument('--out',type=Path,default=Path('.tmp_v1140_collision_training_20261130'))
+    parser.add_argument('--steps',type=int,default=12000)
+    main(parser.parse_args())

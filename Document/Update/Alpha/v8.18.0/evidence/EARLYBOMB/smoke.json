@@ -1,0 +1,446 @@
+{
+ "schema": "v8180-earlybomb-smoke/1",
+ "producer": "tools/rl/v8j0_earlybomb.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + **no bomb at all**, 900-decision death stop, sampling window `decisions_before_death` in [30, 60] = 60-120 frames before the death, 36-way labels at H = 120/240/600)",
+ "created_at": "2026-11-22T15:02:03+0800",
+ "prereg": "Document/Update/Alpha/v8.18.0/PREREGISTRATION_EARLYBOMB_001.md",
+ "requirement": "prereg §2's P0 screen before any training: one death episode, the sampled window's player_state / bombs / bomb=1 spent distributions and the three horizons' critical / diff",
+ "seed": 0,
+ "window": 12,
+ "window_requested": "tight",
+ "window_name": "tight",
+ "window_census": [
+  {
+   "window": "tight",
+   "lo": 20,
+   "hi": 40,
+   "decisions": 21,
+   "first_decision": 510,
+   "last_decision": 530,
+   "player_state_counts": {
+    "ALIVE": 14,
+    "DYING": 7
+   },
+   "alive": 14,
+   "alive_fraction": 0.666667,
+   "alive_gate": 0.9,
+   "alive_met": false
+  },
+  {
+   "window": "tighter",
+   "lo": 10,
+   "hi": 30,
+   "decisions": 21,
+   "first_decision": 520,
+   "last_decision": 540,
+   "player_state_counts": {
+    "ALIVE": 4,
+    "DYING": 17
+   },
+   "alive": 4,
+   "alive_fraction": 0.190476,
+   "alive_gate": 0.9,
+   "alive_met": false
+  },
+  {
+   "window": "early",
+   "lo": 30,
+   "hi": 60,
+   "decisions": 31,
+   "first_decision": 490,
+   "last_decision": 520,
+   "player_state_counts": {
+    "ALIVE": 31
+   },
+   "alive": 31,
+   "alive_fraction": 1.0,
+   "alive_gate": 0.9,
+   "alive_met": true
+  },
+  {
+   "window": "late",
+   "lo": 60,
+   "hi": 120,
+   "decisions": 61,
+   "first_decision": 430,
+   "last_decision": 490,
+   "player_state_counts": {
+    "ALIVE": 61
+   },
+   "alive": 61,
+   "alive_fraction": 1.0,
+   "alive_gate": 0.9,
+   "alive_met": true
+  },
+  {
+   "window": "deep",
+   "lo": 120,
+   "hi": 240,
+   "decisions": 121,
+   "first_decision": 310,
+   "last_decision": 430,
+   "player_state_counts": {
+    "ALIVE": 121
+   },
+   "alive": 121,
+   "alive_fraction": 1.0,
+   "alive_gate": 0.9,
+   "alive_met": true
+  }
+ ],
+ "player_state_by_before_death": {
+  "30-59": {
+   "ALIVE": 11
+  },
+  "15-29": {
+   "ALIVE": 3,
+   "DYING": 7
+  }
+ },
+ "player_state_counts_trajectory": {
+  "ALIVE": 623,
+  "DYING": 54
+ },
+ "death_detection_lag": {
+  "death_decision": 125,
+  "trace_decisions": 126,
+  "probe": {
+   "last_non_dying_decision": 98,
+   "last_non_dying_player_state": 0,
+   "last_non_dying_name": [
+    "ALIVE",
+    "DYING"
+   ]
+  },
+  "last_ALIVE_decision": 98,
+  "frames_of_DYING_before_detection": 27,
+  "note": "frames_of_DYING_before_detection = death_decision - last decision whose player_state was ALIVE (decisions), i.e. the death-detection lag the prereg §2.1 S-dead asks to record"
+ },
+ "decisions_before_death_range": {
+  "n": 21,
+  "decisions_before_death_min": 20,
+  "decisions_before_death_max": 40,
+  "decisions_before_death_quantiles": {
+   "n": 21,
+   "mean": 30.0,
+   "median": 30.0,
+   "q1": 25.0,
+   "q3": 35.0,
+   "min": 20.0,
+   "max": 40.0,
+   "stdev": 6.2048
+  },
+  "frames_before_death_min": 40,
+  "frames_before_death_max": 80,
+  "sampled_decisions_min": 510,
+  "sampled_decisions_max": 530,
+  "death_decisions": [
+   125,
+   550
+  ],
+  "episodes_run": 2,
+  "episodes_rejected_early_death": 1,
+  "min_death_decision": 300
+ },
+ "early_death_episodes": 1,
+ "min_death_decision": 300,
+ "states": 21,
+ "p0": {
+  "state_level": {
+   "states": 21,
+   "p0a": {
+    "alive": 14,
+    "fraction": 0.666667,
+    "gate": 0.9,
+    "met": false,
+    "player_state_counts": {
+     "ALIVE": 14,
+     "DYING": 7
+    }
+   },
+   "p0b": {
+    "armed": 21,
+    "fraction": 1.0,
+    "gate": 0.5,
+    "met": true,
+    "bombs_remaining_counts": {
+     "3": 21
+    }
+   },
+   "p0c": {
+    "bomb1_branches": 378,
+    "bomb1_honoured": 378,
+    "bomb1_spent_amount_counts": {
+     "1": 252,
+     "2": 126
+    },
+    "bomb1_spent_one": 252,
+    "bomb1_spent_two_or_more": 126,
+    "bomb1_noop_due_to_invuln": 0,
+    "honoured_spent1_fraction": 0.666667,
+    "gate": 0.9,
+    "met": false
+   }
+  },
+  "by_H": {
+   "120": {
+    "H": 120,
+    "states": 21,
+    "diff_states": 8,
+    "fraction": 0.380952,
+    "gate": 0.2,
+    "met": true,
+    "equal_states": 13,
+    "worse_states": 0,
+    "critical": 0,
+    "critical_fraction": 0.0,
+    "delta_quantiles": {
+     "n": 21,
+     "mean": 27.8095,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 70.0,
+     "min": 0.0,
+     "max": 80.0,
+     "stdev": 36.4412
+    },
+    "best_bomb0_quantiles": {
+     "n": 21,
+     "mean": 92.1905,
+     "median": 120.0,
+     "q1": 50.0,
+     "q3": 120.0,
+     "min": 40.0,
+     "max": 120.0,
+     "stdev": 36.4412
+    },
+    "best_bomb1_quantiles": {
+     "n": 21,
+     "mean": 120.0,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "stdev": 0.0
+    },
+    "mean_alive_over_36": 120.0
+   },
+   "240": {
+    "H": 240,
+    "states": 21,
+    "diff_states": 8,
+    "fraction": 0.380952,
+    "gate": 0.2,
+    "met": true,
+    "equal_states": 13,
+    "worse_states": 0,
+    "critical": 0,
+    "critical_fraction": 0.0,
+    "delta_quantiles": {
+     "n": 21,
+     "mean": 73.5238,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 190.0,
+     "min": 0.0,
+     "max": 200.0,
+     "stdev": 96.0831
+    },
+    "best_bomb0_quantiles": {
+     "n": 21,
+     "mean": 166.4762,
+     "median": 240.0,
+     "q1": 50.0,
+     "q3": 240.0,
+     "min": 40.0,
+     "max": 240.0,
+     "stdev": 96.0831
+    },
+    "best_bomb1_quantiles": {
+     "n": 21,
+     "mean": 240.0,
+     "median": 240.0,
+     "q1": 240.0,
+     "q3": 240.0,
+     "min": 240.0,
+     "max": 240.0,
+     "stdev": 0.0
+    },
+    "mean_alive_over_36": 240.0
+   },
+   "600": {
+    "H": 600,
+    "states": 21,
+    "diff_states": 21,
+    "fraction": 1.0,
+    "gate": 0.2,
+    "met": true,
+    "equal_states": 0,
+    "worse_states": 0,
+    "critical": 0,
+    "critical_fraction": 0.0,
+    "delta_quantiles": {
+     "n": 21,
+     "mean": 333.7619,
+     "median": 199.0,
+     "q1": 187.0,
+     "q3": 550.0,
+     "min": 176.0,
+     "max": 560.0,
+     "stdev": 178.5259
+    },
+    "best_bomb0_quantiles": {
+     "n": 21,
+     "mean": 266.2381,
+     "median": 401.0,
+     "q1": 50.0,
+     "q3": 413.0,
+     "min": 40.0,
+     "max": 424.0,
+     "stdev": 178.5259
+    },
+    "best_bomb1_quantiles": {
+     "n": 21,
+     "mean": 600.0,
+     "median": 600.0,
+     "q1": 600.0,
+     "q3": 600.0,
+     "min": 600.0,
+     "max": 600.0,
+     "stdev": 0.0
+    },
+    "mean_alive_over_36": 600.0
+   }
+  },
+  "p0a_met": false,
+  "p0b_met": true,
+  "p0c_met": false,
+  "p0d_met_any": true,
+  "p0d_horizons_met": [
+   120,
+   240,
+   600
+  ],
+  "all_four_met": false
+ },
+ "verdict": {
+  "name": "S-dead",
+  "rule": "P0a < 90 % ALIVE: the window is still inside the death animation; re-collect with the next rung of the ladder (early -> late -> deep)",
+  "train_horizon": null,
+  "p0d_horizons_met": [
+   120,
+   240,
+   600
+  ]
+ },
+ "label_checks": {
+  "labels_36": 21,
+  "bomb1_press_honoured": 378,
+  "bomb1_press_ignored": 0,
+  "bomb1_spent_one": 252,
+  "bomb1_spent_two_or_more": 126,
+  "bomb1_spent_amounts": {
+   "1": 252,
+   "2": 126
+  },
+  "bomb1_noop_due_to_invuln": 0,
+  "bomb0_spent_a_bomb": 0,
+  "states_by_player_state": {
+   "ALIVE": 14,
+   "DYING": 7
+  },
+  "bomb1_anomalies": 0,
+  "states_without_a_bomb_left": 0
+ },
+ "bombs_remaining_counts": {
+  "3": 677
+ },
+ "decisions_before_death_counts": {
+  "40": 1,
+  "39": 1,
+  "38": 1,
+  "37": 1,
+  "36": 1,
+  "35": 1,
+  "34": 1,
+  "33": 1,
+  "32": 1,
+  "31": 1,
+  "30": 1,
+  "29": 1,
+  "28": 1,
+  "27": 1,
+  "26": 1,
+  "25": 1,
+  "24": 1,
+  "23": 1,
+  "22": 1,
+  "21": 1,
+  "20": 1
+ },
+ "nesting_verified": {
+  "H_max": 600,
+  "checked": {
+   "120": {
+    "actions": 36,
+    "mismatched_actions": 0,
+    "first_mismatch": null,
+    "direct_safe_actions": 27,
+    "derived_safe_actions": 27,
+    "label_wall_s": 2.6088
+   },
+   "240": {
+    "actions": 36,
+    "mismatched_actions": 0,
+    "first_mismatch": null,
+    "direct_safe_actions": 20,
+    "derived_safe_actions": 20,
+    "label_wall_s": 4.0685
+   }
+  },
+  "mismatches": 0,
+  "all_match": true,
+  "seed": 0,
+  "window_index": 12,
+  "episode": 1,
+  "decision": 510,
+  "frame": 9683
+ },
+ "cell": {
+  "status": "short",
+  "wall_s": 181.626,
+  "error": null,
+  "labels_sha256": "eab76a3733d120bc9eeb5325bb0b9fe749a2ccc7b92a59def7ec1c05f7951545",
+  "pass1_cost_s": {
+   "n": 2,
+   "mean": 4.3195,
+   "median": 4.3195,
+   "q1": 3.0228,
+   "q3": 5.6162,
+   "min": 1.726,
+   "max": 6.913,
+   "stdev": 3.6678
+  },
+  "pass2_cost_s": {
+   "n": 1,
+   "mean": 164.407,
+   "median": 164.407,
+   "q1": 164.407,
+   "q3": 164.407,
+   "min": 164.407,
+   "max": 164.407,
+   "stdev": null
+  },
+  "label_cost_s": {
+   "n": 21,
+   "mean": 7.2534,
+   "median": 7.1198,
+   "q1": 6.6124,
+   "q3": 7.5453,
+   "min": 5.3292,
+   "max": 10.5246,
+   "stdev": 1.2053
+  }
+ },
+ "labels_path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v8j0_earlybomb/smoke/labels_smoke_seed0_w12.jsonl"
+}

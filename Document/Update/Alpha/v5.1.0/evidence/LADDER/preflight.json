@@ -1,0 +1,89 @@
+{
+ "schema": "v510-ladder-preflight/1",
+ "runner": {
+  "path": "/mnt/d/WorkShop/Touhou_RL/tools/rl/v432_fork_arm.py",
+  "sha256": "ae43ec9c63fdf03a4672e511d929dbf8af94cb8ce70bf6219c4a93b014df547b",
+  "bytes": 89218
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "matches_prereg": true
+ },
+ "data_source": {
+  "path": "/root/v400-data/game",
+  "is_dir": true,
+  "entries": [
+   "&1",
+   "backup",
+   "log.txt",
+   "modern-files.txt",
+   "score.dat",
+   "score.dat.dirty-20261109-001521",
+   "score.dat.dirty-20261109-002226",
+   "score.dat.orig",
+   "th08.cfg",
+   "th08.cfg.dirty-20261109-001521",
+   "th08.cfg.orig",
+   "th08.dat",
+   "thbgm.dat"
+  ],
+  "th08_cfg_sha256": "48bf7621da5879ef5ec1392fcac2cc0a85c313912a24fb33b4cddccf0d28f07a"
+ },
+ "audio_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null,
+  "note": "the harness sets SDL_AUDIODRIVER=dummy and unsets DISPLAY/WAYLAND_DISPLAY before every runner call; the runner repeats it and regenerates+inspects th08.cfg per private data dir (build_private_data_dir, fail-closed)"
+ },
+ "python": {
+  "executable": "/root/v400-venv/bin/python",
+  "version": "3.10.12",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.2.6",
+  "cuda_available": true,
+  "device": "cpu (tools/rl/v431_arm_a.py Policy is a 106->64->18 MLP; the v4.4.0 runner ran it on cpu)"
+ },
+ "runner_constants": {
+  "DEFAULT_DECISIONS": 300,
+  "PREFIX_FRAMES": 8663,
+  "TARGET_FRAME": 8664,
+  "CHECKPOINTS_IN_PREFIX": 2165,
+  "N_CAND": 18,
+  "HIDDEN": 64,
+  "DECISION_FRAMES": 2,
+  "LEARNERS": [
+   "frozen",
+   "repair",
+   "terminal"
+  ],
+  "TRAIN_WINDOWS": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "DEV_WINDOWS": [
+   11,
+   12,
+   17,
+   18
+  ],
+  "GAMMA": 0.99,
+  "ENTROPY_BETA": 0.01,
+  "LR": 0.003,
+  "CLIP": 1.0,
+  "TERM_EMA_SPAN": 200,
+  "TERM_EMA_INIT": 0.5,
+  "REPO_resolved": "/mnt/d/WorkShop/Touhou_RL",
+  "PY_used_by_build_private_data_dir": "/root/v400-venv/bin/python"
+ },
+ "checks": {
+  "decisions_600_is_the_prereg_segment": 600,
+  "runner_defaults_untouched_300": true,
+  "engine_sha_matches": true,
+  "repo_resolves_to_worktree": true,
+  "data_source_present": true
+ },
+ "ok": true
+}

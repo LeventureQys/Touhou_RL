@@ -1,0 +1,697 @@
+{
+ "schema": "v8170-nobomb-summary/1",
+ "producer": "tools/rl/v8i0_nobomb.py (`--bomb-rule none` branch: the behaviour never spends a bomb)",
+ "created_at": "2026-11-22T14:40:29+0800",
+ "round": "v8.17.0 CONSERVE-001 — `none` branch (NOBOMB)",
+ "prereg": "Document/Update/Alpha/v8.17.0/PREREGISTRATION_CONSERVE_001.md",
+ "behaviour_policy": "v4.5.0 `S` stochastic, `--bomb-rule none` (fired = 0 always)",
+ "sampling": "900-decision budget, death-stop, last 20 decisions, 36-way labels at H=120/240/600",
+ "p0": {
+  "by_H": {
+   "120": {
+    "states": 600,
+    "armed": 600,
+    "armed_fraction": 1.0,
+    "p0a_met": true,
+    "diff_states_of_armed": 588,
+    "diff_fraction_of_armed": 0.98,
+    "p0b_met": true,
+    "critical_context": 12,
+    "critical_fraction_context": 0.02,
+    "delta_alive_frames": {
+     "n": 600,
+     "mean": 96.0667,
+     "median": 96.5,
+     "q1": 88.0,
+     "q3": 107.0,
+     "min": 0.0,
+     "max": 119.0,
+     "stdev": 17.5834
+    },
+    "by_bombs_remaining": {
+     "3": {
+      "states": 600,
+      "armed": 600,
+      "diff_states_of_armed": 588
+     },
+     "2": {
+      "states": 0,
+      "armed": 0,
+      "diff_states_of_armed": 0
+     },
+     "1": {
+      "states": 0,
+      "armed": 0,
+      "diff_states_of_armed": 0
+     },
+     "0": {
+      "states": 0,
+      "armed": 0,
+      "diff_states_of_armed": 0
+     }
+    }
+   },
+   "240": {
+    "states": 600,
+    "armed": 600,
+    "armed_fraction": 1.0,
+    "p0a_met": true,
+    "diff_states_of_armed": 588,
+    "diff_fraction_of_armed": 0.98,
+    "p0b_met": true,
+    "critical_context": 12,
+    "critical_fraction_context": 0.02,
+    "delta_alive_frames": {
+     "n": 600,
+     "mean": 213.6667,
+     "median": 216.5,
+     "q1": 208.0,
+     "q3": 227.0,
+     "min": 0.0,
+     "max": 239.0,
+     "stdev": 32.462
+    },
+    "by_bombs_remaining": {
+     "3": {
+      "states": 600,
+      "armed": 600,
+      "diff_states_of_armed": 588
+     },
+     "2": {
+      "states": 0,
+      "armed": 0,
+      "diff_states_of_armed": 0
+     },
+     "1": {
+      "states": 0,
+      "armed": 0,
+      "diff_states_of_armed": 0
+     },
+     "0": {
+      "states": 0,
+      "armed": 0,
+      "diff_states_of_armed": 0
+     }
+    }
+   },
+   "600": {
+    "states": 600,
+    "armed": 600,
+    "armed_fraction": 1.0,
+    "p0a_met": true,
+    "diff_states_of_armed": 588,
+    "diff_fraction_of_armed": 0.98,
+    "p0b_met": true,
+    "critical_context": 42,
+    "critical_fraction_context": 0.07,
+    "delta_alive_frames": {
+     "n": 600,
+     "mean": 565.2667,
+     "median": 576.0,
+     "q1": 567.0,
+     "q3": 586.0,
+     "min": 0.0,
+     "max": 599.0,
+     "stdev": 81.7692
+    },
+    "by_bombs_remaining": {
+     "3": {
+      "states": 600,
+      "armed": 600,
+      "diff_states_of_armed": 588
+     },
+     "2": {
+      "states": 0,
+      "armed": 0,
+      "diff_states_of_armed": 0
+     },
+     "1": {
+      "states": 0,
+      "armed": 0,
+      "diff_states_of_armed": 0
+     },
+     "0": {
+      "states": 0,
+      "armed": 0,
+      "diff_states_of_armed": 0
+     }
+    }
+   }
+  },
+  "bombs_at_death": {
+   "3": 36
+  },
+  "states_by_player_state": {
+   "DYING": 600
+  },
+  "verdict": {
+   "name": "train",
+   "p0a_gate": 0.5,
+   "p0b_gate": 0.2,
+   "horizons_reaching_gate": [
+    120,
+    240,
+    600
+   ],
+   "train_horizon": 120,
+   "rule": "the smallest H with P0a and P0b both met is the one to train with; S-nobomb if P0a fails everywhere (re-collect with --bomb-rule none); S-nodiff if P0a holds and no horizon reaches the P0b gate",
+   "p0a_all_met": true,
+   "p0_all_pass": true
+  },
+  "gate_note": "P0a/P0b are the gates; `critical` is context only (it cannot see a bomb that rescues a state to exactly H)"
+ },
+ "mechanism": {
+  "player_state": "every sampled state is DYING (player_state = 2)",
+  "deathbomb": "a bomb press on a DYING state is a deathbomb and costs TWO bombs (bombs_start 3 -> bombs_end 1, decrement_frame = 2)",
+  "bomb1_presses_honoured": 10584,
+  "bomb1_noop_due_to_invuln": 216,
+  "bomb0_spent_a_bomb": 0,
+  "bomb1_anomalies": 0
+ },
+ "train": {
+  "H": 120,
+  "states": 600,
+  "actions": 36,
+  "epochs": 200,
+  "lr": 0.001,
+  "batch": 256,
+  "arms": {
+   "A": {
+    "0": {
+     "final_train_bce": 0.060321,
+     "final_train_aux_bce": 0.135638,
+     "train_accuracy": 0.99,
+     "loss_first_epoch": 1.043287,
+     "loss_last_epoch": 0.128169,
+     "aux_positive_states": 588,
+     "wall_s": 141.351,
+     "ckpt_sha256": "58e7f8f50a5231ed716290cdb59b0a02cdb17498164c5398076419f2f8c151d6",
+     "ckpt_bytes": 39059
+    },
+    "1": {
+     "final_train_bce": 0.059073,
+     "final_train_aux_bce": 0.138113,
+     "train_accuracy": 0.99,
+     "loss_first_epoch": 1.01697,
+     "loss_last_epoch": 0.128175,
+     "aux_positive_states": 588,
+     "wall_s": 141.598,
+     "ckpt_sha256": "d97f3ec83558d0c714ea72ab0fd0b4b00b55d342f11677b9e4241b800cd95245",
+     "ckpt_bytes": 39059
+    },
+    "2": {
+     "final_train_bce": 0.059985,
+     "final_train_aux_bce": 0.136168,
+     "train_accuracy": 0.99,
+     "loss_first_epoch": 1.047347,
+     "loss_last_epoch": 0.128114,
+     "aux_positive_states": 588,
+     "wall_s": 141.633,
+     "ckpt_sha256": "9765a360d398e27184a2839e12a447e48a72471d48d5336f3288ffeb059bbd41",
+     "ckpt_bytes": 39059
+    }
+   },
+   "B": {
+    "0": {
+     "final_train_bce": 0.04895,
+     "final_train_aux_bce": null,
+     "train_accuracy": 0.99,
+     "loss_first_epoch": 0.695425,
+     "loss_last_epoch": 0.048955,
+     "aux_positive_states": 588,
+     "wall_s": 115.541,
+     "ckpt_sha256": "522b1a46486f9b275fcde95f7508c1f297980e4982d7d682c36f3203f1247f67",
+     "ckpt_bytes": 39059
+    },
+    "1": {
+     "final_train_bce": 0.048945,
+     "final_train_aux_bce": null,
+     "train_accuracy": 0.99,
+     "loss_first_epoch": 0.682657,
+     "loss_last_epoch": 0.048952,
+     "aux_positive_states": 588,
+     "wall_s": 118.003,
+     "ckpt_sha256": "8f9746ef4af96a7b919b94b4c18217ca598d11fe90df2b158b7261a68c41828f",
+     "ckpt_bytes": 39059
+    },
+    "2": {
+     "final_train_bce": 0.048936,
+     "final_train_aux_bce": null,
+     "train_accuracy": 0.99,
+     "loss_first_epoch": 0.69787,
+     "loss_last_epoch": 0.048943,
+     "aux_positive_states": 588,
+     "wall_s": 120.022,
+     "ckpt_sha256": "b44622eb4880068a25b106a13fdabe76f3f5989e1a1a1102ad04cbf7d9f39dee",
+     "ckpt_bytes": 39059
+    }
+   }
+  }
+ },
+ "eval": {
+  "episodes_per_cell": 1200,
+  "cells": 18,
+  "episodes_total": 21600,
+  "arms": {
+   "A": {
+    "d300": {
+     "episodes": 3600,
+     "survived": 3549,
+     "rate": 0.985833,
+     "per_seed": {
+      "0": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 1177,
+       "rate": 0.980833,
+       "bombs_used_total": 3600,
+       "wall_s": 1300.532
+      },
+      "1": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 1186,
+       "rate": 0.988333,
+       "bombs_used_total": 3600,
+       "wall_s": 1307.152
+      },
+      "2": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 1186,
+       "rate": 0.988333,
+       "bombs_used_total": 3600,
+       "wall_s": 1302.395
+      }
+     },
+     "bomb_usage": {
+      "episodes": 3600,
+      "bombs_used_counts": {
+       "3": 3600
+      },
+      "bombs_used_quantiles": {
+       "n": 3600,
+       "mean": 3.0,
+       "median": 3.0,
+       "q1": 3.0,
+       "q3": 3.0,
+       "min": 3.0,
+       "max": 3.0,
+       "stdev": 0.0
+      },
+      "episodes_using_1_or_2": 0,
+      "episodes_using_0": 0,
+      "episodes_using_3": 3600,
+      "first_bomb_decision": {
+       "n": 3600,
+       "mean": 0.0008,
+       "median": 0.0,
+       "q1": 0.0,
+       "q3": 0.0,
+       "min": 0.0,
+       "max": 1.0,
+       "stdev": 0.0289
+      },
+      "last_bomb_decision": {
+       "n": 0
+      },
+      "bomb_emits_total": 1074227
+     }
+    },
+    "d600": {
+     "episodes": 3600,
+     "survived": 616,
+     "rate": 0.171111,
+     "per_seed": {
+      "0": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 207,
+       "rate": 0.1725,
+       "bombs_used_total": 3600,
+       "wall_s": 2039.273
+      },
+      "1": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 197,
+       "rate": 0.164167,
+       "bombs_used_total": 3600,
+       "wall_s": 2024.122
+      },
+      "2": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 212,
+       "rate": 0.176667,
+       "bombs_used_total": 3600,
+       "wall_s": 2030.994
+      }
+     },
+     "bomb_usage": {
+      "episodes": 3600,
+      "bombs_used_counts": {
+       "3": 3600
+      },
+      "bombs_used_quantiles": {
+       "n": 3600,
+       "mean": 3.0,
+       "median": 3.0,
+       "q1": 3.0,
+       "q3": 3.0,
+       "min": 3.0,
+       "max": 3.0,
+       "stdev": 0.0
+      },
+      "episodes_using_1_or_2": 0,
+      "episodes_using_0": 0,
+      "episodes_using_3": 3600,
+      "first_bomb_decision": {
+       "n": 3600,
+       "mean": 0.0006,
+       "median": 0.0,
+       "q1": 0.0,
+       "q3": 0.0,
+       "min": 0.0,
+       "max": 1.0,
+       "stdev": 0.0236
+      },
+      "last_bomb_decision": {
+       "n": 0
+      },
+      "bomb_emits_total": 1708143
+     }
+    },
+    "d900": {
+     "episodes": 3600,
+     "survived": 71,
+     "rate": 0.019722,
+     "per_seed": {
+      "0": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 26,
+       "rate": 0.021667,
+       "bombs_used_total": 3600,
+       "wall_s": 2132.261
+      },
+      "1": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 18,
+       "rate": 0.015,
+       "bombs_used_total": 3600,
+       "wall_s": 2108.637
+      },
+      "2": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 27,
+       "rate": 0.0225,
+       "bombs_used_total": 3600,
+       "wall_s": 2121.452
+      }
+     },
+     "bomb_usage": {
+      "episodes": 3600,
+      "bombs_used_counts": {
+       "3": 3600
+      },
+      "bombs_used_quantiles": {
+       "n": 3600,
+       "mean": 3.0,
+       "median": 3.0,
+       "q1": 3.0,
+       "q3": 3.0,
+       "min": 3.0,
+       "max": 3.0,
+       "stdev": 0.0
+      },
+      "episodes_using_1_or_2": 0,
+      "episodes_using_0": 0,
+      "episodes_using_3": 3600,
+      "first_bomb_decision": {
+       "n": 3600,
+       "mean": 0.0006,
+       "median": 0.0,
+       "q1": 0.0,
+       "q3": 0.0,
+       "min": 0.0,
+       "max": 1.0,
+       "stdev": 0.0236
+      },
+      "last_bomb_decision": {
+       "n": 0
+      },
+      "bomb_emits_total": 1787827
+     }
+    }
+   },
+   "B": {
+    "d300": {
+     "episodes": 3600,
+     "survived": 3540,
+     "rate": 0.983333,
+     "per_seed": {
+      "0": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 1173,
+       "rate": 0.9775,
+       "bombs_used_total": 3600,
+       "wall_s": 1305.653
+      },
+      "1": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 1185,
+       "rate": 0.9875,
+       "bombs_used_total": 3600,
+       "wall_s": 1288.893
+      },
+      "2": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 1182,
+       "rate": 0.985,
+       "bombs_used_total": 3600,
+       "wall_s": 1283.421
+      }
+     },
+     "bomb_usage": {
+      "episodes": 3600,
+      "bombs_used_counts": {
+       "3": 3600
+      },
+      "bombs_used_quantiles": {
+       "n": 3600,
+       "mean": 3.0,
+       "median": 3.0,
+       "q1": 3.0,
+       "q3": 3.0,
+       "min": 3.0,
+       "max": 3.0,
+       "stdev": 0.0
+      },
+      "episodes_using_1_or_2": 0,
+      "episodes_using_0": 0,
+      "episodes_using_3": 3600,
+      "first_bomb_decision": {
+       "n": 3600,
+       "mean": 0.0,
+       "median": 0.0,
+       "q1": 0.0,
+       "q3": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "stdev": 0.0
+      },
+      "last_bomb_decision": {
+       "n": 0
+      },
+      "bomb_emits_total": 1079131
+     }
+    },
+    "d600": {
+     "episodes": 3600,
+     "survived": 666,
+     "rate": 0.185,
+     "per_seed": {
+      "0": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 217,
+       "rate": 0.180833,
+       "bombs_used_total": 3600,
+       "wall_s": 2030.416
+      },
+      "1": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 231,
+       "rate": 0.1925,
+       "bombs_used_total": 3600,
+       "wall_s": 2063.71
+      },
+      "2": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 218,
+       "rate": 0.181667,
+       "bombs_used_total": 3600,
+       "wall_s": 1999.318
+      }
+     },
+     "bomb_usage": {
+      "episodes": 3600,
+      "bombs_used_counts": {
+       "3": 3600
+      },
+      "bombs_used_quantiles": {
+       "n": 3600,
+       "mean": 3.0,
+       "median": 3.0,
+       "q1": 3.0,
+       "q3": 3.0,
+       "min": 3.0,
+       "max": 3.0,
+       "stdev": 0.0
+      },
+      "episodes_using_1_or_2": 0,
+      "episodes_using_0": 0,
+      "episodes_using_3": 3600,
+      "first_bomb_decision": {
+       "n": 3600,
+       "mean": 0.0,
+       "median": 0.0,
+       "q1": 0.0,
+       "q3": 0.0,
+       "min": 0.0,
+       "max": 0.0,
+       "stdev": 0.0
+      },
+      "last_bomb_decision": {
+       "n": 0
+      },
+      "bomb_emits_total": 1713933
+     }
+    },
+    "d900": {
+     "episodes": 3600,
+     "survived": 75,
+     "rate": 0.020833,
+     "per_seed": {
+      "0": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 27,
+       "rate": 0.0225,
+       "bombs_used_total": 3600,
+       "wall_s": 2107.298
+      },
+      "1": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 26,
+       "rate": 0.021667,
+       "bombs_used_total": 3600,
+       "wall_s": 2099.352
+      },
+      "2": {
+       "status": "complete",
+       "episodes": 1200,
+       "survived": 22,
+       "rate": 0.018333,
+       "bombs_used_total": 3600,
+       "wall_s": 2120.225
+      }
+     },
+     "bomb_usage": {
+      "episodes": 3600,
+      "bombs_used_counts": {
+       "3": 3600
+      },
+      "bombs_used_quantiles": {
+       "n": 3600,
+       "mean": 3.0,
+       "median": 3.0,
+       "q1": 3.0,
+       "q3": 3.0,
+       "min": 3.0,
+       "max": 3.0,
+       "stdev": 0.0
+      },
+      "episodes_using_1_or_2": 0,
+      "episodes_using_0": 0,
+      "episodes_using_3": 3600,
+      "first_bomb_decision": {
+       "n": 3600,
+       "mean": 0.0003,
+       "median": 0.0,
+       "q1": 0.0,
+       "q3": 0.0,
+       "min": 0.0,
+       "max": 1.0,
+       "stdev": 0.0167
+      },
+      "last_bomb_decision": {
+       "n": 0
+      },
+      "bomb_emits_total": 1770687
+     }
+    }
+   }
+  }
+ },
+ "baselines": {
+  "v830_S_never_bombs": {
+   "300": 0.999444,
+   "600": 0.194444,
+   "900": 0.006111
+  },
+  "v860_rule_supervision": {
+   "300": 0.999444,
+   "600": 0.295833,
+   "900": 0.029444
+  },
+  "r5_script_rule": {
+   "300": 1.0,
+   "600": 0.7711,
+   "900": 0.1761
+  }
+ },
+ "verdict": "S-weak: P0a 100 % and P0b 98.0 % (the labels CAN express a bomb's value), but P1 fails (B d600 18.500 % <= 19.444 %) and P3 fails (0/3,600 episodes spend only 1-2 bombs: every episode spends all three)",
+ "artifacts": {
+  "nobomb_stats.json": {
+   "sha256": "a4eae4ae859ca66830f0b4af8428ad9b97e66c1a0cae37b32a742d92fd56c7dc",
+   "bytes": 58651
+  },
+  "nobomb_labels_nobomb.jsonl": {
+   "sha256": "df1d2e944e42b6047c79d1a07cce5c8d419c52d103a6b96838b7870c23b31dc2",
+   "bytes": 19628830
+  },
+  "nobomb_train_summary.json": {
+   "sha256": "27bfcd5aa4b7a9144a136b5f8da2657e9493700b5278af9cc8e08af1a6c923fc",
+   "bytes": 4969
+  },
+  "nobomb_diagnostics.json": {
+   "sha256": "97591e7f5fc6f916bd6123fb8e84e11974afe246f915c932acff620ce7bffa0d",
+   "bytes": 35216
+  },
+  "nobomb_bomb_usage.json": {
+   "sha256": "584c891117babaa3e9ce2554bda767316f7deb15211f72b582087c42cbfb76ad",
+   "bytes": 4301
+  },
+  "nobomb_fidelity_d3.json": {
+   "sha256": "ac1e2ad7e7faf468c13351727fe87a9ea20fdc0269f7b92ec1c16c9fd994b5c0",
+   "bytes": 26700
+  }
+ },
+ "deviations": [
+  "the first eval batch (18 cells) was void: the eval branch passed no --tag, main() built one tag from the current second, all 18 shared one data dir and the AGENTS.md §9.3 mute gate / FileNotFoundError aborted them (episodes_total = 0); rerun with per-cell tags",
+  "the first collect smoke aborted rc=4: v8h0 assumed a single bomb decrement per press, but the deathbomb spends two; the accounting now accepts any decrement >= 1 and names the >= 2 case `spent_deathbomb_2` (the fail-closed door is kept)",
+  "arm A's aux target is the label's best-bomb decision (argmax_c max(alive[2c], alive[2c+1]) then alive[2c+1] > alive[2c]), not the 25 px rule bit (the behaviour never bombs in this branch)",
+  "`critical` is not a gate this round (it mis-scores a bomb that rescues a state to exactly H)",
+  "nobomb_stats.json's merged label_checks.bomb1_spent_two_or_more is null (the merge key list predates the field); the per-cell values are correct (10,584)"
+ ]
+}

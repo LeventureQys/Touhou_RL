@@ -1,0 +1,206 @@
+{
+  "schema": "v420-a1-safe-set-full/1",
+  "purpose": "T08 corpus expansion (A1-E): the ONLY change against configs/v420/a1-safe-set-full.json is the state source (a denser pre-death offset grid on the SAME 50 TRAIN seeds 3042-3091) and the output/work paths. Everything else - 18 candidates, H=120, the frozen A0 student 96cb219e..., the env role, the fail-closed unknown policy, the |S| arithmetic and the per-state shard protocol - is byte-for-byte the full pass. The goal is >=600 proper states with ZERO state-level overlap against the frozen 200, so that the set-supervision round-3 arm can test whether its generalisation gap is a data-scale effect.",
+  "owner": "T08",
+  "created_by_task": "T08 corpus expansion (A1-E) after SETLOSS_FORM.md branch 2",
+  "previous_corpus": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/full/a1_safe_set_full.json",
+    "sha256": null,
+    "sha256_note": "not pinned here on purpose: the plan phase measures the digest and freezes it into states_frozen.json (previous_corpus.sha256), and the merge re-checks that the same file is still in place. A guessed pin would be worse than a measured digest.",
+    "role": "the frozen 200-state / 178-proper A1 corpus this pass must NOT duplicate at the state level",
+    "state_overlap_allowed": 0,
+    "trajectory_overlap": "the 50 TRAIN seeds 3042-3091 are the same 50 trajectories by design (spec section 5.2 recommends a larger offset grid on the existing seeds); only the state-level overlap is required to be zero, and the plan phase refuses a run that duplicates any (seed, decision_frame)"
+  },
+  "local_config": "configs/v420/local.json",
+  "config_path": "configs/v420/a1-safe-set-expand.json",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "engine_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "work_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/expand",
+  "script_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_expand",
+
+  "contract": "v420-contract/1",
+  "obs_contract": "obs-v420-2f",
+  "decision_frames": 2,
+  "commit_frames": 2,
+  "candidates": 18,
+  "rollout_policy": "student",
+  "role": "env",
+  "role_note": "identical to the full pass: obs-v3 is built from pixels, so the student continuation runs in role=env under xvfb-run -a -s \"-screen 0 1024x768x24\". The shadow role has no renderer and cannot produce the pixels obs-v3 needs (measured, A1_SAFE_SET_FULL.md 2.3).",
+  "stage": 0,
+  "difficulty": 1,
+  "team": 0,
+
+  "horizon_frames": 120,
+  "horizon_note": "unchanged from the full pass: H=120 frames per arm, 2-frame decisions, the candidate applied for exactly 2 frames, then the frozen A0 student's own 2-frame closed loop. Terminals: first death, local stage clear, or H reached.",
+
+  "student_checkpoint": ".tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+  "student_checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+  "student_checkpoint_note": "the same frozen A0 (B0, 731,802 parameters) the full pass used; the sha256 is re-checked by every probe/arm shard.",
+
+  "data_template_source": "/root/v400-data/game",
+  "data_template_note": "read-only source of the engine data directory; the private template symlinks th08.dat/thbgm.dat and copies every writable file. /root/v400-data is never written.",
+  "readonly_probe_paths": [
+    "/root/v400-data/game/score.dat",
+    "/root/v400-data/game/th08.cfg",
+    "/root/v400-data/game/modern-files.txt"
+  ],
+
+  "probe": {
+    "max_frames": 6000,
+    "note": "unchanged. The 50 A0 traces of the full pass are REUSED byte-for-byte (copied into work_dir/student_traces and their sha256 recorded in the merge provenance); the probe phase is not re-run, so the deaths the states are placed relative to are literally the same recorded deaths."
+  },
+  "reuse_previous_traces": {
+    "used": true,
+    "from": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T08/full/student_traces",
+    "why": "same A0 checkpoint, same engine sha256, same probe rule: re-recording them would only add engine hours, and the full pass already froze the first-death frames these states are defined against",
+    "verified_by": "every arm and every plan state re-checks prefix.hash_at(decision_frame) == expected_hash, and the merge records each trace file's sha256"
+  },
+
+  "states_total": 750,
+  "seed_source": {
+    "partition": "train",
+    "seeds": [
+      3042, 3043, 3044, 3045, 3046, 3047, 3048, 3049, 3050, 3051,
+      3052, 3053, 3054, 3055, 3056, 3057, 3058, 3059, 3060, 3061,
+      3062, 3063, 3064, 3065, 3066, 3067, 3068, 3069, 3070, 3071,
+      3072, 3073, 3074, 3075, 3076, 3077, 3078, 3079, 3080, 3081,
+      3082, 3083, 3084, 3085, 3086, 3087, 3088, 3089, 3090, 3091
+    ],
+    "count": 50,
+    "why": "the same 50 D3-used TRAIN seeds the full pass used, so no state sits on a development seed (1000-1019) or a confirm seed (61000-61499). 50 ancestors x 15 offsets = 750 states, i.e. 50 ancestors against a floor of 10.",
+    "never_read": "60000-60199 (legacy reserved) and 61000-61499 (confirm) are never read; only 3042-3091 are used as states",
+    "partition_check": "contracts.assert_seed_allowed(seed, 'train') is asserted per seed in the plan, in every arm shard and again in the merge"
+  },
+
+  "offsets": [36, 42, 48, 54, 66, 72, 78, 84, 96, 102, 108, 114, 126, 132, 138],
+  "states_per_seed": 15,
+  "offset_note": "the SAME pre-registered sampling rule (N frames before the recorded first death) on a DENSER grid inside the window the pilot measured: every offset is a multiple of 6 in [36,138] and none of the full pass's four offsets (30/60/90/120) is reused, because reusing one would duplicate a frozen state. The window is not widened into the region the pilot measured at 46.2% discrimination (165-301 frames) or the 11.1% fixed-grid region; the semantics of the grid (pre-death offsets, floored to the 2-frame decision grid) are unchanged.",
+  "state_frame_formula": "decision_frame = floor_to_2(first_death_frame(seed) - offset)",
+  "floor": "every state frame is floored to the 2-frame decision grid (floor_to_2)",
+  "dedup": "no two states of this pass share (seed, decision_frame), and no state of this pass may equal any of the frozen 200 states (the plan refuses both)",
+  "sampling_rule": {
+    "frozen_before_any_engine_run": true,
+    "order": "for each TRAIN seed in seed_source.seeds (3042..3091 ascending), for each offset in offsets (36,42,48,54,66,72,78,84,96,102,108,114,126,132,138 ascending), one state at floor_to_2(first_death_frame(seed) - offset); state index = seed_index * 15 + offset_index, so index 0 is (3042, offset 36) and index 749 is (3091, offset 138)",
+    "stratum_names": "train_proximate_offset36 .. train_proximate_offset138 - fifteen strata of 50 states each, so every per-offset rate has denominator 50",
+    "floor": "every state frame is floored to the 2-frame decision grid (floor_to_2); the actual offset recorded per state (death_frame - decision_frame) is the nominal offset or one frame more",
+    "dedup": "no two states share (seed, decision_frame) and none collides with the frozen 200 (checked against previous_corpus before anything runs)",
+    "fallback": "there is no fallback: a seed whose recorded trace has no first death, or whose floored frame is < 40 or beyond the trace, is a hard failure that refuses the whole plan",
+    "no_reselection": "after states_frozen.json is written the state list is never edited; a shard that fails is rerun on the same frozen list, and a state whose arms cannot all be judged stays in the report as invalid",
+    "forbidden": [
+      "the fixed frame grid (frames 400/800/1200): the pilot measured 1/9 = 11.1% discrimination there",
+      "dev seeds 1000-1019 as a state source",
+      "confirm seeds 61000-61499 and legacy 60000-60199: never read",
+      "post-hoc selection of states after seeing their |S|",
+      "re-using any of the frozen 200 (seed, decision_frame) pairs"
+    ]
+  },
+  "fallback": {
+    "used": false,
+    "rule": "there is no fallback in this pass; a seed whose trace is unusable is a hard failure and is named"
+  },
+  "no_reselection": "after states_frozen.json is written the state list is never edited; a failing state shard is rerun on the identical argv and stays invalid if it still fails",
+
+  "seed_policy": {
+    "train": "3042-3091 (train partition 1..49999 excluding 1000-1099 and 60000-60199)",
+    "dev": "1000-1019 is NOT used as a state source by this pass",
+    "confirm": "61000-61499 is never read",
+    "legacy_reserved": "60000-60199 is never read",
+    "note": "contracts.assert_seed_allowed(seed, 'train') per seed"
+  },
+
+  "unknown_policy": {
+    "fail_closed": true,
+    "rule": "an unknown arm never becomes engine_alive and never becomes engine_death; it is left out of |S| and counted in unknown_arms with its error string",
+    "discriminating_rule": "a state counts as discriminating only when every one of its 18 arms carries a valid verdict (no unknown) and 0 < |S| < 18",
+    "invalid_rule": "a state is invalid when at least one of its 18 arms is unknown, when fewer than 18 verdicts exist, when a prefix HASH mismatch occurred, or when the shard itself failed",
+    "all_unknown_rule": "a state whose 18 arms are all unknown is reported as invalid and excluded"
+  },
+
+  "safe_set_definition": {
+    "|S|": "number of candidates among 0..17 whose verdict is engine_alive or executed (contracts.safe_action_set); engine_death and unknown are never members",
+    "buckets": {
+      "|S| = 18": "all 18 candidates survived the horizon under this continuation",
+      "1 < |S| < 18": "2..17 candidates survived",
+      "|S| = 1": "exactly one candidate survived",
+      "|S| = 0": "no candidate survived (all engine_death) - not a usable safe set"
+    },
+    "note": "unchanged from the full pass; the proper bucket is |S|=1 plus 1<|S|<18 with the fail-closed requirement that all 18 arms are valid, and for the set-supervision filter only 2..17 is kept"
+  },
+
+  "decision_rule": {
+    "pre_registered": true,
+    "proper_states_min": 600,
+    "proper_states_min_note": "the expansion target of T08-corpus-expansion-spec.md section 2: 178 proper -> >= 600 proper. The floor is applied to THIS pass's proper count only (the frozen 200 states are not reused), and a shortfall is reported as a shortfall, never rounded up.",
+    "ancestors_min": 10,
+    "unknown_share_max": 0.0,
+    "invalid_share_max": 0.0,
+    "overlap_max": 0,
+    "dataset_usable_statement": "the expanded A1 dataset is usable for the round-3 training step when proper_states >= 600, distinct training ancestors >= 10, the state-level overlap against the frozen 200 is 0, and the unknown and invalid shares are 0 (fail-closed).",
+    "not_capability_evidence": "this pass is label generation: no score, no clear rate, no generalisation measurement and no G420-1 pass"
+  },
+
+  "repeat_arms": [
+    {"state_index": 0, "cand": 0},
+    {"state_index": 374, "cand": 9},
+    {"state_index": 749, "cand": 17},
+    {"state_index": 612, "cand": 4}
+  ],
+  "repeat_note": "four (state, candidate) pairs are run twice in the same process; the per-frame HASH trace digest, the verdict and the death frame must all match",
+
+  "cost_model": {
+    "measured_in_full_pass": {
+      "per_arm_s": {"min": 7.182, "p50": 12.264, "mean": 12.864, "p90": 18.358, "max": 25.709},
+      "arms_3600_in_process_h": 12.8645,
+      "workers_3_elapsed_h": 5.0068,
+      "per_state_wall_s_3_workers": 90.13,
+      "source": "evidence/T08/A1_SAFE_SET_FULL.md (3,600 arms, 200 states, 3 workers)"
+    },
+    "this_pass_arithmetic": {
+      "states": 750,
+      "arms": 13500,
+      "in_process_h": 48.24,
+      "workers_3_elapsed_h": 18.78,
+      "note": "arithmetic from the measured per-arm mean and the measured 3-worker state throughput; the run reports the measured wall clock next to it"
+    },
+    "budget_note": "v4.2.0 budget is a 96 h wall cap; ~21.1 h was used before this pass, so +18.8 h lands near 40 percent. The spec's own estimate was 15.0 h for 600 states; 750 states is the over-provision that makes >=600 proper likely on the first wave."
+  },
+  "budget": {
+    "outer_branch_frames_cap": 1500000,
+    "teacher_queries_cap": 650000,
+    "note": "v4.2.0 README section 8. This pass spends zero teacher queries and at most 750 x 18 x 120 = 1,620,000 outer branch frames on paper; death arms stop early, and the measured spent total is reported. Prefix replays are recorded separately because they replay an already-recorded trajectory."
+  },
+
+  "command_policy": {
+    "max_wall_s": 600,
+    "workers": 3,
+    "worker_note": "three worker processes at most, each running one state per command (18 arms). Every command's argv, exit code, wall clock and the host load average at start/end are appended to logs/shards.tsv by run_state.sh.",
+    "shard": "one state per command; a state is the shard unit",
+    "retry": "a shard that fails is retried serially with the identical argv; the frozen state list is never edited",
+    "process_cleanup": "cleanup is by OWN pid only: every worker writes its own pid and pgid to logs/pids.tsv, and a stale process is killed only after its pid and argv have been printed and checked. Pattern-matching kills (pkill -f, name+etime matches) are forbidden.",
+    "no_xvfb_of_its_own": "the pass starts no Xvfb outside the per-command xvfb-run it launches (one per command, its own process group)"
+  },
+
+  "required_in_evidence": [
+    "the new state count, the state-level overlap count against the frozen 200, and the trajectory overlap count",
+    "the |S| histogram 0..18, the four ratios and the proper count with its Wilson interval",
+    "the per-offset table (fifteen strata of 50)",
+    "every unknown arm and every invalid state with its reason",
+    "the per-arm quantiles and the total wall clock",
+    "the training / holdout split of the proper states (ancestor disjoint, holdout_modulus 5, remainder 4)",
+    "the holdout set-hit rate with its uniform-random reference and the holdout L_set",
+    "the collapse fingerprint of the 20 DIAG episodes (distinct lengths, NE share)",
+    "the two-ruler 40-episode dev measurement with stage_clear",
+    "the D1-D6 verdicts and which of the five branches holds",
+    "the statement that this is not R1 and that it is single-seed / n=20 with no interval"
+  ],
+
+  "notes": [
+    "no training happens in this pass; the only writes are work_dir, .tmp_v420_expand, this config and (later) the T08 evidence files",
+    "the teacher is never queried: teacher_queries = 0",
+    "the states are label positions on the frozen student's own recorded trajectories; they are not an evaluation set",
+    "this pass is not G420-1 and produces no capability evidence"
+  ]
+}

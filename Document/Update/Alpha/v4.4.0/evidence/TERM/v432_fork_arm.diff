@@ -1,0 +1,341 @@
+--- v432_fork_arm.py (before v4.4.0)
++++ v432_fork_arm.py (v4.4.0)
+@@ -36,6 +36,27 @@
+ model, 18 candidates, 2 frames per decision, 300-decision cap, windows and gate.
+ ``frozen`` is the default, so every command written for v4.3.2 reproduces its
+ ``return_decisions`` / ``frames`` / ``first_death_offset`` bit for bit.
++
++``--learner terminal`` (v4.4.0 TERM-001, added 2026-11-21)
++---------------------------------------------------------
++The single factor of ``PREREGISTRATION_TERM_001.md`` §2: **the reward only, and
++only the reward**.  Every decision pays ``r_t = 0``; the terminal decision pays
++``r_T = 1`` **iff** the episode walked all 300 decisions (a full-segment
++success).  A death therefore gives an all-zero reward vector.  Returns-to-go are
++§2's same recursion (``gamma = 0.99``), so ``G_t = gamma^(T-t)`` on a success and
++``0`` on a failure — the advantage carries the success down the whole episode.
++Everything else is v4.3.3's ``repair``: per-episode ``(G-mean)/(std+1e-8)``
++standardisation, entropy bonus ``beta = 0.01``, Adam ``lr = 3e-3``, grad clip
++``1.0``, no EMA baseline.
++
++One thing §2's note requires explicitly: when an episode's ``std(G) < 1e-8``
++(this reward makes that exactly the *failed* episodes — a success has
++``G_t = gamma^(T-t)``, which is never constant) standardisation degenerates to
++zero advantage, so that episode switches to §2's allowed sliding baseline
++``b`` = the EMA of the success rate over the recent 200 episodes:
++``Gnorm_t = (G_t - b) / (b(1-b) + 1e-8)``.  Every such episode is counted
++(``stats["terminal"]["degenerate_episodes"]``) and §3.3's S-degenerate threshold
++is applied to that count in the run record, never here.
+ 
+ Red lines this file keeps (all frozen elsewhere, imported, never re-implemented)
+ -------------------------------------------------------------------------------
+@@ -131,11 +152,19 @@
+ MAX_PARENTS = 4               # §3.1 has four train windows; also the hard cap
+ 
+ # -- v4.3.3 REPAIR-001 §2: the single factor, and only under --learner repair
+-LEARNERS = ("frozen", "repair")
++LEARNERS = ("frozen", "repair", "terminal")
+ GAMMA = 0.99                  # §2 returns-to-go discount
+ ENTROPY_BETA = 0.01           # §2 entropy bonus
+ GNORM_EPS = 1e-8              # §2 (G - mean) / (std + 1e-8)
+ GNORM_STD_UNBIASED = True     # torch.std default (correction=1); recorded per run
++
++# -- v4.4.0 TERM-001 §2: the terminal reward, only under --learner terminal.
++# The reward is the *only* thing §2 changes; the update rule is repair's.
++TERMINAL_SUCCESS_REWARD = 1.0     # r_T = 1 iff all 300 decisions were walked
++TERM_EMA_SPAN = 200               # §2 note: "the recent 200 episodes' success rate"
++TERM_EMA_ALPHA = 2.0 / (TERM_EMA_SPAN + 1.0)   # span-200 EMA: 0.009950…
++TERM_EMA_INIT = 0.5               # neutral prior (no episode observed yet)
++TERM_DEGENERATE_STD = GNORM_EPS   # §2 note: "when this episode's std < 1e-8"
+ 
+ DEFAULT_TIMEOUT = 300.0
+ 
+@@ -1017,13 +1046,98 @@
+             "eps": eps, "normed": normed}
+ 
+ 
++def terminal_rewards(rewards: Sequence[float],
++                     decisions: int) -> dict[str, Any]:
++    """v4.4.0 TERM-001 §2: replace the per-decision reward with one terminal one.
++
++    ``rewards`` is :func:`run_episode`'s v4.3.2/v4.3.3 reward list, whose
++    construction is fixed by that function: one ``1.0`` per decision that
++    survived, plus a final ``0.0`` on the decision that died.  Therefore
++    ``len(rewards) == decisions and rewards[-1] == 1.0`` is *exactly* "the child
++    walked all ``decisions`` decisions", i.e. §2's full-segment success.  The
++    returned vector is §2's definition, not a rescaling of the old one:
++
++    * success: ``[0.0] * (n-1) + [1.0]``  → ``G_t = gamma^(T-t)``;
++    * failure: ``[0.0] * n``              → ``G_t = 0`` for every ``t``.
++
++    Nothing here touches the frozen/repair path: ``run_episode`` is unchanged and
++    its ``rewards`` list keeps its v4.3.2 meaning for every learner.
++    """
++
++    n = len(rewards)
++    if n == 0:
++        raise ForkError("cannot build a terminal reward for an empty episode")
++    if n > int(decisions):
++        raise ForkError(f"terminal: {n} decision rewards exceeds the "
++                        f"{int(decisions)}-decision cap")
++    success = bool(n == int(decisions) and float(rewards[-1]) == 1.0)
++    out = [0.0] * n
++    if success:
++        out[-1] = TERMINAL_SUCCESS_REWARD
++    return {"rewards": out, "success": success, "n": n, "decisions": int(decisions),
++            "source": "run_episode's per-decision rewards (1 survived / 0 died)"}
++
++
++def ema_baseline(previous: float, success: bool, *,
++                 alpha: float = TERM_EMA_ALPHA) -> float:
++    """§2's sliding baseline: the EMA of the per-episode success indicator."""
++
++    return (1.0 - float(alpha)) * float(previous) + float(alpha) * (
++        1.0 if success else 0.0)
++
++
++def normalise_returns_ema(g: Sequence[float], b: float, *,
++                          eps: float = GNORM_EPS) -> dict[str, Any]:
++    """``(G_t - b) / (b(1-b) + eps)`` — §2's degenerate-``std`` fallback."""
++
++    denominator = float(b) * (1.0 - float(b)) + float(eps)
++    return {"mean": float(b), "std": None, "n": len(g), "eps": float(eps),
++            "b": float(b), "denominator": denominator,
++            "normed": [(float(x) - float(b)) / denominator for x in g]}
++
++
+ def learner_config(learner: str) -> dict[str, Any] | None:
+-    """The exact arithmetic of ``--learner repair`` (v4.3.3 REPAIR-001 §2).
++    """The exact arithmetic of ``--learner repair`` / ``--learner terminal``.
+ 
+     Recorded verbatim into every run summary so a result file can never be read
+     against the wrong update rule.
+     """
+ 
++    if learner == "terminal":
++        return {
++            "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
++            "reward": "r_t = 0 on every decision; r_T = 1 iff the episode walked "
++                      "all 300 decisions (full-segment success); a death gives an "
++                      "all-zero reward vector for the whole episode",
++            "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last "
++                             "decision; so G_t = gamma^(T-t) on a success, 0 on a "
++                             "failure",
++            "gamma": GAMMA,
++            "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
++            "normalisation_std_unbiased": GNORM_STD_UNBIASED,
++            "normalisation_std_call": "unbiased sample std (correction=1, "
++                                      "numpy ddof=1, torch.std default); std=0 when "
++                                      "the episode has a single decision",
++            "normalisation_eps": GNORM_EPS,
++            "degenerate_rule": "iff this episode's std(G) < 1e-8 (with this reward "
++                               "that is exactly the all-zero / failed episode) the "
++                               "episode uses (G_t - b) / (b(1-b) + 1e-8) instead, "
++                               "with b = the EMA of the success indicator",
++            "degenerate_std_threshold": TERM_DEGENERATE_STD,
++            "ema_span": TERM_EMA_SPAN, "ema_alpha": TERM_EMA_ALPHA,
++            "ema_init": TERM_EMA_INIT,
++            "ema_update_order": "b is read (used) before this episode's outcome is "
++                                "folded in; b covers the episodes before this one",
++            "entropy_beta": ENTROPY_BETA,
++            "entropy": "mean of torch.distributions.Categorical(logits).entropy() "
++                       "over the episode's decisions",
++            "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
++            "optimizer": {"name": "Adam", "lr": LR, "clip_grad_norm": CLIP},
++            "ema_baseline": None,
++            "unchanged": "observation, model, 18 candidates, 2 frames per decision, "
++                         "300-decision cap, windows, gate; the update rule is "
++                         "v4.3.3 repair with only the reward replaced",
++        }
+     if learner != "repair":
+         return None
+     return {
+@@ -1057,7 +1171,9 @@
+     frozen block from ``v431_arm_a.main``:257-302 (mean logp,
+     ``adv=(ret-baseline)/decisions``, EMA 0.95/0.05, Adam lr, clip 1.0) with
+     lr = §3.2's 3e-3, byte for byte; ``--learner repair`` is §2 of
+-    ``PREREGISTRATION_REPAIR_001.md`` and nothing else.
++    ``PREREGISTRATION_REPAIR_001.md`` and nothing else; ``--learner terminal`` is
++    §2 of ``PREREGISTRATION_TERM_001.md`` — repair's update with the reward
++    replaced by ``r_T = 1`` iff the full 300-decision segment was walked.
+     """
+ 
+     mode = args.mode
+@@ -1104,9 +1220,10 @@
+     stats: dict[str, Any] = {"updates": 0, "loss_last": None,
+                              "baseline_last": 0.0, "grad_norm_last": None}
+     training = not args.eval_only
+-    # ``--learner repair`` only: the decision-time entropies of the episode being
+-    # built.  Cleared at decision 0 and consumed by ``learn``, so it never holds
+-    # more than one episode's graph.  Empty (and unused) under ``frozen``.
++    # ``--learner repair`` / ``--learner terminal`` only: the decision-time
++    # entropies of the episode being built.  Cleared at decision 0 and consumed by
++    # ``learn``, so it never holds more than one episode's graph.  Empty (and
++    # unused) under ``frozen``.
+     entropies: list[Any] = []
+ 
+     def decide(state: dict[str, Any], hazards: Any,
+@@ -1117,7 +1234,7 @@
+         dist = torch.distributions.Categorical(logits=logits)
+         cand = int(dist.sample())
+         logp = dist.log_prob(torch.tensor(cand))
+-        if learner == "repair":
++        if learner in ("repair", "terminal"):
+             if decision == 0:
+                 entropies.clear()
+             if training:
+@@ -1180,15 +1297,129 @@
+         stats["baseline_last"] = None            # no EMA baseline under §2
+         stats["grad_norm_last"] = float(norm_clip)
+ 
+-    learn = learn_repair if learner == "repair" else learn_frozen
++    # ---- v4.4.0 TERM-001 §2: the terminal reward, and only that ------------
++    # ``b`` is §2's allowed sliding baseline, used **only** when an episode's
++    # std(G) < 1e-8 (which this reward makes exactly the failed episodes).  It is
++    # read before the episode's own outcome is folded in, so it always describes
++    # the episodes *before* the current one.
++    ema_state = [float(TERM_EMA_INIT)]
++    terminal_stats: dict[str, Any] = {
++        "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
++        "successes": 0, "failures": 0, "degenerate_episodes": 0,
++        "episodes_standardised": 0,
++        "degenerate_fraction": None,
++        "s_degenerate_threshold": 0.10,
++        "s_degenerate_threshold_source": "prereg §3.3 (S-degenerate: > 10% of the "
++                                         "episodes) — reported, not decided, here",
++        "ema_span": TERM_EMA_SPAN, "ema_alpha": TERM_EMA_ALPHA,
++        "ema_init": TERM_EMA_INIT,
++        "ema_b_last": float(TERM_EMA_INIT), "ema_b_min": float(TERM_EMA_INIT),
++        "ema_b_max": float(TERM_EMA_INIT),
++        "gnorm_abs_max": 0.0, "gnorm_b_used_min": None, "gnorm_b_used_max": None,
++        "g_std_min": None, "g_std_max": None,
++        "degenerate_used_ema": True,
++    }
++
++    def learn_terminal(logps: list[Any], ret: float, decisions: int,
++                       episode: int, rewards: list[float]) -> None:
++        """v4.4.0 TERM-001 §2: only the reward moves; the update is repair's.
++
++        ``r_t = 0`` everywhere, ``r_T = 1`` iff the episode walked all ``decisions``
++        decisions.  ``G_t = gamma^(T-t)`` on a success and ``0`` on a failure, so
++        §2's note applies to exactly the failed episodes: their ``std(G)`` is 0 and
++        per-episode standardisation would hand back a zero advantage, so they use
++        the sliding success-rate baseline ``b`` instead.  Every use is counted.
++        """
++
++        n = len(logps)
++        if n != len(rewards):
++            raise ForkError(f"terminal: {n} log-probs but {len(rewards)} rewards")
++        if len(entropies) != n:
++            raise ForkError(
++                f"terminal: {n} log-probs but {len(entropies)} entropies")
++        term = terminal_rewards(rewards, int(decisions))     # §2's reward vector
++        g = returns_to_go(term["rewards"])                   # §2, gamma = 0.99
++        norm = normalise_returns(g)                          # §2, unbiased std
++        std_g = float(norm["std"])
++        degenerate = bool(std_g < TERM_DEGENERATE_STD)        # §2 note, per episode
++        if degenerate:
++            b_used = float(ema_state[0])
++            normed = normalise_returns_ema(g, b_used)         # (G-b)/(b(1-b)+1e-8)
++            terminal_stats["degenerate_episodes"] += 1
++            terminal_stats["gnorm_b_used_min"] = (
++                b_used if terminal_stats["gnorm_b_used_min"] is None
++                else min(float(terminal_stats["gnorm_b_used_min"]), b_used))
++            terminal_stats["gnorm_b_used_max"] = (
++                b_used if terminal_stats["gnorm_b_used_max"] is None
++                else max(float(terminal_stats["gnorm_b_used_max"]), b_used))
++        else:
++            b_used = None
++            normed = norm                                    # (G-mean)/(std+1e-8)
++            terminal_stats["episodes_standardised"] += 1
++        gnorm = torch.tensor(normed["normed"], dtype=torch.float32)
++        logp_t = torch.stack(logps)
++        entropy_t = torch.stack(list(entropies))
++        entropies.clear()
++        h_mean = entropy_t.mean()
++        loss = -(logp_t * gnorm).mean() - ENTROPY_BETA * h_mean
++        opt.zero_grad()
++        loss.backward()
++        norm_clip = torch.nn.utils.clip_grad_norm_(policy.parameters(), CLIP)
++        opt.step()
++        # ---- bookkeeping (the reward/advantage above is §2's, nothing else) --
++        ema_state[0] = ema_baseline(ema_state[0], term["success"])
++        terminal_stats["successes"] += int(term["success"])
++        terminal_stats["failures"] += int(not term["success"])
++        done = terminal_stats["successes"] + terminal_stats["failures"]
++        terminal_stats["degenerate_fraction"] = (
++            round(terminal_stats["degenerate_episodes"] / done, 6) if done else None)
++        terminal_stats["ema_b_last"] = float(ema_state[0])
++        terminal_stats["ema_b_min"] = min(float(terminal_stats["ema_b_min"]),
++                                          float(ema_state[0]))
++        terminal_stats["ema_b_max"] = max(float(terminal_stats["ema_b_max"]),
++                                          float(ema_state[0]))
++        terminal_stats["gnorm_abs_max"] = max(
++            float(terminal_stats["gnorm_abs_max"]),
++            max(abs(float(x)) for x in normed["normed"]))
++        terminal_stats["g_std_min"] = (
++            std_g if terminal_stats["g_std_min"] is None
++            else min(float(terminal_stats["g_std_min"]), std_g))
++        terminal_stats["g_std_max"] = (
++            std_g if terminal_stats["g_std_max"] is None
++            else max(float(terminal_stats["g_std_max"]), std_g))
++        stats["updates"] += 1
++        stats["loss_last"] = float(loss.detach())
++        stats["policy_loss_last"] = float(-(logp_t * gnorm).mean().detach())
++        stats["entropy_mean_last"] = float(h_mean.detach())
++        stats["g_mean_last"] = float(normed.get("mean") or 0.0)
++        stats["g_std_last"] = std_g
++        stats["g_max_last"] = float(max(g))
++        stats["decisions_last"] = int(n)
++        stats["baseline_last"] = None            # no EMA reward baseline under §2
++        stats["grad_norm_last"] = float(norm_clip)
++        stats["degenerate_last"] = degenerate
++        stats["normalisation_last"] = ("ema_baseline" if degenerate
++                                       else "episode_std")
++        stats["b_last"] = b_used
++        stats["success_last"] = bool(term["success"])
++
++    if learner == "terminal":
++        learn = learn_terminal
++    elif learner == "repair":
++        learn = learn_repair
++    else:
++        learn = learn_frozen
++    if learner == "terminal":
++        stats["terminal"] = terminal_stats
+ 
+     return {"kind": mode, "decide": decide,
+             "learn": learn if training else None, "policy": policy,
+             "optimizer": opt, "stats": stats, "loaded": loaded,
+             "feature_dim": dim, "baseline": baseline,
+             "learner": learner, "learner_config": learner_config(learner),
+-            # the live per-episode entropy buffer (repair only; empty and unused
+-            # under frozen), exposed so it can be inspected/unit-tested
++            "terminal_stats": terminal_stats,
++            # the live per-episode entropy buffer (repair/terminal only; empty and
++            # unused under frozen), exposed so it can be inspected/unit-tested
+             "entropies": entropies,
+             "arm_a_module": str(REPO / "tools" / "rl" / "v431_arm_a.py")}
+ 
+@@ -1370,7 +1601,10 @@
+                              "is v4.3.2's verbatim REINFORCE block and reproduces its "
+                              "episode records bit for bit; 'repair' is v4.3.3 "
+                              "REPAIR-001 §2 (returns-to-go gamma=0.99, per-episode "
+-                             "standardisation, entropy beta=0.01, no EMA baseline)")
++                             "standardisation, entropy beta=0.01, no EMA baseline); "
++                             "'terminal' is v4.4.0 TERM-001 §2 (repair's update with "
++                             "the reward replaced: r_t=0 everywhere, r_T=1 iff all "
++                             "300 decisions were walked)")
+     parser.add_argument("--eval-only", action="store_true",
+                         help="run episodes without updating")
+     parser.add_argument("--engine", default=ENGINE_DEFAULT)
+@@ -1580,6 +1814,10 @@
+         "git_head": git_head(),
+         "deviations": _deviations(args),
+     }
++    if args.learner == "terminal":
++        # v4.4.0 only: the live reward/normalisation counters (§2's note).  Gated so
++        # the frozen and repair summaries keep exactly their pre-v4.4.0 shape.
++        extra["arm"]["terminal"] = dict(arm.get("terminal_stats") or {})
+     summary = summarise(records, mode=args.mode, windows=windows,
+                         policy_seed=args.policy_seed, decisions=int(args.decisions),
+                         episodes_requested=len(schedule),

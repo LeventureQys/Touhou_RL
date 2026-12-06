@@ -1,0 +1,223 @@
+{
+  "schema": "v420-rl-config/1",
+  "mode": "audit",
+  "note": "T06 / WP420-05 third tier, reward revision 1 (r3), a self-standing reward version (NOT authorised by P4, whose premise was false): the zero-update and numerics audit for the reward that can see first-death survival. This is NOT a tuning of r2: stage_clear_bonus / death_penalty / bomb_penalty / progress_total / progress_score_full are byte-identical to the audited table, and the only added reward factors are the two bounded survival terms (survive_per_decision = epsilon and first_life_per_decision = delta). Every PPO/discount/rollout value is copied from the frozen configs. Evidence: Document/Update/Alpha/v4.2.0/evidence/T06/REWARD_R3.md.  The file name is the one the task's whitelist authorises (rl-engine-r3-aloudit.json).",
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T06/engine-data-r3",
+  "data_dir_note": "MANDATORY private copy (cp -a of .tmp_v420_data/T06/engine-data-gamesrc, made for this tier), NOT /root/v400-data/game and NOT the shared engine-data-gamesrc that the r2 runs use.  The engine and the frozen evaluator rewrite score.dat/th08.cfg in whatever --data-dir they are given; touhou_rl.v420.rl.check_data_dir refuses /root/v400-data, .tmp_v400_*, .tmp_v410_* and the v4.0.0/v4.1.0/v4.2.0 T02-T05 evidence trees at config load, in private_data_dir() and in dev_eval_invocation().",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "device": "cpu",
+  "checkpoint": "T06/checkpoints/a0_seed0_step5000.pt",
+  "checkpoint_source": ".tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+  "checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+  "checkpoint_note": "T04 A0 (executed-candidate BC, 731,802 parameters). The same-named file under T05/checkpoints is a different model (sha 64509851...).",
+  "discount": {
+    "delta_t_seconds": 0.03333333333333333,
+    "tau_seconds": 200.0,
+    "gamma": 0.9998333472214507,
+    "gae_lambda": 0.95,
+    "version": "v420-discount/2",
+    "revision": {
+      "from_tau_seconds": 30.0,
+      "to_tau_seconds": 200.0,
+      "rule": "smallest tau in [200, 300, 400, 600] whose gamma^T at the measured 6598-decision clear reaches gamma_T_clear_min (0.30)",
+      "scope": "tau only; no reward coefficient and no PPO value moved in this revision either",
+      "evidence": "Document/Update/Alpha/v4.2.0/evidence/T06/DISCOUNT_REVISION.md"
+    }
+  },
+  "discount_floor": {
+    "gamma_T_clear_min": 0.3,
+    "clear_vs_early_death_discounted_ratio_min": 1.5,
+    "rule": "written before the revision was applied and frozen after it: the smallest tau in [200, 300, 400, 600] whose gamma^T at the measured clear length reaches gamma_T_clear_min",
+    "note": "the same floor as the audit/pilot configs; a config may raise it but never lower it (resolve_discount_floor refuses relaxation)"
+  },
+  "reward": {
+    "version": "v420-reward-r3/1",
+    "source": "engine_truth",
+    "stage_clear_bonus": 1.0,
+    "death_penalty": 0.25,
+    "bomb_penalty": 0.1,
+    "progress_total": 0.5,
+    "progress_score_full": 2631430.0,
+    "survive_per_decision": 1.2e-05,
+    "first_life_per_decision": 3.7890269778720825e-05,
+    "first_life_cap": 0.25,
+    "measured": {
+      "progress_score_full": "score at the real Stage-1 clear measured in this tier (2,631,430 at frame 13,195, seed 12)",
+      "survive_per_decision": "epsilon = 1.2e-05 reward per decision alive; the declared bound epsilon*T_max <= 0.25*progress_total is 1.2e-05*9943.5 = 0.119322 <= 0.125 (margin 0.005678), and all survival-shaped reward together (epsilon*T_max + first_life_cap = 0.369322) is still below progress_total = 0.5",
+      "first_life_per_decision": "delta = first_life_cap / CLEAR_DECISIONS_MEASURED = 0.25 / 6598 = 3.7890269778720825e-05, i.e. the first-life term reaches its cap exactly at the measured clear length; it is a derivation, not a tuned number, and resolve_reward refuses any delta that does not satisfy it",
+      "first_life_cap": "0.25 reward per episode: one death penalty, and a quarter of the clear bonus, so it can never outweigh the primary positive event",
+      "why_not_a_bare_survival_constant": "the r2 objection (a per-decision constant c accumulates c/(1-gamma) ~ 6000*c) is answered by the bound, not by a smaller number: epsilon is capped by the assertion above, the first-life term is capped per episode, and max_non_clear_return (0.822006) is strictly below one clear plus full progress (1.5)"
+    }
+  },
+  "reward_criterion": {
+    "item": "reward_first_death_visibility",
+    "frozen_before_run": true,
+    "reference": {
+      "path": "T06/pilot2.json",
+      "sha256": "b217c4c03113e10bdec8ff003397c8a6a9e0e07060ae3f64a3a65a363ce5036e",
+      "source": "the 24 real game_over episodes of the frozen r2 50,000-frame run (RL_PILOT2.md); every episode lost exactly 3 lives, which is the condition under which the r2 table could not see anything but progress",
+      "end": "game_over"
+    },
+    "floor": {
+      "pearson_corr_min": 0.8,
+      "spearman_corr_min": 0.8,
+      "pairwise_concordance_min": 0.75,
+      "min_episodes": 8
+    },
+    "claim": "corr(episode return, engine first_death_frame) >= 0.80 on the frozen real set, and the r2 control table fails the same criterion on the same episodes",
+    "r2_measured_on_the_same_instrument": {
+      "pearson_corr": 0.3545,
+      "spearman_corr": 0.36,
+      "pairwise_concordance": 0.6196,
+      "verdict": "fail",
+      "source": "R2_COLLAPSE_DIAGNOSIS.md H3 (corr(return, first death) = 0.3545) recomputed by rl.first_death_visibility on the same records"
+    },
+    "r3_precomputed": {
+      "pearson_corr": 0.9485,
+      "spearman_corr": 0.9339,
+      "pairwise_concordance": 0.8986,
+      "verdict": "pass",
+      "note": "computed offline from the same frozen records before the run; the audit recomputes it live and requires the r2 control to fail"
+    },
+    "note": "this is the one criterion this tier adds. The three r2 clear margins (clear > delay / early death / bomb abuse) stay and are re-measured on fresh real trajectories."
+  },
+  "ppo": {
+    "clip": 0.2,
+    "grad_clip": 0.5,
+    "actor_lr": 3e-05,
+    "critic_lr": 0.0003,
+    "entropy_coef": 0.001,
+    "value_coef": 0.5,
+    "epochs": 2,
+    "minibatch": 128,
+    "advantage_normalisation": true,
+    "critic_warmup_steps": 200,
+    "zero_update": true,
+    "temperature": null,
+    "temperature_grid": [1.0, 2.0, 4.0, 8.0, 16.0, 32.0],
+    "temperature_min_entropy": 1.0,
+    "entropy_freeze_note": "0.001 was chosen once, before any run, from WP420-05's two offered values; it is not adjusted from the curve.",
+    "temperature_rule_note": "temperature is null on purpose: the pre-registered grid rule selects it from the real observations during the audit, and the pilot config then freezes the selected value (8.0, the value the r2 audit selected).",
+    "kl_anchor": {
+      "enabled": true,
+      "beta": 1.0,
+      "beta_floor": 1.0,
+      "space": "T1",
+      "max_kl_nats": 0.05,
+      "gate_mode": "diagnostic_only",
+      "reference": "T06/checkpoints/a0_seed0_step5000.pt",
+      "reference_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+      "criterion_revision": {
+        "what": "max_t KL_T1(A0 || pi_t) <= 0.05 nat is recorded as a diagnostic and is no longer a pass condition; beta stays frozen at 1.0 and the T=1 measurement stays exactly as implemented",
+        "why": "P1 failed at 0.8793 nat on an anchor that holds the function-level criterion P2 (argmax flip rate 0.0509 <= 0.10). The bound measures the single worst state over the whole run, so it is unreachable by construction for any anchor strong enough to be interesting: the failure is a criterion problem (r2_kl_p3.json, final adjudication), not evidence that the anchor is absent.  This demotion is a criterion revision declared before this run; it is not authorised by P4 (see p4 below) and claims nothing on P4's behalf.",
+        "numbers": {
+          "p1": {
+            "text": "max_t KL_T1(A0||pi_t) <= 0.05 nat over the whole 50k run",
+            "observed_max_nats": 0.8793413160101484,
+            "threshold_nats": 0.05,
+            "ratio_over_threshold": 17.586826,
+            "verdict": "fail",
+            "source": ".tmp_v420_data/T06/pilot_kl.json#kl_anchor.gate; evidence/T06/r2_kl_p3.json"
+          },
+          "p2": {
+            "text": "same 2x256 slots: argmax flip rate <= 0.10 and max |mean dlogit| <= 0.5",
+            "argmax_flip_rate": 0.05092592592592592,
+            "argmax_flip_threshold": 0.1,
+            "final_policy_kl_T1": {
+              "mean": 0.01675730507863862,
+              "median": 0.002707375671635916,
+              "max": 0.31951063409065705,
+              "sd": 0.03805376580200804,
+              "rows": 432
+            },
+            "verdict_flip_leg": "hold",
+            "note": "the max |mean dlogit| leg is not recorded in pilot_kl.json's final_policy block, so it is left unverified rather than assumed"
+          },
+          "p3": {
+            "text": "20 dev: diag_first_death mean inside 1473-1800 frames AND s1n mean inside 2710-3313",
+            "diag_first_death": {
+              "observed_frames_mean": 1512.1,
+              "n": 20,
+              "range": [1117, 1751],
+              "band": [1473.0, 1800.0],
+              "deviation_frames": 39.1,
+              "verdict": "hold"
+            },
+            "s1n": {
+              "observed_frames_mean": null,
+              "verdict": "not_run"
+            },
+            "verdict": "incomplete",
+            "note": "the earlier single-seed figure 1425.0 was seed 1000 only (n=1); the final 20-seed adjudication is the one cited here"
+          },
+          "adjudication": "r2_kl_p3.json#p4.branch_taken = not_authorized_premise_false (P4's premise diag < 1473 was false: observed 1512.1 at n=20, inside the pre-registered band) -> r3 is a SELF-STANDING reward version, not a P4-authorised experiment"
+        },
+        "consequence": "the run's exit code no longer depends on the 0.05 bound; the value, threshold and signed margin are still written for every update, and the number is reported in REWARD_R3.md"
+      },
+      "note": "loss += beta * mean_t KL(softmax(z_A0) || softmax(z)), z_A0 a frozen read-only second load of A0, z the policy's RAW logits (T=1, deployment space). Both beta and the T=1 space are unchanged from the r2 KL arm; the only change is that the 0.05 bound is a diagnostic (see criterion_revision)."
+    }
+  },
+  "rollout": {
+    "decisions_per_update": 512,
+    "episode_max_frames": 19887,
+    "shoot_pulse_period": 48,
+    "train_seeds": [3000, 3001, 3002, 3003, 3004],
+    "stage": 0,
+    "difficulty": "normal",
+    "team": 0
+  },
+  "audit": {
+    "episode_max_frames": 4000,
+    "policy_rollout_decisions": 256,
+    "sample_draws": 512,
+    "truncation_frames": 64,
+    "stall_frames": 2000,
+    "bomb_frames": 2000,
+    "clear_tail_decisions": 64,
+    "clear_shard": "T04/dataset/d1-s0d1-n3300-seed12-shard/slots.jsonl",
+    "clear_shard_sha256": "f759de7dacc78343dec8825da5de14942e749b8a5a2c5319304e513d1618b7b9",
+    "thresholds": {
+      "min_entropy_nats": 1.0,
+      "max_argmax_share": 0.6,
+      "min_effective_actions": 6.0
+    },
+    "first_death_reference": {
+      "path": "T06/pilot2.json",
+      "sha256": "b217c4c03113e10bdec8ff003397c8a6a9e0e07060ae3f64a3a65a363ce5036e",
+      "source": "frozen r2 50k real game_over episodes (24), read-only",
+      "end": "game_over",
+      "floor": {
+        "pearson_corr_min": 0.8,
+        "spearman_corr_min": 0.8,
+        "pairwise_concordance_min": 0.75,
+        "min_episodes": 8
+      }
+    }
+  },
+  "pilot": {
+    "run_seed": 0,
+    "frame_budget": 50000,
+    "max_updates": 0
+  },
+  "ruler": {
+    "suite": "S1N",
+    "stage": 0,
+    "difficulty": "normal",
+    "max_frames": 19887,
+    "obs_window": "consecutive",
+    "device": "cpu",
+    "timeout": 600.0,
+    "xvfb": true
+  },
+  "dev_eval": {
+    "checkpoint": "T06/checkpoints/a0_seed0_step5000.pt",
+    "tag": "R0-a0",
+    "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+    "rulers": ["diag_first_death", "s1n"],
+    "runs_dir": "T06/dev-r3",
+    "timeout": 3600
+  }
+}

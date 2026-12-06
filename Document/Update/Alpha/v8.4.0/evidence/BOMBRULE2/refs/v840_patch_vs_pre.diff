@@ -1,0 +1,274 @@
+--- .tmp_v840_bomb/ab/v800_bomb_pre.py	2026-11-22 10:10:08.788760900 +0800
++++ tools/rl/v800_bomb.py	2026-11-22 10:09:08.282325700 +0800
+@@ -22,6 +22,12 @@
+ ``L1``       v8.2.0: bomb only when the nearest **lethal** bullet is
+              **<= 3 px** away (``--bomb-rule lethal3``)
+ ``L2``       ... **<= 5 px** (``--bomb-rule lethal5``)
++``R0``       v8.4.0 control: the 80 px rule (= ``A3``, ``--bomb-rule r80``)
++``R1``       conserve: 80 px, but **120 px** while ``bombs_remaining == 1``
++``R2``       delay200: **no bomb at all** while ``decision < 200``, then 80 px
++``R3``       double60: only when **>= 2 bullets** are within **60 px**
++``R4``       wall: nearest **<= 80 px** **and** ``x < 60`` or ``x > 340``
++``R5``       staged: 3 bombs -> 80 px, 2 -> 60 px, 1 -> 40 px
+ ===========  ==========================================================
+ 
+ v8.2.0 (prereg ``Document/Update/Alpha/v8.2.0/PREREGISTRATION_BOMBLETH_001.md``)
+@@ -41,6 +47,31 @@
+ how the v8.2.0 control arm is labelled; without ``--arm`` the label is derived
+ from the rule exactly as before.
+ 
++v8.4.0 (prereg ``Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md``)
++--------------------------------------------------------------------------------
++The *only* v8.4.0 change is the five rule variants of prereg §1 and the record
++fields needed to audit them (they are additive; every v8.0.0/v8.2.0 field keeps
++its name and — for the six pre-existing rules — its exact value, measured by the
++60-episode A/B on ``--bomb-rule r80 --decisions 600``):
++
++* ``conserve`` (R1): base 80 px; while ``bombs_remaining == 1`` the threshold is
++  widened to **120 px** (the last bomb is only spent when it is that urgent);
++* ``delay200`` (R2): **no bomb while ``decision < 200``**, then the 80 px rule;
++* ``double60`` (R3): only when **>= 2 bullets** are inside **60 px**;
++* ``wall`` (R4): nearest **<= 80 px** *and* the player is pinned to a side wall
++  (``x < 60`` or ``x > 340``);
++* ``staged`` (R5): the threshold is chosen by which bomb this would be —
++  ``bombs_remaining == 3`` -> 80 px, ``2`` -> 60 px, ``1`` -> 40 px.
++
++The distance test, the ``bombs_remaining > 0`` gate, the "first frame of the
++decision, later frames ``bomb=0``" mask schedule and every metric are unchanged;
++``rule_gate`` is the single place the per-decision threshold/gates are resolved.
++Records add ``bomb_rule_params``, ``trigger_threshold_px`` (the threshold in
++effect at each emit), ``emit_player_x``, ``emit_bullets_within_60``,
++``decisions_gated_out`` and ``decisions_multi_within_60``; the trace rows used by
++``--mode smoke`` add ``threshold_px`` / ``player_x`` / ``bullets_within_60`` /
++``gated_out``.
++
+ Per decision (prereg §1): read the child's ``HAZARDS``, take the minimum
+ Euclidean distance from ``PLAYER`` to the bullet list, and if the rule fires and
+ ``bombs_remaining > 0`` the decision's **first frame** is sent as
+@@ -176,17 +207,54 @@
+ BOMB_RULES: dict[str, float | None] = {"none": None, "r40": 40.0, "r60": 60.0,
+                                        "r80": 80.0,
+                                        # v8.2.0 BOMBLETH-001 §1: L1 / L2
+-                                       "lethal3": 3.0, "lethal5": 5.0}
++                                       "lethal3": 3.0, "lethal5": 5.0,
++                                       # v8.4.0 BOMBRULE2-001 §1: R0..R5; the value
++                                       # is the rule's **base** threshold and
++                                       # ``rule_gate`` resolves it per decision
++                                       "conserve": 80.0, "delay200": 80.0,
++                                       "double60": 60.0, "wall": 80.0,
++                                       "staged": 80.0}
+ # -- v8.2.0: these rules test ``nearest_lethal_px``, every other rule tests
+ #    ``nearest_all_px`` (v8.0.0's literal prereg reading, untouched)
+ LETHAL_RULES: frozenset[str] = frozenset({"lethal3", "lethal5"})
++
++# -- v8.4.0 BOMBRULE2-001 §1: the five rule variants, one constant per parameter
++RULE2_RULES: frozenset[str] = frozenset({"conserve", "delay200", "double60",
++                                         "wall", "staged"})
++CONSERVE_LAST_BOMB_PX = 120.0     # R1: bombs_remaining == 1 -> widen to 120 px
++DELAY200_FIRST_DECISION = 200     # R2: never bomb while decision < 200
++DOUBLE60_PX = 60.0                # R3: "within 60 px"
++DOUBLE60_COUNT = 2               # R3: ">= 2 bullets"
++WALL_LEFT_PX = 60.0               # R4: x < 60 ...
++WALL_RIGHT_PX = 340.0             # R4: ... or x > 340
++STAGED_THRESHOLDS: dict[int, float] = {3: 80.0, 2: 60.0, 1: 40.0}   # R5
++# -- the static parameters of each v8.4.0 rule, written into every record so the
++#    audit never has to guess which numbers were in force
++BOMB_RULE_PARAMS: dict[str, dict[str, Any]] = {
++    "conserve": {"base_px": 80.0, "last_bomb_px": CONSERVE_LAST_BOMB_PX,
++                 "note": "bombs_remaining == 1 -> 120 px"},
++    "delay200": {"base_px": 80.0, "first_decision": DELAY200_FIRST_DECISION,
++                 "note": "no bomb while decision < 200, then 80 px"},
++    "double60": {"threshold_px": DOUBLE60_PX, "min_bullets": DOUBLE60_COUNT,
++                 "note": ">= 2 bullets within 60 px"},
++    "wall": {"base_px": 80.0, "left_px": WALL_LEFT_PX, "right_px": WALL_RIGHT_PX,
++             "note": "nearest <= 80 px AND (x < 60 or x > 340)"},
++    "staged": {"thresholds": {"3": 80.0, "2": 60.0, "1": 40.0},
++               "note": "3 bombs -> 80 px, 2 -> 60 px, 1 -> 40 px"},
++}
++
+ ARMS: dict[str, str] = {"A0": "none", "A1": "r40", "A2": "r60", "A3": "r80",
+                         # v8.2.0 arms; L3 is the 80 px control of v8.0.0 §1
+-                        "L1": "lethal3", "L2": "lethal5", "L3": "r80"}
++                        "L1": "lethal3", "L2": "lethal5", "L3": "r80",
++                        # v8.4.0 arms; R0 is this round's 80 px control
++                        "R0": "r80", "R1": "conserve", "R2": "delay200",
++                        "R3": "double60", "R4": "wall", "R5": "staged"}
+ # -- v8.0.0 / v8.1.0's arm list; every loop below still iterates exactly this
+ ARM_ORDER: tuple[str, ...] = ("A0", "A1", "A2", "A3")
+ # -- v8.2.0's arms, separate so the v8.0.0 modes keep their exact behaviour
+ LETHAL_ARM_ORDER: tuple[str, ...] = ("L1", "L2", "L3")
++# -- v8.4.0's arms, separate for the same reason
++RULE2_ARM_ORDER: tuple[str, ...] = ("R0", "R1", "R2", "R3", "R4", "R5")
+ SEEDS: tuple[int, ...] = (0, 1, 2)
+ 
+ # -- the three frozen v4.5.0 ``S`` checkpoints this round evaluates
+@@ -343,9 +411,54 @@
+     for arm in LETHAL_ARM_ORDER:
+         if ARMS[arm] == rule:
+             return arm
++    # v8.4.0: ``r80`` never reaches here, so ``R0`` must be named with ``--arm``
++    for arm in RULE2_ARM_ORDER:
++        if ARMS[arm] == rule:
++            return arm
+     raise BombError(f"rule {rule!r} belongs to no arm")
+ 
+ 
++def rule_gate(bomb_rule: str, *, decision: int, bombs_before: int,
++              player_x: float) -> dict[str, Any]:
++    """v8.4.0 §1: the per-decision threshold and the non-distance gates.
++
++    This is the **only** place the five v8.4.0 rules differ from each other; the
++    caller still applies the distance test (``< threshold``, ``<=`` for ``wall``,
++    prereg §1's wording), the ``bombs_remaining > 0`` gate and the mask schedule.
++
++    For ``none`` / ``r40`` / ``r60`` / ``r80`` / ``lethal3`` / ``lethal5`` this
++    function is never called: those rules keep v8.0.0/v8.2.0's single comparison
++    (which is what makes the A/B on ``--bomb-rule r80`` meaningful).
++    """
++
++    if bomb_rule not in RULE2_RULES:
++        raise BombError(f"rule_gate called for non-v8.4.0 rule {bomb_rule!r}")
++    threshold = rule_threshold(bomb_rule)
++    decision_ok = True
++    position_ok = True
++    if bomb_rule == "conserve":
++        # R1: 80 px by default; with the last bomb left, wait until 120 px
++        if int(bombs_before) == 1:
++            threshold = CONSERVE_LAST_BOMB_PX
++    elif bomb_rule == "delay200":
++        # R2: never bomb before decision 200, then the 80 px rule
++        decision_ok = int(decision) >= DELAY200_FIRST_DECISION
++    elif bomb_rule == "double60":
++        # R3: 60 px; the ">= 2 bullets" half of the rule is the caller's count
++        threshold = DOUBLE60_PX
++    elif bomb_rule == "wall":
++        # R4: 80 px, but only with the player pinned to a side wall
++        position_ok = bool(float(player_x) < WALL_LEFT_PX
++                           or float(player_x) > WALL_RIGHT_PX)
++    elif bomb_rule == "staged":
++        # R5: 3 bombs -> 80 px, 2 -> 60 px, 1 -> 40 px (bombs_remaining says
++        # which bomb this would be)
++        threshold = STAGED_THRESHOLDS.get(int(bombs_before), threshold)
++    return {"threshold_px": threshold, "decision_ok": decision_ok,
++            "position_ok": position_ok}
++
++
++
+ def parse_windows(text: str) -> tuple[int, ...]:
+     if not str(text).strip():
+         return DEV_WINDOWS
+@@ -380,19 +493,25 @@
+     best_all: float | None = None
+     best_lethal: float | None = None
+     lethal_count = 0
++    within_60 = 0
+     for bullet in hazards.bullets:
+         dx = float(bullet.position[0]) - px
+         dy = float(bullet.position[1]) - py
+         distance = math.hypot(dx, dy)
+         if best_all is None or distance < best_all:
+             best_all = distance
++        if distance < DOUBLE60_PX:
++            # v8.4.0 R3's ">= 2 bullets within 60 px"; recorded, not acted on,
++            # by every other rule (so their behaviour is unchanged)
++            within_60 += 1
+         if getattr(bullet, "lethal", False):
+             lethal_count += 1
+             if best_lethal is None or distance < best_lethal:
+                 best_lethal = distance
+     return {"bullets": len(hazards.bullets), "lethal": lethal_count,
+             "nearest_all_px": None if best_all is None else round(best_all, 4),
+-            "nearest_lethal_px": None if best_lethal is None else round(best_lethal, 4)}
++            "nearest_lethal_px": None if best_lethal is None else round(best_lethal, 4),
++            "bullets_within_60": within_60}
+ 
+ 
+ # --------------------------------------------------------------------------- #
+@@ -423,6 +542,7 @@
+ 
+     _threshold = rule_threshold(bomb_rule)
+     _test_lethal = trigger_is_lethal(bomb_rule)
++    _is_rule2 = bomb_rule in RULE2_RULES
+     started = time.perf_counter()
+     record: dict[str, Any] = {
+         "schema": SCHEMA_EVAL, "kind": "episode", "mode": mode, "arm": arm,
+@@ -450,6 +570,13 @@
+         "decisions_below_threshold_trigger": 0,
+         "min_nearest_px": None, "min_nearest_lethal_px": None,
+         "decisions_measured": 0, "trace": [] if keep_trace else None,
++        # -- v8.4.0's audit fields (additive; the six pre-existing rules keep the
++        #    v8.0.0/v8.2.0 values of every field above)
++        "bomb_rule_params": BOMB_RULE_PARAMS.get(bomb_rule),
++        "trigger_threshold_px": [], "emit_player_x": [],
++        "emit_bullets_within_60": [],
++        "decisions_gated_out": 0, "decisions_multi_within_60": 0,
++        "decisions_position_ok": 0,
+     }
+     handle: int | None = None
+     try:
+@@ -507,7 +634,39 @@
+                     and nearest_lethal < _threshold):
+                 record["decisions_below_threshold_lethal"] += 1
+             fired = False
+-            if _threshold is not None and trigger_px is not None:
++            threshold_now = _threshold
++            gate_decision_ok = True
++            gate_position_ok = True
++            gate_count_ok = True
++            if _is_rule2:
++                # v8.4.0: the rule's per-decision threshold and its extra gates
++                gate = rule_gate(bomb_rule, decision=int(decision),
++                                 bombs_before=bombs_before,
++                                 player_x=float(state.get("player_x") or 0.0))
++                threshold_now = gate["threshold_px"]
++                gate_decision_ok = bool(gate["decision_ok"])
++                gate_position_ok = bool(gate["position_ok"])
++                gate_count_ok = bool(distances["bullets_within_60"] >= DOUBLE60_COUNT
++                                     if bomb_rule == "double60" else True)
++                if gate_position_ok:
++                    record["decisions_position_ok"] += 1
++                if not (gate_decision_ok and gate_position_ok and gate_count_ok):
++                    record["decisions_gated_out"] += 1
++                if int(distances["bullets_within_60"]) >= DOUBLE60_COUNT:
++                    record["decisions_multi_within_60"] += 1
++                distance_ok = False
++                if nearest is not None and threshold_now is not None:
++                    distance_ok = ((nearest <= threshold_now) if bomb_rule == "wall"
++                                   else (nearest < threshold_now))
++                if gate_decision_ok and gate_position_ok and gate_count_ok \
++                        and distance_ok:
++                    # the rule asked for a bomb on this decision (whether or not
++                    # one was left); ``decisions_below_threshold`` keeps v8.0.0's
++                    # "the rule fired" meaning for the rules that have one
++                    record["decisions_below_threshold"] += 1
++                    record["decisions_below_threshold_trigger"] += 1
++                    fired = bombs_before > 0
++            elif _threshold is not None and trigger_px is not None:
+                 if trigger_px < _threshold:
+                     # v8.0.0 name and semantics: the distance *this rule* tests.
+                     # For none/r40/r60/r80 that is nearest_all_px -> unchanged.
+@@ -523,13 +682,23 @@
+                 record["emit_remaining_before"].append(bombs_before)
+                 record["emit_nearest_px"].append(nearest)
+                 record["emit_nearest_lethal_px"].append(nearest_lethal)
++                record["trigger_threshold_px"].append(threshold_now)
++                record["emit_player_x"].append(
++                    round(float(state.get("player_x") or 0.0), 4))
++                record["emit_bullets_within_60"].append(
++                    int(distances["bullets_within_60"]))
+             if keep_trace:
+                 record["trace"].append(
+                     {"decision": int(decision), "frame": int(state["frame"]),
+                      "cand": cand, "nearest_px": nearest,
+                      "nearest_lethal_px": nearest_lethal,
+                      "bombs_remaining": bombs_before, "emitted": emit,
+-                     "bullets": distances["bullets"]})
++                     "bullets": distances["bullets"],
++                     "threshold_px": threshold_now,
++                     "player_x": round(float(state.get("player_x") or 0.0), 4),
++                     "bullets_within_60": int(distances["bullets_within_60"]),
++                     "gated_out": bool(_is_rule2 and not (
++                         gate_decision_ok and gate_position_ok and gate_count_ok))})
+ 
+             died_here = False
+             emit_before = bombs_before

@@ -1,0 +1,386 @@
+{
+ "schema": "v860-bombdag-labels-stats/1",
+ "producer": "tools/rl/v860_bombdag.py (live engine, HarnessClient role=shadow, behaviour policy = v4.5.0 `S` stochastic + R5 staged bomb rule)",
+ "created_at": "2026-11-22T11:15:47+0800",
+ "prereg": "Document/Update/Alpha/v8.6.0/PREREGISTRATION_BOMBDAGGER_001.md",
+ "no_statistics": "counts, rates, means, medians, quantiles and distributions only; no test, no interval, no p-value",
+ "labels_file": {
+  "path": ".tmp_v860_bombdag/smoke/labels_bombdag.jsonl",
+  "sha256": "cc9ad4186b26d1aef23bc913e52c09a6f9e7c618f5e779ab894fb3c88434dfe6",
+  "bytes": 74461,
+  "states": 10,
+  "labels_total": 360
+ },
+ "sources": [
+  {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v860_bombdag/labels/seed0_w13.jsonl",
+   "sha256": "cc9ad4186b26d1aef23bc913e52c09a6f9e7c618f5e779ab894fb3c88434dfe6",
+   "bytes": 74461,
+   "states": 10
+  }
+ ],
+ "states": 10,
+ "episodes": 1,
+ "H": [
+  120
+ ],
+ "actions": [
+  36
+ ],
+ "windows": [
+  13
+ ],
+ "seeds": [
+  0
+ ],
+ "bombs_remaining": {
+  "distribution": {
+   "3": 1,
+   "2": 9
+  },
+  "fractions": {
+   "3": 0.1,
+   "2": 0.9
+  },
+  "distinct_values": [
+   2,
+   3
+  ],
+  "note": "every v8.3.0 state had bombs_remaining = 3 (5,166/5,166); this is the v8.6.0 behaviour policy's coverage"
+ },
+ "p0": {
+  "requirement": "prereg §2 P0: bombs_remaining 2 and 1 each >= 200 states",
+  "bombs_remaining_2": 9,
+  "bombs_remaining_1": 0,
+  "min_required": 200,
+  "pass": false,
+  "stop_condition": "S-data: if either is below the minimum the round is void (prereg §2.1)"
+ },
+ "noop_frac": 0.9,
+ "anomaly_count": 0,
+ "bomb1_invariant": {
+  "rule": "a bomb=1 branch passes iff bombs_after == bombs_before - 1 (honoured press) OR bombs_after == bombs_before AND its alive_frames equal the same candidate's bomb=0 arm (no-op inside the previous bomb's invulnerability window: bombs do not stack). A branch that fits neither is counted as an anomaly and kept; noop_due_to_invuln rows are legitimate counterfactual pairs and are never dropped",
+  "branches": 180,
+  "spent": 18,
+  "noop_due_to_invuln": 162,
+  "noop_frac": 0.9,
+  "anomalies": 0,
+  "anomaly_count": 0,
+  "anomaly_frac": 0.0,
+  "anomaly_kinds": {},
+  "by_bombs_remaining": {
+   "3": {
+    "branches": 18,
+    "spent": 18,
+    "noop_due_to_invuln": 0,
+    "anomalies": 0,
+    "noop_frac": 0.0,
+    "anomaly_frac": 0.0
+   },
+   "2": {
+    "branches": 162,
+    "spent": 0,
+    "noop_due_to_invuln": 162,
+    "anomalies": 0,
+    "noop_frac": 1.0,
+    "anomaly_frac": 0.0
+   }
+  },
+  "rows": {
+   "rows": 10,
+   "behaviour_bomb_rows": 7,
+   "behaviour_bomb_spent": 1,
+   "behaviour_bomb_noop_due_to_invuln": 6,
+   "behaviour_bomb_anomaly": 0,
+   "noop_frac_of_behaviour_bomb_rows": 0.857143,
+   "note": "bomb_spent / noop_due_to_invuln / bombs_before / bombs_after of each row describe the branch the parent actually executed; the branch counts above are the 18 bomb=1 branches of every state"
+  }
+ },
+ "decision_intervals": {
+  "histogram": {
+   "0-24": 10,
+   "25-49": 0,
+   "50-99": 0,
+   "100-149": 0,
+   "150-199": 0,
+   "200-249": 0,
+   "250-299": 0
+  },
+  "buckets": [
+   "0-24",
+   "25-49",
+   "50-99",
+   "100-149",
+   "150-199",
+   "200-249",
+   "250-299"
+  ],
+  "decision_index": {
+   "n": 10,
+   "mean": 4.5,
+   "median": 4.5,
+   "q1": 2.25,
+   "q3": 6.75,
+   "min": 0.0,
+   "max": 9.0,
+   "stdev": 3.0277
+  },
+  "note": "decision = index inside the episode (0-based); the roll-out is capped at 300 decisions per episode"
+ },
+ "bomb_usage": {
+  "states_with_behaviour_bomb": 7,
+  "states_without_behaviour_bomb": 3,
+  "behaviour_bomb_rate": 0.7,
+  "thresholds_used": {
+   "80": 1,
+   "60": 9
+  },
+  "thresholds_px_definition": {
+   "3": 80.0,
+   "2": 60.0,
+   "1": 40.0
+  },
+  "bomb_rule": "staged",
+  "bomb_rule_source": "Document/Update/Alpha/v8.4.0/PREREGISTRATION_BOMBRULE2_001.md §1 (implemented in tools/rl/v800_bomb.py::rule_gate / STAGED_THRESHOLDS)",
+  "by_bombs_remaining": {
+   "3": {
+    "states": 1,
+    "behaviour_bomb_emitted": 1,
+    "behaviour_bomb_rate": 1.0,
+    "nearest_px": {
+     "n": 1,
+     "mean": 26.1342,
+     "median": 26.1342,
+     "q1": 26.1342,
+     "q3": 26.1342,
+     "min": 26.1342,
+     "max": 26.1342,
+     "stdev": null
+    },
+    "thresholds_used": [
+     "80"
+    ],
+    "states_with_no_bomb_left": false,
+    "decision_histogram": {
+     "0-24": 1,
+     "25-49": 0,
+     "50-99": 0,
+     "100-149": 0,
+     "150-199": 0,
+     "200-249": 0,
+     "250-299": 0
+    }
+   },
+   "2": {
+    "states": 9,
+    "behaviour_bomb_emitted": 6,
+    "behaviour_bomb_rate": 0.666667,
+    "nearest_px": {
+     "n": 9,
+     "mean": 49.5145,
+     "median": 28.5073,
+     "q1": 22.155,
+     "q3": 81.9795,
+     "min": 20.8517,
+     "max": 107.6674,
+     "stdev": 37.3792
+    },
+    "thresholds_used": [
+     "60"
+    ],
+    "states_with_no_bomb_left": false,
+    "decision_histogram": {
+     "0-24": 9,
+     "25-49": 0,
+     "50-99": 0,
+     "100-149": 0,
+     "150-199": 0,
+     "200-249": 0,
+     "250-299": 0
+    }
+   },
+   "1": {
+    "states": 0
+   },
+   "0": {
+    "states": 0
+   }
+  },
+  "nearest_all_px": {
+   "n": 10,
+   "mean": 47.1764,
+   "median": 28.0594,
+   "q1": 23.1498,
+   "q3": 69.0568,
+   "min": 20.8517,
+   "max": 107.6674,
+   "stdev": 36.0086
+  },
+  "episodes": [
+   {
+    "seed": 0,
+    "window": 13,
+    "episode": 0,
+    "decisions": 10,
+    "states_labelled": 10,
+    "bombs_start": 3,
+    "bombs_end": 2,
+    "bombs_used": 1,
+    "bomb_emits": 7,
+    "died": false,
+    "terminal": null
+   }
+  ]
+ },
+ "labels": {
+  "all": {
+   "states": 10,
+   "bomb0": {
+    "labels": 180,
+    "safe_rate": 0.944444,
+    "alive_frames": {
+     "n": 180,
+     "mean": 117.8778,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 59.0,
+     "max": 120.0,
+     "stdev": 9.6002
+    }
+   },
+   "bomb1": {
+    "labels": 180,
+    "safe_rate": 1.0,
+    "alive_frames": {
+     "n": 180,
+     "mean": 120.0,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "stdev": 0.0
+    }
+   },
+   "bomb1_minus_bomb0_safe_rate": 0.055556
+  },
+  "bombs_3": {
+   "states": 1,
+   "bomb0": {
+    "labels": 18,
+    "safe_rate": 0.444444,
+    "alive_frames": {
+     "n": 18,
+     "mean": 98.7778,
+     "median": 106.0,
+     "q1": 78.25,
+     "q3": 120.0,
+     "min": 59.0,
+     "max": 120.0,
+     "stdev": 23.2646
+    }
+   },
+   "bomb1": {
+    "labels": 18,
+    "safe_rate": 1.0,
+    "alive_frames": {
+     "n": 18,
+     "mean": 120.0,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "stdev": 0.0
+    }
+   },
+   "bomb1_minus_bomb0_safe_rate": 0.555556
+  },
+  "bombs_2": {
+   "states": 9,
+   "bomb0": {
+    "labels": 162,
+    "safe_rate": 1.0,
+    "alive_frames": {
+     "n": 162,
+     "mean": 120.0,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "stdev": 0.0
+    }
+   },
+   "bomb1": {
+    "labels": 162,
+    "safe_rate": 1.0,
+    "alive_frames": {
+     "n": 162,
+     "mean": 120.0,
+     "median": 120.0,
+     "q1": 120.0,
+     "q3": 120.0,
+     "min": 120.0,
+     "max": 120.0,
+     "stdev": 0.0
+    }
+   },
+   "bomb1_minus_bomb0_safe_rate": 0.0
+  },
+  "bombs_1": {
+   "states": 0,
+   "bomb0": {
+    "labels": 0,
+    "safe_rate": null,
+    "alive_frames": {
+     "n": 0
+    }
+   },
+   "bomb1": {
+    "labels": 0,
+    "safe_rate": null,
+    "alive_frames": {
+     "n": 0
+    }
+   },
+   "bomb1_minus_bomb0_safe_rate": null
+  },
+  "bombs_0": {
+   "states": 0,
+   "bomb0": {
+    "labels": 0,
+    "safe_rate": null,
+    "alive_frames": {
+     "n": 0
+    }
+   },
+   "bomb1": {
+    "labels": 0,
+    "safe_rate": null,
+    "alive_frames": {
+     "n": 0
+    }
+   },
+   "bomb1_minus_bomb0_safe_rate": null
+  },
+  "note": "the same 36-way counterfactual label, now evaluated on states with 2 and 1 bombs left; descriptive only"
+ },
+ "per_cell": {
+  "s0_w13": {
+   "seed": 0,
+   "window": 13,
+   "states": 10,
+   "bombs_remaining_counts": {
+    "3": 1,
+    "2": 9
+   },
+   "episodes": 1,
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v860_bombdag/labels/seed0_w13.jsonl"
+  }
+ },
+ "shape": {
+  "complete_36_label_rows": 10
+ }
+}

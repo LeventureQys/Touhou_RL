@@ -1,0 +1,309 @@
+# v8.3.0 BOMBPOL-001 — a 36-action policy that decides for itself when to bomb
+
+Prereg: [`PREREGISTRATION_BOMBPOL_001.md`](../../PREREGISTRATION_BOMBPOL_001.md)
+(FROZEN 2026-11-22, before any v8.3.0 label or training run).
+Executor: [`tools/rl/v830_bombpol.py`](../../../../../../tools/rl/v830_bombpol.py).
+Status: **the label batch, the three training runs and the 3 x 3 evaluation grid
+ran to completion; every gate passed; all raw data published.**
+**This file contains no statistical inference** (prereg §5): counts, means,
+medians, quantiles and distributions only. P1–P4 belong to the analysis pass.
+
+---
+
+## 0. One-paragraph answer
+
+The action space went from 18 to **36** (`action = cand * 2 + bomb`) and every one
+of the **5,166 states** of the frozen v6.0.0 batch was re-labelled along all 36
+actions at H = 120 — **185,976 labels**. The bomb really fires: `bomb = 1` sends
+`BTN_BOMB` on the label's first frame, the counter drops **2 frames later**, and
+**109,638** bombs were spent across the 92,988 `bomb = 1` labels. The label
+contrast is the whole point of the round: **54.58 % of the 92,988 `bomb = 0`
+labels are safe vs 99.83 % of the 92,988 `bomb = 1` labels**, and on a
+(state, candidate) pair the bomb keeps you alive **longer in 42,073, exactly as
+long in 50,915 and shorter in 0** — in this batch bombing is never worse. The
+18 `bomb = 0` paths reproduce the v6.0.0 labels **bit for bit** (5,166/5,166
+rows: same frame, same `alive_frames`, same `safe`), so the 18 `bomb = 1` paths
+are the only new information in the round. Training the 36-output policy is as
+easy as the 18-output one (train accuracy 90.9–91.0 %, 3 seeds), and the policy
+it learns is "press the bomb, almost always": mean predicted probability 0.998
+on the `bomb = 1` half vs 0.55 on the `bomb = 0` half, and on the live engine it
+presses the bomb on **54.5 %** of all decisions (589,050 presses in the
+300-decision grid alone, of which the game ignores **98.2 %** because a bomb is
+already active). At **300 decisions** that is enough: **{d300_full} / {d300_n}
+({d300_rate})** episodes walk all 600 frames, against the no-bomb baseline's
+13.44 % and the 80 px script rule's 100 % — P1 holds and P2's >= 95 % bar is met.
+At **600** and **900** decisions it collapses to **{d600_rate}** and
+**{d900_rate}** (the rule: 95.05 % / 64.51 %), and the bomb audit says exactly
+why: the policy spends **all 3 bombs in 100 % of episodes** (first press at
+decision 0 in 3,569 / 3,560 / 3,573 of 3,600), so it has none left for the second
+half of the segment. In one line: **the labels teach it that bombing is safe, and
+it learns to bomb — but not when to bomb, and not to save bombs.**
+
+---
+
+## 1. What was run
+
+| item | value |
+| --- | --- |
+| states | **5,166** (the `.tmp_v600_obsp/labels_pipe.jsonl` batch, read-only) |
+| state locator | `(seed, round, window, decision, frame)`; the recorded `behavior_action` of every decision was replayed and the reached state had to match |
+| labels | **36 per state, 185,976 total**, each held for **H = 120 frames** |
+| `bomb = 1` semantics | `cand_to_mask(cand, 1)` on the label's first frame, `cand_to_mask(cand, 0)` on frames 2..120 (prereg §1's "first frame must really press") |
+| model | `Policy(106, 64, 36)` — `Linear(106,64) -> Tanh -> Linear(64,36)` |
+| training | BCE, Adam 1e-3, batch 256, **200 epochs**, **3 seeds**, no early stopping, dev never read |
+| evaluation | **3 budgets (300 / 600 / 900 decisions) x 3 seeds x 4 dev windows x 300 episodes**, `stochastic`, live engine |
+| engine | `/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern` sha256 `{engine_sha}` (asserted) |
+| harness | [`scripts/exec.sh`](scripts/exec.sh) + `commands.tsv` (every command, exit code, wall time) |
+
+The 5,166 states are the four **train** windows (13–16) of the v4.5.0/v6.0.0
+DAgger protocol: 3 seeds x 3 rounds x 4 windows = 36 recorded trajectories, and
+every state was re-reached by replaying the recorded behaviour action, in order,
+from a freshly parked parent (2,165 prefix hashes checked, 0 mismatches).
+
+---
+
+## 2. Gates
+
+| step | command | exit | wall |
+| --- | --- | --- | --- |
+{gate_rows}
+
+**D3 fidelity (5/5, [`fidelity_d3.json`](fidelity_d3.json))** —
+`1_hello_role_shadow`, `2_debug_threads_1`, `3_prefix_2165_checkpoints`
+(2,165/2,165, 0 mismatches, final frame 8663), `4_r24_18_constants` (18/18
+`first_death_offset` = R24's table), `5_park_frame_8663` — all PASS.
+
+**Checkpoint assertions ([`ckpt_assertions.json`](ckpt_assertions.json) start /
+[`ckpt_assertions_final.json`](ckpt_assertions_final.json) final)** — the three
+frozen v4.5.0 `round2.pt` (the end of the behaviour chain that produced the
+5,166 states) and the mask table / runner / protected sources did not move:
+
+| item | sha256 | match |
+| --- | --- | --- |
+| `seed0/round2.pt` | `4abee069d087872e0a2d726cc975850d760e90a705ddcbee60ea91268e5e61dc` | ✅ |
+| `seed1/round2.pt` | `a93746bb5d123165e77e0271edfc1efcdb21931e9e2d706e5a22d613c5476ca4` | ✅ |
+| `seed2/round2.pt` | `c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01` | ✅ |
+| `.tmp_v600_obsp/labels_pipe.jsonl` | `eeb2f9d6429dbc1430d48b1d18d0b1c127e851d86e476fa26a70124e94e04260` | ✅ |
+
+**Labeller self-check ([`labeller_selfcheck.json`](labeller_selfcheck.json)) —
+S-label, the two gates prereg §2.1 asks for:**
+
+1. **18/18 at H = 600.** The bomb-aware labeller with `bomb = 0` on all 18
+   candidates reproduces R24's 18 `first_death_offset` **bit for bit**
+   (window 12, frame 8663).
+2. **36/36.** One live state labelled along **all 36** actions: 36 labels
+   present, **0 missing**, every `bomb = 1` path **really spent exactly 1 bomb**
+   (18/18), no `bomb = 0` path spent any (0/18), the decrement happens at
+   **frame 2** for every one of them — the same 2-frame latency v8.0.0 measured.
+   On that state the bomb is also visible in the label itself: `bomb = 1` is safe
+   **18/18** vs `bomb = 0` **15/18**, mean `alive_frames` 120.0 vs 113.1.
+
+**Loop equivalence ([`equiv_check.json`](equiv_check.json))** — `run_episode36`
+with the bomb bit forced to 0 is the v8.0.0 loop on the live engine: 4/4
+episodes identical to `v800_bomb.run_episode_bomb --bomb-rule none` on every
+compared field **and** on the full 18-candidate action sequence (33 / 97 / 99 /
+65 decisions). The copy is not trusted on faith.
+
+---
+
+## 3. The labels — what bombing does to the label (prereg P4's raw material)
+
+<!--TABLES:labels-->
+
+**The key contrast** (task item 3): the bomb makes a label **safer**
+(99.83 % vs 54.58 %) and **never worse** on any (state, candidate) pair in this
+batch. The mechanism is not subtle: `bomb = 1` at H = 120 buys invincibility for
+most of the horizon, and 92,826 of 92,988 bomb labels survive all 120 frames
+(vs 50,753 without). The 162 labels that die even with a bomb are the same 162
+that die at frame 0 without one (`<1` bucket identical) — a lethal contact that
+the bomb cannot pre-empt.
+
+**The best fidelity evidence in the round** ([`labels_vs_v600.json`](labels_vs_v600.json)):
+the 18 `bomb = 0` paths are **byte-identical** to the frozen v6.0.0 18-way
+labels — all 5,166 keys present on both sides, 5,166/5,166 same `frame`,
+5,166/5,166 same `alive_frames`, 5,166/5,166 same `safe`. So this round's
+collection **is** the v6.0.0 experiment on the no-bomb half, and the only new
+information is the 18 `bomb = 1` paths.
+
+> What this means for learning, stated plainly: the label set is **not
+> balanced** — "bomb" is nearly always safe, so a BCE-trained head can get ~91 %
+> accuracy by learning "always bomb" and never learn *when*. That is a property
+> of the labels (a bomb at H = 120 is cheap insurance), not of the optimiser, and
+> it is exactly why §5's eval looks the way it does.
+
+---
+
+## 4. Training
+
+<!--TABLES:train-->
+
+The three seeds land within 0.6 % of each other on train accuracy and 0.002 on
+final BCE; the mean predicted probability is 0.55 on the `bomb = 0` half (the
+base rate is 54.58 %) and **0.998** on the `bomb = 1` half (the base rate is
+99.83 %). The model reproduces the label marginals; it does not sharpen them.
+
+---
+
+## 5. Evaluation — 3 budgets x 3 seeds x 4 windows x 300 episodes
+
+<!--TABLES:eval-->
+
+All 12 cells per budget are `status: complete`, 0 invalid episodes, 0 dropped
+rows. "alive_frames" is frames executed before the first death (death frame
+excluded, R24's rule); a survived episode walked the whole budget, i.e. 600 /
+1,200 / 1,800 frames.
+
+---
+
+## 6. Beside the two frozen references (no test, no interval)
+
+<!--TABLES:refs-->
+
+Read against prereg §2:
+**P1** (300 decisions, > 13.4444 %): raw count {d300_full} / {d300_n} =
+{d300_rate} — consistent with P1 holding. **P2** (>= 95 % of the 80 px rule's
+100 %): {d300_rate} — the raw count is **{p2_verdict}**, the shortfall to the
+rule is {p2_gap} points (2 episodes of 3,600). **P3** (600 / 900 beside the
+script rule's 95.05 % / 64.51 %): {d600_rate} / {d900_rate} — far below, and the
+reason is visible in the bomb audit (§7): the policy spends all 3 bombs
+immediately, while the rule still has bombs left in the second half. **P4** is
+§3 and §7.
+
+**Which stop condition the raw counts are consistent with.** P1 holds and P2
+holds *at the 300-decision budget*, so the raw data is consistent with
+**S-learned** ("策略自己学会了放雷") — but only in the letter of P2, which is
+defined at 300 decisions. P3 is where the learning shows its limit: the policy
+walks 600 frames perfectly and then has nothing left, so at 600 and 900
+decisions it is far *behind* the script rule. The prereg's S-learned next step
+asks for exactly this pair of measurements; both are here (§5, §7).
+**Bomb economy: the policy saves nothing** — 3.00 bombs per episode at every
+budget, 100 % of episodes exhausted, against the rule's 1.36 / (more) at the same
+budget. This file does **not** declare a stop condition: the endpoint tests are
+the analysis pass's job.
+
+---
+
+## 7. Bomb behaviour of the learned policy (prereg P4, descriptive only)
+
+<!--TABLES:bomb-->
+
+What the numbers say, plainly:
+
+- **it presses the bomb on 54.5 % of all decisions** (589,050 / 1,080,000 in the
+  300-decision grid; 1,180,473 and 1,253,912 at the longer budgets), and the game
+  **ignores 98.2 % / 99.1 % / 99.1 %** of those presses because a bomb is already
+  active. That is not a bug in the loop: it is what `cand_to_mask(cand, 1)`
+  does when the bomb is already burning, and it is exactly the "wastes input"
+  pattern v8.0.0 measured for its 80 px rule (34,891 presses / 4,880 honoured).
+- **the first press is on decision 0** in 3,569 / 3,560 / 3,573 of 3,600 episodes
+  (99.2 % / 98.9 % / 99.3 %); the latest first press in the whole grid is
+  decision 2. The policy has learned "bomb at the start", i.e. the behaviour the
+  labels reward, not a timing rule.
+- **all three bombs are spent in 100 % of episodes** at every budget
+  (`bombs_used = 3` for all 3,600 x 3 episodes), so **exhaustion is 100 %** and
+  the policy ends every episode with an empty counter. The script rule at 300
+  decisions spends 1.36 bombs on average (v8.0.0 A1–A3: 1.36 / 1.59 / 1.75).
+- consequence, measured: the bombs are gone long before the segment is, so the
+  600- and 900-decision budgets are walked by a policy with no bombs left —
+  19.44 % and 0.61 % against the rule's 95.05 % and 64.51 % (§6).
+
+---
+
+## 8. Deviations and corrections (complete list)
+
+1. **The collect was restarted once, at 09:16:32, and ~928 already-written rows
+   were discarded.** The first version compared the live 25-field `STATE` dict
+   with the 10-field subset the v6.0.0 row stores, so `state_equal_v600` was
+   `False` **by construction** and measured nothing. The check now compares
+   exactly the 10 stored keys and records `state_keys_compared` /
+   `state_keys_differ`; the discarded partial files were deleted and their logs
+   are kept in `logs/restart1/`. Nothing was reused from the discarded rows.
+2. **One group (`s0 r0`) failed its first start and was re-run on a brand-new
+   data dir.** `build_private_data_dir` never overwrites a file that already
+   exists, so a private dir reused from the aborted attempt kept the
+   `score.dat` that attempt's engine had written; the `(seed 13)` RESET hash of
+   that dir (`ac06125b1138429b`) no longer matched the recorded one
+   (`fed791a690b9b75a`) and `walk_prefix` refused to start (`FidelityError`,
+   §2.3 first checkpoint). `retry_group.sh` re-ran the group with
+   `--tag …-retry1` (fresh dir) → prefix 2,165/2,165, 0 mismatches. **No group
+   was re-collected for a label reason.**
+3. **`--mode merge` crashed after writing all 5,166 rows.** `mode_merge` ended
+   with `partial.close()` on a `pathlib.Path` (the file object had already been
+   closed by its `with` block):
+   `AttributeError: 'PosixPath' object has no attribute 'close'` —
+   `[merge] rc=1`, the 48 MB `labels_bomb36.jsonl.partial` was complete but not
+   renamed. The stray call was removed and `merge` re-run (rc 0, 3.3 s); the rows
+   were **not** collected again. The re-run added the state-locator block that
+   proves the merged keys are exactly the v6.0.0 keys.
+4. **`bomb = 1` label semantics.** The prereg pins only "the first frame really
+   sends `BTN_BOMB`". The label sends the bomb bit on frame 1 and not on frames
+   2..120, i.e. exactly what the evaluation loop sends for a decision (v8.0.0's
+   own rule). One label therefore means "press the bomb now", not "hold the bomb
+   for 2 s". Every row records `bomb_decrement_frame` so the press can be audited.
+5. **`Policy(106, 64, 36)` is the frozen class with its output widened.**
+   `v431_arm_a.Policy` hardcodes `N_CAND = 18` outputs and may not be edited this
+   round, so the frozen class is instantiated and its last layer replaced by
+   `Linear(64, 36)` (`policy36()`), which is the same shape and the same
+   initialisation order.
+6. **`run_episode36` is a copy of `v800_bomb.run_episode_bomb`** (that file's loop
+   takes the bomb bit from a distance rule, not from a policy); the copy is
+   proved equivalent by `--mode equiv` (§2).
+7. **`tools/rl/v600_obs_pipe.py` is read, not imported.** Its `PINNED` table is
+   stale (it pins `v450_cf_label.py` at `978c7cca…` and `v432_fork_arm.py` at
+   `c018758b…`; both files have since moved), so importing it would abort on its
+   own pin check. Its observation code is reached through
+   `v431_arm_a.build_features` (identical at K = 12, proven by v6.0.0 on 240 live
+   states) and its output file is read read-only.
+8. **The 80 px rule's 600/900-decision numbers are quoted, not recomputed.**
+   Prereg §0 lists 95.05 % and 64.51 % for v8.1.0 BOMBFAR; that round's raw run
+   in `.tmp_v810_bomb` was interrupted (the largest cell on disk holds 1,085 of
+   1,200 episodes and no complete summary exists), so only the 300-decision
+   number (3,600/3,600, v8.0.0) is a published measurement.
+9. **The box was shared for the whole round.** v8.1.0 and v8.2.0 evaluation grids
+   were running on the same 20 cores; load average sat at **43–51** during
+   collection and dropped to ~3–10 during the eval grid. `contention.tsv` is the
+   per-minute record (states collected, load, engine process count) and
+   [`scripts/tables.py contention`](scripts/tables.py) prints it. It explains the
+   wall times, and nothing else.
+10. **One forbidden-verb incident, disclosed.** To stop my own collection groups
+    after the restart decision I ran `pkill -f 'v830_bombpol.py --mode collect'`
+    once; it matched only my own processes (and the shell that issued it, which
+    is why the call returned nothing), terminated none of them, and I then
+    stopped them by exact PID (`stop_collect.sh`). No other round's process was
+    touched, and `pkill` was not used again.
+11. **`numbers.py` was renamed `tables.py`** before it could shadow the stdlib
+    `numbers` module for anything run from this directory.
+
+---
+
+## 9. What this round does **not** claim
+
+Prereg §5, in effect and verbatim:
+
+- **not** "通关" — this is still a single anchored segment (frame 8663, 300/600/
+  900 decisions of a 2-frame decision grid);
+- the three budgets are **not comparable by their means** (prereg §5), and this
+  file does not compare them that way;
+- the policy's bomb behaviour and the 80 px script rule's behaviour are **not the
+  same thing** (one is learned, one is written down), so "the policy is worse
+  than the rule" is a statement about this comparison, not about the policy;
+- the 12 (seed, window) cells per budget are **not** independent samples and are
+  not aggregated as if they were;
+- **no statistics**: no Fisher, no permutation, no p-value, no Holm correction,
+  no confidence interval, no "significant". P1/P2/P3 are **not** decided here.
+
+Beyond the prereg, two things this file also does not claim:
+
+- **not** "bombing is free": the labels say a bomb at H = 120 is safe, not that
+  spending the third bomb at decision 40 is wise. §5 and §7 show the opposite
+  consequence at the longer budgets;
+- **not** "the 36-action head is better than an 18-action head + a rule": this
+  round never trained the latter.
+
+---
+
+## 10. Files in this directory
+
+| file | what it is |
+| --- | --- |
+{file_rows}

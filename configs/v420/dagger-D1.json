@@ -1,0 +1,144 @@
+{
+  "schema": "v420-dagger-round-config/1",
+  "wp": "WP420-04",
+  "task": "T05",
+  "version": "4.2.0",
+  "purpose": "WP420-04 round D1: collect 5,000 two-frame decisions of the frozen A0 student's own visit distribution, with a frozen fast teacher labelling every decision and executing its own action with probability beta = 0.25; then aggregate 50/30/20 and train one checkpoint",
+  "owner": "T05 writes and runs this config; the beta, the seeds, the budget, the aggregate shares and the training protocol below were frozen before the run",
+
+  "root420": "/mnt/d/WorkShop/Touhou_RL",
+  "py420": "/root/v400-venv/bin/python",
+  "engine420": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "engine420_sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data/T05/evaldata",
+  "data_dir_note": "a WRITABLE COPY of /root/v400-data/game made by .tmp_v420_t05/make_evaldata.sh; the collector cp -a's one private data dir per engine role out of it, so the two engine processes never share score.dat / th08.cfg. /root/v400-data/** is never written",
+  "v420_data": "/mnt/d/WorkShop/Touhou_RL/.tmp_v420_data",
+  "evaluator": "tools/rl/v410_student_eval.py",
+  "evaluator_note": "read-only reuse: the env role client, the frozen obs_spec_v3 helpers, the frozen loader and the frozen ProbePolicy all come from it",
+
+  "round": "D1",
+  "beta": 0.25,
+  "beta_table": {"D1": 0.25, "D2": 0.0, "D3": 0.0},
+  "beta_note": "only D1 is run in this dispatch; D2/D3 are the later beta = 0 rounds and are not executed here",
+
+  "seeds": [3000, 3001, 3002, 3003, 3004],
+  "seed_purpose": "train",
+  "seed_note": "train seeds (1..49999 minus 1000..1099 and 60000..60199). dev 1000-1019 is only ever evaluated on and confirm 61000-61499 is never read",
+  "decisions": 5000,
+  "decisions_per_episode": 1000,
+  "decisions_note": "the plan's pilot budget: 5,000 decisions first, expansion to 25,000 is a separate conditional decision and is NOT taken in D1. 5,000 = 5 episodes x 1,000 decisions = 10,000 engine frames",
+
+  "start_kind": "natural",
+  "starts": {},
+  "start_kind_note": "the plan splits starts into natural 50% / real teacher-mid 30% / previous-round failure 20%. This round implements NATURAL starts only; a config that asks for a curriculum start is refused (never simulated), and the two missing kinds are reported with zero counts and the reason in the round report",
+  "first_decision_frame": 16,
+  "cold_start_note": "decision frames 0..14 are the corpus' declared cold start: they are executed (student-controlled, so the start stays natural) but never recorded and never padded into a slot",
+
+  "rng_seed": 42000,
+  "rng_note": "per-episode injection RNG seed = rng_seed + episode_seed; one PCG64 draw per recorded decision, draw < beta is the injection event",
+
+  "stage": 0,
+  "difficulty": 1,
+  "team": 0,
+  "max_frames": 19887,
+  "difficulty_note": "stage 0 / Normal (index 1) / team 0, the frozen S1N task",
+
+  "student_checkpoint": ".tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+  "student_checkpoint_sha256": "96cb219eac83391f42b18ea656b5a6c5ac81e97cd1fd8c1e2c0d404aee6b89ad",
+  "student_note": "the T04 A0 checkpoint (5,000 steps, executed_cand target), loaded through the frozen tools/rl/v410_student_eval.py loader and wrapped in its probe policy: the collector never re-implements the student's decision rule",
+
+  "teacher_profile": "fast",
+  "teacher_replan_decisions": 1,
+  "teacher_shoot_pulse_period": 48,
+  "teacher_note": "replace(get_config('fast'), replan_decisions=1, shoot_pulse_period=48): fast = horizon 32 / beam 24 / verify_k 1 / 1 iteration, 66.58 ms and 64 internal frames per query (T03). shoot_pulse_period is measured in DECISIONS, so 48 decisions = 96 frames keeps the legacy SHOOT-release cadence at the two-frame beat (PROGRESS §6.4); the release is applied to one frame of the last decision of each 48-decision group on BOTH engines and recorded per frame",
+
+  "shard_root": ".tmp_v420_data/T05/D1",
+  "work_root": ".tmp_v420_data/T05/work",
+  "run_dir": ".tmp_v420_data/T05/D1",
+  "resume_mode": "refuse_existing",
+  "resume_note": "an existing shard directory is refused, never appended to: two runs must not share one directory",
+  "record_planes": true,
+
+  "aggregate": {
+    "schema": "v420-dagger-aggregate/1",
+    "shares": {"current_round": 0.5, "history_round": 0.3, "fixed_bc": 0.2},
+    "history_dataset_dir": ".tmp_v420_data/T04/dataset",
+    "history_v420_data": ".tmp_v420_data",
+    "history_run_id": "T04",
+    "history_seeds": [10, 11, 12],
+    "dataset_run_id": "agg",
+    "dataset_seed": 3000,
+    "sample_seed": 42050,
+    "output_note": "the aggregate lands in .tmp_v420_data/T05/agg/dataset/<shard_key>/: the frozen trainer derives <v420_data>/<run_id>/dataset and the training config declares v420_data = .tmp_v420_data/T05, so the whole round's new assets stay inside the T05 run tree",
+    "note": "the plan fixes the aggregate at 50% current round / 30% most recent history round / 20% fixed BC. There is no earlier v4.2.0 DAgger round yet, so the history round and the fixed BC share are two DISJOINT row sets of the one consumed corpus (v420-2f-dataset/1, 19,772 slots). The shares are the plan's; the sources are the declared bootstrap recipe. With 5,000 current-round decisions the counts are exactly 5,000 / 3,000 / 2,000"
+  },
+
+  "training": {
+    "config_schema": "v420-learn-controlled/1",
+    "note": "the training config consumed by `tools/rl/v420.py train`; it is GENERATED from this file by .tmp_v420_t05/make_train_config.py so the frozen numbers live in one committed place (configs/v420/dagger-D1.json) and are not re-typed",
+    "v420_data": ".tmp_v420_data/T05",
+    "v420_data_note": "the trainer derives <v420_data>/<dataset_run_id>/dataset; pointing it at .tmp_v420_data/T05 keeps every new asset of this round inside the T05 tree",
+    "arms": ["A0"],
+    "protocol": {
+      "arms": ["A0"],
+      "targets": {"A0": "executed"},
+      "seed": 0,
+      "steps": 5000,
+      "batch_size": 128,
+      "optimiser": "adam",
+      "lr": 0.0001,
+      "weight_decay": 0.0,
+      "grad_clip": 0.5,
+      "device": "auto",
+      "deterministic": true,
+      "curve_every": 100,
+      "eval_batch_size": 128
+    },
+    "protocol_note": "identical to the T04 A0 protocol (seed 0 / 5,000 steps / batch 128 / Adam / lr 1e-4 / wd 0 / clip 0.5 / cuda / strict determinism). A0 = CE on the executed action, which for a DAgger round is the beta-mixed action the environment actually executed (teacher's when injected, student's otherwise). The model is trained from a fresh init, not warm-started from A0: the frozen trainer has no warm-start path and adding one would be a change to a module this task may not touch",
+    "split": {"by": "shard", "holdout_stride": 5, "holdout_offset": 4, "holdout_fraction": 0.2},
+    "layer1": {
+      "slots": 256,
+      "steps": 300,
+      "lr": 0.003,
+      "weight_decay": 0.0,
+      "batch_size": 256,
+      "seed": 0,
+      "device": "cpu",
+      "curve_every": 25,
+      "arms": ["A0"]
+    },
+    "checkpoint_dir": ".tmp_v420_data/T05/checkpoints",
+    "checkpoint_schema": "v410-wp04-bc-arm-checkpoint/1",
+    "checkpoint_note": "written with arm=B0 / family=probe / model_class=touhou_rl.v410.student.diagnostics.ProbeNet / parameters=731802 so the frozen tools/rl/v410_student_eval.py loads it unchanged; the v4.2.0 identity travels in v420_arm / v420_target"
+  },
+
+  "evaluation": {
+    "checkpoint": ".tmp_v420_data/T05/checkpoints/a0_seed0_step5000.pt",
+    "checkpoint_tag": "D1",
+    "dev_seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009,
+                  1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+    "ruler": {
+      "suite": "S1N",
+      "stage": 0,
+      "difficulty": "normal",
+      "max_frames": 19887,
+      "obs_window": "consecutive",
+      "device": "cpu",
+      "timeout": 240.0,
+      "xvfb": true
+    },
+    "suites": {"diag": true, "s1n": false},
+    "batch_size": 4,
+    "reference": {
+      "A0": ".tmp_v420_data/T04/checkpoints/a0_seed0_step5000.pt",
+      "B0": ".tmp_v410_wp04_arms/b0_seed0_last.pt",
+      "note": "the per-episode A0/B0 numbers are read from Document/Update/Alpha/v4.2.0/evidence/T04/dev_eval.json (the frozen T04 run of the same 20 dev seeds); they are not re-run, so the paired differences use the same frozen evaluator, engine and seeds"
+    }
+  },
+
+  "notes": [
+    "the full batch of engine commands is serial: two engine instances must not run at the same time on this host",
+    "collection and training use train seeds only (3000-3004 and the corpus seeds 10/11/12); dev 1000-1019 is used for evaluation only and confirm 61000-61499 is never read",
+    "this round is one beta = 0.25 round, one training seed and 20 development episodes: it cannot pass G420-3 and does not try to"
+  ]
+}

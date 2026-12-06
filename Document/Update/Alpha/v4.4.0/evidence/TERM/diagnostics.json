@@ -1,0 +1,2375 @@
+{
+ "schema": "v440-term-diagnostics/1",
+ "generated_by": ".tmp_v440_term/diagnostics.py (offline: reads JSONL + summary.json only, never starts an engine)",
+ "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §3",
+ "note": "raw counts and descriptive statistics only; no p-values, no Fisher, no permutation, no confidence intervals, no P1/P2 verdicts — the independent analysis agent owns those",
+ "sources": {
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/train_seed0.jsonl": "a6054ce0484b07965151ba0501799bbfd32d94204dbca7e622604e1c725a15ac",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/train_seed1.jsonl": "4b7cec428828ccaffd7bddb6c8ba8385593280f85d7ddb139a1d0512f8a68196",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/train_seed2.jsonl": "a6c046047620fbc8582414cae0420144ae12400acda39dc50694cf56bc0cd963",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/eval_armA_seed0.jsonl": "29fb6c654b60d3bdd0437034142a7dd274fd60a9d87c4ae2af27a7d1168bd537",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/eval_armA_seed1.jsonl": "33afeac2dc68d9f5c4b02a447c563df0b86850343fda1196ce3236eab62ee432",
+  "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/eval_armA_seed2.jsonl": "5177829ce467a1a961d4f84049aabc9edf9d10d2b08549039d4eca37cb3135c7"
+ },
+ "training": {
+  "per_seed": [
+   {
+    "policy_seed": 0,
+    "available": true,
+    "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/train_seed0.jsonl",
+    "sha256": "a6054ce0484b07965151ba0501799bbfd32d94204dbca7e622604e1c725a15ac",
+    "stats": {
+     "n": 4000,
+     "invalid": 0,
+     "success_survived_flag": 274,
+     "success_return_equals_cap": 274,
+     "success_flags_agree": true,
+     "success_rate": 0.0685,
+     "return": {
+      "n": 4000,
+      "mean": 153.105,
+      "median": 145.0,
+      "q1": 84.0,
+      "q3": 214.0,
+      "min": 29.0,
+      "max": 300.0,
+      "distinct": 272,
+      "modal_value": 300.0,
+      "modal_count": 274
+     },
+     "degenerate_std_lt_1e8": 3726,
+     "degenerate_fraction": 0.9315,
+     "s_degenerate_threshold": 0.1,
+     "s_degenerate_count_exceeds_threshold": true,
+     "degenerate_note": "with §2's reward a success has G_t = gamma^(T-t) (std > 0) and a failure has G_t = 0 for every t (std = 0), so the std<1e-8 set is exactly the failed episodes",
+     "std_of_g_min": 0.0,
+     "std_of_g_max": 0.258542,
+     "g0_min": 0.0,
+     "g0_max": 0.04953626,
+     "curve": [
+      {
+       "episodes": "1-500",
+       "n": 500,
+       "successes": 29,
+       "success_rate": 0.058,
+       "mean_return": 146.366,
+       "median_return": 139.5,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 471
+      },
+      {
+       "episodes": "501-1000",
+       "n": 500,
+       "successes": 12,
+       "success_rate": 0.024,
+       "mean_return": 162.838,
+       "median_return": 173.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 488
+      },
+      {
+       "episodes": "1001-1500",
+       "n": 500,
+       "successes": 27,
+       "success_rate": 0.054,
+       "mean_return": 168.684,
+       "median_return": 174.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 473
+      },
+      {
+       "episodes": "1501-2000",
+       "n": 500,
+       "successes": 40,
+       "success_rate": 0.08,
+       "mean_return": 145.91,
+       "median_return": 136.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 460
+      },
+      {
+       "episodes": "2001-2500",
+       "n": 500,
+       "successes": 59,
+       "success_rate": 0.118,
+       "mean_return": 167.788,
+       "median_return": 165.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 441
+      },
+      {
+       "episodes": "2501-3000",
+       "n": 500,
+       "successes": 27,
+       "success_rate": 0.054,
+       "mean_return": 138.354,
+       "median_return": 126.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 473
+      },
+      {
+       "episodes": "3001-3500",
+       "n": 500,
+       "successes": 61,
+       "success_rate": 0.122,
+       "mean_return": 167.536,
+       "median_return": 162.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 439
+      },
+      {
+       "episodes": "3501-4000",
+       "n": 500,
+       "successes": 19,
+       "success_rate": 0.038,
+       "mean_return": 127.364,
+       "median_return": 115.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 481
+      }
+     ],
+     "batch_level_degenerate": {
+      "definition": "alternative reading of §2's note (a *batch* of episodes where every episode has the same label): a 500-episode block whose success rate is 0 or 1",
+      "blocks": 8,
+      "block_size": 500,
+      "blocks_all_one_label": 0,
+      "episodes_in_those_blocks": 0,
+      "block_ranges": []
+     }
+    },
+    "per_window": {
+     "13": {
+      "n": 1000,
+      "successes": 37,
+      "return": {
+       "n": 1000,
+       "mean": 116.713,
+       "median": 69.0,
+       "q1": 51.0,
+       "q3": 187.0,
+       "min": 30.0,
+       "max": 300.0,
+       "distinct": 209,
+       "modal_value": 300.0,
+       "modal_count": 37
+      }
+     },
+     "14": {
+      "n": 1000,
+      "successes": 68,
+      "return": {
+       "n": 1000,
+       "mean": 162.701,
+       "median": 150.0,
+       "q1": 120.0,
+       "q3": 189.0,
+       "min": 30.0,
+       "max": 300.0,
+       "distinct": 226,
+       "modal_value": 300.0,
+       "modal_count": 68
+      }
+     },
+     "15": {
+      "n": 1000,
+      "successes": 57,
+      "return": {
+       "n": 1000,
+       "mean": 136.232,
+       "median": 110.0,
+       "q1": 78.0,
+       "q3": 196.5,
+       "min": 29.0,
+       "max": 300.0,
+       "distinct": 231,
+       "modal_value": 300.0,
+       "modal_count": 57
+      }
+     },
+     "16": {
+      "n": 1000,
+      "successes": 112,
+      "return": {
+       "n": 1000,
+       "mean": 196.774,
+       "median": 197.0,
+       "q1": 165.0,
+       "q3": 235.0,
+       "min": 57.0,
+       "max": 300.0,
+       "distinct": 216,
+       "modal_value": 300.0,
+       "modal_count": 112
+      }
+     }
+    },
+    "live_summary": {
+     "available": true,
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/work/runs/v440-train-seed0/summary.json",
+     "sha256": "48b182b3b4f398d56f8202ee288316f09e96f548cbc2cae6bd2bb8bee6998eb4",
+     "learner": "terminal",
+     "learner_config": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "reward": "r_t = 0 on every decision; r_T = 1 iff the episode walked all 300 decisions (full-segment success); a death gives an all-zero reward vector for the whole episode",
+      "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last decision; so G_t = gamma^(T-t) on a success, 0 on a failure",
+      "gamma": 0.99,
+      "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
+      "normalisation_std_unbiased": true,
+      "normalisation_std_call": "unbiased sample std (correction=1, numpy ddof=1, torch.std default); std=0 when the episode has a single decision",
+      "normalisation_eps": 1e-08,
+      "degenerate_rule": "iff this episode's std(G) < 1e-8 (with this reward that is exactly the all-zero / failed episode) the episode uses (G_t - b) / (b(1-b) + 1e-8) instead, with b = the EMA of the success indicator",
+      "degenerate_std_threshold": 1e-08,
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_update_order": "b is read (used) before this episode's outcome is folded in; b covers the episodes before this one",
+      "entropy_beta": 0.01,
+      "entropy": "mean of torch.distributions.Categorical(logits).entropy() over the episode's decisions",
+      "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
+      "optimizer": {
+       "name": "Adam",
+       "lr": 0.003,
+       "clip_grad_norm": 1.0
+      },
+      "ema_baseline": null,
+      "unchanged": "observation, model, 18 candidates, 2 frames per decision, 300-decision cap, windows, gate; the update rule is v4.3.3 repair with only the reward replaced"
+     },
+     "terminal": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "successes": 274,
+      "failures": 3726,
+      "degenerate_episodes": 3726,
+      "episodes_standardised": 274,
+      "degenerate_fraction": 0.9315,
+      "s_degenerate_threshold": 0.1,
+      "s_degenerate_threshold_source": "prereg §3.3 (S-degenerate: > 10% of the episodes) — reported, not decided, here",
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_b_last": 0.04251469414738552,
+      "ema_b_min": 0.0029018524911552327,
+      "ema_b_max": 0.5,
+      "gnorm_abs_max": 2.6417931573676032,
+      "gnorm_b_used_min": 0.002931016837800009,
+      "gnorm_b_used_max": 0.5,
+      "g_std_min": 0.0,
+      "g_std_max": 0.2585416663050745,
+      "degenerate_used_ema": true
+     },
+     "episodes_valid": 4000,
+     "episodes_invalid": 0,
+     "survived": 274,
+     "return_decisions": {
+      "n": 4000,
+      "mean": 153.105,
+      "median": 145.0,
+      "q1": 84.0,
+      "q3": 214.0,
+      "min": 29.0,
+      "max": 300.0
+     },
+     "per_window": {
+      "13": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 116.713,
+        "median": 69.0,
+        "q1": 51.0,
+        "q3": 187.0,
+        "min": 30.0,
+        "max": 300.0
+       },
+       "survived": 37,
+       "mean_wall_s": 0.3081
+      },
+      "14": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 162.701,
+        "median": 150.0,
+        "q1": 120.0,
+        "q3": 189.0,
+        "min": 30.0,
+        "max": 300.0
+       },
+       "survived": 68,
+       "mean_wall_s": 0.4451
+      },
+      "15": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 136.232,
+        "median": 110.0,
+        "q1": 78.0,
+        "q3": 196.5,
+        "min": 29.0,
+        "max": 300.0
+       },
+       "survived": 57,
+       "mean_wall_s": 0.3696
+      },
+      "16": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 196.774,
+        "median": 197.0,
+        "q1": 165.0,
+        "q3": 235.0,
+        "min": 57.0,
+        "max": 300.0
+       },
+       "survived": 112,
+       "mean_wall_s": 0.5182
+      }
+     },
+     "mean_wall_s": 0.4102,
+     "run_wall_s": 1672.532,
+     "gate_all_pass": true,
+     "aborted": null,
+     "deviations": []
+    }
+   },
+   {
+    "policy_seed": 1,
+    "available": true,
+    "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/train_seed1.jsonl",
+    "sha256": "4b7cec428828ccaffd7bddb6c8ba8385593280f85d7ddb139a1d0512f8a68196",
+    "stats": {
+     "n": 4000,
+     "invalid": 0,
+     "success_survived_flag": 325,
+     "success_return_equals_cap": 325,
+     "success_flags_agree": true,
+     "success_rate": 0.08125,
+     "return": {
+      "n": 4000,
+      "mean": 162.4205,
+      "median": 165.0,
+      "q1": 92.0,
+      "q3": 226.0,
+      "min": 29.0,
+      "max": 300.0,
+      "distinct": 272,
+      "modal_value": 300.0,
+      "modal_count": 325
+     },
+     "degenerate_std_lt_1e8": 3675,
+     "degenerate_fraction": 0.91875,
+     "s_degenerate_threshold": 0.1,
+     "s_degenerate_count_exceeds_threshold": true,
+     "degenerate_note": "with §2's reward a success has G_t = gamma^(T-t) (std > 0) and a failure has G_t = 0 for every t (std = 0), so the std<1e-8 set is exactly the failed episodes",
+     "std_of_g_min": 0.0,
+     "std_of_g_max": 0.258542,
+     "g0_min": 0.0,
+     "g0_max": 0.04953626,
+     "curve": [
+      {
+       "episodes": "1-500",
+       "n": 500,
+       "successes": 35,
+       "success_rate": 0.07,
+       "mean_return": 148.632,
+       "median_return": 135.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 465
+      },
+      {
+       "episodes": "501-1000",
+       "n": 500,
+       "successes": 42,
+       "success_rate": 0.084,
+       "mean_return": 164.926,
+       "median_return": 174.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 458
+      },
+      {
+       "episodes": "1001-1500",
+       "n": 500,
+       "successes": 29,
+       "success_rate": 0.058,
+       "mean_return": 160.582,
+       "median_return": 168.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 471
+      },
+      {
+       "episodes": "1501-2000",
+       "n": 500,
+       "successes": 58,
+       "success_rate": 0.116,
+       "mean_return": 178.002,
+       "median_return": 176.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 442
+      },
+      {
+       "episodes": "2001-2500",
+       "n": 500,
+       "successes": 59,
+       "success_rate": 0.118,
+       "mean_return": 164.644,
+       "median_return": 156.5,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 441
+      },
+      {
+       "episodes": "2501-3000",
+       "n": 500,
+       "successes": 44,
+       "success_rate": 0.088,
+       "mean_return": 170.854,
+       "median_return": 173.5,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 456
+      },
+      {
+       "episodes": "3001-3500",
+       "n": 500,
+       "successes": 16,
+       "success_rate": 0.032,
+       "mean_return": 138.732,
+       "median_return": 132.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 484
+      },
+      {
+       "episodes": "3501-4000",
+       "n": 500,
+       "successes": 42,
+       "success_rate": 0.084,
+       "mean_return": 172.992,
+       "median_return": 172.5,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 458
+      }
+     ],
+     "batch_level_degenerate": {
+      "definition": "alternative reading of §2's note (a *batch* of episodes where every episode has the same label): a 500-episode block whose success rate is 0 or 1",
+      "blocks": 8,
+      "block_size": 500,
+      "blocks_all_one_label": 0,
+      "episodes_in_those_blocks": 0,
+      "block_ranges": []
+     }
+    },
+    "per_window": {
+     "13": {
+      "n": 1000,
+      "successes": 38,
+      "return": {
+       "n": 1000,
+       "mean": 128.866,
+       "median": 102.5,
+       "q1": 53.0,
+       "q3": 204.0,
+       "min": 29.0,
+       "max": 300.0,
+       "distinct": 210,
+       "modal_value": 300.0,
+       "modal_count": 38
+      }
+     },
+     "14": {
+      "n": 1000,
+      "successes": 103,
+      "return": {
+       "n": 1000,
+       "mean": 173.233,
+       "median": 164.5,
+       "q1": 126.75,
+       "q3": 216.25,
+       "min": 30.0,
+       "max": 300.0,
+       "distinct": 215,
+       "modal_value": 300.0,
+       "modal_count": 103
+      }
+     },
+     "15": {
+      "n": 1000,
+      "successes": 71,
+      "return": {
+       "n": 1000,
+       "mean": 141.736,
+       "median": 112.0,
+       "q1": 72.75,
+       "q3": 230.0,
+       "min": 30.0,
+       "max": 300.0,
+       "distinct": 214,
+       "modal_value": 300.0,
+       "modal_count": 71
+      }
+     },
+     "16": {
+      "n": 1000,
+      "successes": 113,
+      "return": {
+       "n": 1000,
+       "mean": 205.847,
+       "median": 205.0,
+       "q1": 176.0,
+       "q3": 235.0,
+       "min": 49.0,
+       "max": 300.0,
+       "distinct": 200,
+       "modal_value": 300.0,
+       "modal_count": 113
+      }
+     }
+    },
+    "live_summary": {
+     "available": true,
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/work/runs/v440-train-seed1/summary.json",
+     "sha256": "08848088d88694b0be563af4a976167ec8c92795e6a1764528f69ea44d30ab47",
+     "learner": "terminal",
+     "learner_config": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "reward": "r_t = 0 on every decision; r_T = 1 iff the episode walked all 300 decisions (full-segment success); a death gives an all-zero reward vector for the whole episode",
+      "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last decision; so G_t = gamma^(T-t) on a success, 0 on a failure",
+      "gamma": 0.99,
+      "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
+      "normalisation_std_unbiased": true,
+      "normalisation_std_call": "unbiased sample std (correction=1, numpy ddof=1, torch.std default); std=0 when the episode has a single decision",
+      "normalisation_eps": 1e-08,
+      "degenerate_rule": "iff this episode's std(G) < 1e-8 (with this reward that is exactly the all-zero / failed episode) the episode uses (G_t - b) / (b(1-b) + 1e-8) instead, with b = the EMA of the success indicator",
+      "degenerate_std_threshold": 1e-08,
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_update_order": "b is read (used) before this episode's outcome is folded in; b covers the episodes before this one",
+      "entropy_beta": 0.01,
+      "entropy": "mean of torch.distributions.Categorical(logits).entropy() over the episode's decisions",
+      "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
+      "optimizer": {
+       "name": "Adam",
+       "lr": 0.003,
+       "clip_grad_norm": 1.0
+      },
+      "ema_baseline": null,
+      "unchanged": "observation, model, 18 candidates, 2 frames per decision, 300-decision cap, windows, gate; the update rule is v4.3.3 repair with only the reward replaced"
+     },
+     "terminal": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "successes": 325,
+      "failures": 3675,
+      "degenerate_episodes": 3675,
+      "episodes_standardised": 325,
+      "degenerate_fraction": 0.91875,
+      "s_degenerate_threshold": 0.1,
+      "s_degenerate_threshold_source": "prereg §3.3 (S-degenerate: > 10% of the episodes) — reported, not decided, here",
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_b_last": 0.09174886263067845,
+      "ema_b_min": 0.015966474543028224,
+      "ema_b_max": 0.5,
+      "gnorm_abs_max": 2.6417931573676032,
+      "gnorm_b_used_min": 0.01612694162386268,
+      "gnorm_b_used_max": 0.5,
+      "g_std_min": 0.0,
+      "g_std_max": 0.2585416663050745,
+      "degenerate_used_ema": true
+     },
+     "episodes_valid": 4000,
+     "episodes_invalid": 0,
+     "survived": 325,
+     "return_decisions": {
+      "n": 4000,
+      "mean": 162.4205,
+      "median": 165.0,
+      "q1": 92.0,
+      "q3": 226.0,
+      "min": 29.0,
+      "max": 300.0
+     },
+     "per_window": {
+      "13": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 128.866,
+        "median": 102.5,
+        "q1": 53.0,
+        "q3": 204.0,
+        "min": 29.0,
+        "max": 300.0
+       },
+       "survived": 38,
+       "mean_wall_s": 0.3324
+      },
+      "14": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 173.233,
+        "median": 164.5,
+        "q1": 126.75,
+        "q3": 216.25,
+        "min": 30.0,
+        "max": 300.0
+       },
+       "survived": 103,
+       "mean_wall_s": 0.4661
+      },
+      "15": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 141.736,
+        "median": 112.0,
+        "q1": 72.75,
+        "q3": 230.0,
+        "min": 30.0,
+        "max": 300.0
+       },
+       "survived": 71,
+       "mean_wall_s": 0.3809
+      },
+      "16": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 205.847,
+        "median": 205.0,
+        "q1": 176.0,
+        "q3": 235.0,
+        "min": 49.0,
+        "max": 300.0
+       },
+       "survived": 113,
+       "mean_wall_s": 0.5369
+      }
+     },
+     "mean_wall_s": 0.4291,
+     "run_wall_s": 1747.997,
+     "gate_all_pass": true,
+     "aborted": null,
+     "deviations": []
+    }
+   },
+   {
+    "policy_seed": 2,
+    "available": true,
+    "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/train_seed2.jsonl",
+    "sha256": "a6c046047620fbc8582414cae0420144ae12400acda39dc50694cf56bc0cd963",
+    "stats": {
+     "n": 4000,
+     "invalid": 0,
+     "success_survived_flag": 312,
+     "success_return_equals_cap": 312,
+     "success_flags_agree": true,
+     "success_rate": 0.078,
+     "return": {
+      "n": 4000,
+      "mean": 144.9125,
+      "median": 109.0,
+      "q1": 84.0,
+      "q3": 214.0,
+      "min": 31.0,
+      "max": 300.0,
+      "distinct": 269,
+      "modal_value": 300.0,
+      "modal_count": 312
+     },
+     "degenerate_std_lt_1e8": 3688,
+     "degenerate_fraction": 0.922,
+     "s_degenerate_threshold": 0.1,
+     "s_degenerate_count_exceeds_threshold": true,
+     "degenerate_note": "with §2's reward a success has G_t = gamma^(T-t) (std > 0) and a failure has G_t = 0 for every t (std = 0), so the std<1e-8 set is exactly the failed episodes",
+     "std_of_g_min": 0.0,
+     "std_of_g_max": 0.258542,
+     "g0_min": 0.0,
+     "g0_max": 0.04953626,
+     "curve": [
+      {
+       "episodes": "1-500",
+       "n": 500,
+       "successes": 54,
+       "success_rate": 0.108,
+       "mean_return": 165.518,
+       "median_return": 168.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 446
+      },
+      {
+       "episodes": "501-1000",
+       "n": 500,
+       "successes": 44,
+       "success_rate": 0.088,
+       "mean_return": 176.148,
+       "median_return": 176.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 456
+      },
+      {
+       "episodes": "1001-1500",
+       "n": 500,
+       "successes": 36,
+       "success_rate": 0.072,
+       "mean_return": 177.728,
+       "median_return": 176.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 464
+      },
+      {
+       "episodes": "1501-2000",
+       "n": 500,
+       "successes": 34,
+       "success_rate": 0.068,
+       "mean_return": 126.532,
+       "median_return": 89.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 466
+      },
+      {
+       "episodes": "2001-2500",
+       "n": 500,
+       "successes": 0,
+       "success_rate": 0.0,
+       "mean_return": 89.408,
+       "median_return": 89.0,
+       "all_same_label": true,
+       "degenerate_std_lt_1e8": 500
+      },
+      {
+       "episodes": "2501-3000",
+       "n": 500,
+       "successes": 2,
+       "success_rate": 0.004,
+       "mean_return": 74.816,
+       "median_return": 72.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 498
+      },
+      {
+       "episodes": "3001-3500",
+       "n": 500,
+       "successes": 66,
+       "success_rate": 0.132,
+       "mean_return": 173.336,
+       "median_return": 173.0,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 434
+      },
+      {
+       "episodes": "3501-4000",
+       "n": 500,
+       "successes": 76,
+       "success_rate": 0.152,
+       "mean_return": 175.814,
+       "median_return": 175.5,
+       "all_same_label": false,
+       "degenerate_std_lt_1e8": 424
+      }
+     ],
+     "batch_level_degenerate": {
+      "definition": "alternative reading of §2's note (a *batch* of episodes where every episode has the same label): a 500-episode block whose success rate is 0 or 1",
+      "blocks": 8,
+      "block_size": 500,
+      "blocks_all_one_label": 1,
+      "episodes_in_those_blocks": 500,
+      "block_ranges": [
+       "2001-2500"
+      ]
+     }
+    },
+    "per_window": {
+     "13": {
+      "n": 1000,
+      "successes": 45,
+      "return": {
+       "n": 1000,
+       "mean": 117.747,
+       "median": 89.0,
+       "q1": 55.0,
+       "q3": 185.25,
+       "min": 31.0,
+       "max": 300.0,
+       "distinct": 167,
+       "modal_value": 89.0,
+       "modal_count": 253
+      }
+     },
+     "14": {
+      "n": 1000,
+      "successes": 103,
+      "return": {
+       "n": 1000,
+       "mean": 160.759,
+       "median": 146.0,
+       "q1": 109.0,
+       "q3": 177.0,
+       "min": 31.0,
+       "max": 300.0,
+       "distinct": 182,
+       "modal_value": 109.0,
+       "modal_count": 264
+      }
+     },
+     "15": {
+      "n": 1000,
+      "successes": 67,
+      "return": {
+       "n": 1000,
+       "mean": 129.553,
+       "median": 89.0,
+       "q1": 84.0,
+       "q3": 143.25,
+       "min": 31.0,
+       "max": 300.0,
+       "distinct": 184,
+       "modal_value": 84.0,
+       "modal_count": 266
+      }
+     },
+     "16": {
+      "n": 1000,
+      "successes": 97,
+      "return": {
+       "n": 1000,
+       "mean": 171.591,
+       "median": 194.0,
+       "q1": 72.0,
+       "q3": 234.0,
+       "min": 42.0,
+       "max": 300.0,
+       "distinct": 167,
+       "modal_value": 72.0,
+       "modal_count": 267
+      }
+     }
+    },
+    "live_summary": {
+     "available": true,
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/work/runs/v440-train-seed2/summary.json",
+     "sha256": "30e818be15e2b29af2b615656c4e0115a2373496b521d67839c37c1846759f87",
+     "learner": "terminal",
+     "learner_config": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "reward": "r_t = 0 on every decision; r_T = 1 iff the episode walked all 300 decisions (full-segment success); a death gives an all-zero reward vector for the whole episode",
+      "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last decision; so G_t = gamma^(T-t) on a success, 0 on a failure",
+      "gamma": 0.99,
+      "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
+      "normalisation_std_unbiased": true,
+      "normalisation_std_call": "unbiased sample std (correction=1, numpy ddof=1, torch.std default); std=0 when the episode has a single decision",
+      "normalisation_eps": 1e-08,
+      "degenerate_rule": "iff this episode's std(G) < 1e-8 (with this reward that is exactly the all-zero / failed episode) the episode uses (G_t - b) / (b(1-b) + 1e-8) instead, with b = the EMA of the success indicator",
+      "degenerate_std_threshold": 1e-08,
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_update_order": "b is read (used) before this episode's outcome is folded in; b covers the episodes before this one",
+      "entropy_beta": 0.01,
+      "entropy": "mean of torch.distributions.Categorical(logits).entropy() over the episode's decisions",
+      "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
+      "optimizer": {
+       "name": "Adam",
+       "lr": 0.003,
+       "clip_grad_norm": 1.0
+      },
+      "ema_baseline": null,
+      "unchanged": "observation, model, 18 candidates, 2 frames per decision, 300-decision cap, windows, gate; the update rule is v4.3.3 repair with only the reward replaced"
+     },
+     "terminal": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "successes": 312,
+      "failures": 3688,
+      "degenerate_episodes": 3688,
+      "episodes_standardised": 312,
+      "degenerate_fraction": 0.922,
+      "s_degenerate_threshold": 0.1,
+      "s_degenerate_threshold_source": "prereg §3.3 (S-degenerate: > 10% of the episodes) — reported, not decided, here",
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_b_last": 0.09816330105333794,
+      "ema_b_min": 1.4321470651737493e-05,
+      "ema_b_max": 0.5,
+      "gnorm_abs_max": 2.6417931573676032,
+      "gnorm_b_used_min": 1.4465405030146915e-05,
+      "gnorm_b_used_max": 0.5,
+      "g_std_min": 0.0,
+      "g_std_max": 0.2585416663050745,
+      "degenerate_used_ema": true
+     },
+     "episodes_valid": 4000,
+     "episodes_invalid": 0,
+     "survived": 312,
+     "return_decisions": {
+      "n": 4000,
+      "mean": 144.9125,
+      "median": 109.0,
+      "q1": 84.0,
+      "q3": 214.0,
+      "min": 31.0,
+      "max": 300.0
+     },
+     "per_window": {
+      "13": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 117.747,
+        "median": 89.0,
+        "q1": 55.0,
+        "q3": 185.25,
+        "min": 31.0,
+        "max": 300.0
+       },
+       "survived": 45,
+       "mean_wall_s": 0.3062
+      },
+      "14": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 160.759,
+        "median": 146.0,
+        "q1": 109.0,
+        "q3": 177.0,
+        "min": 31.0,
+        "max": 300.0
+       },
+       "survived": 103,
+       "mean_wall_s": 0.4355
+      },
+      "15": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 129.553,
+        "median": 89.0,
+        "q1": 84.0,
+        "q3": 143.25,
+        "min": 31.0,
+        "max": 300.0
+       },
+       "survived": 67,
+       "mean_wall_s": 0.3527
+      },
+      "16": {
+       "n": 1000,
+       "split": "train",
+       "return": {
+        "n": 1000,
+        "mean": 171.591,
+        "median": 194.0,
+        "q1": 72.0,
+        "q3": 234.0,
+        "min": 42.0,
+        "max": 300.0
+       },
+       "survived": 97,
+       "mean_wall_s": 0.442
+      }
+     },
+     "mean_wall_s": 0.3841,
+     "run_wall_s": 1568.073,
+     "gate_all_pass": true,
+     "aborted": null,
+     "deviations": []
+    }
+   }
+  ],
+  "pooled": {
+   "n": 12000,
+   "invalid": 0,
+   "success_survived_flag": 911,
+   "success_return_equals_cap": 911,
+   "success_flags_agree": true,
+   "success_rate": 0.075917,
+   "return": {
+    "n": 12000,
+    "mean": 153.4793,
+    "median": 142.0,
+    "q1": 84.0,
+    "q3": 220.0,
+    "min": 29.0,
+    "max": 300.0,
+    "distinct": 272,
+    "modal_value": 300.0,
+    "modal_count": 911
+   },
+   "degenerate_std_lt_1e8": 11089,
+   "degenerate_fraction": 0.924083,
+   "s_degenerate_threshold": 0.1,
+   "s_degenerate_count_exceeds_threshold": true,
+   "degenerate_note": "with §2's reward a success has G_t = gamma^(T-t) (std > 0) and a failure has G_t = 0 for every t (std = 0), so the std<1e-8 set is exactly the failed episodes",
+   "std_of_g_min": 0.0,
+   "std_of_g_max": 0.258542,
+   "g0_min": 0.0,
+   "g0_max": 0.04953626,
+   "curve": [
+    {
+     "episodes": "1-500",
+     "n": 500,
+     "successes": 29,
+     "success_rate": 0.058,
+     "mean_return": 146.366,
+     "median_return": 139.5,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 471
+    },
+    {
+     "episodes": "501-1000",
+     "n": 500,
+     "successes": 12,
+     "success_rate": 0.024,
+     "mean_return": 162.838,
+     "median_return": 173.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 488
+    },
+    {
+     "episodes": "1001-1500",
+     "n": 500,
+     "successes": 27,
+     "success_rate": 0.054,
+     "mean_return": 168.684,
+     "median_return": 174.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 473
+    },
+    {
+     "episodes": "1501-2000",
+     "n": 500,
+     "successes": 40,
+     "success_rate": 0.08,
+     "mean_return": 145.91,
+     "median_return": 136.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 460
+    },
+    {
+     "episodes": "2001-2500",
+     "n": 500,
+     "successes": 59,
+     "success_rate": 0.118,
+     "mean_return": 167.788,
+     "median_return": 165.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 441
+    },
+    {
+     "episodes": "2501-3000",
+     "n": 500,
+     "successes": 27,
+     "success_rate": 0.054,
+     "mean_return": 138.354,
+     "median_return": 126.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 473
+    },
+    {
+     "episodes": "3001-3500",
+     "n": 500,
+     "successes": 61,
+     "success_rate": 0.122,
+     "mean_return": 167.536,
+     "median_return": 162.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 439
+    },
+    {
+     "episodes": "3501-4000",
+     "n": 500,
+     "successes": 19,
+     "success_rate": 0.038,
+     "mean_return": 127.364,
+     "median_return": 115.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 481
+    },
+    {
+     "episodes": "4001-4500",
+     "n": 500,
+     "successes": 35,
+     "success_rate": 0.07,
+     "mean_return": 148.632,
+     "median_return": 135.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 465
+    },
+    {
+     "episodes": "4501-5000",
+     "n": 500,
+     "successes": 42,
+     "success_rate": 0.084,
+     "mean_return": 164.926,
+     "median_return": 174.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 458
+    },
+    {
+     "episodes": "5001-5500",
+     "n": 500,
+     "successes": 29,
+     "success_rate": 0.058,
+     "mean_return": 160.582,
+     "median_return": 168.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 471
+    },
+    {
+     "episodes": "5501-6000",
+     "n": 500,
+     "successes": 58,
+     "success_rate": 0.116,
+     "mean_return": 178.002,
+     "median_return": 176.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 442
+    },
+    {
+     "episodes": "6001-6500",
+     "n": 500,
+     "successes": 59,
+     "success_rate": 0.118,
+     "mean_return": 164.644,
+     "median_return": 156.5,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 441
+    },
+    {
+     "episodes": "6501-7000",
+     "n": 500,
+     "successes": 44,
+     "success_rate": 0.088,
+     "mean_return": 170.854,
+     "median_return": 173.5,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 456
+    },
+    {
+     "episodes": "7001-7500",
+     "n": 500,
+     "successes": 16,
+     "success_rate": 0.032,
+     "mean_return": 138.732,
+     "median_return": 132.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 484
+    },
+    {
+     "episodes": "7501-8000",
+     "n": 500,
+     "successes": 42,
+     "success_rate": 0.084,
+     "mean_return": 172.992,
+     "median_return": 172.5,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 458
+    },
+    {
+     "episodes": "8001-8500",
+     "n": 500,
+     "successes": 54,
+     "success_rate": 0.108,
+     "mean_return": 165.518,
+     "median_return": 168.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 446
+    },
+    {
+     "episodes": "8501-9000",
+     "n": 500,
+     "successes": 44,
+     "success_rate": 0.088,
+     "mean_return": 176.148,
+     "median_return": 176.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 456
+    },
+    {
+     "episodes": "9001-9500",
+     "n": 500,
+     "successes": 36,
+     "success_rate": 0.072,
+     "mean_return": 177.728,
+     "median_return": 176.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 464
+    },
+    {
+     "episodes": "9501-10000",
+     "n": 500,
+     "successes": 34,
+     "success_rate": 0.068,
+     "mean_return": 126.532,
+     "median_return": 89.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 466
+    },
+    {
+     "episodes": "10001-10500",
+     "n": 500,
+     "successes": 0,
+     "success_rate": 0.0,
+     "mean_return": 89.408,
+     "median_return": 89.0,
+     "all_same_label": true,
+     "degenerate_std_lt_1e8": 500
+    },
+    {
+     "episodes": "10501-11000",
+     "n": 500,
+     "successes": 2,
+     "success_rate": 0.004,
+     "mean_return": 74.816,
+     "median_return": 72.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 498
+    },
+    {
+     "episodes": "11001-11500",
+     "n": 500,
+     "successes": 66,
+     "success_rate": 0.132,
+     "mean_return": 173.336,
+     "median_return": 173.0,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 434
+    },
+    {
+     "episodes": "11501-12000",
+     "n": 500,
+     "successes": 76,
+     "success_rate": 0.152,
+     "mean_return": 175.814,
+     "median_return": 175.5,
+     "all_same_label": false,
+     "degenerate_std_lt_1e8": 424
+    }
+   ],
+   "batch_level_degenerate": {
+    "definition": "alternative reading of §2's note (a *batch* of episodes where every episode has the same label): a 500-episode block whose success rate is 0 or 1",
+    "blocks": 24,
+    "block_size": 500,
+    "blocks_all_one_label": 1,
+    "episodes_in_those_blocks": 500,
+    "block_ranges": [
+     "10001-10500"
+    ]
+   }
+  },
+  "pooled_curve": [
+   {
+    "episodes": "1-500",
+    "n": 1500,
+    "successes": 118,
+    "success_rate": 0.078667,
+    "mean_return": 153.5053,
+    "degenerate_std_lt_1e8": 1382,
+    "per_seed_successes": [
+     29,
+     35,
+     54
+    ]
+   },
+   {
+    "episodes": "501-1000",
+    "n": 1500,
+    "successes": 98,
+    "success_rate": 0.065333,
+    "mean_return": 167.9707,
+    "degenerate_std_lt_1e8": 1402,
+    "per_seed_successes": [
+     12,
+     42,
+     44
+    ]
+   },
+   {
+    "episodes": "1001-1500",
+    "n": 1500,
+    "successes": 92,
+    "success_rate": 0.061333,
+    "mean_return": 168.998,
+    "degenerate_std_lt_1e8": 1408,
+    "per_seed_successes": [
+     27,
+     29,
+     36
+    ]
+   },
+   {
+    "episodes": "1501-2000",
+    "n": 1500,
+    "successes": 132,
+    "success_rate": 0.088,
+    "mean_return": 150.148,
+    "degenerate_std_lt_1e8": 1368,
+    "per_seed_successes": [
+     40,
+     58,
+     34
+    ]
+   },
+   {
+    "episodes": "2001-2500",
+    "n": 1500,
+    "successes": 118,
+    "success_rate": 0.078667,
+    "mean_return": 140.6133,
+    "degenerate_std_lt_1e8": 1382,
+    "per_seed_successes": [
+     59,
+     59,
+     0
+    ]
+   },
+   {
+    "episodes": "2501-3000",
+    "n": 1500,
+    "successes": 73,
+    "success_rate": 0.048667,
+    "mean_return": 128.008,
+    "degenerate_std_lt_1e8": 1427,
+    "per_seed_successes": [
+     27,
+     44,
+     2
+    ]
+   },
+   {
+    "episodes": "3001-3500",
+    "n": 1500,
+    "successes": 143,
+    "success_rate": 0.095333,
+    "mean_return": 159.868,
+    "degenerate_std_lt_1e8": 1357,
+    "per_seed_successes": [
+     61,
+     16,
+     66
+    ]
+   },
+   {
+    "episodes": "3501-4000",
+    "n": 1500,
+    "successes": 137,
+    "success_rate": 0.091333,
+    "mean_return": 158.7233,
+    "degenerate_std_lt_1e8": 1363,
+    "per_seed_successes": [
+     19,
+     42,
+     76
+    ]
+   }
+  ]
+ },
+ "dev": {
+  "per_seed_window": [
+   {
+    "policy_seed": 0,
+    "window": 11,
+    "n": 300,
+    "successes": 4,
+    "success_rate": 0.013333,
+    "return": {
+     "n": 300,
+     "mean": 85.7033,
+     "median": 71.0,
+     "q1": 35.0,
+     "q3": 108.0,
+     "min": 31.0,
+     "max": 300.0,
+     "distinct": 90,
+     "modal_value": 33.0,
+     "modal_count": 34
+    },
+    "distinct_return_decisions": 90,
+    "modal": [
+     33.0,
+     34
+    ],
+    "std_lt_1e8": 296
+   },
+   {
+    "policy_seed": 0,
+    "window": 12,
+    "n": 300,
+    "successes": 24,
+    "success_rate": 0.08,
+    "return": {
+     "n": 300,
+     "mean": 121.2167,
+     "median": 88.0,
+     "q1": 30.0,
+     "q3": 179.0,
+     "min": 29.0,
+     "max": 300.0,
+     "distinct": 92,
+     "modal_value": 29.0,
+     "modal_count": 62
+    },
+    "distinct_return_decisions": 92,
+    "modal": [
+     29.0,
+     62
+    ],
+    "std_lt_1e8": 276
+   },
+   {
+    "policy_seed": 0,
+    "window": 17,
+    "n": 300,
+    "successes": 19,
+    "success_rate": 0.063333,
+    "return": {
+     "n": 300,
+     "mean": 104.2033,
+     "median": 55.0,
+     "q1": 44.0,
+     "q3": 156.0,
+     "min": 35.0,
+     "max": 300.0,
+     "distinct": 94,
+     "modal_value": 44.0,
+     "modal_count": 25
+    },
+    "distinct_return_decisions": 94,
+    "modal": [
+     44.0,
+     25
+    ],
+    "std_lt_1e8": 281
+   },
+   {
+    "policy_seed": 0,
+    "window": 18,
+    "n": 300,
+    "successes": 6,
+    "success_rate": 0.02,
+    "return": {
+     "n": 300,
+     "mean": 52.4667,
+     "median": 32.0,
+     "q1": 31.0,
+     "q3": 35.0,
+     "min": 29.0,
+     "max": 300.0,
+     "distinct": 47,
+     "modal_value": 31.0,
+     "modal_count": 87
+    },
+    "distinct_return_decisions": 47,
+    "modal": [
+     31.0,
+     87
+    ],
+    "std_lt_1e8": 294
+   },
+   {
+    "policy_seed": 1,
+    "window": 11,
+    "n": 300,
+    "successes": 6,
+    "success_rate": 0.02,
+    "return": {
+     "n": 300,
+     "mean": 72.3133,
+     "median": 45.0,
+     "q1": 41.0,
+     "q3": 60.0,
+     "min": 31.0,
+     "max": 300.0,
+     "distinct": 66,
+     "modal_value": 45.0,
+     "modal_count": 46
+    },
+    "distinct_return_decisions": 66,
+    "modal": [
+     45.0,
+     46
+    ],
+    "std_lt_1e8": 294
+   },
+   {
+    "policy_seed": 1,
+    "window": 12,
+    "n": 300,
+    "successes": 23,
+    "success_rate": 0.076667,
+    "return": {
+     "n": 300,
+     "mean": 121.69,
+     "median": 99.0,
+     "q1": 32.0,
+     "q3": 172.5,
+     "min": 29.0,
+     "max": 300.0,
+     "distinct": 92,
+     "modal_value": 30.0,
+     "modal_count": 27
+    },
+    "distinct_return_decisions": 92,
+    "modal": [
+     30.0,
+     27
+    ],
+    "std_lt_1e8": 277
+   },
+   {
+    "policy_seed": 1,
+    "window": 17,
+    "n": 300,
+    "successes": 37,
+    "success_rate": 0.123333,
+    "return": {
+     "n": 300,
+     "mean": 170.19,
+     "median": 186.5,
+     "q1": 76.0,
+     "q3": 242.0,
+     "min": 38.0,
+     "max": 300.0,
+     "distinct": 105,
+     "modal_value": 300.0,
+     "modal_count": 37
+    },
+    "distinct_return_decisions": 105,
+    "modal": [
+     300.0,
+     37
+    ],
+    "std_lt_1e8": 263
+   },
+   {
+    "policy_seed": 1,
+    "window": 18,
+    "n": 300,
+    "successes": 11,
+    "success_rate": 0.036667,
+    "return": {
+     "n": 300,
+     "mean": 55.4167,
+     "median": 33.0,
+     "q1": 31.0,
+     "q3": 39.0,
+     "min": 28.0,
+     "max": 300.0,
+     "distinct": 43,
+     "modal_value": 32.0,
+     "modal_count": 53
+    },
+    "distinct_return_decisions": 43,
+    "modal": [
+     32.0,
+     53
+    ],
+    "std_lt_1e8": 289
+   },
+   {
+    "policy_seed": 2,
+    "window": 11,
+    "n": 300,
+    "successes": 5,
+    "success_rate": 0.016667,
+    "return": {
+     "n": 300,
+     "mean": 57.41,
+     "median": 45.0,
+     "q1": 43.0,
+     "q3": 50.0,
+     "min": 32.0,
+     "max": 300.0,
+     "distinct": 47,
+     "modal_value": 43.0,
+     "modal_count": 31
+    },
+    "distinct_return_decisions": 47,
+    "modal": [
+     43.0,
+     31
+    ],
+    "std_lt_1e8": 295
+   },
+   {
+    "policy_seed": 2,
+    "window": 12,
+    "n": 300,
+    "successes": 9,
+    "success_rate": 0.03,
+    "return": {
+     "n": 300,
+     "mean": 75.71,
+     "median": 43.0,
+     "q1": 31.75,
+     "q3": 95.25,
+     "min": 29.0,
+     "max": 300.0,
+     "distinct": 96,
+     "modal_value": 31.0,
+     "modal_count": 36
+    },
+    "distinct_return_decisions": 96,
+    "modal": [
+     31.0,
+     36
+    ],
+    "std_lt_1e8": 291
+   },
+   {
+    "policy_seed": 2,
+    "window": 17,
+    "n": 300,
+    "successes": 15,
+    "success_rate": 0.05,
+    "return": {
+     "n": 300,
+     "mean": 111.84,
+     "median": 64.0,
+     "q1": 45.0,
+     "q3": 180.0,
+     "min": 33.0,
+     "max": 300.0,
+     "distinct": 133,
+     "modal_value": 300.0,
+     "modal_count": 15
+    },
+    "distinct_return_decisions": 133,
+    "modal": [
+     300.0,
+     15
+    ],
+    "std_lt_1e8": 285
+   },
+   {
+    "policy_seed": 2,
+    "window": 18,
+    "n": 300,
+    "successes": 2,
+    "success_rate": 0.006667,
+    "return": {
+     "n": 300,
+     "mean": 43.8667,
+     "median": 35.0,
+     "q1": 31.0,
+     "q3": 41.0,
+     "min": 29.0,
+     "max": 300.0,
+     "distinct": 46,
+     "modal_value": 30.0,
+     "modal_count": 45
+    },
+    "distinct_return_decisions": 46,
+    "modal": [
+     30.0,
+     45
+    ],
+    "std_lt_1e8": 298
+   }
+  ],
+  "per_seed": [
+   {
+    "policy_seed": 0,
+    "available": true,
+    "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/eval_armA_seed0.jsonl",
+    "sha256": "29fb6c654b60d3bdd0437034142a7dd274fd60a9d87c4ae2af27a7d1168bd537",
+    "stats": {
+     "n": 1200,
+     "invalid": 0,
+     "success_survived_flag": 53,
+     "success_return_equals_cap": 53,
+     "success_flags_agree": true,
+     "success_rate": 0.044167,
+     "return": {
+      "n": 1200,
+      "mean": 90.8975,
+      "median": 53.0,
+      "q1": 33.0,
+      "q3": 111.0,
+      "min": 29.0,
+      "max": 300.0,
+      "distinct": 196,
+      "modal_value": 31.0,
+      "modal_count": 96
+     },
+     "degenerate_std_lt_1e8": 1147,
+     "degenerate_fraction": 0.955833,
+     "s_degenerate_threshold": 0.1,
+     "s_degenerate_count_exceeds_threshold": true,
+     "degenerate_note": "with §2's reward a success has G_t = gamma^(T-t) (std > 0) and a failure has G_t = 0 for every t (std = 0), so the std<1e-8 set is exactly the failed episodes",
+     "std_of_g_min": 0.0,
+     "std_of_g_max": 0.258542,
+     "g0_min": 0.0,
+     "g0_max": 0.04953626
+    },
+    "live_summary": {
+     "available": true,
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/work/runs/v440-eval-seed0/summary.json",
+     "sha256": "ebfb466390d885b4c21f4ce6d6ce4cbcd6e3ec8f9049099924fcc19b5cb766f8",
+     "learner": "terminal",
+     "learner_config": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "reward": "r_t = 0 on every decision; r_T = 1 iff the episode walked all 300 decisions (full-segment success); a death gives an all-zero reward vector for the whole episode",
+      "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last decision; so G_t = gamma^(T-t) on a success, 0 on a failure",
+      "gamma": 0.99,
+      "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
+      "normalisation_std_unbiased": true,
+      "normalisation_std_call": "unbiased sample std (correction=1, numpy ddof=1, torch.std default); std=0 when the episode has a single decision",
+      "normalisation_eps": 1e-08,
+      "degenerate_rule": "iff this episode's std(G) < 1e-8 (with this reward that is exactly the all-zero / failed episode) the episode uses (G_t - b) / (b(1-b) + 1e-8) instead, with b = the EMA of the success indicator",
+      "degenerate_std_threshold": 1e-08,
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_update_order": "b is read (used) before this episode's outcome is folded in; b covers the episodes before this one",
+      "entropy_beta": 0.01,
+      "entropy": "mean of torch.distributions.Categorical(logits).entropy() over the episode's decisions",
+      "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
+      "optimizer": {
+       "name": "Adam",
+       "lr": 0.003,
+       "clip_grad_norm": 1.0
+      },
+      "ema_baseline": null,
+      "unchanged": "observation, model, 18 candidates, 2 frames per decision, 300-decision cap, windows, gate; the update rule is v4.3.3 repair with only the reward replaced"
+     },
+     "terminal": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "successes": 0,
+      "failures": 0,
+      "degenerate_episodes": 0,
+      "episodes_standardised": 0,
+      "degenerate_fraction": null,
+      "s_degenerate_threshold": 0.1,
+      "s_degenerate_threshold_source": "prereg §3.3 (S-degenerate: > 10% of the episodes) — reported, not decided, here",
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_b_last": 0.5,
+      "ema_b_min": 0.5,
+      "ema_b_max": 0.5,
+      "gnorm_abs_max": 0.0,
+      "gnorm_b_used_min": null,
+      "gnorm_b_used_max": null,
+      "g_std_min": null,
+      "g_std_max": null,
+      "degenerate_used_ema": true
+     },
+     "episodes_valid": 1200,
+     "episodes_invalid": 0,
+     "survived": 53,
+     "return_decisions": {
+      "n": 1200,
+      "mean": 90.8975,
+      "median": 53.0,
+      "q1": 33.0,
+      "q3": 111.0,
+      "min": 29.0,
+      "max": 300.0
+     },
+     "per_window": {
+      "11": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 85.7033,
+        "median": 71.0,
+        "q1": 35.0,
+        "q3": 108.0,
+        "min": 31.0,
+        "max": 300.0
+       },
+       "survived": 4,
+       "mean_wall_s": 0.2204
+      },
+      "12": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 121.2167,
+        "median": 88.0,
+        "q1": 30.0,
+        "q3": 179.0,
+        "min": 29.0,
+        "max": 300.0
+       },
+       "survived": 24,
+       "mean_wall_s": 0.3045
+      },
+      "17": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 104.2033,
+        "median": 55.0,
+        "q1": 44.0,
+        "q3": 156.0,
+        "min": 35.0,
+        "max": 300.0
+       },
+       "survived": 19,
+       "mean_wall_s": 0.2555
+      },
+      "18": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 52.4667,
+        "median": 32.0,
+        "q1": 31.0,
+        "q3": 35.0,
+        "min": 29.0,
+        "max": 300.0
+       },
+       "survived": 6,
+       "mean_wall_s": 0.1376
+      }
+     },
+     "mean_wall_s": 0.2295,
+     "run_wall_s": 297.994,
+     "gate_all_pass": true,
+     "aborted": null,
+     "deviations": []
+    }
+   },
+   {
+    "policy_seed": 1,
+    "available": true,
+    "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/eval_armA_seed1.jsonl",
+    "sha256": "33afeac2dc68d9f5c4b02a447c563df0b86850343fda1196ce3236eab62ee432",
+    "stats": {
+     "n": 1200,
+     "invalid": 0,
+     "success_survived_flag": 77,
+     "success_return_equals_cap": 77,
+     "success_flags_agree": true,
+     "success_rate": 0.064167,
+     "return": {
+      "n": 1200,
+      "mean": 104.9025,
+      "median": 56.5,
+      "q1": 35.0,
+      "q3": 168.0,
+      "min": 28.0,
+      "max": 300.0,
+      "distinct": 203,
+      "modal_value": 32.0,
+      "modal_count": 96
+     },
+     "degenerate_std_lt_1e8": 1123,
+     "degenerate_fraction": 0.935833,
+     "s_degenerate_threshold": 0.1,
+     "s_degenerate_count_exceeds_threshold": true,
+     "degenerate_note": "with §2's reward a success has G_t = gamma^(T-t) (std > 0) and a failure has G_t = 0 for every t (std = 0), so the std<1e-8 set is exactly the failed episodes",
+     "std_of_g_min": 0.0,
+     "std_of_g_max": 0.258542,
+     "g0_min": 0.0,
+     "g0_max": 0.04953626
+    },
+    "live_summary": {
+     "available": true,
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/work/runs/v440-eval-seed1/summary.json",
+     "sha256": "f113cf9f7178cef22764e1095f1c5efbeb5677f7fa751b218ca71099898b7132",
+     "learner": "terminal",
+     "learner_config": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "reward": "r_t = 0 on every decision; r_T = 1 iff the episode walked all 300 decisions (full-segment success); a death gives an all-zero reward vector for the whole episode",
+      "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last decision; so G_t = gamma^(T-t) on a success, 0 on a failure",
+      "gamma": 0.99,
+      "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
+      "normalisation_std_unbiased": true,
+      "normalisation_std_call": "unbiased sample std (correction=1, numpy ddof=1, torch.std default); std=0 when the episode has a single decision",
+      "normalisation_eps": 1e-08,
+      "degenerate_rule": "iff this episode's std(G) < 1e-8 (with this reward that is exactly the all-zero / failed episode) the episode uses (G_t - b) / (b(1-b) + 1e-8) instead, with b = the EMA of the success indicator",
+      "degenerate_std_threshold": 1e-08,
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_update_order": "b is read (used) before this episode's outcome is folded in; b covers the episodes before this one",
+      "entropy_beta": 0.01,
+      "entropy": "mean of torch.distributions.Categorical(logits).entropy() over the episode's decisions",
+      "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
+      "optimizer": {
+       "name": "Adam",
+       "lr": 0.003,
+       "clip_grad_norm": 1.0
+      },
+      "ema_baseline": null,
+      "unchanged": "observation, model, 18 candidates, 2 frames per decision, 300-decision cap, windows, gate; the update rule is v4.3.3 repair with only the reward replaced"
+     },
+     "terminal": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "successes": 0,
+      "failures": 0,
+      "degenerate_episodes": 0,
+      "episodes_standardised": 0,
+      "degenerate_fraction": null,
+      "s_degenerate_threshold": 0.1,
+      "s_degenerate_threshold_source": "prereg §3.3 (S-degenerate: > 10% of the episodes) — reported, not decided, here",
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_b_last": 0.5,
+      "ema_b_min": 0.5,
+      "ema_b_max": 0.5,
+      "gnorm_abs_max": 0.0,
+      "gnorm_b_used_min": null,
+      "gnorm_b_used_max": null,
+      "g_std_min": null,
+      "g_std_max": null,
+      "degenerate_used_ema": true
+     },
+     "episodes_valid": 1200,
+     "episodes_invalid": 0,
+     "survived": 77,
+     "return_decisions": {
+      "n": 1200,
+      "mean": 104.9025,
+      "median": 56.5,
+      "q1": 35.0,
+      "q3": 168.0,
+      "min": 28.0,
+      "max": 300.0
+     },
+     "per_window": {
+      "11": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 72.3133,
+        "median": 45.0,
+        "q1": 41.0,
+        "q3": 60.0,
+        "min": 31.0,
+        "max": 300.0
+       },
+       "survived": 6,
+       "mean_wall_s": 0.1836
+      },
+      "12": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 121.69,
+        "median": 99.0,
+        "q1": 32.0,
+        "q3": 172.5,
+        "min": 29.0,
+        "max": 300.0
+       },
+       "survived": 23,
+       "mean_wall_s": 0.2973
+      },
+      "17": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 170.19,
+        "median": 186.5,
+        "q1": 76.0,
+        "q3": 242.0,
+        "min": 38.0,
+        "max": 300.0
+       },
+       "survived": 37,
+       "mean_wall_s": 0.4013
+      },
+      "18": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 55.4167,
+        "median": 33.0,
+        "q1": 31.0,
+        "q3": 39.0,
+        "min": 28.0,
+        "max": 300.0
+       },
+       "survived": 11,
+       "mean_wall_s": 0.1412
+      }
+     },
+     "mean_wall_s": 0.2559,
+     "run_wall_s": 329.706,
+     "gate_all_pass": true,
+     "aborted": null,
+     "deviations": []
+    }
+   },
+   {
+    "policy_seed": 2,
+    "available": true,
+    "file": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/eval_armA_seed2.jsonl",
+    "sha256": "5177829ce467a1a961d4f84049aabc9edf9d10d2b08549039d4eca37cb3135c7",
+    "stats": {
+     "n": 1200,
+     "invalid": 0,
+     "success_survived_flag": 31,
+     "success_return_equals_cap": 31,
+     "success_flags_agree": true,
+     "success_rate": 0.025833,
+     "return": {
+      "n": 1200,
+      "mean": 72.2067,
+      "median": 44.0,
+      "q1": 35.0,
+      "q3": 64.0,
+      "min": 29.0,
+      "max": 300.0,
+      "distinct": 180,
+      "modal_value": 30.0,
+      "modal_count": 77
+     },
+     "degenerate_std_lt_1e8": 1169,
+     "degenerate_fraction": 0.974167,
+     "s_degenerate_threshold": 0.1,
+     "s_degenerate_count_exceeds_threshold": true,
+     "degenerate_note": "with §2's reward a success has G_t = gamma^(T-t) (std > 0) and a failure has G_t = 0 for every t (std = 0), so the std<1e-8 set is exactly the failed episodes",
+     "std_of_g_min": 0.0,
+     "std_of_g_max": 0.258542,
+     "g0_min": 0.0,
+     "g0_max": 0.04953626
+    },
+    "live_summary": {
+     "available": true,
+     "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v440_term/work/runs/v440-eval-seed2/summary.json",
+     "sha256": "e4d33ec3c915609531d29851fb094d72382b9f32aa39464311e7dec38821e1fe",
+     "learner": "terminal",
+     "learner_config": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "reward": "r_t = 0 on every decision; r_T = 1 iff the episode walked all 300 decisions (full-segment success); a death gives an all-zero reward vector for the whole episode",
+      "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last decision; so G_t = gamma^(T-t) on a success, 0 on a failure",
+      "gamma": 0.99,
+      "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
+      "normalisation_std_unbiased": true,
+      "normalisation_std_call": "unbiased sample std (correction=1, numpy ddof=1, torch.std default); std=0 when the episode has a single decision",
+      "normalisation_eps": 1e-08,
+      "degenerate_rule": "iff this episode's std(G) < 1e-8 (with this reward that is exactly the all-zero / failed episode) the episode uses (G_t - b) / (b(1-b) + 1e-8) instead, with b = the EMA of the success indicator",
+      "degenerate_std_threshold": 1e-08,
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_update_order": "b is read (used) before this episode's outcome is folded in; b covers the episodes before this one",
+      "entropy_beta": 0.01,
+      "entropy": "mean of torch.distributions.Categorical(logits).entropy() over the episode's decisions",
+      "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
+      "optimizer": {
+       "name": "Adam",
+       "lr": 0.003,
+       "clip_grad_norm": 1.0
+      },
+      "ema_baseline": null,
+      "unchanged": "observation, model, 18 candidates, 2 frames per decision, 300-decision cap, windows, gate; the update rule is v4.3.3 repair with only the reward replaced"
+     },
+     "terminal": {
+      "prereg": "Document/Update/Alpha/v4.4.0/PREREGISTRATION_TERM_001.md §2",
+      "successes": 0,
+      "failures": 0,
+      "degenerate_episodes": 0,
+      "episodes_standardised": 0,
+      "degenerate_fraction": null,
+      "s_degenerate_threshold": 0.1,
+      "s_degenerate_threshold_source": "prereg §3.3 (S-degenerate: > 10% of the episodes) — reported, not decided, here",
+      "ema_span": 200,
+      "ema_alpha": 0.009950248756218905,
+      "ema_init": 0.5,
+      "ema_b_last": 0.5,
+      "ema_b_min": 0.5,
+      "ema_b_max": 0.5,
+      "gnorm_abs_max": 0.0,
+      "gnorm_b_used_min": null,
+      "gnorm_b_used_max": null,
+      "g_std_min": null,
+      "g_std_max": null,
+      "degenerate_used_ema": true
+     },
+     "episodes_valid": 1200,
+     "episodes_invalid": 0,
+     "survived": 31,
+     "return_decisions": {
+      "n": 1200,
+      "mean": 72.2067,
+      "median": 44.0,
+      "q1": 35.0,
+      "q3": 64.0,
+      "min": 29.0,
+      "max": 300.0
+     },
+     "per_window": {
+      "11": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 57.41,
+        "median": 45.0,
+        "q1": 43.0,
+        "q3": 50.0,
+        "min": 32.0,
+        "max": 300.0
+       },
+       "survived": 5,
+       "mean_wall_s": 0.156
+      },
+      "12": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 75.71,
+        "median": 43.0,
+        "q1": 31.75,
+        "q3": 95.25,
+        "min": 29.0,
+        "max": 300.0
+       },
+       "survived": 9,
+       "mean_wall_s": 0.1966
+      },
+      "17": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 111.84,
+        "median": 64.0,
+        "q1": 45.0,
+        "q3": 180.0,
+        "min": 33.0,
+        "max": 300.0
+       },
+       "survived": 15,
+       "mean_wall_s": 0.2768
+      },
+      "18": {
+       "n": 300,
+       "split": "dev",
+       "return": {
+        "n": 300,
+        "mean": 43.8667,
+        "median": 35.0,
+        "q1": 31.0,
+        "q3": 41.0,
+        "min": 29.0,
+        "max": 300.0
+       },
+       "survived": 2,
+       "mean_wall_s": 0.1197
+      }
+     },
+     "mean_wall_s": 0.1873,
+     "run_wall_s": 247.724,
+     "gate_all_pass": true,
+     "aborted": null,
+     "deviations": []
+    }
+   }
+  ],
+  "per_window": [
+   {
+    "window": 11,
+    "n": 900,
+    "successes": 15,
+    "success_rate": 0.016667,
+    "return": {
+     "n": 900,
+     "mean": 71.8089,
+     "median": 45.0,
+     "q1": 40.0,
+     "q3": 74.0,
+     "min": 31.0,
+     "max": 300.0,
+     "distinct": 147,
+     "modal_value": 45.0,
+     "modal_count": 73
+    }
+   },
+   {
+    "window": 12,
+    "n": 900,
+    "successes": 56,
+    "success_rate": 0.062222,
+    "return": {
+     "n": 900,
+     "mean": 106.2056,
+     "median": 85.0,
+     "q1": 31.0,
+     "q3": 138.25,
+     "min": 29.0,
+     "max": 300.0,
+     "distinct": 183,
+     "modal_value": 29.0,
+     "modal_count": 86
+    }
+   },
+   {
+    "window": 17,
+    "n": 900,
+    "successes": 71,
+    "success_rate": 0.078889,
+    "return": {
+     "n": 900,
+     "mean": 128.7444,
+     "median": 78.0,
+     "q1": 51.0,
+     "q3": 219.0,
+     "min": 33.0,
+     "max": 300.0,
+     "distinct": 202,
+     "modal_value": 300.0,
+     "modal_count": 71
+    }
+   },
+   {
+    "window": 18,
+    "n": 900,
+    "successes": 19,
+    "success_rate": 0.021111,
+    "return": {
+     "n": 900,
+     "mean": 50.5833,
+     "median": 33.0,
+     "q1": 31.0,
+     "q3": 39.0,
+     "min": 28.0,
+     "max": 300.0,
+     "distinct": 95,
+     "modal_value": 31.0,
+     "modal_count": 159
+    }
+   }
+  ],
+  "pooled": {
+   "n": 3600,
+   "invalid": 0,
+   "success_survived_flag": 161,
+   "success_return_equals_cap": 161,
+   "success_flags_agree": true,
+   "success_rate": 0.044722,
+   "return": {
+    "n": 3600,
+    "mean": 89.3356,
+    "median": 46.0,
+    "q1": 34.0,
+    "q3": 109.0,
+    "min": 28.0,
+    "max": 300.0,
+    "distinct": 264,
+    "modal_value": 31.0,
+    "modal_count": 231
+   },
+   "degenerate_std_lt_1e8": 3439,
+   "degenerate_fraction": 0.955278,
+   "s_degenerate_threshold": 0.1,
+   "s_degenerate_count_exceeds_threshold": true,
+   "degenerate_note": "with §2's reward a success has G_t = gamma^(T-t) (std > 0) and a failure has G_t = 0 for every t (std = 0), so the std<1e-8 set is exactly the failed episodes",
+   "std_of_g_min": 0.0,
+   "std_of_g_max": 0.258542,
+   "g0_min": 0.0,
+   "g0_max": 0.04953626
+  }
+ },
+ "references": {
+  "cfair": {
+   "file": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.2/evidence/FORK/eval_cfair.jsonl",
+   "sha256": "1330fb1074622d435e048112e91d200163915c058e5f0a428698487cf84601fe",
+   "n": 1200,
+   "successes": 14,
+   "success_rate": 0.011667,
+   "return": {
+    "n": 1200,
+    "mean": 72.2875,
+    "median": 53.0,
+    "q1": 39.0,
+    "q3": 83.0,
+    "min": 28.0,
+    "max": 300.0,
+    "distinct": 178,
+    "modal_value": 31.0,
+    "modal_count": 38
+   }
+  },
+  "v432_frozen": {
+   "files": [
+    "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.2/evidence/FORK/eval_armA_seed0.jsonl",
+    "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.2/evidence/FORK/eval_armA_seed1.jsonl",
+    "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.2/evidence/FORK/eval_armA_seed2.jsonl"
+   ],
+   "n": 3600,
+   "successes": 0,
+   "success_rate": 0.0,
+   "return": {
+    "n": 3600,
+    "mean": 132.8008,
+    "median": 143.0,
+    "q1": 43.5,
+    "q3": 180.25,
+    "min": 30.0,
+    "max": 258.0,
+    "distinct": 25,
+    "modal_value": 31.0,
+    "modal_count": 599
+   }
+  },
+  "v433_repair": {
+   "files": [
+    "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.3/evidence/REPAIR/eval_armA_seed0.jsonl",
+    "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.3/evidence/REPAIR/eval_armA_seed1.jsonl",
+    "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.3/evidence/REPAIR/eval_armA_seed2.jsonl"
+   ],
+   "n": 3600,
+   "successes": 145,
+   "success_rate": 0.040278,
+   "return": {
+    "n": 3600,
+    "mean": 75.1022,
+    "median": 43.0,
+    "q1": 36.0,
+    "q3": 83.0,
+    "min": 28.0,
+    "max": 300.0,
+    "distinct": 229,
+    "modal_value": 30.0,
+    "modal_count": 238
+   }
+  },
+  "deployable_constant": {
+   "file": "/mnt/d/WorkShop/Touhou_RL/Document/Update/Alpha/v4.3.2/evidence/FORK/constants.json",
+   "sha256": "3313129d942ca199c6d5ba5abde76210230ab0f83c061d2a252346feac1a2890",
+   "deployable_cand": 12,
+   "deployable_rule": "prereg §3.4 item 2: per candidate, mean over the four train windows; max wins, ties -> smallest candidate index",
+   "deployable_dev_mean": 172.25,
+   "deployable_train_mean": 186.25,
+   "cells": 144,
+   "cells_survived": 0,
+   "cand12_cells": 8,
+   "cand12_survived": 0,
+   "cand12_dev_by_window": {
+    "11": 258.0,
+    "12": 180.0,
+    "17": 221.0,
+    "18": 30.0
+   }
+  }
+ }
+}

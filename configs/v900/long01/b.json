@@ -1,0 +1,237 @@
+{
+ "schema": "v900.long01.batch/1",
+ "ticket": "LONG-01",
+ "batch": "b",
+ "title": "paired training: current-frame x4 control versus four real history frames",
+ "task": "lure",
+ "difficulty": 1,
+ "families": [
+  "train",
+  "holdout"
+ ],
+ "stack_depth": 4,
+ "arms": {
+  "base74": {
+   "stack": "current",
+   "features": 74,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  },
+  "dup4": {
+   "stack": "duplicate_current",
+   "features": 296,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  },
+  "history4": {
+   "stack": "real_history",
+   "features": 296,
+   "hidden": [
+    256,
+    256
+   ],
+   "updates_per_fit": 2400
+  }
+ },
+ "arm_order": [
+  "base74",
+  "dup4",
+  "history4"
+ ],
+ "learner": {
+  "inits": [
+   0,
+   1,
+   2
+  ],
+  "lr": 0.003,
+  "batch": 128,
+  "dagger_rounds": 3,
+  "rollout_roots_per_round": 6,
+  "train_family": "train",
+  "teacher": "geometry_no_goal"
+ },
+ "roots": {
+  "train": [
+   9000,
+   9015
+  ],
+  "holdout_pool": [
+   9032,
+   9099
+  ],
+  "diag": [
+   9100,
+   9111
+  ],
+  "dev_a": [
+   9200,
+   9231
+  ],
+  "dev_b": [
+   9232,
+   9263
+  ]
+ },
+ "lineage": {
+  "reserved_for_this_ticket": [
+   [
+    9200,
+    9263
+   ]
+  ],
+  "never_opened_in_this_batch": [
+   [
+    9200,
+    9263
+   ]
+  ],
+  "prior_uses": {
+   "9000-9015": "V900-02/03/04 frozen training roots",
+   "9000-9031": "V900-02/b3 capacity, V900-03 consequence continuation",
+   "9032-9099": "V900-04/b6 family-matched holdout pool, b4 calibration 9032-9048",
+   "9100-9111": "frozen evaluation panel since V900-02 (diagnostic on this ticket)"
+  }
+ },
+ "evaluation": {
+  "roots": "diag",
+  "families": [
+   "train",
+   "holdout"
+  ],
+  "arms": [
+   "base74",
+   "dup4",
+   "history4"
+  ],
+  "inits": [
+   0,
+   1,
+   2
+  ],
+  "record_actions": true,
+  "references": [
+   "geometry_no_goal",
+   "geometry_full"
+  ],
+  "paired_reference_for_flips": "dup4",
+  "localization": {
+   "enabled": true,
+   "max_pairs": 6,
+   "window_decisions": 12
+  }
+ },
+ "wiring_audit": {
+  "roots": [
+   9000,
+   9100
+  ],
+  "families": [
+   "train",
+   "holdout"
+  ],
+  "checks": [
+   "first_four_inputs",
+   "episode_reset",
+   "no_future_leak",
+   "dup4_blocks_equal",
+   "history_blocks_differ"
+  ]
+ },
+ "freeze": {
+  "write": true,
+  "path": "freeze"
+ },
+ "budget": {
+  "limit_decisions": 120000,
+  "batch_cap_decisions": 240000,
+  "cpu_minutes": 90,
+  "real_engine_episodes": 0
+ },
+ "gate": {
+  "adjudicate": false,
+  "reason": "batch B evaluates the exposed diagnostic panel 9100-9111; the capability gate is adjudicated on dev_b in batch C"
+ },
+ "expected": {
+  "base74_reproduction": {
+   "source": ".tmp_v900_V900-04_b7/single_best.json",
+   "note": "b7 single_best == b6 train_only, bitwise; base74 must replay the same chain on all three inits",
+   "per_init": {
+    "0": {
+     "pool_rows": [
+      1728,
+      2223,
+      2732,
+      3353
+     ],
+     "digests": [
+      "64c8be6fcf5c06aeaa7c2d187a46135b630ac0b3e02fc2b601fa6c06d78993d7",
+      "2f48dc530bac81ba3d20c5b765060ab20131f2a4336c88d5dd40b688ee588c09",
+      "87f13ab9a0d5f2f26294f49b8e8a2c306a0d82054f043c3917043ce341c3ed7f",
+      "1396c7b7fb9de251801902c139dbb034300bac9cc264cdb9b5ed7ca45c3a8f65"
+     ],
+     "successes": {
+      "train": 10,
+      "holdout": 0
+     },
+     "panel_decisions": 1636
+    },
+    "1": {
+     "pool_rows": [
+      1728,
+      2192,
+      2714,
+      3362
+     ],
+     "digests": [
+      "aa9a08ab35ed7738879922eeb639f1a3ce87c4fba15aeac6f016d5e2f5f378fc",
+      "4a56df35e169d06ff437519787ebf8ad9c75ae082e0a7cf91c1157618744b59d",
+      "b853fe3d4b10cd2c75dc82c168085e771b891c78a019a5beaaedcdfd83e07390",
+      "132e9a7436da3d50439c7b58c205182f12200078d184af56a178a25be079c0d5"
+     ],
+     "successes": {
+      "train": 8,
+      "holdout": 1
+     },
+     "panel_decisions": 1710
+    },
+    "2": {
+     "pool_rows": [
+      1728,
+      2263,
+      2911,
+      3545
+     ],
+     "digests": [
+      "cfebd8a01543a336406322ae7101e4ee04cb9427af7fb99365f0953d7514499e",
+      "b4606877d5ef98f66bbfd180015d0e70164a57f8a4fa52915bfe035e0196ce7b",
+      "5c3026cca974d7dfab811f39aa9c3eb2c1ed5db81e9907bbb97796c95f0b1b37",
+      "026edb5788581b54695b313afa13e95d4a116f7287f9b5374fd16d050877468d"
+     ],
+     "successes": {
+      "train": 10,
+      "holdout": 0
+     },
+     "panel_decisions": 1747
+    }
+   }
+  },
+  "old_panel_reference": {
+   "geometry_no_goal": {
+    "train": 12,
+    "holdout": 12
+   },
+   "geometry_full": {
+    "train": 12,
+    "holdout": 12
+   },
+   "source": "V900-04/b6 and b7 reference block, panel 9100-9111"
+  }
+ }
+}

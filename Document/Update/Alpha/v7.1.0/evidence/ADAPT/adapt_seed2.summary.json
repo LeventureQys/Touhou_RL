@@ -1,0 +1,700 @@
+{
+ "schema": "v710-adapt-adapt-summary/1",
+ "producer": "tools/rl/v710_adapt.py (live engine run, HarnessClient role=shadow)",
+ "created_at": "2026-11-22T01:26:03+0800",
+ "prereg": "Document/Update/Alpha/v7.1.0/PREREGISTRATION_ADAPT_001.md §1/§2",
+ "mode": "adapt",
+ "seed": 2,
+ "windows": [
+  11,
+  12,
+  17,
+  18
+ ],
+ "episodes_per_window": 200,
+ "episode_index_range": [
+  100,
+  300
+ ],
+ "episode_block_size": 50,
+ "decisions_cap": 300,
+ "decision_frames": 2,
+ "temperature": 1.0,
+ "episode_offsets": {
+  "zero": [
+   0,
+   100
+  ],
+  "adapt": [
+   100,
+   300
+  ],
+  "post": [
+   300,
+   400
+  ]
+ },
+ "reward": "r_t = 1 for every decision walked, 0 on the decision that died (v432 run_episode's own reward list) -- label-free: survival length only",
+ "learner": {
+  "prereg": "Document/Update/Alpha/v4.3.3/PREREGISTRATION_REPAIR_001.md §2",
+  "reward": "r_t = 1 for every decision that survived, r_T = 0 on the decision that died (identical to v4.3.2's per-decision reward)",
+  "returns_to_go": "G_t = sum_{k=t}^{T} gamma^(k-t) * r_k, T = last decision",
+  "gamma": 0.99,
+  "normalisation": "(G_t - mean(G)) / (std(G) + 1e-8) over the episode's G",
+  "normalisation_std_unbiased": true,
+  "normalisation_std_call": "unbiased sample std (correction=1, numpy ddof=1, torch.std default); std=0 when the episode has a single decision",
+  "normalisation_eps": 1e-08,
+  "entropy_beta": 0.01,
+  "entropy": "mean of torch.distributions.Categorical(logits).entropy() over the episode's decisions",
+  "loss": "-(mean(logp_t * Gnorm_t)) - beta * mean(H(pi_t))",
+  "optimizer": {
+   "name": "Adam",
+   "lr": 0.003,
+   "clip_grad_norm": 1.0
+  },
+  "ema_baseline": null,
+  "unchanged": "observation, model, 18 candidates, 2 frames per decision, 300-decision cap, windows, gate, reward"
+ },
+ "update_factors": {
+  "lr": 0.003,
+  "entropy_beta": 0.01,
+  "gamma": 0.99,
+  "grad_clip": 1.0,
+  "gnorm_eps": 1e-08,
+  "gnorm_std_unbiased": true
+ },
+ "engine": {
+  "path": "/root/Touhou_RL/third_party/th08-rl/build/rl_v3/th08-modern",
+  "sha256": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "expected": "691bfd77b7eca3361aa8bb7af0977556a70cc73a070b29a2447222ba7a568ef6",
+  "match": true
+ },
+ "launch_env": {
+  "SDL_AUDIODRIVER": "dummy",
+  "DISPLAY": null,
+  "WAYLAND_DISPLAY": null
+ },
+ "rng_streams": {
+  "11": 11002702,
+  "12": 12002702,
+  "17": 17002702,
+  "18": 18002702
+ },
+ "out": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/adapt/adapt_seed2.jsonl",
+ "ckpt_in": {
+  "11": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+   "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "frozen_expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "frozen_match": true
+  },
+  "12": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+   "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "frozen_expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "frozen_match": true
+  },
+  "17": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+   "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "frozen_expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "frozen_match": true
+  },
+  "18": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+   "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "frozen_expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+   "frozen_match": true
+  }
+ },
+ "ckpt_out": {
+  "11": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/ckpt/seed2/w11.pt",
+   "sha256": "4a8fead027d14ceb0b02d7c85ecfa6be3d35620b636276503b3f4f3885b2943e",
+   "bytes": 34357,
+   "updates": 200,
+   "last_update": {
+    "episode": 299,
+    "decisions": 37,
+    "loss": -0.19215330481529236,
+    "policy_loss": -0.17881694436073303,
+    "entropy_mean": 1.3336361646652222,
+    "g_mean": 16.06732050515621,
+    "g_std": 9.120362858004775,
+    "g_max": 30.358678195042614,
+    "grad_norm": 0.7433820366859436,
+    "return_decisions": 36.0
+   }
+  },
+  "12": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/ckpt/seed2/w12.pt",
+   "sha256": "1e77810c5dc392ff426ed2b7b7895c686c0156e00ff0ca2181cf0cc8800677b3",
+   "bytes": 34357,
+   "updates": 200,
+   "last_update": {
+    "episode": 299,
+    "decisions": 150,
+    "loss": -0.20115408301353455,
+    "policy_loss": -0.1816205382347107,
+    "entropy_mean": 1.9533538818359375,
+    "g_mean": 48.096785815924065,
+    "g_std": 22.251966364495036,
+    "g_max": 77.63113260213518,
+    "grad_norm": 0.3374641537666321,
+    "return_decisions": 149.0
+   }
+  },
+  "17": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/ckpt/seed2/w17.pt",
+   "sha256": "e05dc285ffbd989616e4ba008b00dfdf1f2529654c538b16ca2e3a3b8d5bc282",
+   "bytes": 34357,
+   "updates": 200,
+   "last_update": {
+    "episode": 299,
+    "decisions": 43,
+    "loss": 0.11052623391151428,
+    "policy_loss": 0.1182929277420044,
+    "entropy_mean": 0.776669442653656,
+    "g_mean": 18.395960085674975,
+    "g_std": 10.282198941720056,
+    "g_max": 34.4340779425856,
+    "grad_norm": 0.4326440393924713,
+    "return_decisions": 42.0
+   }
+  },
+  "18": {
+   "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/ckpt/seed2/w18.pt",
+   "sha256": "d56df8aab4b67967dd0af27bbbcaaecbc367348c07fc801ac75bb681f0025936",
+   "bytes": 34357,
+   "updates": 200,
+   "last_update": {
+    "episode": 299,
+    "decisions": 33,
+    "loss": -0.03379003703594208,
+    "policy_loss": -0.02143954113125801,
+    "entropy_mean": 1.235049843788147,
+    "g_mean": 14.463797757053065,
+    "g_std": 8.30494436682432,
+    "g_max": 27.501966404214627,
+    "grad_norm": 0.37743860483169556,
+    "return_decisions": 32.0
+   }
+  }
+ },
+ "per_window": {
+  "11": {
+   "n": 200,
+   "survived": 4,
+   "success_rate": 0.02,
+   "return_decisions": {
+    "n": 200,
+    "mean": 66.925,
+    "median": 43.0,
+    "min": 30.0,
+    "max": 300.0
+   },
+   "first_death_offset": {
+    "n": 196,
+    "mean": 124.8316,
+    "median": 86.0,
+    "min": 60.0,
+    "max": 592.0
+   },
+   "distinct_outcomes": 88,
+   "mean_wall_s": 0.1618,
+   "total_wall_s": 32.351,
+   "invalid": 0,
+   "window": 11,
+   "stage": "adapt",
+   "seed": 2,
+   "episodes": 200,
+   "episode_index_range": [
+    100,
+    300
+   ],
+   "blocks": [
+    {
+     "block": 0,
+     "episode_index_range": [
+      100,
+      150
+     ],
+     "n": 50,
+     "mean_return": 66.58,
+     "median_return": 43.0,
+     "survived": 2,
+     "success_rate": 0.04
+    },
+    {
+     "block": 1,
+     "episode_index_range": [
+      150,
+      200
+     ],
+     "n": 50,
+     "mean_return": 57.9,
+     "median_return": 40.0,
+     "survived": 2,
+     "success_rate": 0.04
+    },
+    {
+     "block": 2,
+     "episode_index_range": [
+      200,
+      250
+     ],
+     "n": 50,
+     "mean_return": 92.36,
+     "median_return": 56.5,
+     "survived": 0,
+     "success_rate": 0.0
+    },
+    {
+     "block": 3,
+     "episode_index_range": [
+      250,
+      300
+     ],
+     "n": 50,
+     "mean_return": 50.86,
+     "median_return": 42.0,
+     "survived": 0,
+     "success_rate": 0.0
+    }
+   ],
+   "updates": 200,
+   "ckpt_out": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/ckpt/seed2/w11.pt",
+    "sha256": "4a8fead027d14ceb0b02d7c85ecfa6be3d35620b636276503b3f4f3885b2943e",
+    "bytes": 34357,
+    "updates": 200,
+    "last_update": {
+     "episode": 299,
+     "decisions": 37,
+     "loss": -0.19215330481529236,
+     "policy_loss": -0.17881694436073303,
+     "entropy_mean": 1.3336361646652222,
+     "g_mean": 16.06732050515621,
+     "g_std": 9.120362858004775,
+     "g_max": 30.358678195042614,
+     "grad_norm": 0.7433820366859436,
+     "return_decisions": 36.0
+    }
+   },
+   "ckpt_in": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+    "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "frozen_expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "frozen_match": true
+   },
+   "cfg_muted": true,
+   "cfg_sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+   "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/work/data/v710-adapt-s2/w11",
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   },
+   "gate_prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "first_mismatch": null,
+    "final_frame": 8663,
+    "final_step_hash": "0299ade917af1401",
+    "reset_hash": "7c8705fc88f94c17",
+    "reset_hash_expected": "7c8705fc88f94c17",
+    "wall_s": 1.928
+   }
+  },
+  "12": {
+   "n": 200,
+   "survived": 9,
+   "success_rate": 0.045,
+   "return_decisions": {
+    "n": 200,
+    "mean": 126.89,
+    "median": 132.0,
+    "min": 31.0,
+    "max": 300.0
+   },
+   "first_death_offset": {
+    "n": 191,
+    "mean": 237.8639,
+    "median": 259.0,
+    "min": 62.0,
+    "max": 578.0
+   },
+   "distinct_outcomes": 122,
+   "mean_wall_s": 0.2904,
+   "total_wall_s": 58.089,
+   "invalid": 0,
+   "window": 12,
+   "stage": "adapt",
+   "seed": 2,
+   "episodes": 200,
+   "episode_index_range": [
+    100,
+    300
+   ],
+   "blocks": [
+    {
+     "block": 0,
+     "episode_index_range": [
+      100,
+      150
+     ],
+     "n": 50,
+     "mean_return": 172.64,
+     "median_return": 147.0,
+     "survived": 2,
+     "success_rate": 0.04
+    },
+    {
+     "block": 1,
+     "episode_index_range": [
+      150,
+      200
+     ],
+     "n": 50,
+     "mean_return": 129.56,
+     "median_return": 158.0,
+     "survived": 2,
+     "success_rate": 0.04
+    },
+    {
+     "block": 2,
+     "episode_index_range": [
+      200,
+      250
+     ],
+     "n": 50,
+     "mean_return": 104.34,
+     "median_return": 42.0,
+     "survived": 5,
+     "success_rate": 0.1
+    },
+    {
+     "block": 3,
+     "episode_index_range": [
+      250,
+      300
+     ],
+     "n": 50,
+     "mean_return": 101.02,
+     "median_return": 74.5,
+     "survived": 0,
+     "success_rate": 0.0
+    }
+   ],
+   "updates": 200,
+   "ckpt_out": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/ckpt/seed2/w12.pt",
+    "sha256": "1e77810c5dc392ff426ed2b7b7895c686c0156e00ff0ca2181cf0cc8800677b3",
+    "bytes": 34357,
+    "updates": 200,
+    "last_update": {
+     "episode": 299,
+     "decisions": 150,
+     "loss": -0.20115408301353455,
+     "policy_loss": -0.1816205382347107,
+     "entropy_mean": 1.9533538818359375,
+     "g_mean": 48.096785815924065,
+     "g_std": 22.251966364495036,
+     "g_max": 77.63113260213518,
+     "grad_norm": 0.3374641537666321,
+     "return_decisions": 149.0
+    }
+   },
+   "ckpt_in": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+    "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "frozen_expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "frozen_match": true
+   },
+   "cfg_muted": true,
+   "cfg_sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+   "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/work/data/v710-adapt-s2/w12",
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   },
+   "gate_prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "first_mismatch": null,
+    "final_frame": 8663,
+    "final_step_hash": "478b642e00d85eda",
+    "reset_hash": "83d953750afaea5a",
+    "reset_hash_expected": "83d953750afaea5a",
+    "wall_s": 2.111
+   }
+  },
+  "17": {
+   "n": 200,
+   "survived": 2,
+   "success_rate": 0.01,
+   "return_decisions": {
+    "n": 200,
+    "mean": 95.63,
+    "median": 42.0,
+    "min": 33.0,
+    "max": 300.0
+   },
+   "first_death_offset": {
+    "n": 198,
+    "mean": 187.5556,
+    "median": 84.5,
+    "min": 66.0,
+    "max": 509.0
+   },
+   "distinct_outcomes": 49,
+   "mean_wall_s": 0.2113,
+   "total_wall_s": 42.264,
+   "invalid": 0,
+   "window": 17,
+   "stage": "adapt",
+   "seed": 2,
+   "episodes": 200,
+   "episode_index_range": [
+    100,
+    300
+   ],
+   "blocks": [
+    {
+     "block": 0,
+     "episode_index_range": [
+      100,
+      150
+     ],
+     "n": 50,
+     "mean_return": 114.42,
+     "median_return": 70.5,
+     "survived": 2,
+     "success_rate": 0.04
+    },
+    {
+     "block": 1,
+     "episode_index_range": [
+      150,
+      200
+     ],
+     "n": 50,
+     "mean_return": 90.48,
+     "median_return": 41.0,
+     "survived": 0,
+     "success_rate": 0.0
+    },
+    {
+     "block": 2,
+     "episode_index_range": [
+      200,
+      250
+     ],
+     "n": 50,
+     "mean_return": 93.92,
+     "median_return": 42.0,
+     "survived": 0,
+     "success_rate": 0.0
+    },
+    {
+     "block": 3,
+     "episode_index_range": [
+      250,
+      300
+     ],
+     "n": 50,
+     "mean_return": 83.7,
+     "median_return": 41.0,
+     "survived": 0,
+     "success_rate": 0.0
+    }
+   ],
+   "updates": 200,
+   "ckpt_out": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/ckpt/seed2/w17.pt",
+    "sha256": "e05dc285ffbd989616e4ba008b00dfdf1f2529654c538b16ca2e3a3b8d5bc282",
+    "bytes": 34357,
+    "updates": 200,
+    "last_update": {
+     "episode": 299,
+     "decisions": 43,
+     "loss": 0.11052623391151428,
+     "policy_loss": 0.1182929277420044,
+     "entropy_mean": 0.776669442653656,
+     "g_mean": 18.395960085674975,
+     "g_std": 10.282198941720056,
+     "g_max": 34.4340779425856,
+     "grad_norm": 0.4326440393924713,
+     "return_decisions": 42.0
+    }
+   },
+   "ckpt_in": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+    "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "frozen_expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "frozen_match": true
+   },
+   "cfg_muted": true,
+   "cfg_sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+   "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/work/data/v710-adapt-s2/w17",
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   },
+   "gate_prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "first_mismatch": null,
+    "final_frame": 8663,
+    "final_step_hash": "e4a31aede8952df5",
+    "reset_hash": "11acfc73b6945438",
+    "reset_hash_expected": "11acfc73b6945438",
+    "wall_s": 2.11
+   }
+  },
+  "18": {
+   "n": 200,
+   "survived": 2,
+   "success_rate": 0.01,
+   "return_decisions": {
+    "n": 200,
+    "mean": 38.245,
+    "median": 28.0,
+    "min": 28.0,
+    "max": 300.0
+   },
+   "first_death_offset": {
+    "n": 198,
+    "mean": 71.9141,
+    "median": 57.0,
+    "min": 57.0,
+    "max": 379.0
+   },
+   "distinct_outcomes": 45,
+   "mean_wall_s": 0.0938,
+   "total_wall_s": 18.765,
+   "invalid": 0,
+   "window": 18,
+   "stage": "adapt",
+   "seed": 2,
+   "episodes": 200,
+   "episode_index_range": [
+    100,
+    300
+   ],
+   "blocks": [
+    {
+     "block": 0,
+     "episode_index_range": [
+      100,
+      150
+     ],
+     "n": 50,
+     "mean_return": 58.12,
+     "median_return": 32.0,
+     "survived": 2,
+     "success_rate": 0.04
+    },
+    {
+     "block": 1,
+     "episode_index_range": [
+      150,
+      200
+     ],
+     "n": 50,
+     "mean_return": 34.16,
+     "median_return": 28.0,
+     "survived": 0,
+     "success_rate": 0.0
+    },
+    {
+     "block": 2,
+     "episode_index_range": [
+      200,
+      250
+     ],
+     "n": 50,
+     "mean_return": 30.06,
+     "median_return": 28.0,
+     "survived": 0,
+     "success_rate": 0.0
+    },
+    {
+     "block": 3,
+     "episode_index_range": [
+      250,
+      300
+     ],
+     "n": 50,
+     "mean_return": 30.64,
+     "median_return": 28.0,
+     "survived": 0,
+     "success_rate": 0.0
+    }
+   ],
+   "updates": 200,
+   "ckpt_out": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/ckpt/seed2/w18.pt",
+    "sha256": "d56df8aab4b67967dd0af27bbbcaaecbc367348c07fc801ac75bb681f0025936",
+    "bytes": 34357,
+    "updates": 200,
+    "last_update": {
+     "episode": 299,
+     "decisions": 33,
+     "loss": -0.03379003703594208,
+     "policy_loss": -0.02143954113125801,
+     "entropy_mean": 1.235049843788147,
+     "g_mean": 14.463797757053065,
+     "g_std": 8.30494436682432,
+     "g_max": 27.501966404214627,
+     "grad_norm": 0.37743860483169556,
+     "return_decisions": 32.0
+    }
+   },
+   "ckpt_in": {
+    "path": "/mnt/d/WorkShop/Touhou_RL/.tmp_v450_cf/ckpt/seed2/round2.pt",
+    "sha256": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "frozen_expected": "c69960fcbbd888e9b252d3fa685c22a6730f8dd637dcfc9edab45491d218fa01",
+    "frozen_match": true
+   },
+   "cfg_muted": true,
+   "cfg_sha256": "cc062cfbf9fd2c14a1225376e182beffc52f964c342c187b409045f495d5f0fa",
+   "data_dir": "/mnt/d/WorkShop/Touhou_RL/.tmp_v710_adapt/work/data/v710-adapt-s2/w18",
+   "gate": {
+    "hello_role_shadow": true,
+    "park_ok": true,
+    "park_frame": "8663",
+    "threads_1": true,
+    "all_pass": true
+   },
+   "gate_prefix": {
+    "hash_checks": 2165,
+    "hash_mismatches": 0,
+    "first_mismatch": null,
+    "final_frame": 8663,
+    "final_step_hash": "453afeb00953da2a",
+    "reset_hash": "e32a0be3bd0b9472",
+    "reset_hash_expected": "e32a0be3bd0b9472",
+    "wall_s": 2.068
+   }
+  }
+ },
+ "status": "complete",
+ "error": null,
+ "deviations": [],
+ "wall_s": 164.117,
+ "episodes_total": 800,
+ "survived_total": 17,
+ "pooled_success_rate": 0.02125,
+ "updates_total": 800,
+ "out_sha256": "f46bc01bb92f0dcddc4d84b5d3fd8884859484cf3a48733dbc49369f15ee25ec",
+ "out_bytes": 919519
+}
