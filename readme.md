@@ -55,6 +55,8 @@ flowchart LR
 
 ## Getting started
 
+**Move training to another machine.** The handoff guide lists the assets to transfer privately, the checks to run on the new host, and the first baseline and training jobs an agent can pick up. [Training host handoff (Chinese)](Document/ResearchRoute/TRAINING_HOST_HANDOFF.md)
+
 **Read the illustrated walkthrough.** It starts with a single left-or-right decision and shows how a policy that clears Stage 1 can still run out of resources over six stages. The walkthrough and detailed research reports are in Chinese. [From the First Frame to a Full Clear](Document/Research/从第一帧到完整通关.md)
 
 **Run an offline check.** From the repository root in Windows PowerShell, with Python, NumPy and pytest installed, run the following test. It simulates concurrent requests for final evaluation seeds and verifies that each candidate gets a disjoint set while earlier allocations stay intact. The test creates its own temporary registry.

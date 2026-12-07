@@ -12,6 +12,8 @@
 
 > **后续训练以 §10 的无渲染真实关卡逻辑版本为基础，默认使用 `LogicEnv` / `LogicVector`。**
 
+> **新设备接手先读 [训练迁移与 Agent 交接](Document/ResearchRoute/TRAINING_HOST_HANDOFF.md)**。先核对本机源码、冻结引擎、游戏数据、Phi 权重和种子登记。按工单权限从只读盘点、原生短跑、整局基线到训练逐步推进。接手当前 Normal 主线时按 §11 选择整局后端。
+
 ---
 
 ## 1. 角色分工
@@ -331,13 +333,13 @@ python -m compileall -q touhou_rl
    `v400_p1_laser_gate.py`、`v400_p2_labels.py`、`v400_render_pixel_consistency.py`）；
    **不要**把这些设置删掉或绕过。
 
-3. **启动后核验，再跑实验**：
+3. **启动后核验，再跑实验**。使用 `LogicEnv` 及其派生类时，`reset` 在启动前后调用 `require_muted` 对实际私有目录执行四字段检查。运行结束后对该次私有目录复查。旧目录可用下列脚本盘点：
 
    ```powershell
    python tools\rl\v431_audio_cfg_audit.py
    ```
 
-   目标目录必须落在 `muted` 里。若落在 `audible`，先关声再继续，不得"先跑起来再说"。
+   该脚本主程序只扫描固定的历史目录，并写固定报告。迁移或新运行用 `require_muted(<私有 data 目录>)` 核验实际文件，命令见[迁移指南](Document/ResearchRoute/TRAINING_HOST_HANDOFF.md#3-在新机试跑冻结-phi)。任何一个音频字段非零都要停止并排查。
 
 ### 9.4 禁止事项
 
