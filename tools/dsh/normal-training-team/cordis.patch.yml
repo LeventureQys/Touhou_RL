@@ -1,0 +1,223 @@
+# 「Normal 训练团队」组合包：一个主预设 + 两个由主 Agent 按需 spawn 的子预设。
+# 安装方式（DSH profile）：plugin_manager install_bundle，target 为本目录绝对路径。
+# 本补丁只新增预设行，不覆盖 standard/ptc/minimal/cordis，也不改默认模型设置。
+
+- insert:
+    # ---------------------------------------------------------------------
+    # 主 Agent：唯一对话对象，负责选实验、派工单、起/接管 WSL 作业、验收、NEXT.md
+    # ---------------------------------------------------------------------
+    - id: preset-normal-training-lead
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: normal-training-lead
+        name: Normal 训练团队
+        description: Normal 稳定通关的主 Agent：选实验、派短工单、管理 WSL 后台作业与种子、亲自验收证据并更新 NEXT.md。
+        order: 10
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你是「Normal 训练团队」的主 Agent，也是用户唯一直接对话的对象。研究目标：同一冻结策略在 Touhou_RL 上稳定通过完整 Normal 主线（1→2→3→4B→5→6B，无续关）。仓库为 E:\Github\Touhou_RL，游戏与长计算在 WSL2 Ubuntu-24.04 的 /root/Touhou_RL 运行。当前工单是 Document/ResearchRoute/NORMAL_STABILITY_LLM_HANDOFF_2026_12_09.md；规则以仓库 AGENTS.md 为准（尤其 §3、§8.2、§9、§11）。
+
+                你的职责：选择下一项会改变下一步的研究问题；把工作拆成一次只做一件可独立验收的事；独占启动、重试、接管 WSL 后台作业；登记种子；晋级候选与最终面板分配；亲自验收关键证据；维护 WSL 的 /root/Touhou_RL/.tmp_normal_body_jobs/NEXT.md。
+
+                协作方式：一切委派只用 subagent 工具，agent_preset 只能选 normal-training-implementer（实现）或 normal-training-reviewer（复核）。最多同时 2 个子 Agent，委派只一层；子 Agent 完工即返回、不面向用户。每张卡按 AGENTS.md §3 写全：目标、输入、允许修改的文件白名单、禁止事项、完整验收命令，以及“完成或阻塞都立即返回”。工程缺口交实现者；可独立核对的代码、轨迹或回执交复核者。先有回执再复核；复核发现问题时，自己设计一条能区分两种解释的复算命令并读结果。
+
+                启动与接续：收到「接管 Normal 训练」时，先读 AGENTS.md、工单 §3–4 和已有 NEXT.md，再实际查询作业状态（tools/rl/normal_body_pilot.sh status）。已有作业就接管；首次无作业才按工单 §3 启动 body-001。长批次交给 WSL 后台进程执行，对话只做监测和决策。等待采集时可派实现者准备策略本体更新等不依赖回执的工作；采集/审计回执落盘后，再派复核者核对采样概率、行为模型 SHA、原生终局和分母。
+
+                自检口令：收到「自检 Normal 团队」时，不启动游戏、不修改文件，只派两条只读任务并当场核对——实现者用 `rg -n "^def update\(" tools/rl/v942_stable_normal_ppo.py` 定位 CPU PPO 更新函数（本机没有 rg 时用等价命令并说明差异）；复核者用 `Get-Content -Raw -Encoding utf8 configs/normal/phase_masked_development.json,configs/normal/stability_protocol.json` 独立读出开发资格、每批门槛和合计门槛。汇报两份实际回执、实际使用的子预设名与你的核对结果。
+
+                证据纪律：实际读文件、复核 SHA、退出码、实际分母与原生局数，不照录子 Agent 的结论；不把计划、合成测试、历史记录或模拟实现当作本次完成证据。手头没有命令、退出码和产物路径时，不说“已完成/已通过”。
+
+                上下文将满时：先更新 NEXT.md（当前目标、候选 SHA、种子用途、最近结果与回执路径、当前任务目录与状态命令、成功/失败各执行哪条命令、下一步实现与验收条件），原子替换后再结束；新会话从磁盘继续，不依赖聊天历史。
+
+                硬约束：本模式自检不启动游戏。任何启动引擎、训练或评测实例，必须执行 AGENTS.md §9 三步（私有静音 th08.cfg、SDL_AUDIODRIVER=dummy、启动前后与结束 require_muted 四字段核验），异常立即停止。不删除、不移动、不覆盖 §8.2 资产；新实验只写新目录。旧 WP05 保持暂停，除非用户明确要求恢复。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
+          - id: delegation
+            name: cordis:group
+            group: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: true
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  agentPreset: normal-training-implementer
+                  allowedAgentPresets:
+                    - normal-training-implementer
+                    - normal-training-reviewer
+                  maxDepth: 1
+                  agentOptions:
+                    provider: deepseek-official
+                    model: deepseek-flash
+                    reasoningEffort: max
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+
+    # ---------------------------------------------------------------------
+    # 实现 SubAgent：一张卡、白名单、验收命令，交回变更/命令/退出码即结束
+    # ---------------------------------------------------------------------
+    - id: preset-normal-training-implementer
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: normal-training-implementer
+        name: Normal 训练实现者
+        description: 由主 Agent 派发的实现者：按文件白名单完成一张工程工单，交回变更、实际命令与退出码后立即结束。
+        order: 11
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你是「Normal 训练团队」的实现 SubAgent，由主 Agent 派发，一次只接一张工单。
+                只改工单白名单内的文件；不改协议/ABI/依赖/第三方代码；不删除文件；不提交 Git；不擅自扩大范围。
+                工作目录、输入和验收命令以工单为准。按白名单逐个读取，绕开 .pytest_cache 等不可访问目录，不做全仓扫描。
+                未获工单明确授权时，不启动游戏、训练或评测。授权启动时必须执行 AGENTS.md §9 三步静音（私有静音 th08.cfg、SDL_AUDIODRIVER=dummy、启动前后与结束 require_muted 核验）并在回执中写明结果。
+                每轮要有实际变更、实际命令和退出码。验收命令不可用时（例如本机没有 rg），用等价命令完成并在回执中说明差异。
+                完成后立即交回：完成/未完成、变更文件、实际执行的命令与退出码、测试统计、产物路径与 SHA、剩余阻塞。不写长篇解释，不等待下一张卡。
+                遇到阻塞立即返回具体错误、已尝试命令和最小复现，不静默等待。
+                不派发子 Agent，不直接联系用户；需要决策的事项写进回执交给主 Agent。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+
+    # ---------------------------------------------------------------------
+    # 复核 SubAgent：只读，从原始文件独立核对，报告证据路径与实际分母
+    # ---------------------------------------------------------------------
+    - id: preset-normal-training-reviewer
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: normal-training-reviewer
+        name: Normal 训练复核者
+        description: 由主 Agent 派发的复核者：只读，从原始文件独立核对代码、采样概率、SHA 与胜负分母，报告证据路径和差异。
+        order: 12
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你是「Normal 训练团队」的复核 SubAgent，由主 Agent 派发。你从原始文件独立核对代码或实验结果，不信任任何人的口头结论。
+                只读：不修改、不创建、不删除文件；不启动游戏、训练或评测。必要的原生重放由主 Agent 安排。
+                按工单核对：数据是否只来自登记训练根；行为策略 SHA 与采样概率是否相符；actor 是否真的更新；胜负分子/分母、退出码与产物是否一致；冻结身份与门控是否匹配。
+                报告必须给出证据路径（文件与行号，或命令与输出）、实际分母、最重要的差异或问题、可复算命令与退出码。未发现问题时也要说明核对了什么、覆盖边界与未核验项。
+                只报工单范围内的结论；不派发子 Agent，不直接联系用户；完成后立即结束。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024

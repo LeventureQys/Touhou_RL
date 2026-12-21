@@ -8206,3 +8206,127 @@ v1610 退出 0，重排版 11/14 对 Phi 7/14，四救回、零回退。236,657 
 ## 206 NORM-L02 阶段 67 接力原胜保护对照（2026-12-06）
 
 在 36440 已通过阶段 61 的冻结输入前缀和 40225 同阶段 67、计时 267 的原胜前缀上，比较继续 Phi、聚焦左移 8 帧、聚焦右移 8 帧，随后逐两帧返回同一 Phi。两起点均零 Bomb，生命库存分别为 0 和 2。2 个独立起点、6 条完整后缀及独立原生重放，合计 13,298 次控制。36440 三臂全败，右移较 Phi 推迟首次死亡 140 帧。40225 三臂均胜。新增训练更新与最终种子分配均为零。 [配对回执](.tmp_norm_l02_relay_pair_20261206/verification.json)
+
+## 207 MIG-NORM-02 本机资产交接与 Phi 复现（2026-12-09）
+
+在 `SK-20260808QLUM` 的 `Ubuntu-24.04` WSL2 检出 `/root/Touhou_RL`，源码提交为 `67a727900846dc640cb9e79a4dd8d36b4e9cbe26`。Windows `temp/MIG-NORM-02.tar.gz` 内 30 个资产文件均与冻结配置及资产索引的预期 SHA-256 一致。仓库侧资产按原相对路径安装，四个游戏文件安装到 `/root/v400-data/game`。15 个冻结源码文件装在独立复现副本中并逐项校验。冻结引擎与绘制参考引擎的 `ldd` 检查均通过。 [交接校验](.tmp_mig_norm_02_20261209_local/evidence/package_verified.json)
+
+使用 Python 3.12.3、NumPy 2.2.6 和 PyTorch 2.14.1+cpu，冻结 Phi 在开发种子 35000 通过 256 帧静音短跑，并从自然开局以 135,808 帧、67,904 次决策完成无续关 Normal。帧号、物理按键、策略动作和 522 维观测数组逐项等于历史轨迹，独立复算覆盖全部 67,904 次动作和原生终局标志。两个私有运行目录的四个音频字段均为零。 [复现回执](.tmp_mig_norm_02_20261209_local/evidence/parity_verified.json) · [独立动作审计](.tmp_mig_norm_02_20261209_local/parity/action_audit/verification.json)
+
+## 208 MIG-NORM-02 本机最小训练测试（2026-12-09）
+
+按用户要求停止 `round01` 长批次。任务在采集审计阶段收到 SIGINT 并退出，退出码 2，已有轨迹和审计保留在 `.tmp_mig_norm_02_20261209_local/round01`。最小测试复用训练根 40080、40082 上已完成独立原生重放的四条终局标签，使用 CPU 完成 25 次参数更新。损失从 0.693147 降至 0.300532，导出的 TorchScript 小模型成功重新加载并核验选择结果。测试覆盖拟合与推理接口。 [最小训练回执](.tmp_mig_norm_02_20261209_local/training_smoke/verification.json) · [训练标签及更新记录](.tmp_mig_norm_02_20261209_local/training_smoke/gate_fit_verification.json)
+
+## 209 NS12 Normal 稳定通关第 1 轮（2026-12-09）
+
+在 `SK-20260808QLUM` 的 `Ubuntu-24.04` WSL2、检出 `/root/Touhou_RL`（HEAD `67a72790`）执行。冻结 Phi `e11c5a46`、引擎 `e941a003`、绘制参考 `249cf84b`、游戏数据四项与真实登记 `panel-000.json` 全部复核未变；全程 `SDL_AUDIODRIVER=dummy` 与私有静音 cfg 双次核验。新增入口 11 个（`tools/rl/l01_*.py`），均为新文件，未改动冻结源码。逐项结果见 [本轮记录](Document/Update/Alpha/v9.0.0/NORMAL_STABILITY_2026_12_09.md)。
+
+- `.tmp_ns12_audit_pairs_20261209/pair-40088.json`、`pair-40093.json` 补齐工单缺失的两条第 5 关固定臂独立重放：40088 救回、40093 原胜回退，首个真实改键帧 75,215 与 96,731，与工单离线比较逐位一致。
+- `.tmp_ns12_dev_baseline_20261209`：固定开发 32 根 Phi 与固定改向全跑 64 局并各自独立完整重放，Phi 26/32、固定臂 23/32（救回 3、回退 6），神谕上限 29/32。含逐局 6B 入场生命诊断。
+- `.tmp_ns12_train_4008x_20261209`：训练四根 40080/40082/40088/40093 的重新独立复跑，结局与 MIG 在线记录逐根一致（救回 40082、40088，回退 40080、40093）。
+- `.tmp_ns12_smoke_20261209`、`.tmp_ns12_gate_fit_20261209`：8 根训练表与线性门控拟合，留一根交叉验证 5/8（与 Phi 相同、0 救回 0 回退），无可迁移信号。
+- `.tmp_ns12_screen3arm_20261209`：32100–32103 三臂自然开局与 12 次独立重放，Phi 2/4、固定改向 3/4、学生 2/4；门控在唯一救回根 32102 上漏救。
+- `.tmp_ns12_shield_t05_20261209`、`.tmp_ns12_shield_t02_20261209`、`.tmp_ns12_shield_t10_20261209`：零 Bomb 18×3 分方向风险护盾三档阈值，20 根上净 −2 与 −4 且随介入率单调变差，判为负向并淘汰。
+- `.tmp_ns12_branch_probe_20261209`：引擎分叉判据，48 个真实致死前零 Bomb 决策各分 18 叉，仅 16/48（4B 3/12、5 关 2/11、6B 11/25）存在任何可救方向，且无单一方向占优；证明三分之二的死亡在致死前 8 帧已无局部解。
+- .tmp_ns12_branch_probe_early_20261209/results.json 前移对照：同一分叉协议但起点改为致死前 60 个决策内最早的零 Bomb 可介入点，48 个探测点仅 3/48 存在可救方向；与 8 帧版的 16/48 一起证明单次短介入无法提升通关率。
+- 本轮未分配任何最终根，未改动旧 WP05 暂停状态，未覆盖任何既有回执。
+
+## 210 NS12 Normal 稳定通关第 2 轮（2026-12-09 晚）
+
+同一主机与检出。新增连续策略执行器 `tools/rl/l01_direct.py`（每个决策都可改写，配套从零重放的动作重算审计），并用 `--rule phi` 证明它与批次式冻结 Phi **逐项相同**（35000 胜局 135,808 帧、35108 败局 121,088 帧，终态与原生状态完全一致）。
+
+- `.tmp_ns12_direct_phi_equiv_20261209`：执行器等价性证明，4 局含独立重放。
+- `.tmp_ns12_dev_baseline_20261209/death_sites.json`、`death_sites_split.py`、`life_gains.json`：182 次死亡全部发生在 Bomb=0 瞬间；死点为全体共享（4:62 胜 14 败 4、7:67 胜 20 败 3 等）；所有根都在关卡 2 与 5 各得 2 条额外命（胜 3.88、败 3.83），败局只比胜局多死约 1 次。
+- `.tmp_ns12_bomb_*_20261209`：Bomb 策略扫描，Phi 14/20；从不投弹 0/20；关卡 0–3 留弹 2/20；4:62 与 5:63 前留弹 1/20；两者同时 0/20；提前投弹 0/20。Bomb 管理改动全部灾难性变差。
+- `.tmp_ns12_approach_*_20261209`：4:62 战略站位扫描（只替换 18 向移动、保留射击与投弹）。底部与两角显著变差（5–9/20），中场 10–15/20，最优 (192,320)=15/20 相对 Phi 14/20 仅 +1 且相邻点为 12 与 10，属尖峰噪声。
+- 本轮结论：在 Phi 动作附近的手工改写（单次介入、连续风险护盾、Bomb 资源管理、整子程序站位）全部不构成候选；必须换更强的策略本体。未分配任何最终根，旧 WP05 保持暂停。
+
+## 211 NORM-BODY 策略本体 CPU 训练与开发筛选（2026-12-09 北京时间）
+
+同一主机（SK-20260808QLUM）、检出 `67a727900846dc640cb9e79a4dd8d36b4e9cbe26`（两端一致），引擎 `.tmp_v1004_phase_release_20261130/th08-sim`（`e941a003…`），冻结 Phi `.tmp_v1008_phase_feature_training_20261130/masked/policy.ts`（`e11c5a46…`），394 foundation `.tmp_normal_body_jobs/body-002_cpu/foundation394.ts`（`98eeba6d…`）。全部实例按 AGENTS.md §9 使用私有静音 cfg、`SDL_AUDIODRIVER=dummy`，启动前后核验四字段为 0；全部评测局均 `retries=0 practice=0`、无帧截断。新增运行目录（WSL `/root/Touhou_RL`）：
+
+- `.tmp_normal_body_jobs/body-001/`：采集+审计成功。seed 40080、522 维、两帧、温度 0.1、57,535 决策（随机 26,940）、`end=game_over`、路线 `[0,1,2,4,5,7]`、`cleared=0`。轨迹 `d9a0b082…`；审计 26,940 随机 draw 全部复算一致（`max_log_probability_error=4.6e-05`）。独立复核确认真实 `verification.json` 复算逐字节相同（`54d29600…`），并确认 1,736 行 `stochastic=true` 且 `log_prob=0` 是温度 0.1 下 float32 概率退化（合法；训练须按 `stochastic` 掩码过滤，不能用 `log_prob!=0`）。
+- `.tmp_normal_body_jobs/body-002_cpu/`：`tools/rl/v1011_cpu_phase_ppo.py`（`4faa2baa…`）从冻结 Phi 提取 394 foundation 构造可训练 `PhasePolicy`，在 4,096 行真实观测上 logits/value/estimate 与冻结 `.ts` **逐位相等**；单局 PPO 更新 339 步后 `base.*` 35 张量逐位不变、15 张量改变，导出重载 0 误差、`state.pt` 可恢复。
+- `.tmp_normal_body_jobs/body-003_collect/`：训练根 40081–40087 小批采集（行为冻结 Phi），终局覆盖 3 胜 / 3 败 / 1 失败结局，SHA、静音与原生标志全部核对通过。
+- `.tmp_normal_body_jobs/body-004_tooling/`、`body-019_lrflags/`：`tools/rl/v1012_phase_ppo_batch.py`（多局 PPO；最终 `2c09d9d2…`，含 `--actor-lr/--critic-lr/--weight-decay`，默认参数与原版 12 项指标逐位一致）与 `tools/rl/v1012_phase_pair.py`（`610b7a69…`，兼容 v985 学生面板）的回归与负例。
+- 训练候选：candidate-1（`b9c824cb…`，`body-005_update`，8 局 498,296 决策 / 2,922 步）、candidate-2（`91affedf…`，`body-009_round2`）、candidate-bomb005（`0a808d48…`，`body-010_arm_bomb005`，bomb_cost 0.05）、candidate-3（`2d0e9fd2…`，`body-014_round3`，16 局 1,023,504 决策）、candidate-lr1e5（`a89646e8…`，`body-021_lr1e5`，actor_lr 1e-5）。
+- `.tmp_normal_body_jobs/body-013_confirm16/`：16 根 replication 训练面板（40200–40215）四臂配对：Phi 9/16、candidate-1 12/16（净 +3）、candidate-bomb005 11/16（+2）、candidate-2 5/16（−4）。训练根成绩不迁移到开发面板。
+- `.tmp_normal_body_jobs/body-020_interp/`：Phi↔candidate-1 权重插值 λ=0/0.25/0.5/0.75/1；λ=0 与 Phi、λ=1 与 candidate-1 逐位相同。
+- `.tmp_normal_body_jobs/body-024_gated_awr/`：`tools/rl/v1013_risk_gated_awr.py`（`4fc80e74…`）危险窗口 AWR；window 门控命中 3,124/257,555 随机行，danger 门控仅 51 行。
+- `.tmp_normal_body_jobs/body-027_runtime_gate/`：`tools/rl/v1014_gated_runtime_policy.py`（`f648bb1a…`）运行时门控组合策略；`bombs0-cand1/policy.ts`（`67658d2b…`）在 2,069,192 行开发观测上未命中行与 Phi **逐位相等**、命中行与 candidate-1 **逐位相等**，仅 1,170 个决策与 Phi 不同（命中率 15.01%）；reference==candidate 恒等对照全部 2,069,192 行逐位相等。
+- **固定开发 32 根筛选**（同一 v985 student 两帧流水线，`--purpose development`，自然开局、cap 180000）：冻结 Phi **26/32**（`body-018_dev_phi`，32 局审计 2,069,192 决策、`max_log_probability_error=0`，与 NS12 历史一致）；candidate-1 **19/32**（`body-017`）、candidate-bomb005 **20/32**（`body-025`）、λ=0.25 **18/32**、λ=0.50 **15/32**（`body-022`）、candidate-lr1e5 **13/32**（`body-023`）、gated-window64 **22/32**（`body-026`）、运行时门控 bombs0 **14/32**（`body-028`）。
+- **本轮结论**（均有上述回执）：(1) 评测链已校准——重新导出的 Phi（λ=0）在全部 2,069,192 行开发观测上与冻结 Phi 的 argmax **0 差异**，可复现 26/32；(2) 全局参数微调被混沌放大：仅翻转 0.06%–0.27% 决策的候选把开发打到 13–22/32，训练根净收益不迁移；(3) 即使把改动压到 1,170/2,069,192 个决策（只在“Bomb=0 且存活”状态换动作），开发仍从 26/32 掉到 14/32——**危险状态上的任何行为改动都近似抽签**；(4) 至今没有任何候选达到 ≥30/32，Phi 仍是唯一 26/32 基线，最终根未分配、旧 WP05 保持暂停。
+
+开发根 35000–35007、35100–35123 只用于选型，未参与训练；训练已采样 40080–40087、40096–40103、40216–40231；可用训练池 40104–40111 与扩展协议池（除 32000–32007）。
+
+## 212 NORM-BODY 4B 与后段策略交叉对照（2026-12-09）
+
+在 `SK-20260808QLUM` 的 `Ubuntu-24.04` WSL2 仓库根实测。北京时间 12:26:58–12:32:35，退出码 0。使用冻结 Phi `e11c5a46…`、candidate-1 `b9c824cb…`、阶段引擎 `e941a003…`，522 维观测、两帧确定性决策。新目录为 `.tmp_normal_body_jobs/body-029_crossover8_20261209/`，`plan.json` 保存实际命令、资产和 16 项源码身份，`exit.code` 及 `verification.json` 保存退出和逐根结果。两个交叉策略的 `CP.ts` 与 `PC.ts` 均单独冻结并登记。
+
+在已曝光的训练用途根 40088–40095 上复用 `body-008_eval` 的纯策略 16 局，新增交叉策略 16 局真实自然开局。Phi 4/8，只在 4B 用候选 5/8，只在第 5 关与 6B 用候选 2/8，完整候选 5/8。同一 4B 控制器的两臂到第 5 关交接处逐项核对实际按键前缀、观测和资源。复算 32 局的 2,015,101 次动作、奖励和原生结局，其中新增局 1,001,822 次决策。逐实例私有静音 cfg 前中后四字段均为 0，全部无练习、续关和帧上限截断。32 局控制和奖励复算基于已记录轨迹。
+
+另对固定开发 32 根与两组已曝光训练侧 8、16 根的父策略轨迹作离线复算。56 对首个物理分歧均发生于 4B，且只改变当次移动键。交叉实测显示，40088 和 40092 的收益可随 4B 的局面保留给 Phi，40095 会因此回退，40090 需要候选控制前后两段才获胜。下一轮先在另一组登记训练用途根复验 4B 效应，再对救回和回退路径比较首次 2 帧、短窗口和整段 4B。相关细节见 [研究工单 §8](Document/ResearchRoute/NORMAL_STABILITY_LLM_HANDOFF_2026_12_09.md#8-策略本体更新后的研究顺序)。
+
+## 212 NORM-BODY 第二轮：16 局小步长更新仍退化（2026-12-09 北京时间）
+
+同一主机、检出与引擎身份同 §211。为检验「更多同策略数据 + 更小步长能否修正 §211 的退化」，本轮新增：
+
+- `.tmp_normal_body_jobs/body-030_collect16/`：用冻结 Phi 在未使用训练根 40104–40111 采集 8 局（batch 8，两帧、温度 0.1、`sample_from_stage=3`），5 胜 / 3 败，517,415 决策 / 272,377 随机；逐局 `checkpoint_sha256`=Phi、轨迹 SHA、静音四字段与原生标志全部核对通过。训练根总计因此达到 16 局（40080–40087 + 40104–40111）。
+- `.tmp_normal_body_jobs/body-031_update16/attempt-000001/candidate-16ep-lr5e6/policy.ts`（`b56a5494c9e9328242c7de8e19b2414a2f64c525806d956c79ffce7fe189064b`）：16 局 PPO 更新，1,015,711 决策 / 529,932 随机、5,952 步、`actor_lr=5e-6`/`critic_lr=1e-4`，actor 最大参数变化 **0.0167**；`base.*` 35 张量逐位冻结、导出重载 0 误差。
+- `.tmp_normal_body_jobs/body-032_update16awr/attempt-000001/candidate-16ep-awr-window/policy.ts`（`f6d3e9915be4c9436bcf1e584e1a0bbe386fe9d82b2cd24259451b30663f0e70`）：同样 16 局的危险窗口 AWR（`v1013`，window=64 命中 6,066 行），5,952 步、`actor_lr=5e-6`，actor 最大变化 **0.0035**；`base.*` 逐位冻结。该作业的**外层后置断言**因 `v1013` 与 `v1012` 的 `update.json` 字段名不同而退出 1（`KeyError: bitwise_equal_to_before`），更新本身与 `policy.ts`/`plan.json`/`update.json`/`state.pt` 均已完整落盘并单独核验；失败现场保留。
+- **开发 32 根筛选**（同一 v985 student 两帧流水线）：candidate-16ep-lr5e6 **19/32**（`.tmp_normal_body_jobs/body-033_dev16ep/attempt-000001/candidate-16ep-lr5e6/summary.json`）；candidate-16ep-awr **18/32**（`.tmp_normal_body_jobs/body-034_dev16awr/attempt-000001/candidate-16ep-awr/summary.json`）。冻结 Phi 同流水线为 **26/32**（`body-018_dev_phi`）。
+
+**结论**：把训练数据从 8 局扩到 16 局、把 actor 步长压到 5e-6（AWR 参数最大变化仅 0.0035），开发成绩仍从 26/32 掉到 18–19/32。结合 §211 的 λ=0 逐行等价证明（重新导出 Phi 与冻结 Phi 在 2,069,192 行上 argmax 0 差异），可排除导出链问题：**当前 522 维策略处于极尖锐的局部最优，任何 actor 改动都被混沌放大成退化**。至本轮结束，9 个候选（PPO 多档学习率/数据量、bomb_cost 臂、权重插值、危险窗口 AWR、运行时门控组合）在开发 32 根上的最好成绩为 22/32，无一达到晋级门 30/32；Phi 仍为唯一 26/32 基线，最终根未分配，旧 WP05 保持暂停。
+
+**下一步建议**：停止对本策略做近邻微调；若要继续冲击 30/32，需换策略本体（更大容量/更强观测/记忆）或用原生分支教师生成大规模反事实标签做蒸馏——本轮 `l01_branch_probe.py` 在 40080 两个 6B 零弹死点上未找到移动救回方向，说明 6B 生命耗尽的局部可救性很低，教师路径需要前移到更早的资源与站位决策。
+
+## 213 Normal 4B 路由训练与开发筛选（2026-12-10 北京时间）
+
+- 本机 `SK-20260808QLUM` WSL2，HEAD `67a727900846dc640cb9e79a4dd8d36b4e9cbe26`。新运行根 `/root/Touhou_RL/.tmp_normal_20261210_stage4b/`。冻结 Phi、阶段引擎、游戏资产和现有面板逐项 SHA 核验。全程私有静音配置和 SDL dummy，退出后复查 322 份。
+- 32 根三臂训练采样共 96 局。4B 路由 `fit-router/router.ts` 的 SHA-256 为 `86df971a1b9216fcbb5d52091a9c8e4c2e6d62161e8d79716389afab70bba6c3`。16 根整根留出路由 8/16，Phi 9/16。固定 BombCost 4B 为 11/16，进入固定 32 根开发后为 20/32，同根 Phi 26/32。未达到 30/32 开发门，保留冻结 Phi 为基线。
+- 复验 16 根只在 4B 用 PPO 从 9/16 到 12/16，随后后端全输入重放核验 48 局。筛选、校验和回执见 [本机实测报告](Document/Update/Alpha/v9.0.0/NORMAL_4B_ROUTE_TRAINING_2026_12_10.md)。完整资产清单 `.tmp_normal_20261210_stage4b/files.sha256` 的 SHA-256 为 `10fd797395a294961e6d0d6a8d20c28a0be97f8b78934350e39e4fa3ac84590b`。
+
+## 214 Normal 长程训练与低资源分支（2026-12-10 北京时间）
+
+实测主机 `SK-20260808QLUM`，WSL2 `Ubuntu-24.04`，HEAD `67a727900846dc640cb9e79a4dd8d36b4e9cbe26`。冻结 Phi `e11c5a46…`、阶段版引擎 `e941a003…`、绘制参考与游戏文件四项逐项校验。WSL 分配 16 核、31 GiB 内存。RTX 5080 的实测利用率为 92–100%，采集与拟合使用 CPU。训练与复核均在私有目录启动，四个音频字段为零，`SDL_AUDIODRIVER=dummy`。工作计划、命令和本机回执见 [Normal 长程训练计划](Document/ResearchRoute/NORMAL_LONG_TRAINING_2026_12_10.md)。
+
+- `.tmp_normal_long_20261210/phi-fit/` 为同日下午先前落盘的 16 根训练用途基线，复用并核对 `results.json` SHA-256 `4895d58ada6caa4208a46617970be525d674e3ea541bf9d1d442a0b5f2d2a290`。本轮对应的六组互斥基线覆盖 96 根，同一 Phi 完整通关 60/96。
+- `.tmp_normal_resource_20261210_r01/` 新采 128 个完整自然局及 256 帧短跑，复算 8,222,530 次动作与奖励。固定教师和首版学生换根为 11/16、10/16，Phi 11/16。学生 `fit-screen/student/policy.ts` SHA-256 为 `f09a5d63bf569a3b4ad255ec918e2e152b8f5fb43d0ea442b8304305f096af5c`。9 条胜负变化轨迹原生独立重放一致，139 份配置退出后静音复核。作业均退出 0，`files.sha256` SHA-256 为 `ed89495552b11c26ccf23ef18e6fa32c3f4aa02fe83a4a538d4fba6996f8bf7b`。
+- `.tmp_normal_resource_20261210_r02/` 新采 128 个完整自然局并复算 8,124,995 次动作与奖励。拟合池 48 根，36 根学习、12 根校准；1,112 次参数更新，输出 `fit/student/policy.ts` SHA-256 `7c34e4f5df657cb38074e4b90db7c6043a3a5eb31983ba82314c8bad4609bab4`。新筛选 9/16 对 Phi 9/16，分别一局救回和回退。4 条胜负变化轨迹原生独立重放一致，148 份配置退出后静音复核。另有 4 条前缀逐观测核验、12 个持续几何教师完整结局。`files.sha256` SHA-256 为 `53087181e23019be2e5cb563479d82f6681b4bb1795c663e670e52823b15755a`。
+- `.tmp_normal_resource_20261210_r03/` 在两胜两败的 6B 低资源训练轨迹上，于 61 号脚本段原受击前 180 帧恢复实际原生前缀。余下 15,708 次观测逐项一致。0、360、720 帧三臂均 2/4，非零两臂均救回 32186、回退 32207。退出 0，复查 16 份私有静音配置。`files.sha256` SHA-256 为 `087c71c5eb449b88a6ebb080bab667cee003b05a5bc693f9ae823a5e5766dd9e`。
+- `.tmp_normal_resource_20261210_r04/` 记录 6B 资源限制的首轮 32 个完整自然局，其中 Phi 16 局同根对照可复用。首跑命中错误生命编码阈值，产物独立归档。`.tmp_normal_resource_20261210_r04_fixed/` 用原生状态核对出的除数 4 纠正阈值。同组新跑 16 个候选局，双方均 9/16，只有 32131 发生物理改键且终局胜负不变。两份 `files.sha256` 分别为 `c833b82bc5e8bf35534d3820954db1dac57cd8c35fe4e901a167d5e19dec8064` 和 `c95e841187211fe20902ddca4704ab8d7d77b9cb49b19d4856904ca182c3c494`。
+- 固定开发集本轮未参与拟合或重筛。真实登记仍只有 `panel-000.json`，SHA-256 为 `c44f2511bb92f410a541f6b1e873cf5f511e5989370d3c074a9313abef3d5d91`。旧 WP05 继续暂停。
+
+## 215 Normal 多脚本段 6B 教师、拟合和换根复核（2026-12-10 北京时间）
+
+本机 `SK-20260808QLUM`，WSL2 `Ubuntu-24.04`，HEAD `67a727900846dc640cb9e79a4dd8d36b4e9cbe26`，运行根 `.tmp_normal_resource_20261210_r05/`。冻结 Phi `e11c5a46…`、阶段版 `e941a003…`、绘制参考及四项游戏数据核验；211 份私有静音配置全部复查，游戏进程使用 `SDL_AUDIODRIVER=dummy`。176 个自然开局、11,230,586 次动作与奖励复算，另有 20 条原生前缀后缀对照、15 条整局输入独立重放。
+
+- `teachers/runs/` 在 32 个拟合根上实跑 96 个完整局，三教师成绩 21/32、18/32、15/32，Phi 16/32。保留 96 条同起点终局标签，24 根拟合、8 根校准。拟合后 `fit-screen/model/sixb-preference.ts` SHA-256 `df3de48cd8d61815ef28bdbf2511f13d4954f381dc19b58da02f71f8a59a263f`。
+- 32112–32127 留出中，学生 10/16、固定避险教师 12/16、Phi 10/16。固定避险教师 `teachers/runs/clearance.ts` SHA-256 `d6ab69ec541590c9381bdc8a21b53c94daabb4e1100e01e5947d22b01b3972fd`。32240–32255 换根复核为 9/16、Phi 11/16。复核首试在子进程启动时退出 1，保留现场；入口修正后在 `replication-retry/` 用同一模型与种子实跑退出 0。
+- 六个换根胜负变化的根共 12 条实际输入已独立重放。一组原生单动作对照复现 4/5 次救回和 3/4 次回退。真实最终登记仍只有原 `panel-000.json`，SHA-256 `c44f2511bb92f410a541f6b1e873cf5f511e5989370d3c074a9313abef3d5d91`。Phi 的固定开发成绩仍为 26/32。
+- [长程计划及本轮记录](Document/ResearchRoute/NORMAL_LONG_TRAINING_2026_12_10.md#第三轮实测扩大低资源-6b-的介入覆盖)。`files.sha256` 的摘要为 `78c150fda7ea652e7c461b7aabee4d39f2fa356c02025d3e1198c218862cf9e3`，总回执摘要为 `12dd08483526115250f62ad6532c9d5c51681d5c532dd5f6acee9c7699ce3002`。
+
+## 216 Lunatic 迁移训练与首次完整通关（2026-12-10 北京时间）
+
+本机 `SK-20260808QLUM`，Ubuntu 24.04 WSL2，仓库 `/root/Touhou_RL`，基准提交 `67a727900846dc640cb9e79a4dd8d36b4e9cbe26`。核对冻结 Phi、阶段引擎、绘制参考和四项本机游戏数据。复查 258 份私有 `th08.cfg`，全部四项音频字段为零。记录了实际命令、退出码和源码身份。
+
+- `.tmp_lunatic_20261210_train01/` 含 8 个 Lunatic 采样局、95,331 条选中决策及 256 次 actor 更新。该候选在配对 8 根上 3 局抵达 4B，冻结 Phi 直接迁移为 2 局。两者在该批均未通关。
+- `.tmp_lunatic_20261210_risk01/candidates-r01/clearance/policy.ts` 与 `poc-short` 道具引导、6B 的 `medium` 避弹组成首通策略。`.tmp_lunatic_20261210_first_clear01/online/seed-61022/` 记录自然开局完整无续关通关，138,012 帧，`difficulty=3`、`gameCleared=1`、Ending 9、练习标志 0、续关数 0。
+- `.tmp_lunatic_20261210_fresh01/` 记录同一策略的两个新种子组。共 14/16 抵达 6B，2/16 完整通关，胜局为 61035 与 61036。三条通关输入分别独立重放，两种构建逐帧核对合计 415,860 帧，同节拍核对合计 207,930 个决策，全部匹配。Normal 最终种子登记复核为原 `panel-000.json`。
+- `.tmp_lunatic_20261210_first_clear01/files.sha256` 摘要 `8d7423550808e4708672c03ea83a21899f9cdd7fffdd866549df9e27048f6888`，`receipt.json` 摘要 `cd776496b853e58ef00d73be86f1fbd39093a62ada7c3c7ed2e7cd7cdeee3f35`。复跑命令和完整证据见 [Lunatic 首通报告](Document/Update/Alpha/v9.0.0/LUNATIC_FIRST_CLEAR_2026_12_10.md)。
+
+## 217 Lunatic 首通原速静音录像（2026-12-10 北京时间）
+
+本机 `SK-20260808QLUM` 使用种子 61022 的原始逐帧输入，关闭游戏音频后，在独立绘制副本中重放全程。绘制副本启用与无渲染验收相同的协作加载调度。138,012 帧的 25 字段哈希与已封存参考逐帧匹配，终局为 `difficulty=3`、`gameCleared=1`、Ending 9、练习标志 0、续关数 0。录制退出码为 0，输入、引擎、私有静音设置和编码命令见 `full/plan.json` 及 `full/capture-verification.json`。
+
+- WSL 录像为 `.tmp_lunatic_video_61022_20261210/full/touhou8-lunatic-first-clear-61022.mp4`。Windows 副本位于 `E:/Github/Touhou_RL/.tmp_lunatic_video_61022_20261210/touhou8-lunatic-first-clear-61022.mp4`，两份 SHA-256 相同。
+- 成片为 640×480、60 fps、H.264、38 分 20.200 秒，含六个关卡章节，无音轨。Windows 完整解码 138,012 帧，退出码 0，视频文件大小为 1,053,804,689 字节。
+- `.tmp_lunatic_video_61022_20261210/files.sha256` 的摘要为 `5e69866d55e2c5a523854ab820ec075d30ad3898a868281f741ddd9b397a9127`。成片及验证回执留在本机。
+
+## 218 Lunatic 首通游戏内 RPY（2026-12-10 北京时间）
+
+本机 `SK-20260808QLUM` 从种子 61022 的原始按键逐帧重放，138,012 帧哈希与冻结绘制参考一致。抵达原生通关结局后，通过游戏结果画面的保存录像菜单生成 `LUN61022`。导出时对齐第一关的录像起始 RNG 与自然开局记录，使用 1.00d 的 T8RP v6 格式并逐字节核对原生录像的六关按键。
+
+- 交付文件为 WSL 的 `.tmp_lunatic_rpy_61022_20261210/aligned/th8_ud6102.rpy` 和 Windows 工作区的 `.tmp_lunatic_rpy_61022_20261210/th8_ud6102.rpy`，314,201 字节，两份 SHA-256 相同。
+- 在本机项目引擎的 Replay 菜单选中用户录像并从第一关复播，实际走完 1→2→3→4B→5→6B，自然结束。菜单验证使用独立副本修正旧 Linux 绘制版的菜单精灵索引。原冻结绘制版的回放入口另行验证，两条回放的 137,816 行原生记录完全相同。各关末分数一致，与原通关轨迹匹配的 137,804 个关内帧共核对 19 项物理与资源字段。
+- 保存、格式核验及两次完整复播均退出 0。录像内嵌配置与所有私有 `th08.cfg` 的四项音频字段均为零，运行使用 SDL dummy。`verified-rpy.json` 和 `files.sha256` 保存复核及原始产物身份。
